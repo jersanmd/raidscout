@@ -576,6 +576,8 @@ export async function updateItem(itemId: string, updates: {
   name?: string;
   description?: string;
   rarity?: ItemRarity;
+  grade?: string | null;
+  is_rare?: boolean;
   image_url?: string;
 }, serverId?: string): Promise<void> {
   const { error } = await supabase

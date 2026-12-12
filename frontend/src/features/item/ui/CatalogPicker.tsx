@@ -18,8 +18,9 @@ export function useCatalogSearch(game: string, query: string, enabled: boolean) 
 
   return useQuery({
     queryKey: ["catalog_search", game, debounced],
-    queryFn: () => searchGameCatalog(game, debounced, { limit: 30 }),
-    enabled: enabled && !!game && debounced.trim().length > 0,
+    queryFn: () => searchGameCatalog(game, debounced, { limit: 40 }),
+    // пустой запрос = режим списка: при добавлении сразу видны предметы базы, а не заглушка
+    enabled: enabled && !!game,
     staleTime: 60_000,
   });
 }
@@ -47,19 +48,16 @@ export function CatalogPicker({ game, onPick }: Props) {
       </div>
 
       {/* высота зафиксирована: блок не прыгает, когда результаты приходят и уходят */}
-      <div className="h-52 overflow-y-auto border border-[#1e1e2a] rounded-lg bg-[#0d0d11]/40">
+      <div className="h-64 overflow-y-auto border border-[#1e1e2a] rounded-lg bg-[#0d0d11]/40">
         {!game && (
           <p className="text-[11px] text-[#52525b] p-3">{tr("Set the server game in settings to search the database.")}</p>
         )}
-        {game && !q.trim() && (
-          <p className="text-[11px] text-[#52525b] p-3">{tr("Type a few letters to search the database.")}</p>
-        )}
-        {game && q.trim() && isFetching && data.length === 0 && (
+        {game && isFetching && data.length === 0 && (
           <div className="flex justify-center py-6">
             <Loader2 className="w-4 h-4 text-[#52525b] animate-spin" />
           </div>
         )}
-        {game && q.trim() && !isFetching && data.length === 0 && (
+        {game && !isFetching && data.length === 0 && (
           <p className="text-[11px] text-[#52525b] p-3">{tr("Nothing found in the database. You can add it manually below.")}</p>
         )}
         {data.length > 0 && (
@@ -77,10 +75,8 @@ export function CatalogPicker({ game, onPick }: Props) {
                   <span className="w-8 h-8 rounded bg-[#09090b] shrink-0" />
                 )}
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs truncate" style={{ color: it.is_rare ? "#d97706" : "#d4d4d8" }}>
-                    {it.is_rare && <span className="mr-1 text-[10px] tracking-wide">[RARE]</span>}
-                    {it.name}
-                  </span>
+                  {/* в каталоге игры редкости нет: [RARE] и цвет — свойство копии клана */}
+                  <span className="block text-xs text-[#d4d4d8] truncate">{it.name}</span>
                   <span className="block text-[10px] text-[#52525b]">
                     {[it.grade, it.category || it.gear_type, it.slot].filter(Boolean).join(" · ")}
                   </span>

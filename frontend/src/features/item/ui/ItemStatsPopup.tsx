@@ -54,7 +54,20 @@ export function ItemStatsPopup({ itemId, className = "", children }: Props) {
   const s = data;
   const variants = s?.set_variants ?? [];
   const rareTop = s?.rare_bonuses ?? [];
-  const rare = rareTop.length ? rareTop : variants.flatMap((v) => v.rareBonuses ?? []);
+  // либо плоский список, либо по сетам — иначе одни и те же бонусы рисуются дважды
+  const perSet = variants.filter((v) => (v.rareBonuses?.length ?? 0) > 0);
+  const flatRare = rareTop.length ? rareTop : variants.flatMap((v) => v.rareBonuses ?? []);
+  const showFlatRare = perSet.length === 0;
+
+  const shownNumbers = [s?.pdef, s?.mdef, s?.patk, s?.matk].filter((v) => v != null).map(String);
+  const keyStat = s?.key_stat?.trim() ?? "";
+  const keyStatNumbers = keyStat.match(/\d+/g) ?? [];
+  const keyStatIsDuplicate = keyStatNumbers.length > 0 && keyStatNumbers.every((n) => shownNumbers.includes(n));
+  const keyStatText = keyStat
+    .replace(/\bm\.?\s*def\b/gi, tr("M.Def"))
+    .replace(/\bp\.?\s*def\b/gi, tr("P.Def"))
+    .replace(/\bm\.?\s*atk\b/gi, tr("M.Atk"))
+    .replace(/\bp\.?\s*atk\b/gi, tr("P.Atk"));
 
   return (
     <>
@@ -88,7 +101,12 @@ export function ItemStatsPopup({ itemId, className = "", children }: Props) {
                   </p>
                   {s?.category && <p className="text-[11px] text-[#71717a] mt-0.5">{s.category}</p>}
                 </div>
-                <button onClick={() => setOpen(false)} className="text-[#52525b] hover:text-[#fafafa] shrink-0">
+                <button
+                  onClick={() => setOpen(false)}
+                  aria-label={tr("Close")}
+                  title={tr("Close")}
+                  className="text-[#52525b] hover:text-[#fafafa] shrink-0"
+                >
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -105,7 +123,7 @@ export function ItemStatsPopup({ itemId, className = "", children }: Props) {
                     {s.weight != null && <Row label={tr("Weight")} value={num(s.weight)} />}
                   </div>
 
-                  {s.key_stat && <p className="text-[12px] text-amber-400 mt-3">{s.key_stat}</p>}
+                  {keyStat && !keyStatIsDuplicate && <p className="text-[12px] text-amber-400 mt-3">{keyStatText}</p>}
 
                   {/* сет и его бонусы — только у тела: на остальных частях они повторяются */}
                   {isTorso(s) && s.set_name && (
@@ -115,22 +133,20 @@ export function ItemStatsPopup({ itemId, className = "", children }: Props) {
                     </div>
                   )}
 
-                  <List title={tr("Rare bonuses")} items={rare} />
+                  {showFlatRare && <List title={tr("Rare bonuses")} items={flatRare} />}
 
-                  {!isTorso(s) && variants.length > 1 && (
+                  {perSet.length > 0 && (
                     <div className="mt-4">
                       <p className="text-[10px] text-[#52525b] uppercase tracking-wider mb-1">{tr("Depends on the set")}</p>
                       <div className="space-y-2">
-                        {variants.map((v, i) => (
+                        {perSet.map((v, i) => (
                           <div key={i} className="text-[11px]">
                             <span className="text-[#a1a1aa]">{v.setName}</span>
-                            {(v.rareBonuses?.length ?? 0) > 0 && (
-                              <ul className="text-[#71717a] mt-0.5 space-y-0.5">
-                                {v.rareBonuses!.map((b, j) => (
-                                  <li key={j}>{b}</li>
-                                ))}
-                              </ul>
-                            )}
+                            <ul className="text-[#71717a] mt-0.5 space-y-0.5">
+                              {(v.rareBonuses ?? []).map((b, j) => (
+                                <li key={j}>{b}</li>
+                              ))}
+                            </ul>
                           </div>
                         ))}
                       </div>
@@ -146,7 +162,7 @@ export function ItemStatsPopup({ itemId, className = "", children }: Props) {
   );
 }
 
-const GRADE_COLOR: Record<string, string> = {
+export const GRADE_COLOR: Record<string, string> = {
   NG: "#9aa0a6",
   D: "#7fb069",
   C: "#5aa9e6",

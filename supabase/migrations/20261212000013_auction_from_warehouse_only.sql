@@ -1,33 +1,9 @@
--- Аукцион только со склада + редкость из базы данных игры.
+-- Аукцион только со склада + грейд и редкость в поиске по базе.
+--
+-- Редкость НИКОГДА не выводится из данных игры: в каталоге все предметы обычные, а «рарный» —
+-- ручное решение клана при добавлении (2026-12-12). Отсюда только поле is_rare в поиске.
 
--- 1) «Рарный» = у предмета есть редкие бонусы: сразу или в одном из вариантов сета.
-do $$
-begin
-  update public.items i
-     set is_rare = true
-    from public.lu4_item_stats s
-   where s.item_id = i.id
-     and i.server_id is null
-     and not i.is_rare
-     and (
-       (jsonb_typeof(s.rare_bonuses) = 'array' and jsonb_array_length(s.rare_bonuses) > 0)
-       or case when jsonb_typeof(s.set_variants) = 'array' then exists (
-              select 1
-              from jsonb_array_elements(s.set_variants) v
-              where jsonb_typeof(v -> 'rareBonuses') = 'array'
-                and jsonb_array_length(v -> 'rareBonuses') > 0
-            ) else false end
-     );
-end
-$$;
-
--- копии клана наследуют редкость из своей строки каталога
-update public.items c
-   set is_rare = g.is_rare
-  from public.items g
- where c.catalog_item_id = g.id and c.server_id is not null;
-
--- 2) поиск по базе отдаёт ещё и редкость — форма должна сразу поставить галочку
+-- 1) поиск по базе отдаёт ещё и редкость — форма должна сразу поставить галочку
 do $$
 declare
   r record;

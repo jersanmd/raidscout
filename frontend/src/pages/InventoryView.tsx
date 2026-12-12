@@ -29,7 +29,8 @@ import {
 } from "lucide-react";
 
 import { rarityColorMap } from "@/entities/boss/rarity";
-import { ItemStatsPopup, GradeBadge } from "@/features/item/ui/ItemStatsPopup";
+import { ItemStatsPopup, GradeBadge, GRADE_COLOR } from "@/features/item/ui/ItemStatsPopup";
+import { isStackable } from "@/entities/item/stack";
 import { markItemForBid } from "@/entities/dkp/dkp";
 import { WaitlistSection } from "@/features/item/ui/WaitlistSection";
 import { CatalogPicker } from "@/features/item/ui/CatalogPicker";
@@ -37,6 +38,8 @@ import { addCatalogItemToServer } from "@/entities/item/catalog";
 
 import { tr, trj, LOCALE } from "@/shared/i18n";
 const RARITY_ORDER: ItemRarity[] = ["mythic", "legendary", "epic", "rare", "uncommon", "common"];
+// грейд не берём из отфильтрованных строк: чипы и кнопки формы обязаны быть постоянными
+const ITEM_GRADES = ["NG", "D", "C", "B", "A", "S", "S-80"];
 
 const CLASS_ICONS = [
   { name: "Sword", icon: Sword, label: tr("Sword / Greatsword") },
@@ -342,6 +345,8 @@ function InventoryViewContent() {
   const [newItemCatalogId, setNewItemCatalogId] = useState<string | null>(null);
   const [newItemGrade, setNewItemGrade] = useState<string | null>(null);
   const [newItemRare, setNewItemRare] = useState(false);
+  const [newItemStackable, setNewItemStackable] = useState(true);
+  const [newItemQty, setNewItemQty] = useState(1);
   const [newItemDesc, setNewItemDesc] = useState("");
   const [newItemRarity, setNewItemRarity] = useState<ItemRarity>("common");
   const [newItemImage, setNewItemImage] = useState<File | null>(null);
@@ -381,6 +386,8 @@ function InventoryViewContent() {
   const [editName, setEditName] = useState("");
   const [editDesc, setEditDesc] = useState("");
   const [editRarity, setEditRarity] = useState<ItemRarity>("common");
+  const [editGrade, setEditGrade] = useState<string | null>(null);
+  const [editRare, setEditRare] = useState(false);
   const [editImage, setEditImage] = useState<File | null>(null);
   const [editImagePreview, setEditImagePreview] = useState<string | null>(null);
   const [editDragOver, setEditDragOver] = useState(false);
@@ -391,6 +398,8 @@ function InventoryViewContent() {
     setEditName(item.name);
     setEditDesc(item.description || "");
     setEditRarity(item.rarity);
+    setEditGrade(item.grade ?? null);
+    setEditRare(!!item.is_rare);
     setEditImage(null);
     setEditImagePreview(item.image_url || null);
   };
@@ -407,6 +416,8 @@ function InventoryViewContent() {
         name: editName.trim(),
         description: editDesc.trim() || undefined,
         rarity: editRarity,
+        grade: editGrade,
+        is_rare: editRare,
         ...(imageUrl !== editingItem.image_url ? { image_url: imageUrl || undefined } : {}),
       });
     },
@@ -422,6 +433,8 @@ function InventoryViewContent() {
     setNewItemCatalogId(null);
     setNewItemGrade(null);
     setNewItemRare(false);
+    setNewItemStackable(true);
+    setNewItemQty(1);
     setNewItemDesc("");
     setNewItemRarity("common");
     setNewItemImage(null);
@@ -454,6 +467,7 @@ function InventoryViewContent() {
           grade: newItemGrade,
           categoryId: newItemCategory || undefined,
           isRare: newItemRare,
+          quantity: newItemStackable ? Math.max(1, newItemQty) : 1,
         });
       }
       let imageUrl: string | undefined;
@@ -472,6 +486,8 @@ function InventoryViewContent() {
         name: newItemName,
         description: newItemDesc || undefined,
         rarity: newItemRarity,
+        grade: newItemGrade,
+        is_rare: newItemRare,
         image_url: imageUrl,
         category_id: newItemCategory || undefined,
         category_label: catLabel,
@@ -683,13 +699,7 @@ function InventoryViewContent() {
     return m;
   }, [gameCategories]);
 
-  const availableGrades = useMemo(() => {
-    const set = new Set<string>();
-    [...items, ...catalogItems].forEach((i: any) => { if (i.grade) set.add(String(i.grade).toUpperCase()); });
-    // список постоянный: чипы не должны исчезать, когда фильтр уже отсеял остальные грейды
-    const order = ["NG", "D", "C", "B", "A", "S", "S-80"];
-    return order;
-  }, [items, catalogItems]);
+  const availableGrades = ITEM_GRADES;
 
   catalogFiltersRef.current = {
     search: itemSearch.trim(),
@@ -1009,13 +1019,21 @@ function InventoryViewContent() {
                   {/* Image opens the item properties */}
                   <ItemStatsPopup itemId={item.id} className="shrink-0">
                     <span
-                      className="w-9 h-9 rounded-lg flex items-center justify-center"
+                      className="relative w-9 h-9 rounded-lg flex items-center justify-center"
                       style={{ backgroundColor: item.is_rare ? "#d9770615" : "#27272a66" }}
                     >
                       {item.image_url ? (
                         <img src={item.image_url} alt="" className="w-7 h-7 rounded object-cover" />
                       ) : (
                         <Star className="w-4 h-4" style={{ color: item.is_rare ? "#d97706" : "#71717a" }} />
+                      )}
+                      {(item.dkp_quantity ?? 1) > 1 && (
+                        <span
+                          className="absolute bottom-0 left-0.5 text-[9px] leading-none font-semibold text-[#fafafa] px-0.5 rounded bg-black/75"
+                          title={tr("{count} pcs", { count: item.dkp_quantity ?? 1 })}
+                        >
+                          {item.dkp_quantity}
+                        </span>
                       )}
                     </span>
                   </ItemStatsPopup>
@@ -1049,8 +1067,16 @@ function InventoryViewContent() {
                     </div>
                   </div>
 
-                  {/* Put on auction straight from the warehouse */}
-                  {canManageItems && item.server_id && (
+                  {/* Put on auction straight from the warehouse; already-listed items show the state */}
+                  {canManageItems && item.server_id && (item.is_up_for_bid ? (
+                    <span
+                      className="p-2 shrink-0 inline-flex items-center gap-1 text-[11px] text-amber-400/90"
+                      title={tr("Already on auction")}
+                    >
+                      <Gavel className="w-4 h-4" />
+                      {tr("On auction")}
+                    </span>
+                  ) : (
                     <button
                       onClick={async () => {
                         try {
@@ -1067,7 +1093,7 @@ function InventoryViewContent() {
                     >
                       <Gavel className="w-4 h-4" />
                     </button>
-                  )}
+                  ))}
                   {/* Gift button */}
                   {canManageItems && (
                   <button
@@ -1078,13 +1104,13 @@ function InventoryViewContent() {
                     <Gift className="w-4 h-4" />
                   </button>
                   )}
-                  {/* Delete pending item — server owner/mod only */}
-                  {item.status?.toLowerCase() === "pending" && canManageItems && (
+                  {/* удаление со склада: на самохосте предметы создаются сразу принятыми */}
+                  {canManageItems && item.server_id && (
                     <button
                       onClick={() => { setDeleteItemTarget({ id: item.id, name: item.name }); setDeleteItemConfirm(""); }}
                       disabled={deleteItemMutation.isPending}
                       className="p-2 rounded-lg hover:bg-red-900/20 text-[#71717a] hover:text-[#f87171] transition shrink-0"
-                      title={tr("Delete pending item")}
+                      title={tr("Delete Item")}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -2375,7 +2401,7 @@ function InventoryViewContent() {
       {/* â”€â”€ Create Item Modal â”€â”€ */}
       {showCreateItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => { setShowCreateItem(false); resetCreateForm(); }}>
-          <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-full max-w-sm mx-4" onClick={(e) => e.stopPropagation()}
+          <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-full max-w-2xl mx-4 max-h-[90dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}
             onPaste={async () => {
               try {
                 const items = await navigator.clipboard.read();
@@ -2405,7 +2431,11 @@ function InventoryViewContent() {
                       setNewItemName(it.name);
                       setNewItemCatalogId(it.id);
                       setNewItemGrade(it.grade ?? null);
-                      setNewItemRare(!!it.is_rare);
+                      // в базе игры всё обычное: «рарный» клан ставит руками сам
+                      setNewItemRare(false);
+                      // броня и оружие не стакаются — количество тогда недоступно
+                      setNewItemStackable(isStackable({ gear_type: it.gear_type }));
+                      setNewItemQty(1);
                       // без родителя селект категории остаётся пустым: он каскадный
                       setNewItemParent(it.group_id ?? "");
                       setNewItemCategory(it.category_id ?? "");
@@ -2441,21 +2471,21 @@ function InventoryViewContent() {
                   ))}
                 </select>
               </div>
-              {newItemParent && (gameCategories as any[]).some((c: any) => c.parent_id === newItemParent) && (
-                <div>
-                  <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Subcategory")}</label>
-                  <select
-                    value={newItemCategory}
-                    onChange={e => setNewItemCategory(e.target.value || "")}
-                    className="w-full mt-1 px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] focus:outline-none focus:border-[#52525b]"
-                  >
-                    <option value="">{tr("-- Select --")}</option>
-                    {(gameCategories as any[]).filter((c: any) => c.parent_id === newItemParent).map((sub: any) => (
-                      <option key={sub.id} value={sub.id}>{sub.name}</option>
-                    ))}
-                  </select>
-                </div>
-              )}
+              {/* строка подкатегории на месте всегда: иначе модалка растёт и поле поиска подпрыгивает */}
+              <div>
+                <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Subcategory")}</label>
+                <select
+                  value={newItemCategory}
+                  disabled={!newItemParent || !(gameCategories as any[]).some((c: any) => c.parent_id === newItemParent)}
+                  onChange={e => setNewItemCategory(e.target.value || "")}
+                  className="w-full mt-1 px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] focus:outline-none focus:border-[#52525b] disabled:opacity-50"
+                >
+                  <option value="">{tr("-- Select --")}</option>
+                  {(gameCategories as any[]).filter((c: any) => c.parent_id === newItemParent).map((sub: any) => (
+                    <option key={sub.id} value={sub.id}>{sub.name}</option>
+                  ))}
+                </select>
+              </div>
 
               {/* Image Upload */}
               <div>
@@ -2492,42 +2522,50 @@ function InventoryViewContent() {
                 }} />
               </div>
 
-              {/* Rarity */}
+              {/* Грейд и редкость: цвет названия и [RARE] зависят именно от is_rare */}
               <div>
-                <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Rarity")}</label>
+                <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Grade")}</label>
                 <div className="flex gap-2 mt-1">
-                  {(gameRarities as any[]).length > 0 ? (
-                    (gameRarities as any[]).sort((a: any, b: any) => a.sort_order - b.sort_order).map((r: any) => (
-                      <button
-                        key={r.id}
-                        onClick={() => setNewItemRarity(r.name as ItemRarity)}
-                        className="flex-1 py-1.5 rounded-md text-[11px] font-medium capitalize transition border"
-                        style={{
-                          borderColor: newItemRarity === r.name ? r.color : "#27272a",
-                          color: newItemRarity === r.name ? r.color : "#52525b",
-                          backgroundColor: newItemRarity === r.name ? r.color + "15" : "transparent",
-                        }}
-                      >
-                        {r.name}
-                      </button>
-                    ))
-                  ) : (
-                    RARITY_ORDER.map(r => (
-                      <button
-                        key={r}
-                        onClick={() => setNewItemRarity(r)}
-                        className="flex-1 py-1.5 rounded-md text-[11px] font-medium capitalize transition border"
-                        style={{
-                          borderColor: newItemRarity === r ? colorMap[r] : "#27272a",
-                          color: newItemRarity === r ? colorMap[r] : "#52525b",
-                          backgroundColor: newItemRarity === r ? `${colorMap[r]}15` : "transparent",
-                        }}
-                      >
-                        {r}
-                      </button>
-                    ))
-                  )}
+                  {((gameRarities as any[])?.length ? (gameRarities as any[]).sort((a: any, b: any) => a.sort_order - b.sort_order).map((r: any) => ({ key: r.id as string, grade: String(r.name).toUpperCase(), color: r.color as string })) : ITEM_GRADES.map(g => ({ key: g, grade: g, color: GRADE_COLOR[g] ?? "#71717a" }))).map(({ key, grade, color }) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setNewItemGrade(newItemGrade === grade ? null : grade)}
+                      className="flex-1 py-1.5 rounded-md text-[11px] font-medium transition border"
+                      style={{
+                        borderColor: newItemGrade === grade ? color : "#27272a",
+                        color: newItemGrade === grade ? color : "#52525b",
+                        backgroundColor: newItemGrade === grade ? `${color}15` : "transparent",
+                      }}
+                    >
+                      {grade}
+                    </button>
+                  ))}
                 </div>
+              </div>
+              <label className="flex items-center gap-2 text-sm text-[#a1a1aa] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={newItemRare}
+                  onChange={e => setNewItemRare(e.target.checked)}
+                  className="w-4 h-4 accent-amber-500"
+                />
+                <span>{tr("Rare item")}</span>
+                {newItemRare && <span className="text-[11px]" style={{ color: "#d97706" }}>[RARE]</span>}
+              </label>
+              {/* броня и оружие на склад ложатся по одному — поле тогда недоступно */}
+              <div>
+                <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Quantity")}</label>
+                <input
+                  type="number"
+                  min={1}
+                  max={9999}
+                  value={newItemStackable ? newItemQty : 1}
+                  disabled={!newItemStackable}
+                  onChange={e => setNewItemQty(Math.max(1, Math.min(9999, Number(e.target.value) || 1)))}
+                  className="w-full mt-1 px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] focus:outline-none focus:border-[#52525b] disabled:opacity-50"
+                />
+                {!newItemStackable && <p className="text-[11px] text-[#52525b] mt-1">{tr("Armor and weapons do not stack")}</p>}
               </div>
               <button
                 onClick={() => createItemMutation.mutate()}
@@ -2545,7 +2583,7 @@ function InventoryViewContent() {
       {/* â”€â”€ Edit Item Modal â”€â”€ */}
       {editingItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setEditingItem(null)}>
-          <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-full max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-full max-w-2xl mx-4 max-h-[90dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Edit Item")}</h3>
               <button onClick={() => setEditingItem(null)} className="text-[#52525b] hover:text-[#fafafa]"><X className="w-4 h-4" /></button>
@@ -2575,6 +2613,28 @@ function InventoryViewContent() {
                   ))}
                 </div>
               </div>
+              <div>
+                <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Grade")}</label>
+                <div className="flex gap-2 mt-1">
+                  {ITEM_GRADES.map(g => {
+                    const c = GRADE_COLOR[g] ?? "#71717a";
+                    return (
+                      <button key={g} type="button" onClick={() => setEditGrade(editGrade === g ? null : g)}
+                        className="flex-1 py-1.5 rounded-md text-[11px] font-medium transition border"
+                        style={{
+                          borderColor: editGrade === g ? c : "#27272a",
+                          color: editGrade === g ? c : "#52525b",
+                          backgroundColor: editGrade === g ? `${c}15` : "transparent",
+                        }}>{g}</button>
+                    );
+                  })}
+                </div>
+              </div>
+              <label className="flex items-center gap-2 text-sm text-[#a1a1aa] cursor-pointer select-none">
+                <input type="checkbox" checked={editRare} onChange={e => setEditRare(e.target.checked)} className="w-4 h-4 accent-amber-500" />
+                <span>{tr("Rare item")}</span>
+                {editRare && <span className="text-[11px]" style={{ color: "#d97706" }}>[RARE]</span>}
+              </label>
               <div>
                 <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Image")}</label>
                 {editImagePreview ? (
@@ -2807,7 +2867,7 @@ function InventoryViewContent() {
       {/* ── Delete Confirmation Modal ── */}
       {deleteConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setDeleteConfirm(null)}>
-          <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-full max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-full max-w-2xl mx-4 max-h-[90dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-sm font-semibold text-red-400 flex items-center gap-2">
                 <Trash2 className="w-4 h-4" />{tr("Delete Distribution")}</h3>

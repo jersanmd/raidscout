@@ -22,9 +22,9 @@ begin
 end
 $$;
 
--- копия предмета у клана наследует грейд и редкость из своей строки каталога
+-- копия предмета у клана наследует из строки каталога ТОЛЬКО грейд: редкость — ручное решение клана
 update public.items c
-   set grade = g.grade, is_rare = g.is_rare
+   set grade = g.grade
   from public.items g
  where c.catalog_item_id = g.id and c.server_id is not null and c.grade is null;
 
@@ -153,7 +153,7 @@ begin
 
   if not exists (
        select 1 from public.server_members sm
-       where sm.server_id = p_server_id and sm.user_id = v_caller and sm.role in ('owner', 'officer')
+       where sm.server_id = p_server_id and sm.user_id = v_caller and sm.role in ('owner', 'moderator')
      )
    and not exists (
        select 1 from public.user_roles ur where ur.user_id = v_caller and ur.role = 'admin'

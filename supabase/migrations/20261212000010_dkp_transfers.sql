@@ -183,7 +183,7 @@ begin
 
   if not exists (
        select 1 from public.server_members sm
-       where sm.server_id = v_t.server_id and sm.user_id = v_caller and sm.role in ('owner', 'officer')
+       where sm.server_id = v_t.server_id and sm.user_id = v_caller and sm.role in ('owner', 'moderator')
      )
    and not exists (select 1 from public.user_roles ur where ur.user_id = v_caller and ur.role = 'admin') then
     raise exception 'Только владелец или офицер клана' using errcode = '42501';

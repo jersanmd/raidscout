@@ -793,12 +793,12 @@ const AuctionRow = memo(function AuctionRow({ item, isStaff, memberId, tz, onBid
   const isWinning = memberId && item.top_bidder_member_id === memberId;
   const endLocal = item.bid_end_time ? new Date(item.bid_end_time).toLocaleString(LOCALE, { timeZone: tz, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
   return (
-    <div id={`auction-${item.auction_id}`} className={`relative flex items-center gap-3 px-4 py-3 hover:bg-[#18181b]/50 transition cursor-pointer card-lift group ${isHighlighted ? "bg-amber-500/10 ring-1 ring-amber-500/40 animate-pulse" : ""}`} onClick={() => onViewBids(item)}>
+    <div id={`auction-${item.auction_id}`} className={`relative flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 hover:bg-[#18181b]/50 transition cursor-pointer card-lift group ${isHighlighted ? "bg-amber-500/10 ring-1 ring-amber-500/40 animate-pulse" : ""}`} onClick={() => onViewBids(item)}>
       <RowProgressBar endTime={item.bid_end_time} createdAt={item.created_at} ended={ended} />
       <ItemStatsPopup itemId={item.item_id} className="shrink-0">
         {item.image_url ? <img src={item.image_url} className="w-10 h-10 rounded-lg object-cover border border-[#1e1e2a]" style={{ backgroundColor: rarityColor + "20" }} /> : <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: rarityColor + "18" }}><Image className="w-4 h-4" style={{ color: rarityColor }} /></div>}
       </ItemStatsPopup>
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-[9rem]">
         <div className="flex items-center gap-1.5">
           <p className="text-sm font-medium truncate" style={{ color: rarityColor }}>{item.item_name}{item.quantity > 1 && <span className="text-[#71717a] ml-1">{trj("x{quantity}", { quantity: item.quantity })}</span>}</p>
           {item.guild_name && (
@@ -807,14 +807,15 @@ const AuctionRow = memo(function AuctionRow({ item, isStaff, memberId, tz, onBid
             </span>
           )}
         </div>
-        <div className="flex items-center gap-2 text-[11px]">
+        <div className="flex items-center gap-2 text-[11px] flex-wrap">
           <span className="text-amber-400 font-bold">{trj("{highest_bid} DKP", { highest_bid: item.highest_bid || item.dkp_cost })}</span>
           <button onClick={(e) => { e.stopPropagation(); onViewBids(item); }} className="text-[#52525b] hover:text-[#d4d4d8] transition">{trj("{bid_count} bid{v1}", { bid_count: item.bid_count, v1: item.bid_count !== 1 ? "s" : "" })}</button>
           <RowCountdown endTime={item.bid_end_time} ended={ended} />
           <span className="text-[#52525b]">· {endLocal}</span>
         </div>
       </div>
-      <div className="flex items-center gap-1 shrink-0">
+      {/* на узких экранах кнопки уходят второй строкой: в карточке overflow-hidden, иначе они недоступны */}
+      <div className="flex items-center gap-1 flex-wrap max-sm:w-full max-sm:justify-end">
         <button onClick={(e) => { e.stopPropagation(); onTheater(item); }} className="px-1.5 py-1 rounded text-[11px] bg-[#18181b] border border-[#27272a] text-[#a1a1aa] hover:text-[#fafafa] hover:border-[#3f3f46] transition-colors" title={tr("Auction Theater")}>🎭</button>
         {memberId && !ended && !isWinning && <button onClick={(e) => { e.stopPropagation(); onBid(item); }} className="px-5 py-1.5 rounded text-xs font-medium bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition"><Coins className="w-3.5 h-3.5 inline mr-1" />{tr("Bid")}</button>}
         {memberId && !ended && isWinning && <span className="px-2 py-1 rounded text-[11px] bg-emerald-500/10 text-emerald-400 font-medium" title={tr("You're the highest bidder. Wait to be outbid before bidding again.")}><Check className="w-3 h-3 inline mr-0.5" />{tr("You're Winning")}</span>}
@@ -1377,7 +1378,7 @@ function AuctionList({ auctions, auctionSearch, myName, isStaff, handleDelete, s
         <div
           key={a.auction_id}
           onClick={() => setSelectedItem({ itemId: a.item_id, auctionId: a.auction_id, startedAt: a.started_at, resolvedAt: a.resolved_at })}
-          className="flex items-center gap-3 px-4 py-2.5 cursor-pointer hover:bg-[#18181b] transition"
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 cursor-pointer hover:bg-[#18181b] transition"
         >
           {a.image_url ? (
             <img src={a.image_url} alt={a.item_name} className="w-8 h-8 rounded object-cover border border-[#27272a] shrink-0" style={{ backgroundColor: rColor + "20" }} />
@@ -1386,7 +1387,7 @@ function AuctionList({ auctions, auctionSearch, myName, isStaff, handleDelete, s
               <Image className="w-4 h-4" style={{ color: rColor }} />
             </div>
           )}
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-[8rem]">
             <div className="flex items-center gap-1.5">
               <span className="text-xs truncate" style={{ color: rColor }}>{a.item_name}</span>
               {a.guild_name && (
@@ -1422,7 +1423,7 @@ function AuctionList({ auctions, auctionSearch, myName, isStaff, handleDelete, s
               {a.distributed && <><span>·</span><span className="flex items-center gap-0.5 text-emerald-400"><CheckCircle className="w-2.5 h-2.5" />{tr("Distributed")}</span></>}
             </div>
           </div>
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-1 flex-wrap max-sm:w-full max-sm:justify-end">
             {isStaff && !a.distributed && (
               <button onClick={(e) => openDistributeModal(e, a)} disabled={distMutation.isPending} className="text-[11px] px-1.5 py-0.5 rounded border transition border-[#27272a] text-[#52525b] hover:text-[#a1a1aa] hover:border-[#3f3f46]">{tr("Distribute")}</button>
             )}

@@ -5,7 +5,7 @@ import { useCancelDkpTransfer, useDkpTransfers } from "../model/useDkpTransfers"
 import { TransferDialog } from "./TransferDialog";
 import { getServerDkpRankings } from "@/entities/dkp/dkp";
 
-import { tr, trj } from "@/shared/i18n";
+import { tr, trj, LOCALE } from "@/shared/i18n";
 
 interface Props {
   serverId: string;
@@ -24,7 +24,7 @@ const KIND_LABEL: Record<string, string> = {
 };
 
 const money = (currency: string | null, amount: number | null) =>
-  amount == null ? "" : `${amount.toLocaleString("en-US")} ${currency ?? ""}`.trim();
+  amount == null ? "" : `${amount.toLocaleString(LOCALE)} ${currency ?? ""}`.trim();
 
 export function DkpTransfersSection({ serverId, myMemberId, isStaff, enabled, allowedKinds, maxPoints, requireProof }: Props) {
   const [search, setSearch] = useState("");
@@ -110,7 +110,7 @@ export function DkpTransfersSection({ serverId, myMemberId, isStaff, enabled, al
                   </p>
                   <p className="text-[11px] text-[#a1a1aa] mt-0.5 break-words">{t.description}</p>
                   <p className="text-[10px] text-[#52525b] mt-0.5">
-                    {new Date(t.created_at).toLocaleString("ru-RU", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                    {new Date(t.created_at).toLocaleString(LOCALE, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                     {t.kind !== "gift" && ` · ${tr(KIND_LABEL[t.kind] ?? t.kind)}`}
                     {t.amount != null && ` · ${money(t.currency, t.amount)}`}
                     {t.proof_url && (

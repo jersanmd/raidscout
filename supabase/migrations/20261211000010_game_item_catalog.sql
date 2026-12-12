@@ -8,9 +8,10 @@ alter table public.items add column if not exists catalog_item_id uuid;
 -- позиции каталога создаёт игра, а не пользователь
 alter table public.items alter column created_by drop not null;
 
--- колонки первой версии миграции, которые дублировали lu4_item_stats
+-- колонки первой версии миграции, которые дублировали lu4_item_stats.
+-- grade здесь НЕ трогаем: его создаёт 20261212000012, и повторный прогон этого файла стёр бы
+-- грейд со всей базы вместе с данными (проверено на копии боя 2026-12-12).
 alter table public.items drop column if exists game_key;
-alter table public.items drop column if exists grade;
 alter table public.items drop column if exists slot;
 alter table public.items drop column if exists set_name;
 alter table public.items drop column if exists item_kind;
@@ -140,7 +141,7 @@ begin
 
   if not exists (
        select 1 from public.server_members sm
-       where sm.server_id = p_server_id and sm.user_id = v_caller and sm.role in ('owner', 'officer')
+       where sm.server_id = p_server_id and sm.user_id = v_caller and sm.role in ('owner', 'moderator')
      )
    and not exists (
        select 1 from public.user_roles ur where ur.user_id = v_caller and ur.role = 'admin'
