@@ -458,14 +458,12 @@ export async function fetchItemsPaginated(
     gameSlug = gameData?.slug ?? undefined;
   }
 
-  // Pending items are server-scoped; the normal catalog is this server's items plus
-  // the shared game catalog, minus other servers' pending submissions.
+  // Склад — только предметы клана. Строки каталога игры (server_id is null) в нём не показываются:
+  // они доступны в списке при добавлении, а на склад ложится копия.
   const applyScope = (q: any) =>
     pendingOnly
       ? q.eq("server_id", sid).eq("status", "pending")
-      : gameSlug
-        ? q.or(`server_id.eq.${sid},and(game.eq.${gameSlug},status.neq.pending)`).neq("status", "rejected")
-        : q.eq("server_id", sid).neq("status", "rejected");
+      : q.eq("server_id", sid).neq("status", "rejected");
 
   let dataQuery = applyScope(supabase.from("items").select("*")).order("name").order("id");
   let countQuery = applyScope(supabase.from("items").select("*", { count: "exact", head: true }));

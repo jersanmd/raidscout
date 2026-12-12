@@ -71,6 +71,8 @@ export default defineConfig(({ mode }) => ({
       includeAssets: ["logo.png", "emblem.png", "emblem-favicon.png", "apple-touch-icon.png"],
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        // иконки предметов (~2000 файлов) играются по мере просмотра, а не в составе приложения
+        globIgnores: ["**/icons/**"],
         // A self-hosted API can answer under the site's own domain (selfhost/server/Caddyfile):
         // pages opened there, such as an email link or a sign-in callback, must reach the API
         // instead of getting the app's index.html.
