@@ -34,7 +34,7 @@ import { isStackable } from "@/entities/item/stack";
 import { markItemForBid } from "@/entities/dkp/dkp";
 import { WaitlistSection } from "@/features/item/ui/WaitlistSection";
 import { CatalogPicker } from "@/features/item/ui/CatalogPicker";
-import { addCatalogItemToServer } from "@/entities/item/catalog";
+import { addCatalogItemToServer, resolveCatalogGame } from "@/entities/item/catalog";
 
 import { tr, trj, LOCALE } from "@/shared/i18n";
 const RARITY_ORDER: ItemRarity[] = ["mythic", "legendary", "epic", "rare", "uncommon", "common"];
@@ -356,14 +356,22 @@ function InventoryViewContent() {
   const [newItemParent, setNewItemParent] = useState("");
   useEscapeKey(() => { setShowCreateItem(false); resetCreateForm(); }, showCreateItem);
 
+  // у клана game может быть пустым — берём игру фактически загруженного каталога
+  const { data: catalogGame = "" } = useQuery({
+    queryKey: ["catalogGame", serverId],
+    queryFn: () => resolveCatalogGame((currentServer as any)?.game || null),
+    staleTime: 5 * 60_000,
+  });
+
   // Fetch categories & rarities for the create modal
   const { data: gameCategories = [] } = useQuery({
     queryKey: ["itemCategories", serverId],
     queryFn: async () => {
       if (!serverId) return [];
       const { data: srv } = await supabaseClient.from("servers").select("game").eq("id", serverId).single();
-      if (!srv?.game) return [];
-      return fetchItemCategories(srv.game).catch(() => []);
+      const game = await resolveCatalogGame(srv?.game || null);
+      if (!game) return [];
+      return fetchItemCategories(game).catch(() => []);
     },
     enabled: showCreateItem || tab === "analytics",
   });
@@ -893,7 +901,7 @@ function InventoryViewContent() {
 
       {/* â”€â”€ Catalog Tab â”€â”€ */}
       {tab === "waitlist" && (
-        <WaitlistSection serverId={serverId!} game={(currentServer as any)?.game ?? ""} isStaff={canManageItems} />
+        <WaitlistSection serverId={serverId!} game={catalogGame} isStaff={canManageItems} />
       )}
 
       {tab === "catalog" && (
@@ -2426,7 +2434,7 @@ function InventoryViewContent() {
                 <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("From the game database")}</label>
                 <div className="mt-1">
                   <CatalogPicker
-                    game={(currentServer as any)?.game ?? ""}
+                    game={catalogGame}
                     onPick={(it) => {
                       setNewItemName(it.name);
                       setNewItemCatalogId(it.id);

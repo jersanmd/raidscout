@@ -110,7 +110,8 @@ export function WaitlistSection({ serverId, game, isStaff }: Props) {
 
       {adding && (
         <div className="px-4 py-3 border-b border-[#1e1e2a] space-y-3">
-          {game && <CatalogPicker game={game} onPick={(it) => { setName(it.name); setCatalogId(it.id); }} />}
+          {/* список базы показываем всегда: сам пикер скажет, если игра не определена или каталог пуст */}
+          <CatalogPicker game={game} onPick={(it) => { setName(it.name); setCatalogId(it.id); }} />
           <div className="flex flex-wrap gap-2">
             <input
               type="text"

@@ -308,6 +308,7 @@ export const ru: Record<string, Entry> = {
   "DKP settings saved.": "Настройки DKP сохранены.",
   "Grade": "Грейд",
   "Rare item": "Рарный",
+  "The item database is not loaded on this server yet.": "База предметов ещё не загружена на этот сервер.",
   "Armor and weapons do not stack": "Броня и оружие не стакаются — на складе по одному",
   "{count} pcs": "{count} шт.",
   "On auction": "На аукционе",

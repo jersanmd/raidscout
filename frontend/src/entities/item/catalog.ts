@@ -16,6 +16,20 @@ export interface CatalogItem {
   group_name: string | null;
 }
 
+/** Игра, чей каталог искать. У клана `game` может быть пустым (на самохосте его нечем выбрать
+ *  в настройках), тогда берём игру фактически загруженных строк каталога. */
+export async function resolveCatalogGame(preferred?: string | null): Promise<string> {
+  if (preferred) return preferred;
+  const { data } = await supabase
+    .from("items")
+    .select("game")
+    .is("server_id", null)
+    .not("game", "is", null)
+    .neq("game", "")
+    .limit(1);
+  return (data as Array<{ game: string }> | null)?.[0]?.game ?? "";
+}
+
 export async function searchGameCatalog(
   game: string,
   query: string,

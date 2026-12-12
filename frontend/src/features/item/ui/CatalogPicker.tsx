@@ -50,7 +50,7 @@ export function CatalogPicker({ game, onPick }: Props) {
       {/* высота зафиксирована: блок не прыгает, когда результаты приходят и уходят */}
       <div className="h-64 overflow-y-auto border border-[#1e1e2a] rounded-lg bg-[#0d0d11]/40">
         {!game && (
-          <p className="text-[11px] text-[#52525b] p-3">{tr("Set the server game in settings to search the database.")}</p>
+          <p className="text-[11px] text-[#52525b] p-3">{tr("The item database is not loaded on this server yet.")}</p>
         )}
         {game && isFetching && data.length === 0 && (
           <div className="flex justify-center py-6">
@@ -58,7 +58,9 @@ export function CatalogPicker({ game, onPick }: Props) {
           </div>
         )}
         {game && !isFetching && data.length === 0 && (
-          <p className="text-[11px] text-[#52525b] p-3">{tr("Nothing found in the database. You can add it manually below.")}</p>
+          <p className="text-[11px] text-[#52525b] p-3">
+            {q.trim() ? tr("Nothing found in the database. You can add it manually below.") : tr("The item database is not loaded on this server yet.")}
+          </p>
         )}
         {data.length > 0 && (
           <div className="divide-y divide-[#1e1e2a]">
