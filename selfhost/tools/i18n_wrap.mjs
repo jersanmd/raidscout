@@ -18,7 +18,7 @@ import { join, relative, resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const SRC = join(ROOT, "src");
+const SRC = join(ROOT, "frontend", "src");
 const MODE = process.argv[2] || "--dry";
 
 // Not translated: SaaS-only pages hidden in self-hosted mode, the platform admin panel,

@@ -8,12 +8,18 @@ coverage
 .vercel
 *.log
 public/google*.html
-supabase/.temp
+/supabase/.temp/
 scripts/bot/out
-supabase/.temp
+# CLI пишет состояние в ту же папку, куда смотрит `supabase db push`, если запускать его из supabase/migrations
+/supabase/migrations/supabase/
 .env*
 .vscode/mcp.json
 .agents
 backups/
+# сборка стенда и рабочие файлы агента
+/site/
+.qwen/
 commandcode
 .commandcode
+# �������� ������� sync-staging, ������������ ������
+/scripts/ops/user-map.json

@@ -47,7 +47,8 @@ jobs:
       - name: Tests
         run: npx vitest run
       - name: Build the site
-        run: npx vite build --outDir site
+        # outDir считается от корня сборки (frontend/), поэтому ../site = site/ в корне репо
+        run: npx vite build --outDir ../site
       - name: Pack
         run: tar -czf site.tgz -C site .
       - uses: actions/upload-artifact@v4
@@ -55,6 +56,45 @@ jobs:
           name: site
           path: site.tgz
           retention-days: 7
+
+  # Go-бэкенд self-hosted контура. Пока он не отдаёт прод, deploy этой проверки не ждёт:
+  # красный Go падает отметкой на PR, но не останавливает выкладку сайта.
+  backend:
+    name: Go backend
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: probe
+          POSTGRES_DB: probe
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d probe"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache-dependency-path: backend/go.sum
+      - name: Формат
+        run: test -z "$(gofmt -l .)"
+      - name: Статический анализ
+        run: go vet ./...
+      - name: Тесты
+        run: go test -race -count=1 ./...
+      # изоляцию кланов проверяет база: без RAIDSCOUT_TEST_DATABASE_URL эти тесты пропускаются
+      - name: Тесты против живой базы
+        env:
+          RAIDSCOUT_TEST_DATABASE_URL: postgres://postgres:probe@127.0.0.1:55432/probe?sslmode=disable
+        run: go test -count=1 ./...
 
   deploy:
     name: Publish to l2aes.ru

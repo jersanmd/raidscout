@@ -6,11 +6,11 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "jsdom",
-    setupFiles: ["./src/test-setup.ts"],
-    include: ["src/**/*.test.{ts,tsx}"],
+    setupFiles: ["./frontend/src/shared/test-setup.ts"],
+    include: ["frontend/src/**/*.test.{ts,tsx}"],
     coverage: {
       provider: "v8",
-      include: ["src/lib/**", "src/hooks/**"],
+      include: ["frontend/src/lib/**", "frontend/src/hooks/**"],
     },
     env: {
       VITE_SUPABASE_URL: "https://placeholder.supabase.co",
@@ -19,7 +19,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(__dirname, "frontend/src"),
     },
   },
 });

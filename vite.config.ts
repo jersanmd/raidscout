@@ -42,6 +42,7 @@ function siteNameHtml(siteName: string): Plugin {
             .replace(/<title>[^<]*<\/title>/, `<title>${esc}</title>\n    <meta property="og:site_name" content="${esc}" />\n    <meta property="og:title" content="${esc}" />`),
     closeBundle() {
       if (!own || !isBuild) return;
+      fs.mkdirSync(outDir, { recursive: true });
       for (const file of ["llms.txt", "llms-full.txt", "sitemap.xml"]) fs.rmSync(path.join(outDir, file), { force: true });
       fs.writeFileSync(path.join(outDir, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /admin\n");
     },
@@ -49,6 +50,15 @@ function siteNameHtml(siteName: string): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
+  root: path.resolve(__dirname, "frontend"),
+  // .env/.env.local живут в корне репо (их пишет selfhost/windows/dkp.ps1). Без envDir
+  // переезд корня сборки молча лил бы сборку без VITE_SUPABASE_URL — сайт висел бы на загрузке.
+  envDir: __dirname,
+  // Абсолютный outDir: dist остаётся в корне, где его ждут Dockerfile и Vercel,
+  // независимо от того, что корень сборки переехал в frontend/.
+  build: { outDir: path.resolve(__dirname, "dist"), emptyOutDir: true },
+  // docs/ с ченгелогом лежит над корнём сборки — dev-серверу нужно разрешение читать её
+  server: { fs: { allow: [path.resolve(__dirname)] } },
   define: {
     APP_VERSION: JSON.stringify(buildVersion),
   },
@@ -112,7 +122,7 @@ export default defineConfig(({ mode }) => ({
   ],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(__dirname, "frontend/src"),
       "shared": path.resolve(__dirname, "./shared"),
     },
   },

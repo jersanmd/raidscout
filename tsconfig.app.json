@@ -18,10 +18,10 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "@/*": ["./src/*"],
+      "@/*": ["./frontend/src/*"],
       "shared/*": ["./shared/*"]
     }
   },
-  "include": ["src", "shared"],
-  "exclude": ["scripts", "supabase"]
+  "include": ["frontend/src", "shared"],
+  "exclude": ["scripts", "supabase", "backend"]
 }

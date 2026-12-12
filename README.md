@@ -111,15 +111,19 @@ npm ci
 npm run dev                              # сайт на http://localhost:5173
 npx tsc --noEmit -p tsconfig.app.json    # проверка типов
 npx vitest run                           # тесты
-npx vite build                           # сборка в dist/
+npm run build                            # сборка в dist/ (корень сборки — frontend/)
 ```
+
+`outDir` в `vite.config.ts` задан абсолютным путём, поэтому `dist/` остаётся в корне репозитория,
+где его ждут Dockerfile и Vercel. GitHub Actions собирают в `site/` той же командой с
+`--outDir ../site` (относительно корня сборки).
 
 На Node.js 25 и новее тесты запускайте с `NODE_OPTIONS=--no-experimental-webstorage`: иначе
 встроенный в Node `localStorage` мешает тестам. На Windows с русским форматом чисел падает один
 тест («shows total rows» ждёт «17,069», а получает «17 069»). На GitHub оба случая проходят.
 
 **Надписи интерфейса.** В коде пишется английский текст: `tr("Add Boss")`. Русский перевод лежит в
-`src/i18n/ru.ts`, ключ — сам английский текст. Новую надпись оборачивайте в `tr()` и добавляйте
+`frontend/src/shared/i18n/ru.ts`, ключ — сам английский текст. Новую надпись оборачивайте в `tr()` и добавляйте
 перевод в `ru.ts`.
 
 ## Как вносить изменения
@@ -156,20 +160,27 @@ npx vite build                           # сборка в dist/
 ## Структура репозитория
 
 ```text
-src/                   сайт
-  pages/               страницы
-  components/          компоненты интерфейса
-  lib/                 логика сайта и запросы к базе (lib/api)
-  i18n/ru.ts           русский перевод
+frontend/              сайт (React + TypeScript, собирается vite из этой папки)
+  src/app/             маршрутизация, общий стиль, инициализация
+  src/pages/           страницы
+  src/widgets/         крупные куски интерфейса
+  src/features/        действия пользователя (вход, отметка, передача DKP, склад)
+  src/entities/        сущности и запросы к базе (items, dkp, members, …)
+  src/shared/          перевод, типы, API-клиент, мелкие утилиты
+backend/               сервер на Go: /rest/v1/rpc поверх той же базы
+  cmd/api/             точка запуска
+  internal/            config, auth, repository, service, transport/httpapi, e2e
 supabase/migrations/   изменения базы данных
 supabase/functions/    Edge Functions
 selfhost/              всё для своего сервера
   db/                  схема базы и хранилища файлов
   server/              Caddy, Docker, скрипты выкладки и резервных копий
   windows/             запуск на Windows одним щелчком
+  tools/               сборщик функций и прочие утилиты
   e2e/                 сквозной тест отметки
+scripts/ops/           разовые инструменты к боевой базе
 .github/workflows/     GitHub Actions (aes-site.yml — проверка и выкладка)
-public/                эмблема и значки
+frontend/public/       эмблема и значки
 ```
 
 ## Лицензия

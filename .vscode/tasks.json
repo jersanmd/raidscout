@@ -1,272 +1,106 @@
 {
-	"version": "2.0.0",
-	"tasks": [
-		{
-			"label": "Start dev server",
-			"type": "shell",
-			"command": "npx vite --host",
-			"isBackground": true
-		},
-		{
-			"label": "dev",
-			"type": "shell",
-			"command": "npx vite --host",
-			"isBackground": true
-		},
-		{
-			"label": "Deploy Discord bot",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/bot.mjs && flyctl deploy",
-			"isBackground": false
-		},
-		{
-			"label": "esbuild bot check",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1",
-			"isBackground": false
-		},
-		{
-			"label": "esbuild bot rebuild",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1",
-			"isBackground": false
-		},
-		{
-			"label": "esbuild bot rebuild v2",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1"
-		},
-		{
-			"label": "esbuild after em-dash fix",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1"
-		},
-		{
-			"label": "esbuild rebuild v4",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1"
-		},
-		{
-			"label": "esbuild final build",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1"
-		},
-		{
-			"label": "esbuild build + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1"
-		},
-		{
-			"label": "esbuild rebuild + deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild build",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "esbuild + fly deploy",
-			"type": "shell",
-			"command": "npx esbuild scripts/discord-bot-gateway.ts --bundle --platform=node --target=node22 --outfile=dist/bot.cjs --external:ws --format=cjs 2>&1 && fly deploy 2>&1"
-		},
-		{
-			"label": "dev",
-			"type": "shell",
-			"command": "npx vite --mode staging",
-			"isBackground": true,
-			"problemMatcher": []
-		}
-	]
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "сайт: dev-сервер",
+      "type": "shell",
+      "command": "npx vite --host",
+      "isBackground": true,
+      "problemMatcher": [],
+      "detail": "http://localhost:5173 (если порт занят чужим проектом — стенд поднимай задачей «стенд: поднять» с -Port)"
+    },
+    {
+      "label": "сайт: dev в режиме облака (staging)",
+      "type": "shell",
+      "command": "npx vite --mode staging",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "сайт: проверка типов",
+      "type": "shell",
+      "command": "npx tsc --noEmit -p tsconfig.app.json",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "сайт: тесты",
+      "type": "shell",
+      "command": "npx vitest run",
+      "problemMatcher": []
+    },
+    {
+      "label": "сайт: тесты бота",
+      "type": "shell",
+      "command": "npx vitest run -c vitest.bot.config.ts",
+      "problemMatcher": []
+    },
+    {
+      "label": "сайт: продакшен-сборка",
+      "type": "shell",
+      "command": "npm run build",
+      "problemMatcher": []
+    },
+    {
+      "label": "стенд: поднять",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}/selfhost/windows/dkp.ps1\" -Action start -Port 5190",
+      "isBackground": true,
+      "problemMatcher": [],
+      "detail": "Docker + Supabase + схема + функции + сайт на :5190"
+    },
+    {
+      "label": "стенд: проверка сквозная",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}/selfhost/windows/dkp.ps1\" -Action check -Port 5190",
+      "problemMatcher": [],
+      "detail": "отметка на рейд сквозняком + проверка прав"
+    },
+    {
+      "label": "стенд: остановить",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}/selfhost/windows/dkp.ps1\" -Action stop -Port 5190",
+      "problemMatcher": []
+    },
+    {
+      "label": "бэкенд: тесты",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "command": "go test -race ./...",
+      "problemMatcher": []
+    },
+    {
+      "label": "бэкенд: статический анализ",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "command": "go vet ./...",
+      "problemMatcher": []
+    },
+    {
+      "label": "бэкенд: формат (пусто = ок)",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "command": "gofmt -l .",
+      "problemMatcher": []
+    },
+    {
+      "label": "бэкенд: собрать образ",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "command": "docker build -t raidscout-api .",
+      "problemMatcher": []
+    },
+    {
+      "label": "бот: собрать",
+      "type": "shell",
+      "command": "npm run build:bot",
+      "problemMatcher": []
+    },
+    {
+      "label": "ПРОД: выкладка бота на fly",
+      "type": "shell",
+      "command": "npm run build:bot && flyctl deploy",
+      "problemMatcher": [],
+      "detail": "боевая выкладка, жми только когда это действительно нужно"
+    }
+  ]
 }

@@ -12,7 +12,8 @@
 
 param(
   [ValidateSet("start", "stop", "check", "new-clan")]
-  [string]$Action = "start"
+  [string]$Action = "start",
+  [int]$Port = 5173
 )
 
 # Ошибки внешних программ проверяем по $LASTEXITCODE: в Windows PowerShell 5.1
@@ -23,7 +24,6 @@ $Repo       = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $Work       = Join-Path $env:LOCALAPPDATA "dkp-local"
 $CliVersion = "2.122.1"
 $Project    = "dkp"
-$Port       = 5173
 $SiteUrl    = "http://localhost:$Port"
 $Origins    = "http://localhost:$Port,http://127.0.0.1:$Port"
 $Exclude    = "studio,imgproxy,logflare,vector,supavisor"
@@ -55,8 +55,18 @@ function Test-Docker {
   return ($LASTEXITCODE -eq 0)
 }
 
-function Test-SiteUp {
-  return [bool](Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
+# Занятость порта сама по себе ничего не значит: на 5173 может жить vite из другого проекта,
+# и проверка «порт слушается» открыла бы вместо стенда чужую сборку. "ours" — наш сайт.
+function Test-SitePort {
+  $pids = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
+            Select-Object -ExpandProperty OwningProcess -Unique)
+  if (-not $pids) { return "free" }
+  foreach ($procId in $pids) {
+    $p = Get-CimInstance Win32_Process -Filter "ProcessId=$procId" -ErrorAction SilentlyContinue
+    if ($p -and $p.CommandLine -like "*$Repo*") { return "ours" }
+  }
+  $other = Get-CimInstance Win32_Process -Filter "ProcessId=$($pids[0])" -ErrorAction SilentlyContinue
+  Fail "порт $Port занят не нашим процессом: $($other.Name) (pid $($pids[0]), $($other.ExecutablePath)). Запусти с другим портом: dkp.ps1 $Action -Port 5190"
 }
 
 function Invoke-Sb {
@@ -203,7 +213,8 @@ function Start-Dkp {
   [IO.File]::WriteAllText((Join-Path $Repo ".env.local"), $envLocal, $Utf8)
 
   # 8. Сайт
-  if (Test-SiteUp) {
+  $state = Test-SitePort
+  if ($state -eq "ours") {
     Say "Сайт уже работает: $SiteUrl"
     Start-Process $SiteUrl
     return
@@ -222,9 +233,11 @@ function Stop-Dkp {
   if ($p) { & taskkill.exe /PID $p.Id /T /F *> $null }
   if (Test-Path $PidFile) { Remove-Item $PidFile }
 
+  # Только наш vite: по имени процесса можно убить чужой dev-сервер на том же порту
   Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
-    Where-Object { (Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName -eq "node" } |
-    ForEach-Object { & taskkill.exe /PID $_.OwningProcess /T /F *> $null }
+    ForEach-Object { Get-CimInstance Win32_Process -Filter "ProcessId=$($_.OwningProcess)" -ErrorAction SilentlyContinue } |
+    Where-Object { $_.Name -eq "node.exe" -and $_.CommandLine -like "*$Repo*" } |
+    ForEach-Object { & taskkill.exe /PID $_.ProcessId /T /F *> $null }
 
   if ((Test-Path $Sb) -and (Test-Docker)) {
     Say "Останавливаю Supabase (данные сохраняются)"
@@ -235,7 +248,7 @@ function Stop-Dkp {
 
 function Test-Dkp {
   Update-Path
-  if (-not (Test-SiteUp)) { Fail "сайт не запущен. Сначала start.cmd, потом check.cmd" }
+  if ((Test-SitePort) -ne "ours") { Fail "на порту $Port нет нашего сайта. Сначала: dkp.ps1 start -Port $Port, потом check" }
 
   $e2e = Join-Path $Work "e2e"
   if (-not (Test-Path (Join-Path $e2e "node_modules\playwright"))) {
