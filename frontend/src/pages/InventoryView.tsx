@@ -31,10 +31,11 @@ import {
 import { rarityColorMap } from "@/entities/boss/rarity";
 import { ItemStatsPopup, GradeBadge, GRADE_COLOR } from "@/features/item/ui/ItemStatsPopup";
 import { isStackable } from "@/entities/item/stack";
-import { markItemForBid } from "@/entities/dkp/dkp";
+import { markItemForBid, getDkpConfig } from "@/entities/dkp/dkp";
 import { WaitlistSection } from "@/features/item/ui/WaitlistSection";
 import { CatalogPicker } from "@/features/item/ui/CatalogPicker";
 import { addCatalogItemToServer, resolveCatalogGame } from "@/entities/item/catalog";
+import { distributeItem, undistributeItem } from "@/entities/item/stock";
 
 import { tr, trj, LOCALE } from "@/shared/i18n";
 const RARITY_ORDER: ItemRarity[] = ["mythic", "legendary", "epic", "rare", "uncommon", "common"];
@@ -356,6 +357,20 @@ function InventoryViewContent() {
   const [newItemParent, setNewItemParent] = useState("");
   useEscapeKey(() => { setShowCreateItem(false); resetCreateForm(); }, showCreateItem);
 
+  // выставить со склада на аукцион: цена, срок и количество настраиваются, а не берутся из воздуха
+  const [auctionItem, setAuctionItem] = useState<Item | null>(null);
+  const [auctionCost, setAuctionCost] = useState(0);
+  const [auctionQty, setAuctionQty] = useState(1);
+  const [auctionMinutes, setAuctionMinutes] = useState(30);
+  const [auctionError, setAuctionError] = useState<string | null>(null);
+  const [auctionBusy, setAuctionBusy] = useState(false);
+  useEscapeKey(() => setAuctionItem(null), !!auctionItem);
+  const { data: dkpConfig } = useQuery({
+    queryKey: ["dkp_config", serverId],
+    queryFn: () => getDkpConfig(serverId!),
+    enabled: !!serverId,
+  });
+
   // у клана game может быть пустым — берём игру фактически загруженного каталога
   const { data: catalogGame = "" } = useQuery({
     queryKey: ["catalogGame", serverId],
@@ -558,20 +573,16 @@ function InventoryViewContent() {
   );
 
   const distributeMutation = useMutation({
-    mutationFn: () => {
-      const item = items.find(i => i.id === distItemId);
-      const member = members.find(m => m.id === distMemberId);
-      return createDistribution({
-        server_id: serverId!,
-        item_id: distItemId,
-        member_id: distMemberId,
-        player_name: member?.name ?? "",
-        quantity: distQuantity,
-        reason: distReason,
-        distributed_by: user?.id,
-      }, item?.name);
-    },
+    mutationFn: () => distributeItem({
+      itemId: distItemId,
+      memberId: distMemberId,
+      quantity: distQuantity,
+      reason: distReason,
+    }),
     onSuccess: () => {
+      // выдача списывает остаток — список склада обязан перерисоваться
+      queryClient.invalidateQueries({ queryKey: ["items", serverId] });
+      loadCatalogPage(0);
       queryClient.invalidateQueries({ queryKey: ["distributions", serverId] });
       queryClient.invalidateQueries({ queryKey: ["itemDistributionStats", serverId] });
       queryClient.invalidateQueries({ queryKey: ["topRecipients", serverId] });
@@ -601,18 +612,14 @@ function InventoryViewContent() {
   });
 
   const deleteDistMutation = useMutation({
-    mutationFn: async ({ distId, auctionId }: { distId: string; auctionId: string | null }) => {
-      // Clear the "Distributed" marker for the auction this record came from -- and
-      // only that one. Older records have no auction_id; those clear nothing rather
-      // than guessing, since clearing the wrong auction's marker is the bug this fixes.
-      // The id rides along as a mutation variable because reading it back off
-      // `deleteConfirm` raced with the dialog closing and silently lost it.
-      if (auctionId) {
-        await supabaseClient.rpc("clear_distributed_for_auction", { p_auction_id: auctionId });
-      }
-      return deleteDistribution(distId);
+    mutationFn: async ({ distId }: { distId: string; auctionId: string | null }) => {
+      // откат выдачи делает RPC: он возвращает количество на склад, снимает отметку «выдано»
+      // только у своего аукциона и пишет в журнал действий
+      await undistributeItem(distId);
     },
     onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["items", serverId] });
+      loadCatalogPage(0);
       queryClient.invalidateQueries({ queryKey: ["distributions", serverId] });
       queryClient.invalidateQueries({ queryKey: ["itemDistributionStats", serverId] });
       queryClient.invalidateQueries({ queryKey: ["topRecipients", serverId] });
@@ -1086,15 +1093,12 @@ function InventoryViewContent() {
                     </span>
                   ) : (
                     <button
-                      onClick={async () => {
-                        try {
-                          await markItemForBid(item.id, item.dkp_cost ?? 50, serverId!, item.name);
-                          queryClient.invalidateQueries({ queryKey: ["items", serverId] });
-                          queryClient.invalidateQueries({ queryKey: ["dkp_active_auctions", serverId] });
-                          toast("success", tr("{name} is on auction", { name: item.name }));
-                        } catch (e: any) {
-                          toast("error", e?.message || tr("Failed to put the item on auction"));
-                        }
+                      onClick={() => {
+                        setAuctionItem(item);
+                        setAuctionCost(item.dkp_cost ?? 0);
+                        setAuctionQty(1);
+                        setAuctionMinutes(dkpConfig?.bid_duration_minutes ?? 30);
+                        setAuctionError(null);
                       }}
                       className="p-2 rounded-lg hover:bg-[#27272a] text-[#a1a1aa] hover:text-amber-400 transition shrink-0"
                       title={tr("Put on auction")}
@@ -2405,6 +2409,73 @@ function InventoryViewContent() {
         </div>
       );
       })()}
+
+      {/* Выставить предмет со склада на аукцион: цена, срок и количество спрашиваются у человека */}
+      {auctionItem && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setAuctionItem(null)}>
+          <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-full max-w-md mx-4 max-h-[90dvh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Put on auction")}</h3>
+              <button onClick={() => setAuctionItem(null)} aria-label={tr("Close")} className="text-[#52525b] hover:text-[#fafafa]"><X className="w-4 h-4" /></button>
+            </div>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-10 h-10 shrink-0 rounded-lg border border-[#1e1e2a] bg-[#0d0d11] flex items-center justify-center overflow-hidden">
+                {auctionItem.image_url
+                  ? <img src={auctionItem.image_url} alt="" className="w-full h-full object-contain" />
+                  : <Package className="w-4 h-4 text-[#3f3f46]" />}
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-[#fafafa] truncate">{auctionItem.name}</p>
+                <p className="text-[11px] text-[#52525b]">
+                  {trj("{count} in stock", { count: auctionItem.dkp_quantity ?? 1 })}
+                  {!auctionItem.stackable && ` · ${tr("does not stack")}`}
+                </p>
+              </div>
+            </div>
+            <div className="space-y-3">
+              <div>
+                <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("DKP Cost")}</label>
+                <input type="number" min={1} max={100000} value={auctionCost}
+                  onChange={e => setAuctionCost(Math.max(0, Math.min(100000, Number(e.target.value) || 0)))}
+                  className="w-full mt-1 px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] focus:outline-none focus:border-[#52525b]" />
+              </div>
+              <div className="flex gap-3">
+                <div className="flex-1">
+                  <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Quantity")}</label>
+                  <input type="number" min={1} max={auctionItem.dkp_quantity ?? 1} disabled={!auctionItem.stackable} value={auctionQty}
+                    onChange={e => setAuctionQty(Math.max(1, Math.min(auctionItem.dkp_quantity ?? 1, Number(e.target.value) || 1)))}
+                    className="w-full mt-1 px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] focus:outline-none focus:border-[#52525b] disabled:opacity-50" />
+                </div>
+                <div className="flex-1">
+                  <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Duration, min")}</label>
+                  <input type="number" min={1} max={10080} value={auctionMinutes}
+                    onChange={e => setAuctionMinutes(Math.max(1, Math.min(10080, Number(e.target.value) || 1)))}
+                    className="w-full mt-1 px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] focus:outline-none focus:border-[#52525b]" />
+                </div>
+              </div>
+              {auctionError && <p className="text-[11px] text-red-400">{auctionError}</p>}
+              <button
+                disabled={auctionBusy || auctionCost < 1}
+                onClick={async () => {
+                  setAuctionBusy(true); setAuctionError(null);
+                  try {
+                    await markItemForBid(auctionItem.id, auctionCost, serverId!, auctionItem.name, undefined, auctionMinutes, null, auctionQty);
+                    queryClient.invalidateQueries({ queryKey: ["items", serverId] });
+                    queryClient.invalidateQueries({ queryKey: ["dkp_active_auctions", serverId] });
+                    toast("success", tr("{name} is on auction", { name: auctionItem.name }));
+                    setAuctionItem(null);
+                  } catch (e: any) {
+                    setAuctionError(e?.message || tr("Failed to put the item on auction"));
+                  } finally { setAuctionBusy(false); }
+                }}
+                className="w-full py-2 bg-[#fafafa] text-[#09090b] rounded-lg text-sm font-medium hover:bg-[#e4e4e7] transition disabled:opacity-50"
+              >
+                {auctionBusy ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Put on auction")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* â”€â”€ Create Item Modal â”€â”€ */}
       {showCreateItem && (

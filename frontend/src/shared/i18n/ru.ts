@@ -308,6 +308,8 @@ export const ru: Record<string, Entry> = {
   "DKP settings saved.": "Настройки DKP сохранены.",
   "Grade": "Грейд",
   "Rare item": "Рарный",
+  "does not stack": "не стакается",
+  "Duration, min": "Длительность, мин",
   "The item database is not loaded on this server yet.": "База предметов ещё не загружена на этот сервер.",
   "Armor and weapons do not stack": "Броня и оружие не стакаются — на складе по одному",
   "{count} pcs": "{count} шт.",
@@ -2200,4 +2202,11 @@ export const ru: Record<string, Entry> = {
   "Time must be HH:MM": "Время должно быть в формате ЧЧ:ММ",
   "The note is too long (up to 120 characters)": "Заметка слишком длинная (до 120 символов)",
   "MSK": "МСК",
+  // Аукцион со склада: выбор предмета в MarkModal
+  "Clan warehouse": "Склад клана",
+  "Search the clan warehouse...": "Поиск по складу клана...",
+  "Pick an item from the warehouse list": "Выберите предмет из списка склада",
+  "Nothing in the warehouse matches \"{filter}\".": "На складе ничего не найдено по запросу «{filter}».",
+  "The clan warehouse is empty. Add items there first.": "Склад клана пуст. Сначала добавьте предметы на склад.",
+  "{count} in stock": "в наличии {count}",
 };

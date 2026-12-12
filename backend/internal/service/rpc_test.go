@@ -82,9 +82,9 @@ func TestInvokeBlocksFunctionsOutsideAllowlist(t *testing.T) {
 
 func TestAllowlistSnapshotSize(t *testing.T) {
 	t.Parallel()
-	// Снимок 2026-12-12: 138 имён. Список меняется только вместе с фронтом.
-	if n := AllowedCount(); n != 138 {
-		t.Fatalf("в списке %d функций, ожидаем 138", n)
+	// Снимок 2026-12-12: 139 имён. Список меняется только вместе с фронтом.
+	if n := AllowedCount(); n != 139 {
+		t.Fatalf("в списке %d функций, ожидаем 139", n)
 	}
 }
 

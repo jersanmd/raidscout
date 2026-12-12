@@ -21,6 +21,8 @@ import AuctionTheater from "@/features/auction/ui/AuctionTheater";
 import { ExpiredGate } from "@/features/server/ui/ExpiredGate";
 import { DkpTransfersSection } from "@/features/dkp/ui/DkpTransfersSection";
 import { ItemStatsPopup } from "@/features/item/ui/ItemStatsPopup";
+import { WarehouseBidPicker, maxBidQuantity, type WarehouseItem } from "@/features/dkp/ui/WarehouseBidPicker";
+import { isStackable } from "@/entities/item/stack";
 import { txnTypeLabel } from "@/entities/dkp/labels";
 import { useUserTimezone } from "@/shared/hooks/useUserTimezone";
 import { useServerNowSec, useServerEnded, serverRemainingMs, applyServerClockSample } from "@/shared/hooks/useSharedTick";
@@ -574,6 +576,7 @@ function LiveAuction({ serverId, isStaff, memberId, tz, toast, queryClient, high
   const [markEnd, setMarkEnd] = useState("");
   const [markGuild, setMarkGuild] = useState<string | null>(null);
   const [markQty, setMarkQty] = useState(1);
+  const [markItem, setMarkItem] = useState<WarehouseItem | null>(null);
   const [bidAmt, setBidAmt] = useState(0);
   const [acting, setActing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -627,17 +630,13 @@ function LiveAuction({ serverId, isStaff, memberId, tz, toast, queryClient, high
   }, [auctions, serverId, queryClient]);
 
   const doMark = async () => {
-    if (!markName.trim()) return; setActing(true); setError(null);
+    if (!markItem) return; setActing(true); setError(null);
     try {
-      // только склад клана: строки каталога игры (server_id is null) на аукцион не выставляем
-      const { data: items } = await supabase.from("items").select("id, name")
-        .eq("server_id", serverId)
-        .neq("status", "rejected").ilike("name", `%${markName.trim()}%`).limit(1);
-      if (!items?.length) { setError(tr("Item not found")); setActing(false); return; }
-      await markItemForBid(items[0].id, markCost, serverId, markName.trim(), markEnd ? serverLocalToUTC(markEnd, tz) : undefined, undefined, markGuild || null, markQty);
+      await markItemForBid(markItem.id, markCost, serverId, markName.trim() || markItem.name, markEnd ? serverLocalToUTC(markEnd, tz) : undefined, undefined, markGuild || null, markQty);
       queryClient.invalidateQueries({ queryKey: ["dkp_active_auctions"] });
-      toast("success", tr("\"{trim}\" marked for bid.", { trim: markName.trim() }));
-      setShowMark(false); setMarkName(""); setMarkEnd(""); setMarkGuild(null); setMarkQty(1);
+      queryClient.invalidateQueries({ queryKey: ["warehouse_items_for_bid", serverId] });
+      toast("success", tr("\"{trim}\" marked for bid.", { trim: markName.trim() || markItem.name }));
+      setShowMark(false); setMarkItem(null); setMarkName(""); setMarkEnd(""); setMarkGuild(null); setMarkQty(1);
     } catch (err: any) { setError(err?.message || tr("Failed")); toast("error", err?.message || tr("Failed to mark item for bid")); } finally { setActing(false); }
   };
 
@@ -684,6 +683,8 @@ function LiveAuction({ serverId, isStaff, memberId, tz, toast, queryClient, high
 
   const doDuplicate = useCallback((item: ActiveAuction) => {
     setMarkName(item.item_name);
+    // id предмета уже есть в аукционе — строку склада заново не ищем
+    setMarkItem({ id: item.item_id, name: item.item_name, image_url: item.image_url ?? null, grade: null, is_rare: null, stackable: true, dkp_quantity: item.quantity || 1, is_up_for_bid: false, dkp_cost: item.dkp_cost ?? null });
     setMarkCost(item.dkp_cost || 10);
     setMarkQty(item.quantity || 1);
     setMarkGuild(item.guild_id || null);
@@ -714,13 +715,13 @@ function LiveAuction({ serverId, isStaff, memberId, tz, toast, queryClient, high
           </span>
           <Gavel className="w-4 h-4 text-amber-400" /><span className="text-xs font-bold text-amber-400 uppercase tracking-wider">{tr("Live Auction")}</span>
         </div>
-        {isStaff && <button onClick={() => { setShowMark(true); setMarkName(""); setMarkCost(10); setMarkGuild(null); setMarkQty(1); setError(null); const now = new Date(); const local = new Date(now.toLocaleString(LOCALE, { timeZone: tz })); local.setHours(23, 59, 0, 0); const pad = (n: number) => String(n).padStart(2, "0"); setMarkEnd(`${local.getFullYear()}-${pad(local.getMonth()+1)}-${pad(local.getDate())}T23:59`); }} className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition"><Plus className="w-3.5 h-3.5 inline mr-1.5" />{tr("Mark Item for Bid")}</button>}
+        {isStaff && <button onClick={() => { setShowMark(true); setMarkItem(null); setMarkName(""); setMarkCost(10); setMarkGuild(null); setMarkQty(1); setError(null); const now = new Date(); const local = new Date(now.toLocaleString("en-US" /* фиксированная локаль: строку парсит new Date */, { timeZone: tz })); local.setHours(23, 59, 0, 0); const pad = (n: number) => String(n).padStart(2, "0"); setMarkEnd(`${local.getFullYear()}-${pad(local.getMonth()+1)}-${pad(local.getDate())}T23:59`); }} className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition"><Plus className="w-3.5 h-3.5 inline mr-1.5" />{tr("Mark Item for Bid")}</button>}
       </div>
       {isLoading ? <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-[#52525b] animate-spin" /></div>
       : visibleAuctions.length === 0 ? <div className="px-4 py-8 text-center"><Gavel className="w-8 h-8 text-[#3f3f46] mx-auto mb-2" /><p className="text-xs text-[#71717a]">{tr("No active auctions")}</p></div>
       : <div className="divide-y divide-[#1e1e2a]/50">{visibleAuctions.map((it: ActiveAuction) => <AuctionRow key={it.auction_id} item={it} isStaff={isStaff} memberId={memberId} tz={tz} onBid={handleBid} onResolve={handleResolve} onViewBids={handleViewBids} onTheater={handleTheater} onDuplicate={doDuplicate} isHighlighted={activeHighlight === it.auction_id} />)}</div>}
 
-      {showMark && <MarkModal name={markName} setName={setMarkName} cost={markCost} setCost={setMarkCost} end={markEnd} setEnd={setMarkEnd} acting={acting} error={error} onClose={() => setShowMark(false)} onMark={doMark} serverId={serverId} guildId={markGuild} setGuildId={setMarkGuild} qty={markQty} setQty={setMarkQty} />}
+      {showMark && <MarkModal name={markName} setName={setMarkName} cost={markCost} setCost={setMarkCost} end={markEnd} setEnd={setMarkEnd} acting={acting} error={error} onClose={() => setShowMark(false)} onMark={doMark} serverId={serverId} guildId={markGuild} setGuildId={setMarkGuild} qty={markQty} setQty={setMarkQty} item={markItem} setItem={setMarkItem} />}
       {showBid && <BidModalUI auctionId={showBid} bidAmt={bidAmt} setBidAmt={setBidAmt} acting={acting} error={error} onClose={() => setShowBid(null)} onBid={() => doBid(showBid)} memberId={memberId} serverId={serverId} highestBid={auctions.find((a: ActiveAuction) => a.auction_id === showBid)?.highest_bid ?? 0} />}
       {showResolve && <ResolveModalUI auctionId={showResolve} onClose={() => setShowResolve(null)} onResolve={(w: string | null) => doResolve(showResolve, w)} />}
       {showBids && <BidsModal itemId={showBids.itemId} auctionId={showBids.auctionId} onClose={() => setShowBids(null)} />}
@@ -827,12 +828,7 @@ const AuctionRow = memo(function AuctionRow({ item, isStaff, memberId, tz, onBid
   );
 });
 
-function MarkModal({ name, setName, cost, setCost, end, setEnd, acting, error, onClose, onMark, serverId, guildId, setGuildId, qty, setQty }: any) {
-  const [search, setSearch] = useState("");
-  const [results, setResults] = useState<any[]>([]);
-  const [searching, setSearching] = useState(false);
-  const [selectedItem, setSelectedItem] = useState<any>(null);
-
+function MarkModal({ name, setName, cost, setCost, end, setEnd, acting, error, onClose, onMark, serverId, guildId, setGuildId, qty, setQty, item, setItem }: any) {
   // Fetch guilds for the guild-restriction dropdown
   const { data: guilds = [] } = useQuery({
     queryKey: ["guilds", serverId],
@@ -846,89 +842,38 @@ function MarkModal({ name, setName, cost, setCost, end, setEnd, acting, error, o
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  // Auto-search when name is pre-filled (duplicate) — select first result
-  useEffect(() => {
-    if (!name || selectedItem) return;
-    handleSearch(name);
-  }, []); // run once on mount
+  // пока предмет не выбран, количество не ограничиваем: его ещё нечем ограничивать
+  const maxQty = item ? maxBidQuantity(item) : Infinity;
+  const noStack = !!item && !isStackable(item);
 
-  // After search results arrive, auto-select the matching item
-  useEffect(() => {
-    if (!name || selectedItem || !results.length) return;
-    const match = results.find((r: any) => r.name.toLowerCase() === name.toLowerCase()) || results[0];
-    if (match) selectItem(match);
-  }, [results]);
-
-  const handleSearch = async (q: string) => {
-    setSearch(q);
-    if (!q.trim()) { setResults([]); return; }
-    setSearching(true);
-    try {
-      // Resolve game slug using same pattern as fetchItems in memberManagement.ts
-      const { data: sv } = await supabase.from("servers").select("game, game_id").eq("id", serverId).single();
-      let gameSlug: string | undefined = sv?.game ?? undefined;
-      if (!gameSlug && sv?.game_id) {
-        const { data: gd } = await supabase.from("games").select("slug").eq("id", sv.game_id).single();
-        gameSlug = gd?.slug ?? undefined;
-      }
-      // Build query with .or() FIRST (matching fetchItems pattern) to avoid PostgREST ordering issues
-      const orFilter = gameSlug
-        ? `game.eq.${gameSlug},server_id.eq.${serverId}`
-        : `server_id.eq.${serverId}`;
-      const { data, error } = await supabase.from("items")
-        .select("id, name, image_url, rarity")
-        .or(orFilter)
-        .neq("status", "rejected")
-        .ilike("name", `%${q.trim()}%`)
-        .order("name")
-        .limit(8);
-      if (error) { console.warn("MarkModal item search error:", error); }
-      setResults(data || []);
-    } catch (err) { console.warn("MarkModal search exception:", err); setResults([]); } finally { setSearching(false); }
+  const pick = (it: WarehouseItem) => {
+    setItem(it);
+    setName(it.name);
+    if (it.dkp_cost) setCost(it.dkp_cost);
+    setQty(Math.min(Math.max(qty || 1, 1), maxBidQuantity(it)));
   };
 
-  const selectItem = (item: any) => {
-    setSelectedItem(item);
-    setName(item.name);
-    setSearch("");
-    setResults([]);
-  };
-
-  const selColor = rc(selectedItem?.rarity);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
-      <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-96 max-w-[95vw] shadow-xl" onClick={e => e.stopPropagation()}>
+      <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-full max-w-2xl mx-4 max-h-[90dvh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Mark Item for Bid")}</h3>
           <button onClick={onClose} className="text-[#52525b] hover:text-[#a1a1aa] transition p-1 -mr-1" title={tr("Close")}><X className="w-4 h-4" /></button>
         </div>
         {error && <p className="text-xs text-red-400 mb-2"><AlertTriangle className="w-3 h-3 inline mr-1" />{error}</p>}
         <div className="space-y-3">
-          <div className="relative">
-            <label className="text-[11px] text-[#71717a]">{tr("Item")}</label>
-            {selectedItem ? (
-              <div className="flex items-center gap-2 mt-1 p-2 rounded bg-[#18181b] border border-[#27272a]">
-                {selectedItem.image_url ? <img src={selectedItem.image_url} className="w-8 h-8 rounded object-cover border border-[#1e1e2a]" style={{ backgroundColor: selColor + "20" }} /> : <div className="w-8 h-8 rounded flex items-center justify-center" style={{ backgroundColor: selColor + "18" }}><Image className="w-4 h-4" style={{ color: selColor }} /></div>}
-                <span className="text-sm flex-1 truncate" style={{ color: selColor }}>{selectedItem.name}</span>
-                <button onClick={() => { setSelectedItem(null); setName(""); }} className="text-[#52525b] hover:text-[#fafafa]"><X className="w-3.5 h-3.5" /></button>
-              </div>
-            ) : (
-              <input type="text" value={search} onChange={e => handleSearch(e.target.value)}
-                className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1 placeholder:text-[#52525b]" placeholder={tr("Search catalog item...")} />
-            )}
-            {searching && <Loader2 className="w-3.5 h-3.5 text-[#52525b] animate-spin absolute right-2 top-7" />}
-            {results.length > 0 && !selectedItem && (
-              <div className="absolute z-10 left-0 right-0 mt-1 bg-[#18181b] border border-[#27272a] rounded-lg overflow-hidden max-h-40 overflow-y-auto">
-                {results.map(item => <ItemResult key={item.id} item={item} onSelect={selectItem} />)}
-              </div>
-            )}
-            {search && !searching && results.length === 0 && !selectedItem && (
-              <p className="text-[11px] text-[#52525b] mt-1">{tr("No items found. Add it to the catalog first.")}</p>
-            )}
+          <div>
+            <label className="text-[11px] text-[#71717a]">{tr("Clan warehouse")}</label>
+            <div className="mt-1"><WarehouseBidPicker serverId={serverId} selectedId={item?.id ?? null} onPick={pick} /></div>
           </div>
+          <div><label className="text-[11px] text-[#71717a]">{tr("Item")}</label><input type="text" value={name} onChange={e => setName(e.target.value)} placeholder={tr("Pick an item from the warehouse list")} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1 placeholder:text-[#52525b]" /></div>
           <div><label className="text-[11px] text-[#71717a]">{tr("DKP Cost")}</label><input type="text" inputMode="numeric" value={cost || ""} onChange={e => { const v = parseInt(e.target.value); setCost(isNaN(v) ? 0 : v); }} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1" /></div>
           <div className="flex gap-3">
-            <div className="flex-1"><label className="text-[11px] text-[#71717a]">{tr("Quantity")}</label><input type="text" inputMode="numeric" value={qty || ""} onChange={e => { const raw = e.target.value; if (raw === "") { setQty(0); return; } const v = parseInt(raw); setQty(isNaN(v) ? 0 : v); }} onBlur={() => { if (!qty || qty < 1) setQty(1); }} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1" /></div>
+            <div className="flex-1">
+              <label className="text-[11px] text-[#71717a]">{tr("Quantity")}</label>
+              <input type="text" inputMode="numeric" value={qty || ""} disabled={noStack} onChange={e => { const raw = e.target.value; if (raw === "") { setQty(0); return; } const v = parseInt(raw); setQty(isNaN(v) ? 0 : Math.min(v, maxQty)); }} onBlur={() => { if (!qty || qty < 1) setQty(1); else if (qty > maxQty) setQty(maxQty); }} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1 disabled:opacity-50" />
+              {noStack && <p className="text-[10px] text-[#52525b] mt-1">{tr("Armor and weapons do not stack")}</p>}
+            </div>
             <div className="flex-1"><label className="text-[11px] text-[#71717a]">{tr("End Date & Time")}</label><input type="datetime-local" value={end} onChange={e => setEnd(e.target.value)} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1 [color-scheme:dark]" /></div>
           </div>
           <div>
@@ -938,20 +883,10 @@ function MarkModal({ name, setName, cost, setCost, end, setEnd, acting, error, o
               {guilds.map((g: any) => <option key={g.id} value={g.id}>{g.name}</option>)}
             </select>
           </div>
-          <button onClick={onMark} disabled={acting || !name.trim()} className="w-full py-2 rounded text-sm bg-[#27272a] text-[#fafafa] font-medium disabled:opacity-40 hover:bg-[#3f3f46] transition">{acting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Mark for Bid")}</button>
+          <button onClick={onMark} disabled={acting || !item || !name.trim()} className="w-full py-2 rounded text-sm bg-[#27272a] text-[#fafafa] font-medium disabled:opacity-40 hover:bg-[#3f3f46] transition">{acting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Mark for Bid")}</button>
         </div>
       </div>
     </div>
-  );
-}
-
-function ItemResult({ item, onSelect }: { item: any; onSelect: (item: any) => void }) {
-  const sc = rc(item.rarity);
-  return (
-    <button onClick={() => onSelect(item)} className="w-full flex items-center gap-2 px-2.5 py-2 hover:bg-[#18181b] transition text-left">
-      {item.image_url ? <img src={item.image_url} className="w-7 h-7 rounded object-cover shrink-0 border border-[#1e1e2a]" style={{ backgroundColor: sc + "20" }} /> : <div className="w-7 h-7 rounded flex items-center justify-center shrink-0" style={{ backgroundColor: sc + "18" }}><Image className="w-3.5 h-3.5" style={{ color: sc }} /></div>}
-      <span className="text-xs truncate" style={{ color: sc }}>{item.name}</span>
-    </button>
   );
 }
 

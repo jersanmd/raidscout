@@ -10,7 +10,7 @@ var allowedRPC = map[string]bool{
 	"approve_item": true, "assign_party_to_activity": true, "assign_party_to_boss": true,
 	"auto_resolve_auction": true, "award_dkp_on_kill": true, "bulk_mark_bosses_alive": true,
 	"can_create_server": true, "cancel_bid": true, "checkin_with_code": true,
-	"clear_distributed_for_auction": true, "close_activity_checkin": true, "close_checkin": true,
+	"close_activity_checkin": true, "close_checkin": true,
 	"create_custom_activity": true, "create_custom_boss": true, "create_server_with_bosses": true,
 	"create_static_party": true, "delete_auction": true, "delete_leaderboard_snapshot": true,
 	"delete_static_party": true, "edit_death_record_time": true, "extend_server_subscription": true,
@@ -51,6 +51,7 @@ var allowedRPC = map[string]bool{
 	"viewer_remove_attendance": true, "viewer_upsert_member": true, "write_audit_entry": true,
 	"cancel_dkp_transfer": true, "add_catalog_item_to_server": true, "search_game_catalog": true,
 	"get_item_stats": true, "add_to_waitlist": true, "close_waitlist": true,
+	"distribute_item": true, "undistribute_item": true,
 }
 
 func Allowed(fn string) bool { return allowedRPC[fn] }

@@ -458,12 +458,12 @@ export async function fetchItemsPaginated(
     gameSlug = gameData?.slug ?? undefined;
   }
 
-  // Склад — только предметы клана. Строки каталога игры (server_id is null) в нём не показываются:
-  // они доступны в списке при добавлении, а на склад ложится копия.
+  // Склад — только предметы клана и только те, что ещё не розданы: выдача и выигрыш аукциона
+  // списывают dkp_quantity, а запись остаётся в истории выдач.
   const applyScope = (q: any) =>
     pendingOnly
       ? q.eq("server_id", sid).eq("status", "pending")
-      : q.eq("server_id", sid).neq("status", "rejected");
+      : q.eq("server_id", sid).neq("status", "rejected").gt("dkp_quantity", 0);
 
   let dataQuery = applyScope(supabase.from("items").select("*")).order("name").order("id");
   let countQuery = applyScope(supabase.from("items").select("*", { count: "exact", head: true }));
