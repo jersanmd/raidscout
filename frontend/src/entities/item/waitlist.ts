@@ -12,13 +12,15 @@ export interface WaitlistEntry {
   closed_at: string | null;
   close_note: string | null;
   catalog_item_id: string | null;
+  image_url: string | null;
+  grade: string | null;
   member_name: string;
 }
 
 export async function getWaitlist(serverId: string, status?: WaitlistStatus): Promise<WaitlistEntry[]> {
   let query = supabase
     .from("item_waitlist")
-    .select("id, item_name, note, quantity, status, created_at, closed_at, close_note, catalog_item_id, member:members!item_waitlist_member_id_fkey(name)")
+    .select("id, item_name, note, quantity, status, created_at, closed_at, close_note, catalog_item_id, member:members!item_waitlist_member_id_fkey(name), catalog:items!item_waitlist_catalog_item_id_fkey(image_url, grade)")
     .eq("server_id", serverId)
     .order("created_at", { ascending: false });
   if (status) query = query.eq("status", status);
@@ -35,6 +37,8 @@ export async function getWaitlist(serverId: string, status?: WaitlistStatus): Pr
     closed_at: r.closed_at ?? null,
     close_note: r.close_note ?? null,
     catalog_item_id: r.catalog_item_id ?? null,
+    image_url: r.catalog?.image_url ?? null,
+    grade: r.catalog?.grade ?? null,
     member_name: r.member?.name ?? "—",
   }));
 }

@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Clock, ListPlus, Loader2, Check, X } from "lucide-react";
+import { Clock, ListPlus, Loader2, Check, X, Package } from "lucide-react";
 import { addToWaitlist, closeWaitlist, getWaitlist, type WaitlistStatus } from "@/entities/item/waitlist";
 import { CatalogPicker } from "./CatalogPicker";
 
-import { tr, trj } from "@/shared/i18n";
+import { tr, trj, LOCALE } from "@/shared/i18n";
 
 interface Props {
   serverId: string;
@@ -158,6 +158,14 @@ export function WaitlistSection({ serverId, game, isStaff }: Props) {
         <div className="divide-y divide-[#1e1e2a]">
           {rows.map((r) => (
             <div key={r.id} className="px-4 py-2.5 flex items-start gap-3 hover:bg-[#18181b] transition">
+              {/* картинка из каталога; для введённого руками — заглушка */}
+              <span className="w-9 h-9 shrink-0 rounded-lg border border-[#1e1e2a] bg-[#0d0d11] flex items-center justify-center overflow-hidden">
+                {r.image_url ? (
+                  <img src={r.image_url} alt="" className="w-full h-full object-contain" loading="lazy" />
+                ) : (
+                  <Package className="w-4 h-4 text-[#3f3f46]" />
+                )}
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-[#d4d4d8]">
                   <span className="font-medium">{r.item_name}</span>
@@ -165,7 +173,7 @@ export function WaitlistSection({ serverId, game, isStaff }: Props) {
                 </p>
                 {r.note && <p className="text-[11px] text-[#a1a1aa] mt-0.5 break-words">{r.note}</p>}
                 <p className="text-[10px] text-[#52525b] mt-0.5">
-                  {r.member_name} · {new Date(r.created_at).toLocaleString("ru-RU", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+                  {r.member_name} · {new Date(r.created_at).toLocaleString(LOCALE, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                   {r.close_note ? ` · ${r.close_note}` : ""}
                 </p>
               </div>
