@@ -199,7 +199,7 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
     <>
       <div
         onClick={() => multiMode && !isActivity && onToggleSelect?.(boss.id)}
-        className={`relative rounded-xl border ${config.border} ${config.accentBorder} border-l-2 ${config.bg} p-3 sm:p-4 transition-all duration-300 ${config.glow} backdrop-blur-sm overflow-hidden ${displayStatus === "alive" ? "boss-card-alive" : ""} ${isUrgent ? "boss-card-urgent" : isWarning ? "boss-card-warning" : ""} ${
+        className={`relative h-full flex flex-col rounded-xl border ${config.border} ${config.accentBorder} border-l-2 ${config.bg} p-3 sm:p-4 transition-all duration-300 ${config.glow} backdrop-blur-sm overflow-hidden ${displayStatus === "alive" ? "boss-card-alive" : ""} ${isUrgent ? "boss-card-urgent" : isWarning ? "boss-card-warning" : ""} ${
           justKilled && !isActivity ? "animate-[fadeOut_0.4s_ease-out] scale-95 opacity-0" : ""
         } ${
           multiMode && !isActivity ? "cursor-pointer" : ""
@@ -377,6 +377,10 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
             )}
           </div>
         </div>
+
+        {/* The card stretches to the tallest card in its row: the spare height goes here, so the
+            buttons and the guild line sit at the bottom of every card */}
+        <div className="flex-1" aria-hidden />
 
         {/* A check-in is open: the player enters the code here, on the boss they were at */}
         {!compact && !multiMode && playerCheckin && onPlayerCheckin && (

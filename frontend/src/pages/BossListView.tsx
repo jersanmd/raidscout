@@ -78,7 +78,7 @@ function LazyCard({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className="min-h-[80px]">
+    <div ref={ref} className="min-h-[80px] h-full">
       {visible ? children : <div className="animate-pulse bg-[#18181b] rounded-xl h-24" />}
     </div>
   );
@@ -948,9 +948,11 @@ export function BossListView() {
         </div>
         )
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 gap-y-8 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 gap-y-8">
+          {/* Days in one row stretch to the same height (header row stays its own size, the cards
+              take the rest), and every card fills its cell, so cards side by side are the same size */}
           {groupedSpawns.map((group) => (
-            <section key={group.label} className={`grid grid-cols-subgrid ${daySpan(group.spawns.length)}`}>
+            <section key={group.label} className={`grid grid-cols-subgrid grid-rows-[auto_1fr] ${daySpan(group.spawns.length)}`}>
               {/* Day header with color-coded dot */}
               {(() => {
                 const firstStatus = group.spawns[0]?.status;
