@@ -60,10 +60,10 @@ function ScoreGauge({ score, text }: { score: number; text?: string }) {
 function GearSlot({ slotName, item, enh, rc }: { slotName: string; item: any; enh: number; rc: string }) {
   return (
     <div className="group relative" title={item ? `${item.name}${enh > 0 ? ` +${enh}` : ""}` : tr("{slotName} — Not Equipped", { slotName })}>
-      <div className={`w-[88px] rounded-lg flex flex-col items-center justify-center border border-[#27272a] transition-all duration-200 ${
+      <div className={`w-[88px] rounded-lg flex flex-col items-center justify-center border border-(--g-27272a) transition-all duration-200 ${
         item ? "hover:scale-[1.03] cursor-default" : "border-dashed"
       }`}>
-        <p className="text-[11px] text-[#52525b] uppercase tracking-wider mb-0.5">{slotName}</p>
+        <p className="text-[11px] text-(--g-52525b) uppercase tracking-wider mb-0.5">{slotName}</p>
         {item ? (
           <>
             <div className="w-16 h-16 rounded-xl flex items-center justify-center relative" style={{ backgroundColor: `${rc}14` }}>
@@ -80,7 +80,7 @@ function GearSlot({ slotName, item, enh, rc }: { slotName: string; item: any; en
           </>
         ) : (
           <div className="w-16 h-16 rounded-xl flex items-center justify-center bg-transparent">
-            <Shield className="w-7 h-7 text-[#27272a]" />
+            <Shield className="w-7 h-7 text-(--g-27272a)" />
           </div>
         )}
       </div>
@@ -506,7 +506,7 @@ export function MemberProfileView() {
     } else if (cpTrend === "down" && cpPctChange != null) {
       lines.push({ text: tr("CP is down {cpPctChange}% — time to gear up and catch up!", { cpPctChange: cpPctChange.toFixed(1) }), colorClass: "text-red-400" });
     } else if (cpTrend === "flat") {
-      lines.push({ text: tr("CP has been steady — keep pushing to grow stronger."), colorClass: "text-[#a1a1aa]" });
+      lines.push({ text: tr("CP has been steady — keep pushing to grow stronger."), colorClass: "text-(--g-a1a1aa)" });
     }
 
     // Attendance commentary — based on weekly performance (uses server-scoped RPC value)
@@ -517,7 +517,7 @@ export function MemberProfileView() {
       } else if (pct >= 50) {
         lines.push({ text: tr("Good attendance — {serverWeekEvents}/{totalEventsWeek} events this week ({pct}%).", { serverWeekEvents, totalEventsWeek, pct }), colorClass: "text-amber-400" });
       } else if (serverWeekEvents > 0) {
-        lines.push({ text: tr("Low attendance — only {serverWeekEvents}/{totalEventsWeek} events this week ({pct}%).", { serverWeekEvents, totalEventsWeek, pct }), colorClass: "text-[#a1a1aa]" });
+        lines.push({ text: tr("Low attendance — only {serverWeekEvents}/{totalEventsWeek} events this week ({pct}%).", { serverWeekEvents, totalEventsWeek, pct }), colorClass: "text-(--g-a1a1aa)" });
       } else {
         lines.push({ text: tr("Missed all {totalEventsWeek} events this week — time to catch up!", { totalEventsWeek }), colorClass: "text-red-400" });
       }
@@ -527,7 +527,7 @@ export function MemberProfileView() {
       } else if (totalEvents >= 5) {
         lines.push({ text: tr("Moderately active with {totalEvents} events attended.", { totalEvents }), colorClass: "text-amber-400" });
       } else {
-        lines.push({ text: tr("Just getting started — {totalEvents} event{v1} attended so far.", { totalEvents, v1: totalEvents !== 1 ? "s" : "" }), colorClass: "text-[#a1a1aa]" });
+        lines.push({ text: tr("Just getting started — {totalEvents} event{v1} attended so far.", { totalEvents, v1: totalEvents !== 1 ? "s" : "" }), colorClass: "text-(--g-a1a1aa)" });
       }
     }
 
@@ -554,7 +554,7 @@ export function MemberProfileView() {
     }
 
     if (lines.length === 0) {
-      lines.push({ text: (TRACK_CP ? tr("Not enough data yet — start attending events and updating CP to see your summary.") : tr("Not enough data yet — start attending events to see your summary.")), colorClass: "text-[#a1a1aa]" });
+      lines.push({ text: (TRACK_CP ? tr("Not enough data yet — start attending events and updating CP to see your summary.") : tr("Not enough data yet — start attending events to see your summary.")), colorClass: "text-(--g-a1a1aa)" });
     }
 
     return lines;
@@ -670,8 +670,8 @@ export function MemberProfileView() {
     return map;
   }, [profile]);
 
-  if (isLoading) return <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-[#71717a] animate-spin"/></div>;
-  if (!profile) return <div className="text-center py-20"><p className="text-[#71717a]">{tr("Member not found.")}</p><button onClick={() => (isViewer || !isStaff) ? navigate("/") : navigate(-1)} className="mt-4 text-[#a1a1aa] hover:text-[#fafafa] text-sm">{tr("← Go back")}</button></div>;
+  if (isLoading) return <div className="flex justify-center py-20"><Loader2 className="w-8 h-8 text-(--g-71717a) animate-spin"/></div>;
+  if (!profile) return <div className="text-center py-20"><p className="text-(--g-71717a)">{tr("Member not found.")}</p><button onClick={() => (isViewer || !isStaff) ? navigate("/") : navigate(-1)} className="mt-4 text-(--g-a1a1aa) hover:text-(--g-fafafa) text-sm">{tr("← Go back")}</button></div>;
 
   const filteredTimeline = timelineFilter === "all" ? timeline : timeline.filter(e => e.type === timelineFilter);
 
@@ -684,12 +684,12 @@ export function MemberProfileView() {
   return (
     <div className="w-full max-w-[100%] 2xl:max-w-[1600px] mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-5">
       {/* Back */}
-      <button onClick={() => (isViewer || !isStaff) ? navigate("/") : navigate(-1)} className="flex items-center gap-1.5 text-[#a1a1aa] hover:text-[#fafafa] text-sm transition">
+      <button onClick={() => (isViewer || !isStaff) ? navigate("/") : navigate(-1)} className="flex items-center gap-1.5 text-(--g-a1a1aa) hover:text-(--g-fafafa) text-sm transition">
         <ArrowLeft className="w-4 h-4"/>{(isViewer || !isStaff) ? tr("Back to {site}", { site: SITE_NAME }) : tr("Back to Members")}
       </button>
 
       {/* ── Profile Header ── */}
-      <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 sm:p-5">
+      <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row sm:items-start gap-4">
           <div className="flex items-start gap-4 flex-1 min-w-0">
             {/* Avatar: the player uploads their own, the leader and officers can change or remove anyone's */}
@@ -703,11 +703,11 @@ export function MemberProfileView() {
                 const color = classColors[profile.class] || "#a1a1aa";
                 return <CIcon className="w-7 h-7" style={{ color }} />;
               })() : (
-                <User className="w-7 h-7 text-[#a1a1aa]" />
+                <User className="w-7 h-7 text-(--g-a1a1aa)" />
               )}
             />
             <div className="min-w-0">
-              <h1 className="text-xl font-bold text-[#fafafa] truncate">{profile.name}</h1>
+              <h1 className="text-xl font-bold text-(--g-fafafa) truncate">{profile.name}</h1>
               <div className="flex flex-wrap items-center gap-2 mt-1">
                 {memberGuild && gColor && <span className={`text-[11px] px-1.5 py-0.5 rounded border flex items-center gap-1 ${gColor.bg} ${gColor.text} ${gColor.border}`}><Shield className="w-2.5 h-2.5"/>{memberGuild.name}</span>}
                 {profile.class && classIcons[profile.class] && (() => {
@@ -719,8 +719,8 @@ export function MemberProfileView() {
                     </span>
                   );
                 })()}
-                {profile.discord_user_id && <span className="text-[11px] text-[#52525b] flex items-center gap-1"><MessageSquare className="w-2.5 h-2.5"/>{tr("Discord linked")}</span>}
-                <span className="text-[11px] text-[#52525b] flex items-center gap-1"><Calendar className="w-2.5 h-2.5"/>{trj("Joined {fmtDate}", { fmtDate: fmtDate(profile.created_at) })}</span>
+                {profile.discord_user_id && <span className="text-[11px] text-(--g-52525b) flex items-center gap-1"><MessageSquare className="w-2.5 h-2.5"/>{tr("Discord linked")}</span>}
+                <span className="text-[11px] text-(--g-52525b) flex items-center gap-1"><Calendar className="w-2.5 h-2.5"/>{trj("Joined {fmtDate}", { fmtDate: fmtDate(profile.created_at) })}</span>
               </div>
               {SELF_HOSTED && (
                 // Class, level and subclasses: the player edits their own, the leader and officers anyone's
@@ -728,7 +728,7 @@ export function MemberProfileView() {
                   <ClassBadge name={profile.class} level={(profile as any).level ?? null} />
                   {((profile as any).subclasses ?? []).some((s: any) => s.class) && <SubclassList subclasses={(profile as any).subclasses} />}
                   {!isViewer && (isStaff || (!!user && (profile as any).user_id === user.id)) && (
-                    <button onClick={() => setEditCharacter(true)} className="text-[11px] text-[#71717a] hover:text-[#fafafa] inline-flex items-center gap-1">
+                    <button onClick={() => setEditCharacter(true)} className="text-[11px] text-(--g-71717a) hover:text-(--g-fafafa) inline-flex items-center gap-1">
                       <Pencil className="w-3 h-3"/>{tr("Edit character")}
                     </button>
                   )}
@@ -755,49 +755,49 @@ export function MemberProfileView() {
 
         {/* KPI Row */}
         <div className={`grid grid-cols-2 ${TRACK_CP ? "sm:grid-cols-5" : TRACK_LOOT ? "sm:grid-cols-4" : "sm:grid-cols-2"} gap-3 mt-5`}>
-          <div className="bg-[#09090b] rounded-lg p-3 flex items-center gap-3">
+          <div className="bg-(--g-09090b) rounded-lg p-3 flex items-center gap-3">
             <ScoreGauge score={score} text={TRACK_CP ? undefined : rate4w.pct == null ? "—" : `${score}%`}/>
             {TRACK_CP
-              ? <div><p className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Score")}</p><p className="text-xs text-[#52525b]">/100</p></div>
+              ? <div><p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Score")}</p><p className="text-xs text-(--g-52525b)">/100</p></div>
               : <div title={tr("Share of the clan's events (boss kills and activities) you were checked in on, over the last 4 weeks.")}>
-                  <p className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Attendance")}</p>
-                  <p className="text-xs text-[#52525b]">{rate4w.events > 0 ? tr("{attended} of {events} · 4 weeks", { attended: rate4w.attended, events: rate4w.events }) : tr("no clan events in 4 weeks")}</p>
+                  <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Attendance")}</p>
+                  <p className="text-xs text-(--g-52525b)">{rate4w.events > 0 ? tr("{attended} of {events} · 4 weeks", { attended: rate4w.attended, events: rate4w.events }) : tr("no clan events in 4 weeks")}</p>
                 </div>}
           </div>
           {TRACK_CP && (
-          <div className="bg-[#09090b] rounded-lg p-3">
-            <p className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Combat Power")}</p>
-            <p className="text-lg font-bold text-[#fafafa] mt-0.5">{fmtCp(profile.current_cp)}</p>
+          <div className="bg-(--g-09090b) rounded-lg p-3">
+            <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Combat Power")}</p>
+            <p className="text-lg font-bold text-(--g-fafafa) mt-0.5">{fmtCp(profile.current_cp)}</p>
             {(() => {
               const growth = profile.cp_growth_30d ?? 0;
               const prevCp = profile.current_cp != null && growth > 0 ? profile.current_cp - growth : 0;
               const pct = prevCp > 0 ? ((growth / prevCp) * 100) : 0;
               return (
-                <p className={`text-[11px] font-medium mt-0.5 ${growth > 0 ? "text-green-400" : growth < 0 ? "text-red-400" : "text-[#52525b]"}`}>
+                <p className={`text-[11px] font-medium mt-0.5 ${growth > 0 ? "text-green-400" : growth < 0 ? "text-red-400" : "text-(--g-52525b)"}`}>
                   {growth > 0 ? "+" : ""}{growth.toLocaleString()}
                   {pct > 0 && pct < 500 && <span className="ml-1 opacity-60">{pct.toFixed(1)}%</span>}
-                  <span className="text-[#52525b] font-normal ml-0.5">{tr("30d")}</span>
+                  <span className="text-(--g-52525b) font-normal ml-0.5">{tr("30d")}</span>
                 </p>
               );
             })()}
           </div>
           )}
-          <div className="bg-[#09090b] rounded-lg p-3 col-span-2 sm:col-span-1">
+          <div className="bg-(--g-09090b) rounded-lg p-3 col-span-2 sm:col-span-1">
             <div className="flex items-center justify-between mb-1.5">
-              <p className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Events")}</p>
+              <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Events")}</p>
               <div className="flex gap-0.5">
                 {(["weekly", "monthly", "all"] as const).map(r => (
                   <button key={r} onClick={() => setEventsRange(r)}
-                    className={`text-[11px] px-1.5 py-0.5 rounded transition ${eventsRange === r ? "bg-[#27272a] text-[#fafafa]" : "text-[#52525b] hover:text-[#a1a1aa]"}`}>
+                    className={`text-[11px] px-1.5 py-0.5 rounded transition ${eventsRange === r ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-52525b) hover:text-(--g-a1a1aa)"}`}>
                     {r === "weekly" ? tr("Week") : r === "monthly" ? tr("Month") : tr("All")}
                   </button>
                 ))}
               </div>
             </div>
-            <p className="text-lg font-bold text-[#fafafa]">
-              {eventsDisplay}<span className="text-[#52525b] text-sm font-normal">/{eventsRange === "weekly" ? totalEventsWeek : eventsRange === "monthly" ? totalEventsMonth : totalEventsSinceJoined}</span>
+            <p className="text-lg font-bold text-(--g-fafafa)">
+              {eventsDisplay}<span className="text-(--g-52525b) text-sm font-normal">/{eventsRange === "weekly" ? totalEventsWeek : eventsRange === "monthly" ? totalEventsMonth : totalEventsSinceJoined}</span>
             </p>
-            <p className="text-[11px] text-[#52525b]">
+            <p className="text-[11px] text-(--g-52525b)">
               {(() => {
                 if (!profile) return "";
                 const start = eventsRange === "weekly" ? weekStart : eventsRange === "monthly" ? monthStart : new Date(0);
@@ -815,11 +815,11 @@ export function MemberProfileView() {
           </div>
           {TRACK_LOOT && (
           <div
-            className="bg-[#09090b] rounded-lg p-3 col-span-2 sm:col-span-1 overflow-hidden cursor-pointer hover:bg-[#0f0f12] transition"
+            className="bg-(--g-09090b) rounded-lg p-3 col-span-2 sm:col-span-1 overflow-hidden cursor-pointer hover:bg-(--g-0f0f12) transition"
             onClick={() => document.getElementById("loot-history")?.scrollIntoView({ behavior: "smooth", block: "start" })}
           >
-            <p className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Items Received")}</p>
-            <p className="text-2xl font-bold text-[#fafafa] mt-0.5">{(profile.loot_history || []).length}</p>
+            <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Items Received")}</p>
+            <p className="text-2xl font-bold text-(--g-fafafa) mt-0.5">{(profile.loot_history || []).length}</p>
             <div className="flex items-end gap-1.5 mt-2" style={{ height: 40 }}>
               {[
                 { label: tr("2w"), count: loot14d },
@@ -832,9 +832,9 @@ export function MemberProfileView() {
                 const barH = Math.max(3, Math.min(24, Math.round((b.count / max) * 12)));
                 return (
                   <div key={b.label} className="flex-1 flex flex-col items-center gap-0.5" title={tr("{label}: {count} items", { label: b.label, count: b.count })}>
-                    <span className="text-[11px] text-[#a1a1aa] font-medium tabular-nums">{b.count}</span>
+                    <span className="text-[11px] text-(--g-a1a1aa) font-medium tabular-nums">{b.count}</span>
                     <div className="w-full bg-[#a78bfa]/50 rounded-t" style={{ height: barH }} />
-                    <span className="text-[11px] text-[#52525b]">{b.label}</span>
+                    <span className="text-[11px] text-(--g-52525b)">{b.label}</span>
                   </div>
                 );
               })}
@@ -847,15 +847,15 @@ export function MemberProfileView() {
         {TRACK_CP && cpSparkData.length > 0 && (() => {
           const lastCp = cpSparkData[cpSparkData.length - 1].cp;
           return (
-          <div className="mt-3 bg-[#09090b] rounded-lg p-2.5 sm:p-3">
+          <div className="mt-3 bg-(--g-09090b) rounded-lg p-2.5 sm:p-3">
             <div className="flex items-center gap-1.5 sm:gap-2 mb-1 flex-wrap">
-              {cpTrend === "up" ? <TrendingUp className="w-3.5 h-3.5 text-green-400 shrink-0"/> : cpTrend === "down" ? <TrendingUp className="w-3.5 h-3.5 text-red-400 rotate-180 shrink-0"/> : <TrendingUp className="w-3.5 h-3.5 text-[#a1a1aa] shrink-0"/>}
-              <span className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("CP Trend")}</span>
-              <span className="hidden sm:inline text-[11px] text-[#52525b]">{trj("(last {length})", { length: cpSparkData.length })}</span>
+              {cpTrend === "up" ? <TrendingUp className="w-3.5 h-3.5 text-green-400 shrink-0"/> : cpTrend === "down" ? <TrendingUp className="w-3.5 h-3.5 text-red-400 rotate-180 shrink-0"/> : <TrendingUp className="w-3.5 h-3.5 text-(--g-a1a1aa) shrink-0"/>}
+              <span className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("CP Trend")}</span>
+              <span className="hidden sm:inline text-[11px] text-(--g-52525b)">{trj("(last {length})", { length: cpSparkData.length })}</span>
               <span className="flex-1 hidden sm:block"/>
               <span className="text-xs sm:text-sm font-bold font-mono" style={{ color: cpTrendColor }}>{fmtCp(lastCp)}</span>
               {cpPctChange != null && (
-                <span className={`text-xs sm:text-sm font-bold font-mono ${cpPctChange > 0 ? "text-green-400" : cpPctChange < 0 ? "text-red-400" : "text-[#a1a1aa]"}`}>
+                <span className={`text-xs sm:text-sm font-bold font-mono ${cpPctChange > 0 ? "text-green-400" : cpPctChange < 0 ? "text-red-400" : "text-(--g-a1a1aa)"}`}>
                   {cpPctChange > 0 ? "+" : ""}{cpPctChange.toFixed(1)}%
                 </span>
               )}
@@ -902,11 +902,11 @@ export function MemberProfileView() {
 
       {/* ── Equipment ── */}
       {gearSlotDefs.length > 0 && (
-        <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 sm:p-5">
+        <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 sm:p-5">
           <div className="flex items-center gap-2 mb-3">
             <Package className="w-4 h-4 text-amber-400 shrink-0" />
-            <h2 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">{tr("Equipment")}</h2>
-            <span className="text-[11px] text-[#52525b] ml-auto">{trj("{length}/{length2} slots equipped", { length: gearSlotDefs.filter((s: any) => gearMap[s.name]?.catalog_item_id).length, length2: gearSlotDefs.length })}</span>
+            <h2 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{tr("Equipment")}</h2>
+            <span className="text-[11px] text-(--g-52525b) ml-auto">{trj("{length}/{length2} slots equipped", { length: gearSlotDefs.filter((s: any) => gearMap[s.name]?.catalog_item_id).length, length2: gearSlotDefs.length })}</span>
           </div>
           <div className="flex flex-wrap gap-1 justify-center">
             {gearSlotDefs.map((slot: any) => {
@@ -924,16 +924,16 @@ export function MemberProfileView() {
       )}
 
       {/* ── Daily Activity ── */}
-      <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 sm:p-5">
+      <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 sm:p-5">
         <div className="flex items-center gap-2 mb-3 flex-wrap">
           <Activity className="w-4 h-4 text-blue-400"/>
-          <h2 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">{tr("Activity")}</h2>
+          <h2 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{tr("Activity")}</h2>
           <div className="flex gap-0.5 ml-auto">
             {activityRanges.map(r => (
               <button
                 key={r.days}
                 onClick={() => setActivityDays(r.days)}
-                className={`px-2 py-0.5 rounded text-[11px] font-medium transition ${activityDays === r.days ? "bg-[#27272a] text-[#fafafa]" : "text-[#52525b] hover:text-[#a1a1aa]"}`}
+                className={`px-2 py-0.5 rounded text-[11px] font-medium transition ${activityDays === r.days ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-52525b) hover:text-(--g-a1a1aa)"}`}
               >
                 {r.label}
               </button>
@@ -953,7 +953,7 @@ export function MemberProfileView() {
                   wrapperStyle={{ fontSize: 10, color: "#71717a" }}
                   iconType="line"
                   iconSize={10}
-                  formatter={(v: string) => <span className="text-[#a1a1aa]">{v}</span>}
+                  formatter={(v: string) => <span className="text-(--g-a1a1aa)">{v}</span>}
                 />
                 <Line type="monotone" dataKey="hunts" stroke="#3b82f6" strokeWidth={2} dot={{ r: 3, fill: "#18181b", stroke: "#3b82f6", strokeWidth: 2 }} name={tr("Bosses")}
                   label={({ x, y, value }: any) => value > 0 ? <text x={x} y={y - 8} textAnchor="middle" fontSize={9} fill="#60a5fa">{value}</text> : null}
@@ -968,21 +968,21 @@ export function MemberProfileView() {
             </ResponsiveContainer>
           </div>
         ) : (
-          <p className="text-sm text-[#52525b] py-4 text-center">{tr("No activity data yet")}</p>
+          <p className="text-sm text-(--g-52525b) py-4 text-center">{tr("No activity data yet")}</p>
         )}
       </div>
 
       {/* ── Timeline + Loot (side by side on large screens) ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Timeline */}
-        <div className="bg-[#18181b] border border-[#27272a] rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#27272a] flex items-center gap-2 flex-wrap">
-            <Clock className="w-4 h-4 text-[#a1a1aa]"/>
-            <h2 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">{tr("Activity Timeline")}</h2>
+        <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-(--g-27272a) flex items-center gap-2 flex-wrap">
+            <Clock className="w-4 h-4 text-(--g-a1a1aa)"/>
+            <h2 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{tr("Activity Timeline")}</h2>
             <div className="flex gap-1 ml-auto">
               {(TRACK_CP ? ["all","cp","attendance","note"] : ["all","attendance","note"]).map(f => (
                 <button key={f} onClick={() => setTimelineFilter(f)}
-                  className={`px-2 py-1 rounded text-[11px] font-medium capitalize transition ${timelineFilter === f ? "bg-[#27272a] text-[#fafafa]" : "text-[#52525b] hover:text-[#a1a1aa]"}`}>
+                  className={`px-2 py-1 rounded text-[11px] font-medium capitalize transition ${timelineFilter === f ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-52525b) hover:text-(--g-a1a1aa)"}`}>
                   {f === "all" ? tr("All") : f === "attendance" ? tr("Attendance") : f === "note" ? tr("Notes") : f === "cp" ? "CP" : f}
                 </button>
               ))}
@@ -990,25 +990,25 @@ export function MemberProfileView() {
           </div>
           <div className="p-3 sm:p-4 max-h-96 overflow-y-auto">
             {filteredTimeline.length === 0 ? (
-              <p className="text-sm text-[#52525b] text-center py-8">{tr("No activity yet")}</p>
+              <p className="text-sm text-(--g-52525b) text-center py-8">{tr("No activity yet")}</p>
             ) : (
               <div className="space-y-1">
                 {filteredTimeline.slice(0, timelineVisible).map((entry, i) => {
                   const cfg = typeConfig[entry.type];
                   return (
-                    <div key={i} className="flex items-start gap-3 px-3 py-2 rounded-lg hover:bg-[#09090b]/50 transition group">
+                    <div key={i} className="flex items-start gap-3 px-3 py-2 rounded-lg hover:bg-(--g-09090b)/50 transition group">
                       <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${cfg.dot}`}/>
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[11px] font-medium text-[#71717a] uppercase">{cfg.label}</span>
-                          <span className="text-[11px] text-[#52525b]">{fmtDateTime(entry.date)}</span>
+                          <span className="text-[11px] font-medium text-(--g-71717a) uppercase">{cfg.label}</span>
+                          <span className="text-[11px] text-(--g-52525b)">{fmtDateTime(entry.date)}</span>
                         </div>
                         {entry.type === "cp" && (() => {
                           const change = cpChronoChange.get(entry.data.id) ?? null;
                           return (
                           <>
-                            <p className="text-sm text-[#fafafa] mt-0.5">{trj("CP: {fmtCp}", { fmtCp: fmtCp(entry.data.new_cp) })}{change != null && (
-                                <span className={`ml-1.5 text-xs ${change > 0 ? "text-green-400" : change < 0 ? "text-red-400" : "text-[#a1a1aa]"}`}>
+                            <p className="text-sm text-(--g-fafafa) mt-0.5">{trj("CP: {fmtCp}", { fmtCp: fmtCp(entry.data.new_cp) })}{change != null && (
+                                <span className={`ml-1.5 text-xs ${change > 0 ? "text-green-400" : change < 0 ? "text-red-400" : "text-(--g-a1a1aa)"}`}>
                                   {change > 0 ? "+" : ""}{change.toLocaleString()}
                                 </span>
                               )}
@@ -1019,7 +1019,7 @@ export function MemberProfileView() {
                             {entry.data.screenshot_url && (
                               <img src={entry.data.screenshot_url} alt={tr("Screenshot")}
                                 onClick={() => setFullScreenImage(entry.data.screenshot_url)}
-                                className="mt-1.5 rounded-md max-h-24 object-contain bg-[#09090b] border border-[#27272a] cursor-pointer hover:border-[#52525b] transition"
+                                className="mt-1.5 rounded-md max-h-24 object-contain bg-(--g-09090b) border border-(--g-27272a) cursor-pointer hover:border-(--g-52525b) transition"
                               />
                             )}
                           </>
@@ -1040,11 +1040,11 @@ export function MemberProfileView() {
                               <img
                                 src={actImage || "/activities/default.png"}
                                 alt=""
-                                className="w-8 h-8 rounded object-cover shrink-0 bg-[#09090b] border border-[#27272a]"
+                                className="w-8 h-8 rounded object-cover shrink-0 bg-(--g-09090b) border border-(--g-27272a)"
                                 onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                               />
                             )}
-                            <p className="text-sm text-[#d4d4d8]">
+                            <p className="text-sm text-(--g-d4d4d8)">
                               {bossName || actName || tr("Event")}
                               {" — "}{entry.data.present === false ? <span className="text-red-400">{tr("Absent ✗")}</span> : <span className="text-green-400">{tr("Attended ✓")}</span>}
                             </p>
@@ -1052,7 +1052,7 @@ export function MemberProfileView() {
                           );
                         })()}
                         {entry.type === "note" && (
-                          <p className="text-sm text-[#d4d4d8] mt-0.5">{entry.data.note}</p>
+                          <p className="text-sm text-(--g-d4d4d8) mt-0.5">{entry.data.note}</p>
                         )}
                       </div>
                     </div>
@@ -1061,7 +1061,7 @@ export function MemberProfileView() {
                 {filteredTimeline.length > timelineVisible && (
                   <button
                     onClick={() => setTimelineVisible(v => Math.min(v + 20, filteredTimeline.length))}
-                    className="w-full py-2 mt-2 text-xs text-[#a1a1aa] hover:text-[#fafafa] bg-[#09090b] border border-[#27272a] rounded-lg hover:border-[#52525b] transition"
+                    className="w-full py-2 mt-2 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) bg-(--g-09090b) border border-(--g-27272a) rounded-lg hover:border-(--g-52525b) transition"
                   >{trj("Load More ({timelineVisible}/{length})", { timelineVisible, length: filteredTimeline.length })}</button>
                 )}
               </div>
@@ -1071,11 +1071,11 @@ export function MemberProfileView() {
 
         {/* Loot History (or Performance Score if empty, and always on a self-hosted site) */}
         {!TRACK_LOOT || (profile.loot_history || []).length === 0 ? (
-          <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 sm:p-5">
+          <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 sm:p-5">
             <div className="flex items-center gap-2 mb-3">
               <TrendingUp className="w-4 h-4 text-purple-400"/>
-              <h2 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">{TRACK_CP ? tr("Performance Score") : tr("Attendance by week")}</h2>
-              <span className="text-[11px] text-[#52525b] ml-auto">{trj("{length} weeks", { length: weeklyPerf.length })}</span>
+              <h2 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{TRACK_CP ? tr("Performance Score") : tr("Attendance by week")}</h2>
+              <span className="text-[11px] text-(--g-52525b) ml-auto">{trj("{length} weeks", { length: weeklyPerf.length })}</span>
             </div>
             {weeklyPerf.length > 1 ? (
               <div style={{ height: 180, minHeight: 180, minWidth: 200 }}>
@@ -1100,12 +1100,12 @@ export function MemberProfileView() {
                 </ResponsiveContainer>
               </div>
             ) : (
-              <p className="text-sm text-[#52525b] py-4 text-center">{TRACK_CP ? tr("Collecting data for performance tracking") : tr("The chart appears once the clan has had events in two different weeks.")}</p>
+              <p className="text-sm text-(--g-52525b) py-4 text-center">{TRACK_CP ? tr("Collecting data for performance tracking") : tr("The chart appears once the clan has had events in two different weeks.")}</p>
             )}
-            <p className="text-[11px] text-[#52525b] mt-2 leading-relaxed border-t border-[#27272a] pt-2">
-              <span className="text-[#a1a1aa] font-medium">{tr("How it works:")}</span>{" "}{TRACK_CP ? <>{tr("Your score is based on")}{" "}<span className="text-blue-400">{tr("attendance (40%)")}</span>, <span className="text-purple-400">{tr("CP growth (40%)")}</span>{tr(", and")}{" "}<span className="text-amber-400">{tr("activity (20%)")}</span>{" "}{tr("each week. Score increases as you attend more events, grow your combat power, and stay active.")}</> : <>{tr("attendance is")}{" "}<span className="text-blue-400">{tr("the share of the clan's events")}</span>{" "}{tr("(boss kills and activities) you were checked in on. For example, 3 of 4 events in a week is 75%. The gauge at the top covers the last 4 weeks. Loot goes to the whole clan and does not count.")}</>}</p>
+            <p className="text-[11px] text-(--g-52525b) mt-2 leading-relaxed border-t border-(--g-27272a) pt-2">
+              <span className="text-(--g-a1a1aa) font-medium">{tr("How it works:")}</span>{" "}{TRACK_CP ? <>{tr("Your score is based on")}{" "}<span className="text-blue-400">{tr("attendance (40%)")}</span>, <span className="text-purple-400">{tr("CP growth (40%)")}</span>{tr(", and")}{" "}<span className="text-amber-400">{tr("activity (20%)")}</span>{" "}{tr("each week. Score increases as you attend more events, grow your combat power, and stay active.")}</> : <>{tr("attendance is")}{" "}<span className="text-blue-400">{tr("the share of the clan's events")}</span>{" "}{tr("(boss kills and activities) you were checked in on. For example, 3 of 4 events in a week is 75%. The gauge at the top covers the last 4 weeks. Loot goes to the whole clan and does not count.")}</>}</p>
             {accountSummary && accountSummary.length > 0 && (
-              <div className="border-t border-[#27272a] pt-2 mt-2 space-y-1">
+              <div className="border-t border-(--g-27272a) pt-2 mt-2 space-y-1">
                 {accountSummary.map((line, i) => (
                   <p key={i} className={`text-sm flex items-start gap-1.5 ${line.colorClass}`}>
                     <span className="mt-0.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: "currentColor" }} />
@@ -1116,11 +1116,11 @@ export function MemberProfileView() {
             )}
           </div>
         ) : (
-          <div className="bg-[#18181b] border border-[#27272a] rounded-xl overflow-hidden">
-            <div id="loot-history" className="px-4 py-3 border-b border-[#27272a] flex items-center gap-2">
+          <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl overflow-hidden">
+            <div id="loot-history" className="px-4 py-3 border-b border-(--g-27272a) flex items-center gap-2">
               <Package className="w-4 h-4 text-amber-400"/>
-              <h2 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">{tr("Loot History")}</h2>
-              <span className="text-[11px] text-[#52525b] ml-auto">{trj("{length} items", { length: (profile.loot_history || []).length })}</span>
+              <h2 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{tr("Loot History")}</h2>
+              <span className="text-[11px] text-(--g-52525b) ml-auto">{trj("{length} items", { length: (profile.loot_history || []).length })}</span>
             </div>
             <div className="p-3 sm:p-4 max-h-96 overflow-y-auto">
               <div className="space-y-1">
@@ -1129,7 +1129,7 @@ export function MemberProfileView() {
                 const rarity = (loot.item_rarity || loot.items?.rarity || "").toLowerCase();
                 const rc = rarity ? RARITY_COLORS[rarity as ItemRarity] : "#a1a1aa";
                 return (
-                <div key={i} className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-[#09090b]/50 transition">
+                <div key={i} className="flex items-center gap-3 px-2 py-1.5 rounded-lg hover:bg-(--g-09090b)/50 transition">
                   {itemImage ? (
                     <div className="w-8 h-8 rounded shrink-0 flex items-center justify-center border" style={{ backgroundColor: rc + "25", borderColor: rc + "40" }}>
                       <img src={itemImage} alt="" className="w-6 h-6 rounded object-cover" />
@@ -1141,9 +1141,9 @@ export function MemberProfileView() {
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="text-sm truncate" style={{ color: rc }}>{loot.item_name || loot.items?.name || tr("Unknown Item")}</p>
-                    <p className="text-[11px] text-[#52525b]">{timeAgo(loot.distributed_at)}{loot.reason ? ` · ${loot.reason}` : ""}</p>
+                    <p className="text-[11px] text-(--g-52525b)">{timeAgo(loot.distributed_at)}{loot.reason ? ` · ${loot.reason}` : ""}</p>
                   </div>
-                  <span className="text-[11px] font-mono text-[#a1a1aa]">×{loot.quantity}</span>
+                  <span className="text-[11px] font-mono text-(--g-a1a1aa)">×{loot.quantity}</span>
                 </div>
                 );
               })}
@@ -1155,11 +1155,11 @@ export function MemberProfileView() {
 
       {/* ── Performance Score (only when Loot History has items) ── */}
       {TRACK_LOOT && (profile.loot_history || []).length > 0 && (
-      <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 sm:p-5">
+      <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 sm:p-5">
         <div className="flex items-center gap-2 mb-3">
           <TrendingUp className="w-4 h-4 text-purple-400"/>
-          <h2 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">{TRACK_CP ? tr("Performance Score") : tr("Attendance by week")}</h2>
-          <span className="text-[11px] text-[#52525b] ml-auto">{trj("{length} weeks", { length: weeklyPerf.length })}</span>
+          <h2 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{TRACK_CP ? tr("Performance Score") : tr("Attendance by week")}</h2>
+          <span className="text-[11px] text-(--g-52525b) ml-auto">{trj("{length} weeks", { length: weeklyPerf.length })}</span>
         </div>
         {weeklyPerf.length > 1 ? (
           <div style={{ height: 180, minHeight: 180, minWidth: 200 }}>
@@ -1184,12 +1184,12 @@ export function MemberProfileView() {
             </ResponsiveContainer>
           </div>
         ) : (
-          <p className="text-sm text-[#52525b] py-4 text-center">{TRACK_CP ? tr("Collecting data for performance tracking") : tr("The chart appears once the clan has had events in two different weeks.")}</p>
+          <p className="text-sm text-(--g-52525b) py-4 text-center">{TRACK_CP ? tr("Collecting data for performance tracking") : tr("The chart appears once the clan has had events in two different weeks.")}</p>
         )}
-        <p className="text-[11px] text-[#52525b] mt-2 leading-relaxed border-t border-[#27272a] pt-2">
-          <span className="text-[#a1a1aa] font-medium">{tr("How it works:")}</span>{" "}{TRACK_CP ? <>{tr("Your score is based on")}{" "}<span className="text-blue-400">{tr("attendance (40%)")}</span>, <span className="text-purple-400">{tr("CP growth (40%)")}</span>{tr(", and")}{" "}<span className="text-amber-400">{tr("activity (20%)")}</span>{" "}{tr("each week. Score increases as you attend more events, grow your combat power, and stay active.")}</> : <>{tr("attendance is")}{" "}<span className="text-blue-400">{tr("the share of the clan's events")}</span>{" "}{tr("(boss kills and activities) you were checked in on. For example, 3 of 4 events in a week is 75%. The gauge at the top covers the last 4 weeks. Loot goes to the whole clan and does not count.")}</>}</p>
+        <p className="text-[11px] text-(--g-52525b) mt-2 leading-relaxed border-t border-(--g-27272a) pt-2">
+          <span className="text-(--g-a1a1aa) font-medium">{tr("How it works:")}</span>{" "}{TRACK_CP ? <>{tr("Your score is based on")}{" "}<span className="text-blue-400">{tr("attendance (40%)")}</span>, <span className="text-purple-400">{tr("CP growth (40%)")}</span>{tr(", and")}{" "}<span className="text-amber-400">{tr("activity (20%)")}</span>{" "}{tr("each week. Score increases as you attend more events, grow your combat power, and stay active.")}</> : <>{tr("attendance is")}{" "}<span className="text-blue-400">{tr("the share of the clan's events")}</span>{" "}{tr("(boss kills and activities) you were checked in on. For example, 3 of 4 events in a week is 75%. The gauge at the top covers the last 4 weeks. Loot goes to the whole clan and does not count.")}</>}</p>
         {accountSummary && accountSummary.length > 0 && (
-          <div className="border-t border-[#27272a] pt-2 mt-2 space-y-1">
+          <div className="border-t border-(--g-27272a) pt-2 mt-2 space-y-1">
             {accountSummary.map((line, i) => (
               <p key={i} className={`text-sm flex items-start gap-1.5 ${line.colorClass}`}>
                 <span className="mt-0.5 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: "currentColor" }} />
@@ -1203,28 +1203,28 @@ export function MemberProfileView() {
 
       {/* ── Notes ── */}
       {isStaff && !isViewer && (
-      <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 sm:p-5">
+      <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 sm:p-5">
           <div className="flex items-center gap-2 mb-3">
             <ScrollText className="w-4 h-4 text-purple-400"/>
-            <h2 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">{tr("Notes")}</h2>
+            <h2 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{tr("Notes")}</h2>
           </div>
           <div className="flex gap-2 mb-3">
             <input value={newNote} onChange={(e) => setNewNote(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddNote()}
-              placeholder={tr("Add a note...")} className="flex-1 px-3 py-1.5 bg-[#09090b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] placeholder:text-[#52525b] focus:outline-none focus:border-[#52525b]"/>
+              placeholder={tr("Add a note...")} className="flex-1 px-3 py-1.5 bg-(--g-09090b) border border-(--g-27272a) rounded-lg text-sm text-(--g-fafafa) placeholder:text-(--g-52525b) focus:outline-none focus:border-(--g-52525b)"/>
             <button onClick={handleAddNote} disabled={!newNote.trim() || addingNote}
-              className="px-3 py-1.5 bg-[#27272a] text-[#fafafa] rounded-lg text-sm hover:bg-[#3f3f46] transition disabled:opacity-50"><Plus className="w-4 h-4"/></button>
+              className="px-3 py-1.5 bg-(--g-27272a) text-(--g-fafafa) rounded-lg text-sm hover:bg-(--g-3f3f46) transition disabled:opacity-50"><Plus className="w-4 h-4"/></button>
           </div>
           {profile.notes.length === 0 ? (
-            <p className="text-sm text-[#52525b] py-4 text-center">{tr("No notes yet")}</p>
+            <p className="text-sm text-(--g-52525b) py-4 text-center">{tr("No notes yet")}</p>
           ) : (
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {profile.notes.map((note: any) => (
-                <div key={note.id} className="bg-[#09090b] rounded-lg p-3 group">
-                  <p className="text-sm text-[#d4d4d8]">{note.note}</p>
+                <div key={note.id} className="bg-(--g-09090b) rounded-lg p-3 group">
+                  <p className="text-sm text-(--g-d4d4d8)">{note.note}</p>
                   <div className="flex items-center justify-between mt-1.5">
-                    <span className="text-[11px] text-[#52525b]">{timeAgo(note.created_at)}</span>
+                    <span className="text-[11px] text-(--g-52525b)">{timeAgo(note.created_at)}</span>
                     <button onClick={() => deleteNoteMutation.mutate(note.id)}
-                      className="opacity-0 group-hover:opacity-100 text-[#52525b] hover:text-red-400 transition"><Trash2 className="w-3 h-3"/></button>
+                      className="opacity-0 group-hover:opacity-100 text-(--g-52525b) hover:text-red-400 transition"><Trash2 className="w-3 h-3"/></button>
                   </div>
                 </div>
               ))}
@@ -1236,28 +1236,28 @@ export function MemberProfileView() {
       {/* CP Update Detail Modal */}
       {selectedUpdate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setSelectedUpdate(null)}>
-          <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-5 w-full max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-5 w-full max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-2 mb-4">
               <div className={`w-3 h-3 rounded-full ${selectedUpdate.status === "approved" ? "bg-green-500" : selectedUpdate.status === "rejected" ? "bg-red-500" : "bg-yellow-500"}`}/>
-              <span className="text-sm font-semibold capitalize text-[#fafafa]">{selectedUpdate.status}</span>
+              <span className="text-sm font-semibold capitalize text-(--g-fafafa)">{selectedUpdate.status}</span>
             </div>
             <div className="space-y-2 text-sm">
-              <div className="flex justify-between"><span className="text-[#71717a]">{tr("CP")}</span><span className="text-[#fafafa] font-mono">{fmtCp(selectedUpdate.new_cp)}</span></div>
+              <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("CP")}</span><span className="text-(--g-fafafa) font-mono">{fmtCp(selectedUpdate.new_cp)}</span></div>
               {selectedUpdate.old_cp != null && (
-                <div className="flex justify-between"><span className="text-[#71717a]">{tr("Previous")}</span><span className="text-[#fafafa] font-mono">{fmtCp(selectedUpdate.old_cp)}</span></div>
+                <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("Previous")}</span><span className="text-(--g-fafafa) font-mono">{fmtCp(selectedUpdate.old_cp)}</span></div>
               )}
-              <div className="flex justify-between"><span className="text-[#71717a]">{tr("Submitted")}</span><span className="text-[#fafafa]">{fmtDate(selectedUpdate.submitted_at)}</span></div>
+              <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("Submitted")}</span><span className="text-(--g-fafafa)">{fmtDate(selectedUpdate.submitted_at)}</span></div>
               {selectedUpdate.discord_username && (
-                <div className="flex justify-between"><span className="text-[#71717a]">{tr("By")}</span><span className="text-[#fafafa]">{selectedUpdate.discord_username}</span></div>
+                <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("By")}</span><span className="text-(--g-fafafa)">{selectedUpdate.discord_username}</span></div>
               )}
             </div>
             {selectedUpdate.screenshot_url && (
               <img src={selectedUpdate.screenshot_url} alt={tr("Screenshot proof")}
                 onClick={() => setFullScreenImage(selectedUpdate.screenshot_url!)}
-                className="mt-3 rounded-lg w-full max-h-48 object-contain bg-[#09090b] cursor-pointer hover:opacity-90 transition"
+                className="mt-3 rounded-lg w-full max-h-48 object-contain bg-(--g-09090b) cursor-pointer hover:opacity-90 transition"
               />
             )}
-            <button onClick={() => setSelectedUpdate(null)} className="w-full mt-4 py-2 bg-[#27272a] text-[#fafafa] rounded-lg text-sm hover:bg-[#3f3f46] transition">{tr("Close")}</button>
+            <button onClick={() => setSelectedUpdate(null)} className="w-full mt-4 py-2 bg-(--g-27272a) text-(--g-fafafa) rounded-lg text-sm hover:bg-(--g-3f3f46) transition">{tr("Close")}</button>
           </div>
         </div>
       )}
@@ -1268,7 +1268,7 @@ export function MemberProfileView() {
           onClick={() => setFullScreenImage(null)}>
           <button
             onClick={() => setFullScreenImage(null)}
-            className="absolute top-4 right-4 p-2 rounded-lg bg-[#18181b]/80 text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#27272a] transition z-10"
+            className="absolute top-4 right-4 p-2 rounded-lg bg-(--g-18181b)/80 text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition z-10"
           >
             <X className="w-5 h-5" />
           </button>

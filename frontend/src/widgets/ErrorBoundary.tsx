@@ -29,14 +29,14 @@ export class ErrorBoundary extends Component<Props, State> {
               <AlertTriangle className="w-6 h-6 text-red-400" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#fafafa]">{tr("Something went wrong")}</h2>
+              <h2 className="text-lg font-bold text-(--g-fafafa)">{tr("Something went wrong")}</h2>
               <p className="text-slate-400 text-sm mt-1">
                 {this.state.error?.message ?? tr("An unexpected error occurred.")}
               </p>
             </div>
             <button
               onClick={() => this.setState({ hasError: false, error: null })}
-              className="flex items-center gap-1.5 mx-auto px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-[#fafafa] transition border border-slate-700"
+              className="flex items-center gap-1.5 mx-auto px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-(--g-fafafa) transition border border-slate-700"
             >
               <RefreshCw className="w-3.5 h-3.5" />{tr("Try Again")}</button>
           </div>

@@ -245,7 +245,7 @@ export function AnalyticsView() {
   if (isLoading || !data) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 text-[#a1a1aa] animate-spin" />
+        <Loader2 className="w-8 h-8 text-(--g-a1a1aa) animate-spin" />
       </div>
     );
   }
@@ -258,18 +258,18 @@ export function AnalyticsView() {
     <div className="max-w-[100%] 2xl:max-w-[1600px] mx-auto px-4 py-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0">
         <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#18181b] border border-[#27272a]">
-            <BarChart3 className="w-5 h-5 text-[#fafafa]" />
+          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-(--g-18181b) border border-(--g-27272a)">
+            <BarChart3 className="w-5 h-5 text-(--g-fafafa)" />
           </div>
-          <h2 className="text-xl font-bold text-[#fafafa]">{tr("Analytics")}</h2>
+          <h2 className="text-xl font-bold text-(--g-fafafa)">{tr("Analytics")}</h2>
         </div>
-        <div className="flex bg-[#18181b] rounded-lg p-0.5 self-start sm:self-auto">
+        <div className="flex bg-(--g-18181b) rounded-lg p-0.5 self-start sm:self-auto">
           {(["week", "month", "all"] as const).map((p) => (
             <button
               key={p}
               onClick={() => { setPeriod(p); setHuntersPage(1); }}
               className={`px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-medium transition ${
-                period === p ? "bg-[#27272a] text-[#fafafa]" : "text-[#a1a1aa] hover:text-[#e4e4e7]"
+                period === p ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-a1a1aa) hover:text-(--g-e4e4e7)"
               }`}
             >
               {p === "week" ? tr("This Week") : p === "month" ? tr("This Month") : tr("All Time")}
@@ -279,15 +279,15 @@ export function AnalyticsView() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-        <StatCard icon={<Skull className="w-4 h-4" />} label={tr("Total Kills")} value={data.totalKills} color="text-[#a1a1aa]" bg="bg-[#18181b] border-[#27272a]" subItems={guildKillTotals} />
-        <StatCard icon={<Users className="w-4 h-4" />} label={tr("Active Members")} value={data.activeMembers} color="text-[#a1a1aa]" bg="bg-[#18181b] border-[#27272a]" subItems={guildSubItems(data.activeMembersByGuild)} />
-        <StatCard icon={<Activity className="w-4 h-4" />} label={tr("Attendances")} value={data.totalAttendance} color="text-[#a1a1aa]" bg="bg-[#18181b] border-[#27272a]" subItems={guildSubItems(data.attendanceByGuild)} />
-        <StatCard icon={<span className="text-sm">📅</span>} label={tr("Activities")} value={data.totalActivities} color="text-[#a1a1aa]" bg="bg-[#18181b] border-[#27272a]" subItems={guildSubItems(data.activitiesByGuild)} />
+        <StatCard icon={<Skull className="w-4 h-4" />} label={tr("Total Kills")} value={data.totalKills} color="text-(--g-a1a1aa)" bg="bg-(--g-18181b) border-(--g-27272a)" subItems={guildKillTotals} />
+        <StatCard icon={<Users className="w-4 h-4" />} label={tr("Active Members")} value={data.activeMembers} color="text-(--g-a1a1aa)" bg="bg-(--g-18181b) border-(--g-27272a)" subItems={guildSubItems(data.activeMembersByGuild)} />
+        <StatCard icon={<Activity className="w-4 h-4" />} label={tr("Attendances")} value={data.totalAttendance} color="text-(--g-a1a1aa)" bg="bg-(--g-18181b) border-(--g-27272a)" subItems={guildSubItems(data.attendanceByGuild)} />
+        <StatCard icon={<span className="text-sm">📅</span>} label={tr("Activities")} value={data.totalActivities} color="text-(--g-a1a1aa)" bg="bg-(--g-18181b) border-(--g-27272a)" subItems={guildSubItems(data.activitiesByGuild)} />
       </div>
 
       <Section title={tr("Kills per Day")} icon={<TrendingUp className="w-4 h-4" />}>
         {data.killsByDate.length === 0 ? (
-          <p className="text-sm text-[#52525b] text-center py-4">{tr("No kill data for this period.")}</p>
+          <p className="text-sm text-(--g-52525b) text-center py-4">{tr("No kill data for this period.")}</p>
         ) : (
           <KillsTrendChart
             dates={data.killsByDate.map(d => d.date)}
@@ -308,9 +308,9 @@ export function AnalyticsView() {
             const cls = memberClassMap.get(h.name);
             return (
             <div key={h.name} className="flex items-center gap-2 text-sm animate-slide-up" style={{ animationDelay: `${Math.min((i % 10) * 30, 300)}ms`, animationFillMode: "both" }}>
-              <span className="text-[#a1a1aa] w-5 shrink-0 text-left">{i + 1}.</span>
+              <span className="text-(--g-a1a1aa) w-5 shrink-0 text-left">{i + 1}.</span>
               {cls && classIcons[cls] ? (() => { const CIcon = getClassIcon(classIcons[cls]); const color = classColors[cls] || "#a1a1aa"; return <CIcon className="w-3.5 h-3.5 shrink-0" style={{ color }} />; })() : <span className="w-3.5 h-3.5 shrink-0" />}
-              <span className="text-[#fafafa] w-24 shrink-0 truncate text-left">{h.name}</span>
+              <span className="text-(--g-fafafa) w-24 shrink-0 truncate text-left">{h.name}</span>
               <span className="w-20 shrink-0 inline-flex items-center">
                 {guild && c && (
                   <span className={`text-[11px] px-1.5 py-0.5 rounded border shrink-0 ${c.bg} ${c.text} ${c.border}`}>
@@ -318,7 +318,7 @@ export function AnalyticsView() {
                   </span>
                 )}
               </span>
-              <div className="flex-1 h-6 bg-[#18181b] rounded overflow-hidden group/bar cursor-pointer"
+              <div className="flex-1 h-6 bg-(--g-18181b) rounded overflow-hidden group/bar cursor-pointer"
                 onClick={() => {
                   const gName = guild?.name ?? "Unguilded";
                   setDetailModal({
@@ -345,13 +345,13 @@ export function AnalyticsView() {
           {data.topHunters.length > huntersPage * HUNTERS_PER_PAGE && (
             <button
               onClick={() => setHuntersPage(999)}
-              className="w-full py-1.5 text-xs text-[#a1a1aa] hover:text-[#d4d4d8] hover:bg-[#18181b]/50 rounded transition"
+              className="w-full py-1.5 text-xs text-(--g-a1a1aa) hover:text-(--g-d4d4d8) hover:bg-(--g-18181b)/50 rounded transition"
             >{trj("Show more ({v1} remaining)", { v1: data.topHunters.length - huntersPage * HUNTERS_PER_PAGE })}</button>
           )}
           {huntersPage > 1 && (
             <button
               onClick={() => setHuntersPage(1)}
-              className="w-full py-1.5 text-xs text-[#71717a] hover:text-[#d4d4d8] hover:bg-[#18181b]/50 rounded transition"
+              className="w-full py-1.5 text-xs text-(--g-71717a) hover:text-(--g-d4d4d8) hover:bg-(--g-18181b)/50 rounded transition"
             >{tr("Show less")}</button>
           )}
         </div>
@@ -362,7 +362,7 @@ export function AnalyticsView() {
       <Section title={tr("Top Combat Power")} icon={<TrendingUp className="w-4 h-4" />}>
         <div className="space-y-1.5">
           {cpList.length === 0 ? (
-            <p className="text-sm text-[#52525b] text-center py-4">{tr("No members with CP yet.")}</p>
+            <p className="text-sm text-(--g-52525b) text-center py-4">{tr("No members with CP yet.")}</p>
           ) : (<>
               {cpList.slice(0, cpPage * CP_PER_PAGE).map((e, i) => {
               const gid = memberGuildMap.get(e.player_name);
@@ -374,9 +374,9 @@ export function AnalyticsView() {
               const maxCp = cpList[0]?.current_cp ?? 1;
               return (
               <div key={e.member_id} className="flex items-center gap-1.5 sm:gap-2 text-sm animate-slide-up" style={{ animationDelay: `${Math.min((i % 10) * 30, 300)}ms`, animationFillMode: "both" }}>
-                <span className="text-[#a1a1aa] w-4 sm:w-5 shrink-0 text-left text-xs sm:text-sm">{i + 1}.</span>
+                <span className="text-(--g-a1a1aa) w-4 sm:w-5 shrink-0 text-left text-xs sm:text-sm">{i + 1}.</span>
                 {cls && classIcons[cls] ? (() => { const CIcon = getClassIcon(classIcons[cls]); const color = classColors[cls] || "#a1a1aa"; return <CIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" style={{ color }} />; })() : <span className="w-3 sm:w-3.5 shrink-0" />}
-                <span className="text-[#fafafa] w-16 sm:w-24 shrink-0 truncate text-left text-xs sm:text-sm">{e.player_name}</span>
+                <span className="text-(--g-fafafa) w-16 sm:w-24 shrink-0 truncate text-left text-xs sm:text-sm">{e.player_name}</span>
                 <span className="w-14 sm:w-20 shrink-0 inline-flex items-center">
                   {guild && c && (
                     <span className={`text-[11px] sm:text-[11px] px-1 sm:px-1.5 py-0.5 rounded border shrink-0 truncate ${c.bg} ${c.text} ${c.border}`}>
@@ -384,7 +384,7 @@ export function AnalyticsView() {
                     </span>
                   )}
                 </span>
-                <div className="flex-1 h-5 sm:h-6 bg-[#18181b] rounded overflow-hidden group/bar cursor-pointer min-w-[40px]"
+                <div className="flex-1 h-5 sm:h-6 bg-(--g-18181b) rounded overflow-hidden group/bar cursor-pointer min-w-[40px]"
                   onClick={() => navigate(`/members/${e.member_id}`)}
                 >
                   {(() => {
@@ -404,10 +404,10 @@ export function AnalyticsView() {
               </div>
               )})}
               {cpList.length > cpPage * CP_PER_PAGE && (
-                <button onClick={() => setCpPage(999)} className="w-full py-1.5 text-xs text-[#a1a1aa] hover:text-[#d4d4d8] hover:bg-[#18181b]/50 rounded transition">{trj("Show more ({v1} remaining)", { v1: cpList.length - cpPage * CP_PER_PAGE })}</button>
+                <button onClick={() => setCpPage(999)} className="w-full py-1.5 text-xs text-(--g-a1a1aa) hover:text-(--g-d4d4d8) hover:bg-(--g-18181b)/50 rounded transition">{trj("Show more ({v1} remaining)", { v1: cpList.length - cpPage * CP_PER_PAGE })}</button>
               )}
               {cpPage > 1 && (
-                <button onClick={() => setCpPage(1)} className="w-full py-1.5 text-xs text-[#71717a] hover:text-[#d4d4d8] hover:bg-[#18181b]/50 rounded transition">{tr("Show less")}</button>
+                <button onClick={() => setCpPage(1)} className="w-full py-1.5 text-xs text-(--g-71717a) hover:text-(--g-d4d4d8) hover:bg-(--g-18181b)/50 rounded transition">{tr("Show less")}</button>
               )}
             </>)}
         </div>
@@ -421,16 +421,16 @@ export function AnalyticsView() {
         <div className="space-y-1.5">
           {data.topBossesByGuild.slice(0, bossesPage * BOSSES_PER_PAGE).map((b, i) => (
             <div key={b.name} className="flex items-center gap-2 text-sm animate-slide-up" style={{ animationDelay: `${Math.min((i % 10) * 30, 300)}ms`, animationFillMode: "both" }}>
-              <span className="text-[#a1a1aa] w-5 shrink-0 text-left">{i + 1}.</span>
-              <span className="text-[#fafafa] w-24 shrink-0 truncate text-left">{b.name}</span>
+              <span className="text-(--g-a1a1aa) w-5 shrink-0 text-left">{i + 1}.</span>
+              <span className="text-(--g-fafafa) w-24 shrink-0 truncate text-left">{b.name}</span>
               <span className="w-10 shrink-0">
                 {b.avg_attendance > 0 && (
-                  <span className="inline-flex items-center gap-0.5 text-[11px] text-[#a1a1aa]" title={tr("Average {avg_attendance} attendees per kill", { avg_attendance: b.avg_attendance })}>
+                  <span className="inline-flex items-center gap-0.5 text-[11px] text-(--g-a1a1aa)" title={tr("Average {avg_attendance} attendees per kill", { avg_attendance: b.avg_attendance })}>
                     <Users className="w-3 h-3" />~{b.avg_attendance}
                   </span>
                 )}
               </span>
-              <div className="flex-1 h-6 bg-[#18181b] rounded overflow-hidden flex group/bar cursor-pointer"
+              <div className="flex-1 h-6 bg-(--g-18181b) rounded overflow-hidden flex group/bar cursor-pointer"
                 onClick={() => {
                   const rows: { label: string; value: string; color?: string }[] = [
                     { label: tr("Boss"), value: b.name },
@@ -462,10 +462,10 @@ export function AnalyticsView() {
             </div>
           ))}
           {data.topBossesByGuild.length > bossesPage * BOSSES_PER_PAGE && (
-            <button onClick={() => setBossesPage(999)} className="w-full py-1.5 text-xs text-[#a1a1aa] hover:text-[#d4d4d8] hover:bg-[#18181b]/50 rounded transition">{trj("Show more ({v1} remaining)", { v1: data.topBossesByGuild.length - bossesPage * BOSSES_PER_PAGE })}</button>
+            <button onClick={() => setBossesPage(999)} className="w-full py-1.5 text-xs text-(--g-a1a1aa) hover:text-(--g-d4d4d8) hover:bg-(--g-18181b)/50 rounded transition">{trj("Show more ({v1} remaining)", { v1: data.topBossesByGuild.length - bossesPage * BOSSES_PER_PAGE })}</button>
           )}
           {bossesPage > 1 && (
-            <button onClick={() => setBossesPage(1)} className="w-full py-1.5 text-xs text-[#71717a] hover:text-[#d4d4d8] hover:bg-[#18181b]/50 rounded transition">{tr("Show less")}</button>
+            <button onClick={() => setBossesPage(1)} className="w-full py-1.5 text-xs text-(--g-71717a) hover:text-(--g-d4d4d8) hover:bg-(--g-18181b)/50 rounded transition">{tr("Show less")}</button>
           )}
         </div>
       </Section>
@@ -475,8 +475,8 @@ export function AnalyticsView() {
         <div className="space-y-1.5">
           {data.killsByDayByGuild.map((d) => (
             <div key={d.day} className="flex items-center gap-2 text-sm">
-              <span className="text-[#a1a1aa] w-12 shrink-0 text-sm">{tr(d.day.slice(0, 3))}</span>
-              <div className="flex-1 h-6 bg-[#18181b] rounded overflow-hidden flex group/bar cursor-pointer"
+              <span className="text-(--g-a1a1aa) w-12 shrink-0 text-sm">{tr(d.day.slice(0, 3))}</span>
+              <div className="flex-1 h-6 bg-(--g-18181b) rounded overflow-hidden flex group/bar cursor-pointer"
                 onClick={() => {
                   const rows: { label: string; value: string; color?: string }[] = [
                     { label: tr("Day"), value: tr(d.day) },
@@ -513,20 +513,20 @@ export function AnalyticsView() {
       {/* Detail Modal */}
       {detailModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={() => setDetailModal(null)}>
-          <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-5 w-full max-w-xs mx-4 shadow-xl" onClick={e => e.stopPropagation()}>
-            <h3 className="text-sm font-semibold text-[#fafafa] mb-3">{detailModal.title}</h3>
+          <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-5 w-full max-w-xs mx-4 shadow-xl" onClick={e => e.stopPropagation()}>
+            <h3 className="text-sm font-semibold text-(--g-fafafa) mb-3">{detailModal.title}</h3>
             <div className="space-y-1.5">
               {detailModal.rows.map((r, i) => (
                 <div key={i} className="flex items-center justify-between text-xs">
-                  <span className="text-[#a1a1aa] flex items-center gap-1.5">
+                  <span className="text-(--g-a1a1aa) flex items-center gap-1.5">
                     {r.color && <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: r.color }} />}
                     {r.label}
                   </span>
-                  <span className="text-[#fafafa] font-mono font-bold">{r.value}</span>
+                  <span className="text-(--g-fafafa) font-mono font-bold">{r.value}</span>
                 </div>
               ))}
             </div>
-            <button onClick={() => setDetailModal(null)} className="mt-4 w-full py-1.5 text-xs text-[#a1a1aa] hover:text-[#fafafa] bg-[#27272a] rounded-lg transition">{tr("Close")}</button>
+            <button onClick={() => setDetailModal(null)} className="mt-4 w-full py-1.5 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) bg-(--g-27272a) rounded-lg transition">{tr("Close")}</button>
           </div>
         </div>
       )}
@@ -538,10 +538,10 @@ function StatCard({ icon, label, value, color, bg, subItems }: { icon: React.Rea
   return (
     <div className={`rounded-xl border ${bg} p-3 text-center`}>
       <div className={`flex justify-center mb-1 ${color}`}>{icon}</div>
-      <div className="text-lg font-bold text-[#fafafa] tabular-nums">{value}</div>
-      <div className="text-xs text-[#71717a]">{label}</div>
+      <div className="text-lg font-bold text-(--g-fafafa) tabular-nums">{value}</div>
+      <div className="text-xs text-(--g-71717a)">{label}</div>
       {subItems && subItems.length > 0 && (
-        <div className="mt-1.5 pt-1.5 border-t border-[#27272a] flex flex-wrap justify-center gap-x-2 gap-y-0.5">
+        <div className="mt-1.5 pt-1.5 border-t border-(--g-27272a) flex flex-wrap justify-center gap-x-2 gap-y-0.5">
           {subItems.map((s, i) => (
             <span key={i} className="text-[11px] font-medium" style={{ color: s.color }}>
               {s.label} <span className="tabular-nums">{s.value}</span>
@@ -556,7 +556,7 @@ function StatCard({ icon, label, value, color, bg, subItems }: { icon: React.Rea
 function Section({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-2">{icon} {title}</h3>
+      <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-2">{icon} {title}</h3>
       {children}
     </div>
   );
@@ -573,7 +573,7 @@ function GuildLegend({ guilds, series }: { guilds: Guild[]; series: { guild: str
         return (
           <div key={si} className="flex items-center gap-1">
             <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: color }} />
-            <span className="text-[11px] text-[#71717a]">{label}</span>
+            <span className="text-[11px] text-(--g-71717a)">{label}</span>
           </div>
         );
       })}
@@ -705,7 +705,7 @@ function KillsTrendChart({ dates, series, detail, guilds }: {
                 {c && s.guild ? (
                   <span className={`text-[11px] px-1.5 py-0 rounded border ${c.bg} ${c.text} ${c.border}`}>{s.guild}</span>
                 ) : (
-                  <span className="text-[11px] text-[#a1a1aa]">{label}</span>
+                  <span className="text-[11px] text-(--g-a1a1aa)">{label}</span>
                 )}
               </button>
             );
@@ -727,10 +727,10 @@ function KillsTrendChart({ dates, series, detail, guilds }: {
           onMouseEnter={cancelHide}
           onMouseLeave={hideTooltip}
         >
-          <div className="bg-[#18181b] border border-[#3f3f46] rounded-lg px-4 py-3 text-sm shadow-xl max-w-[320px]"
+          <div className="bg-(--g-18181b) border border-(--g-3f3f46) rounded-lg px-4 py-3 text-sm shadow-xl max-w-[320px]"
                style={{ transform: "translateY(-12px)" }}>
-            <div className="flex items-center gap-2 mb-2 pb-2 border-b border-[#27272a]">
-              <span className="text-[#a1a1aa] text-xs">{dates[hoverIdx]}</span>
+            <div className="flex items-center gap-2 mb-2 pb-2 border-b border-(--g-27272a)">
+              <span className="text-(--g-a1a1aa) text-xs">{dates[hoverIdx]}</span>
             </div>
             {/* Per-guild counts */}
             {series.length > 0 && (
@@ -742,8 +742,8 @@ function KillsTrendChart({ dates, series, detail, guilds }: {
                   return (
                     <div key={si} className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: color }} />
-                      <span className="text-[#e4e4e7] text-xs">{s.guild ?? tr("Unguilded")}</span>
-                      <span className="text-[#a1a1aa] font-mono text-xs ml-auto">{cnt}</span>
+                      <span className="text-(--g-e4e4e7) text-xs">{s.guild ?? tr("Unguilded")}</span>
+                      <span className="text-(--g-a1a1aa) font-mono text-xs ml-auto">{cnt}</span>
                     </div>
                   );
                 })}
@@ -752,18 +752,18 @@ function KillsTrendChart({ dates, series, detail, guilds }: {
             {/* Boss list */}
             {(() => {
               const d = detail.find(x => x.date === dates[hoverIdx]);
-              if (!d || d.bosses.length === 0) return <span className="text-[#52525b] text-xs">{tr("No boss data")}</span>;
+              if (!d || d.bosses.length === 0) return <span className="text-(--g-52525b) text-xs">{tr("No boss data")}</span>;
               return (
-                <div className="space-y-1 max-h-[160px] overflow-y-auto pr-1 border-t border-[#27272a] pt-2">
+                <div className="space-y-1 max-h-[160px] overflow-y-auto pr-1 border-t border-(--g-27272a) pt-2">
                   {d.bosses.map((b, j) => {
                     const g = b.guild ? guilds.find(x => x.name === b.guild) : null;
                     const c = g ? guildColor(g.name) : null;
                     return (
                       <div key={j} className="flex items-center gap-2">
-                        <span className="text-[#52525b] text-xs w-5 shrink-0 text-right">{j + 1}.</span>
-                        <span className="text-[#e4e4e7] truncate text-xs">{b.name}</span>
+                        <span className="text-(--g-52525b) text-xs w-5 shrink-0 text-right">{j + 1}.</span>
+                        <span className="text-(--g-e4e4e7) truncate text-xs">{b.name}</span>
                         {b.kills > 1 && (
-                          <span className="text-[#a1a1aa] font-mono text-xs shrink-0">×{b.kills}</span>
+                          <span className="text-(--g-a1a1aa) font-mono text-xs shrink-0">×{b.kills}</span>
                         )}
                         {c && (
                           <span className={`text-[11px] px-1.5 py-0 rounded border shrink-0 ml-auto ${c.bg} ${c.text} ${c.border}`}>

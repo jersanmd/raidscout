@@ -54,7 +54,7 @@ function TickChart({ metrics, timezone, isOnline }: { metrics: TickMetric[]; tim
 
   if (metrics.length === 0) {
     return (
-      <div className="flex items-center justify-center h-32 text-[11px] text-[#52525b]">{tr("No tick data yet")}</div>
+      <div className="flex items-center justify-center h-32 text-[11px] text-(--g-52525b)">{tr("No tick data yet")}</div>
     );
   }
 
@@ -214,9 +214,9 @@ function TickChart({ metrics, timezone, isOnline }: { metrics: TickMetric[]; tim
         <rect x={pad.left} y={pad.top} width={chartW} height={chartH} fill="transparent" className="cursor-crosshair" />
       </svg>
       {tooltip && (
-        <div className="fixed z-[10000] pointer-events-none bg-[#18181b] border border-[#3f3f46] rounded-lg px-2.5 py-1.5 shadow-lg" style={{ left: tooltip.x, top: tooltip.y }}>
+        <div className="fixed z-[10000] pointer-events-none bg-(--g-18181b) border border-(--g-3f3f46) rounded-lg px-2.5 py-1.5 shadow-lg" style={{ left: tooltip.x, top: tooltip.y }}>
           <div className="text-xs font-medium text-[#4ade80] font-mono">{tooltip.label}</div>
-          <div className="text-[11px] text-[#a1a1aa]">{tooltip.time}</div>
+          <div className="text-[11px] text-(--g-a1a1aa)">{tooltip.time}</div>
         </div>
       )}
     </div>
@@ -335,12 +335,12 @@ export function BotStatusIndicator({ timezone }: { timezone: string }) {
       <button
         ref={btnRef}
         onClick={handleClick}
-        className="relative flex items-center gap-1.5 px-2 py-1 rounded-md text-[#fafafa]/70 hover:text-[#fafafa] hover:bg-[#18181b] transition text-xs font-medium"
+        className="relative flex items-center gap-1.5 px-2 py-1 rounded-md text-(--g-fafafa)/70 hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition text-xs font-medium"
         title={tr("Bot: {v1}", { v1: loading ? tr("Checking...") : error ? tr("Unreachable") : isOnline ? tr("Online") : tr("Offline") })}
       >
-        <span className="hidden sm:inline text-[#71717a] text-[11px]">{tr("RaidScout Bot")}</span>
+        <span className="hidden sm:inline text-(--g-71717a) text-[11px]">{tr("RaidScout Bot")}</span>
         {loading ? (
-          <Loader2 className="w-3 h-3 text-[#a1a1aa] animate-spin" />
+          <Loader2 className="w-3 h-3 text-(--g-a1a1aa) animate-spin" />
         ) : (
           <span
             className={`w-2.5 h-2.5 rounded-full ${
@@ -353,7 +353,7 @@ export function BotStatusIndicator({ timezone }: { timezone: string }) {
           />
         )}
         <span className={`hidden sm:inline font-semibold ${
-          loading ? "text-[#a1a1aa]" : error ? "text-red-400" : isOnline ? "text-green-400" : "text-yellow-400"
+          loading ? "text-(--g-a1a1aa)" : error ? "text-red-400" : isOnline ? "text-green-400" : "text-yellow-400"
         }`}>
           {loading ? tr("Checking...") : error ? tr("Offline") : isOnline ? tr("Online") : tr("Offline")}
         </span>
@@ -367,20 +367,20 @@ export function BotStatusIndicator({ timezone }: { timezone: string }) {
               onClick={() => setShowPopup(false)}
             />
             <div
-              className="fixed z-[9999] w-[calc(100vw-2rem)] max-w-80 bg-[#18181b] border border-[#27272a] rounded-xl shadow-2xl overflow-hidden
+              className="fixed z-[9999] w-[calc(100vw-2rem)] max-w-80 bg-(--g-18181b) border border-(--g-27272a) rounded-xl shadow-2xl overflow-hidden
                 max-sm:left-1/2 max-sm:top-16 max-sm:-translate-x-1/2"
               style={window.innerWidth >= 640 ? { top: popupPos.top, right: popupPos.right, maxHeight: "80vh" } : { maxHeight: "80vh" }}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-[#27272a]">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-(--g-27272a)">
                 <div className="flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-[#a1a1aa]" />
-                  <span className="text-sm font-semibold text-[#fafafa]">{tr("RaidScout Bot Status")}</span>
+                  <Activity className="w-4 h-4 text-(--g-a1a1aa)" />
+                  <span className="text-sm font-semibold text-(--g-fafafa)">{tr("RaidScout Bot Status")}</span>
                 </div>
                 <button
                   onClick={() => setShowPopup(false)}
-                  className="p-1 rounded text-[#52525b] hover:text-[#a1a1aa] hover:bg-[#27272a] transition"
+                  className="p-1 rounded text-(--g-52525b) hover:text-(--g-a1a1aa) hover:bg-(--g-27272a) transition"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -390,26 +390,26 @@ export function BotStatusIndicator({ timezone }: { timezone: string }) {
               <div className="p-4 space-y-3 overflow-y-auto" style={{ maxHeight: "calc(80vh - 52px)" }}>
                 {loading ? (
                   <div className="flex items-center justify-center py-8">
-                    <Loader2 className="w-5 h-5 text-[#a1a1aa] animate-spin" />
+                    <Loader2 className="w-5 h-5 text-(--g-a1a1aa) animate-spin" />
                   </div>
                 ) : error ? (
                   <div className="text-center py-6">
                     <div className="w-3 h-3 rounded-full bg-red-500 mx-auto mb-2" />
-                    <p className="text-sm text-[#d4d4d8]">{tr("Bot is unreachable")}</p>
-                    <p className="text-[11px] text-[#52525b] mt-1">{tr("The bot server may be restarting or down.")}</p>
+                    <p className="text-sm text-(--g-d4d4d8)">{tr("Bot is unreachable")}</p>
+                    <p className="text-[11px] text-(--g-52525b) mt-1">{tr("The bot server may be restarting or down.")}</p>
                   </div>
                 ) : (
                   <>
                     {/* Status row */}
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] text-[#a1a1aa]">{tr("Status")}</span>
+                      <span className="text-[11px] text-(--g-a1a1aa)">{tr("Status")}</span>
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`w-2 h-2 rounded-full ${
                             isOnline ? "bg-green-500" : "bg-yellow-500"
                           }`}
                         />
-                        <span className="text-xs font-medium text-[#fafafa]">
+                        <span className="text-xs font-medium text-(--g-fafafa)">
                           {isOnline ? tr("Online") : tr("Offline")}
                         </span>
                       </div>
@@ -417,8 +417,8 @@ export function BotStatusIndicator({ timezone }: { timezone: string }) {
 
                     {/* Uptime */}
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] text-[#a1a1aa]">{tr("Uptime")}</span>
-                      <span className="text-xs text-[#d4d4d8] font-mono">
+                      <span className="text-[11px] text-(--g-a1a1aa)">{tr("Uptime")}</span>
+                      <span className="text-xs text-(--g-d4d4d8) font-mono">
                         {liveUptime || status?.uptime_display || "—"}
                       </span>
                     </div>
@@ -426,32 +426,32 @@ export function BotStatusIndicator({ timezone }: { timezone: string }) {
                     {/* Tick Interval */}
                     {status?.spawn_cron?.tick_interval_ms != null && (
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] text-[#a1a1aa]">{tr("Tick Interval")}</span>
-                        <span className="text-xs text-[#d4d4d8] font-mono">{trj("every {v1}s", { v1: status.spawn_cron.tick_interval_ms / 1000 })}</span>
+                        <span className="text-[11px] text-(--g-a1a1aa)">{tr("Tick Interval")}</span>
+                        <span className="text-xs text-(--g-d4d4d8) font-mono">{trj("every {v1}s", { v1: status.spawn_cron.tick_interval_ms / 1000 })}</span>
                       </div>
                     )}
 
                     {/* Region */}
                     {status?.region && (
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] text-[#a1a1aa]">{tr("Region")}</span>
-                        <span className="text-xs text-[#d4d4d8]">
+                        <span className="text-[11px] text-(--g-a1a1aa)">{tr("Region")}</span>
+                        <span className="text-xs text-(--g-d4d4d8)">
                           {FLY_REGIONS[status.region] || status.region.toUpperCase()}
                         </span>
                       </div>
                     )}
 
                     {/* Divider */}
-                    <div className="border-t border-[#27272a]" />
+                    <div className="border-t border-(--g-27272a)" />
 
                     {/* Tick chart */}
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[11px] text-[#a1a1aa]">{trj("Server Scan Duration{v1}", { v1: tickMetrics.length >= 2 ? (() => {
+                        <span className="text-[11px] text-(--g-a1a1aa)">{trj("Server Scan Duration{v1}", { v1: tickMetrics.length >= 2 ? (() => {
                             const hrs = (tickMetrics[tickMetrics.length - 1].ts - tickMetrics[0].ts) / 3600_000;
                             return hrs >= 1 ? ` (${hrs.toFixed(1)}h)` : ` (${Math.round(hrs * 60)}m)`;
                           })() : "" })}</span>
-                        <span className="text-[11px] text-[#52525b]">
+                        <span className="text-[11px] text-(--g-52525b)">
                           {(() => {
                             if (tickMetricsLoading) return null;
                             const cfgInterval = status?.spawn_cron?.tick_interval_ms;
@@ -469,8 +469,8 @@ export function BotStatusIndicator({ timezone }: { timezone: string }) {
                       </div>
                       {tickMetricsLoading ? (
                         <div className="flex flex-col items-center justify-center h-32 gap-2">
-                          <Loader2 className="w-5 h-5 text-[#a1a1aa] animate-spin" />
-                          <span className="text-[11px] text-[#52525b]">{tr("Fetching chart data…")}</span>
+                          <Loader2 className="w-5 h-5 text-(--g-a1a1aa) animate-spin" />
+                          <span className="text-[11px] text-(--g-52525b)">{tr("Fetching chart data…")}</span>
                         </div>
                       ) : (
                         <TickChart metrics={tickMetrics} timezone={timezone} isOnline={isOnline} />

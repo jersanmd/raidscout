@@ -63,28 +63,28 @@ export function WarehouseBidPicker({ serverId, selectedId, onPick }: Props) {
   return (
     <div className="space-y-2">
       <div className="relative">
-        <Search className="w-3.5 h-3.5 text-[#52525b] absolute left-2.5 top-1/2 -translate-y-1/2" />
+        <Search className="w-3.5 h-3.5 text-(--g-52525b) absolute left-2.5 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={tr("Search the clan warehouse...")}
-          className="w-full bg-[#0d0d11] border border-[#27272a] rounded-lg pl-8 pr-2 py-2 text-xs text-[#d4d4d8] outline-none focus:border-[#52525b]"
+          className="w-full bg-(--g-0d0d11) border border-(--g-27272a) rounded-lg pl-8 pr-2 py-2 text-xs text-(--g-d4d4d8) outline-none focus:border-(--g-52525b)"
         />
       </div>
 
       {/* высота зафиксирована: блок не прыгает, когда результаты приходят и уходят */}
-      <div className={`h-72 overflow-y-auto border border-[#1e1e2a] rounded-lg bg-[#0d0d11]/40 ${isFetching && items.length > 0 ? "opacity-60" : ""}`}>
+      <div className={`h-72 overflow-y-auto border border-(--g-1e1e2a) rounded-lg bg-(--g-0d0d11)/40 ${isFetching && items.length > 0 ? "opacity-60" : ""}`}>
         {isFetching && items.length === 0 && (
-          <div className="flex justify-center py-6"><Loader2 className="w-4 h-4 text-[#52525b] animate-spin" /></div>
+          <div className="flex justify-center py-6"><Loader2 className="w-4 h-4 text-(--g-52525b) animate-spin" /></div>
         )}
         {!isFetching && items.length === 0 && (
-          <p className="text-[11px] text-[#52525b] p-3">
+          <p className="text-[11px] text-(--g-52525b) p-3">
             {filter ? tr("Nothing in the warehouse matches \"{filter}\".", { filter }) : tr("The clan warehouse is empty. Add items there first.")}
           </p>
         )}
         {items.length > 0 && (
-          <div className="divide-y divide-[#1e1e2a]">
+          <div className="divide-y divide-(--g-1e1e2a)">
             {items.map((it) => {
               const onAuction = !!it.is_up_for_bid;
               const selected = selectedId === it.id;
@@ -97,21 +97,21 @@ export function WarehouseBidPicker({ serverId, selectedId, onPick }: Props) {
                   title={onAuction ? tr("Already on auction") : undefined}
                   className={`w-full flex items-center gap-2.5 px-2.5 py-2 text-left border-l-2 transition ${
                     selected ? "bg-amber-500/10 border-l-amber-500" : "border-l-transparent"
-                  } ${onAuction ? "opacity-40 cursor-not-allowed" : "hover:bg-[#18181b]"}`}
+                  } ${onAuction ? "opacity-40 cursor-not-allowed" : "hover:bg-(--g-18181b)"}`}
                 >
                   {it.image_url ? (
-                    <img src={it.image_url} alt="" className="w-9 h-9 rounded object-contain bg-[#09090b] border border-[#1e1e2a] shrink-0" />
+                    <img src={it.image_url} alt="" className="w-9 h-9 rounded object-contain bg-(--g-09090b) border border-(--g-1e1e2a) shrink-0" />
                   ) : (
-                    <span className="w-9 h-9 rounded bg-[#18181b] border border-[#27272a] flex items-center justify-center shrink-0">
-                      <PackageSearch className="w-4 h-4 text-[#52525b]" />
+                    <span className="w-9 h-9 rounded bg-(--g-18181b) border border-(--g-27272a) flex items-center justify-center shrink-0">
+                      <PackageSearch className="w-4 h-4 text-(--g-52525b)" />
                     </span>
                   )}
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1">
-                      <span className="text-xs text-[#d4d4d8] truncate">{it.name}</span>
+                      <span className="text-xs text-(--g-d4d4d8) truncate">{it.name}</span>
                       {it.is_rare && <span className="text-[10px] shrink-0" style={{ color: "#d97706" }}>[RARE]</span>}
                     </span>
-                    <span className="block text-[10px] text-[#52525b]">
+                    <span className="block text-[10px] text-(--g-52525b)">
                       {onAuction ? tr("Already on auction") : trj("{count} in stock", { count: Math.max(1, it.dkp_quantity ?? 1) })}
                     </span>
                   </span>
@@ -125,7 +125,7 @@ export function WarehouseBidPicker({ serverId, selectedId, onPick }: Props) {
                   type="button"
                   onClick={() => setLimit((l) => l + PAGE)}
                   disabled={isFetching}
-                  className="px-3 py-1 rounded-lg text-[11px] bg-[#18181b] border border-[#27272a] text-[#a1a1aa] hover:text-[#fafafa] transition disabled:opacity-50"
+                  className="px-3 py-1 rounded-lg text-[11px] bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) hover:text-(--g-fafafa) transition disabled:opacity-50"
                 >
                   {isFetching ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : trj("Show more ({v1} remaining)", { v1: total - items.length })}
                 </button>

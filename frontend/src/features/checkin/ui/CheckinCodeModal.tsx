@@ -172,16 +172,16 @@ export function CheckinCodeModal({ target, title, time, start, onClose }: Props)
     <>
     <div className={`fixed inset-0 z-50 flex items-center justify-center p-4 ${manual ? "hidden" : ""}`} role="dialog" aria-label={tr("Check-in code")}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-[#11161e] border border-[#27272a] rounded-xl p-6 w-full max-w-lg shadow-2xl shadow-black/40 backdrop-blur-xl">
+      <div className="relative bg-(--g-11161e) border border-(--g-27272a) rounded-xl p-6 w-full max-w-lg shadow-2xl shadow-black/40 backdrop-blur-xl">
         <div className="flex items-center justify-between mb-1">
-          <h3 className="text-lg font-bold text-[#fafafa] flex items-center gap-2">
+          <h3 className="text-lg font-bold text-(--g-fafafa) flex items-center gap-2">
             <KeyRound className="w-5 h-5 text-emerald-400" />{" "}{tr("Check-in code")}</h3>
-          <button onClick={onClose} className="p-1 rounded-md text-[#71717a] hover:text-[#fafafa] hover:bg-[#27272a] transition" aria-label={tr("Close")}>
+          <button onClick={onClose} className="p-1 rounded-md text-(--g-71717a) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition" aria-label={tr("Close")}>
             <X className="w-5 h-5" />
           </button>
         </div>
-        <p className="text-sm text-[#a1a1aa] mb-4">
-          <span className="text-[#fafafa] font-medium">{title}</span>
+        <p className="text-sm text-(--g-a1a1aa) mb-4">
+          <span className="text-(--g-fafafa) font-medium">{title}</span>
           {when && <>{" "}{isActivity ? tr("· held {v1}", { v1: when }) : trj("· killed {v1}", { v1: when })}</>}
         </p>
 
@@ -189,25 +189,25 @@ export function CheckinCodeModal({ target, title, time, start, onClose }: Props)
           <div className="rounded-xl border border-emerald-800/50 bg-emerald-950/20 p-4 mb-4 text-center">
             <div className="text-[11px] uppercase tracking-wider text-emerald-400/80 mb-1">{tr("Announce this code to the raid")}</div>
             <button onClick={copyCode} className="group inline-flex items-center gap-3" title={tr("Copy code")}>
-              <span data-testid="checkin-code" className="font-mono text-4xl font-bold tracking-[0.3em] text-[#fafafa]">{status!.code}</span>
-              {copied ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5 text-[#71717a] group-hover:text-[#fafafa]" />}
+              <span data-testid="checkin-code" className="font-mono text-4xl font-bold tracking-[0.3em] text-(--g-fafafa)">{status!.code}</span>
+              {copied ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5 text-(--g-71717a) group-hover:text-(--g-fafafa)" />}
             </button>
-            <div className="mt-1 text-xs text-[#a1a1aa]">{tr("Players enter it with the «Check in» button on this card, each with their own account.")}</div>
-            <div className="mt-2 text-sm text-[#a1a1aa]">{tr("Closes in")}{" "}<span className="font-mono text-[#fafafa]">{mm}:{ss}</span>
+            <div className="mt-1 text-xs text-(--g-a1a1aa)">{tr("Players enter it with the «Check in» button on this card, each with their own account.")}</div>
+            <div className="mt-2 text-sm text-(--g-a1a1aa)">{tr("Closes in")}{" "}<span className="font-mono text-(--g-fafafa)">{mm}:{ss}</span>
               {status?.require_screenshot && <span className="ml-2 inline-flex items-center gap-1 text-amber-300"><Camera className="w-3.5 h-3.5" />{tr("screenshot required")}</span>}
             </div>
             <div className="mt-3 flex justify-center gap-2">
               <button disabled={busy} onClick={() => open(status?.require_screenshot ?? settings.requireShot, "")}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#18181b] border border-[#27272a] text-[#a1a1aa] text-xs hover:text-[#fafafa] hover:bg-[#27272a] disabled:opacity-40 transition">
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) text-xs hover:text-(--g-fafafa) hover:bg-(--g-27272a) disabled:opacity-40 transition">
                 <RefreshCw className="w-3.5 h-3.5" />{" "}{tr("New code")}</button>
               <button disabled={busy} onClick={close}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#18181b] border border-[#27272a] text-[#f87171] text-xs hover:bg-[#27272a] disabled:opacity-40 transition">
+                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a) text-[#f87171] text-xs hover:bg-(--g-27272a) disabled:opacity-40 transition">
                 <Lock className="w-3.5 h-3.5" />{" "}{tr("Close check-in")}</button>
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-[#27272a] bg-[#18181b] p-4 mb-4">
-            <p className="text-sm text-[#a1a1aa] mb-3">
+          <div className="rounded-xl border border-(--g-27272a) bg-(--g-18181b) p-4 mb-4">
+            <p className="text-sm text-(--g-a1a1aa) mb-3">
               {isActivity
                 ? tr("Players who have claimed their character enter the code on the site and are added to this activity's attendance.")
                 : tr("Players who have claimed their character enter the code on the site and are added to this kill's attendance.")}
@@ -216,7 +216,7 @@ export function CheckinCodeModal({ target, title, time, start, onClose }: Props)
             <CheckinSettingsFields value={settings} onChange={s => { setSettings(s); setError(null); }} />
             <div className="flex justify-end mt-3">
               <button disabled={busy} onClick={openWithSettings}
-                className="px-4 py-2 rounded-lg bg-[#F8FAFC] text-[#040816] text-sm font-semibold hover:bg-white disabled:opacity-40 transition">{tr("Open check-in")}</button>
+                className="px-4 py-2 rounded-lg bg-(--g-f8fafc) text-(--g-040816) text-sm font-semibold hover:bg-white disabled:opacity-40 transition">{tr("Open check-in")}</button>
             </div>
           </div>
         )}
@@ -224,38 +224,38 @@ export function CheckinCodeModal({ target, title, time, start, onClose }: Props)
         {(error ?? loadError) && <div className="text-sm text-[#f87171] mb-3">{error ?? loadError}</div>}
 
         <div className="flex items-center justify-between mb-2">
-          <span className="text-xs uppercase tracking-wider text-[#71717a]">{trj("Attendance · {length}", { length: attendees.length })}</span>
-          <span className="text-xs text-[#71717a]">{trj("{byCode} by code", { byCode })}{withShot > 0 && <>{" · "}{tr("{withShot} with screenshot", { withShot })}</>}</span>
+          <span className="text-xs uppercase tracking-wider text-(--g-71717a)">{trj("Attendance · {length}", { length: attendees.length })}</span>
+          <span className="text-xs text-(--g-71717a)">{trj("{byCode} by code", { byCode })}{withShot > 0 && <>{" · "}{tr("{withShot} with screenshot", { withShot })}</>}</span>
         </div>
         {targetId && (
           <div className="flex justify-end mb-2">
             <button onClick={() => setManual(true)} title={tr("Add people who could not enter the code")}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#18181b] border border-[#27272a] text-[#a1a1aa] text-xs hover:text-[#fafafa] hover:bg-[#27272a] transition">
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) text-xs hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition">
               <UserPlus className="w-3.5 h-3.5" />{" "}{tr("Add manually")}</button>
           </div>
         )}
-        <div className="max-h-72 overflow-y-auto rounded-lg border border-[#27272a] divide-y divide-[#27272a]">
+        <div className="max-h-72 overflow-y-auto rounded-lg border border-(--g-27272a) divide-y divide-(--g-27272a)">
           {attendees.length === 0 ? (
-            <div className="px-3 py-4 text-sm text-[#52525b] text-center">{tr("Nobody yet")}</div>
+            <div className="px-3 py-4 text-sm text-(--g-52525b) text-center">{tr("Nobody yet")}</div>
           ) : attendees.map(a => (
             <div key={a.member_id} className="flex items-center gap-2 px-3 py-2 text-sm">
               {a.screenshot ? (
                 <button onClick={() => setZoom(a)} title={tr("Open screenshot")}
-                  className="w-12 h-8 shrink-0 rounded border border-[#27272a] bg-[#18181b] overflow-hidden">
+                  className="w-12 h-8 shrink-0 rounded border border-(--g-27272a) bg-(--g-18181b) overflow-hidden">
                   {urls[a.screenshot] && <img src={urls[a.screenshot]} alt="" className="w-full h-full object-cover" />}
                 </button>
               ) : <span className="w-12 h-8 shrink-0" />}
-              <span className="text-[#fafafa] truncate">{a.name}</span>
+              <span className="text-(--g-fafafa) truncate">{a.name}</span>
               {Number(a.multiplier) !== 1 && (
-                <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#27272a] text-[#d4d4d8]" title={tr("Points multiplier")}>×{Number(a.multiplier)}</span>
+                <span className="text-[11px] px-1.5 py-0.5 rounded bg-(--g-27272a) text-(--g-d4d4d8)" title={tr("Points multiplier")}>×{Number(a.multiplier)}</span>
               )}
               <span className="ml-auto shrink-0">
                 {a.by_code
                   ? <span className="flex items-center gap-1 text-xs text-emerald-400"><UserCheck className="w-3.5 h-3.5" />{" "}{tr("by code")}</span>
-                  : <span className="text-xs text-[#52525b]">{tr("added by officer")}</span>}
+                  : <span className="text-xs text-(--g-52525b)">{tr("added by officer")}</span>}
               </span>
               <button disabled={busy} onClick={() => remove(a)} title={tr("Remove from attendance")}
-                className="p-1 rounded text-[#52525b] hover:text-[#f87171] hover:bg-[#27272a] disabled:opacity-40 transition">
+                className="p-1 rounded text-(--g-52525b) hover:text-[#f87171] hover:bg-(--g-27272a) disabled:opacity-40 transition">
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -265,17 +265,17 @@ export function CheckinCodeModal({ target, title, time, start, onClose }: Props)
 
       {zoom?.screenshot && (
         <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center p-4 bg-black/85" onClick={() => setZoom(null)}>
-          <div className="mb-3 flex items-center gap-3 text-sm text-[#fafafa]" onClick={e => e.stopPropagation()}>
+          <div className="mb-3 flex items-center gap-3 text-sm text-(--g-fafafa)" onClick={e => e.stopPropagation()}>
             <b>{zoom.name}</b>
-            {Number(zoom.multiplier) !== 1 && <span className="text-[#a1a1aa]">×{Number(zoom.multiplier)}</span>}
+            {Number(zoom.multiplier) !== 1 && <span className="text-(--g-a1a1aa)">×{Number(zoom.multiplier)}</span>}
             <button disabled={busy} onClick={() => remove(zoom)}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#18181b] border border-[#27272a] text-[#f87171] text-xs hover:bg-[#27272a] disabled:opacity-40 transition">
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a) text-[#f87171] text-xs hover:bg-(--g-27272a) disabled:opacity-40 transition">
               <Trash2 className="w-3.5 h-3.5" />{" "}{tr("Remove from attendance")}</button>
-            <button onClick={() => setZoom(null)} className="p-1 rounded-md text-[#a1a1aa] hover:text-[#fafafa]" aria-label={tr("Close")}><X className="w-5 h-5" /></button>
+            <button onClick={() => setZoom(null)} className="p-1 rounded-md text-(--g-a1a1aa) hover:text-(--g-fafafa)" aria-label={tr("Close")}><X className="w-5 h-5" /></button>
           </div>
           {urls[zoom.screenshot]
             ? <img src={urls[zoom.screenshot]} alt={zoom.name} className="max-w-full max-h-[80vh] object-contain rounded-lg" />
-            : <div className="text-[#a1a1aa] text-sm">{tr("Loading…")}</div>}
+            : <div className="text-(--g-a1a1aa) text-sm">{tr("Loading…")}</div>}
         </div>
       )}
     </div>

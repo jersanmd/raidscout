@@ -134,18 +134,18 @@ function SimulatedBossTimer() {
       <div className="flex items-center gap-2">
         <span className={`w-1.5 h-1.5 rounded-full ${alive ? 'bg-emerald-400' : 'bg-emerald-400 animate-pulse'}`} />
         <div className="text-left">
-          <span className="text-xs text-[#d4d4d8] font-medium">{bossName}</span>
+          <span className="text-xs text-(--g-d4d4d8) font-medium">{bossName}</span>
           <span className={`ml-2 text-[11px] font-medium uppercase tracking-wider font-mono ${alive ? 'text-emerald-400/70' : 'text-emerald-400'}`}>
             {alive ? 'Alive' : 'Tracking'}
           </span>
         </div>
       </div>
       {/* Divider */}
-      <span className="text-[#3f3f46] font-mono">|</span>
+      <span className="text-(--g-3f3f46) font-mono">|</span>
       {/* Countdown */}
       <div className="text-left">
-        <span className="text-[11px] uppercase tracking-wider text-[#71717a] block mb-0.5">{alive ? 'Since' : 'Respawns in'}</span>
-        <span className="font-mono text-xl font-bold tabular-nums tracking-tight text-[#fafafa]">
+        <span className="text-[11px] uppercase tracking-wider text-(--g-71717a) block mb-0.5">{alive ? 'Since' : 'Respawns in'}</span>
+        <span className="font-mono text-xl font-bold tabular-nums tracking-tight text-(--g-fafafa)">
           {timeStr}
         </span>
       </div>
@@ -370,7 +370,7 @@ export function LandingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-[#fafafa] overflow-x-hidden scroll-smooth">
+    <div className="min-h-screen bg-slate-950 text-(--g-fafafa) overflow-x-hidden scroll-smooth">
       <SEOHead
         title="RaidScout — Guild Operations Platform for Any MMO"
         description="Track bosses for any game with custom server support. Real-time timers, multi-guild rotations, AI rally scanning, DKP auctions, loot & inventory tracking, gear management, attendance, leaderboards, and Discord integration."
@@ -399,7 +399,7 @@ export function LandingPage() {
       {/* ── Hero ── */}
       <section id="hero" className="relative px-6 pt-32 pb-24 text-center overflow-hidden matrix-bg min-h-screen">
         {/* ── Background ── */}
-        <div className="absolute inset-0 bg-[#09090b]" />
+        <div className="absolute inset-0 bg-(--g-09090b)" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_0%,rgba(250,250,250,0.02),transparent_70%)]" />
 
         {/* Data stream lines */}
@@ -420,9 +420,9 @@ export function LandingPage() {
 
           {/* Headline */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05] max-w-3xl mx-auto cyber-glitch">
-            <span className="text-[#fafafa] cyber-glow">Your Guild,</span>
+            <span className="text-(--g-fafafa) cyber-glow">Your Guild,</span>
             <br />
-            <span className="text-[#a1a1aa]">
+            <span className="text-(--g-a1a1aa)">
               Your Raids,
             </span>
             <br />
@@ -440,7 +440,7 @@ export function LandingPage() {
           <div className="flex items-center justify-center gap-3 pt-2">
             <button
               onClick={() => document.getElementById("get-started")?.scrollIntoView({ behavior: "smooth" })}
-              className="px-6 py-3 rounded-lg font-medium text-sm border border-[#fafafa]/20 text-[#fafafa] hover:border-[#fafafa]/40 hover:bg-[#fafafa]/5 transition-all duration-200"
+              className="px-6 py-3 rounded-lg font-medium text-sm border border-(--g-fafafa)/20 text-(--g-fafafa) hover:border-(--g-fafafa)/40 hover:bg-(--g-fafafa)/5 transition-all duration-200"
             >
               Deploy Dashboard →
             </button>
@@ -452,7 +452,7 @@ export function LandingPage() {
             </button>
             <button
               onClick={() => setShowVideo(true)}
-              className="px-6 py-3 rounded-lg font-medium text-sm border border-[#fafafa]/20 text-[#fafafa] hover:border-[#fafafa]/40 hover:bg-[#fafafa]/5 transition-all duration-200 flex items-center gap-2"
+              className="px-6 py-3 rounded-lg font-medium text-sm border border-(--g-fafafa)/20 text-(--g-fafafa) hover:border-(--g-fafafa)/40 hover:bg-(--g-fafafa)/5 transition-all duration-200 flex items-center gap-2"
             >
               <Play className="w-4 h-4" fill="currentColor" />
               Watch Guides
@@ -461,7 +461,7 @@ export function LandingPage() {
 
           {/* Live Tracker */}
           <div className="pt-2">
-            <div className="relative inline-flex flex-col gap-3 px-6 py-4 rounded-xl border border-[#27272a] bg-[#09090b]">
+            <div className="relative inline-flex flex-col gap-3 px-6 py-4 rounded-xl border border-(--g-27272a) bg-(--g-09090b)">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-medium tracking-wider uppercase text-emerald-400/60 font-mono">{">>"} Live Operations — Demo Server</span>
                 <span className="ml-auto flex items-center gap-1.5 text-[11px] text-emerald-400/60 font-mono">
@@ -484,17 +484,17 @@ export function LandingPage() {
                 { value: <AnimatedCounter value={liveStats.servers} />, label: "Servers Online" },
               ].map((s) => (
                 <div key={s.label} className="text-center">
-                  <div className="text-2xl md:text-3xl font-bold text-[#fafafa] tabular-nums tracking-tight">{s.value}</div>
-                  <div className="text-[11px] text-[#71717a] uppercase tracking-wider mt-1">{s.label}</div>
+                  <div className="text-2xl md:text-3xl font-bold text-(--g-fafafa) tabular-nums tracking-tight">{s.value}</div>
+                  <div className="text-[11px] text-(--g-71717a) uppercase tracking-wider mt-1">{s.label}</div>
                 </div>
               ))}
             </div>
             {/* Trust bar */}
-            <div className="flex items-center justify-center gap-5 text-[11px] text-[#52525b]">
+            <div className="flex items-center justify-center gap-5 text-[11px] text-(--g-52525b)">
               <span className="flex items-center gap-1.5"><Shield className="w-3 h-3" />SOC 2 Compliant</span>
-              <span className="w-px h-3 bg-[#27272a]" />
+              <span className="w-px h-3 bg-(--g-27272a)" />
               <span className="flex items-center gap-1.5"><Activity className="w-3 h-3" />99.9% Uptime</span>
-              <span className="w-px h-3 bg-[#27272a]" />
+              <span className="w-px h-3 bg-(--g-27272a)" />
               <span className="flex items-center gap-1.5"><Lock className="w-3 h-3 hidden sm:block" />End-to-end Encrypted</span>
             </div>
 
@@ -504,15 +504,15 @@ export function LandingPage() {
                 href="https://github.com/jersanmd/raidscout"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-[#a1a1aa] hover:text-[#fafafa] transition"
+                className="inline-flex items-center gap-1.5 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                 Open source on GitHub
               </a>
               {githubStars != null && (
                 <>
-                  <span className="text-[#3f3f46]">·</span>
-                  <span className="inline-flex items-center gap-1 text-xs text-[#71717a]">
+                  <span className="text-(--g-3f3f46)">·</span>
+                  <span className="inline-flex items-center gap-1 text-xs text-(--g-71717a)">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 text-amber-400"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                     {githubStars.toLocaleString()}
                   </span>
@@ -532,12 +532,12 @@ export function LandingPage() {
                     <img
                       src={tester.avatar}
                       alt={tester.name}
-                      className="w-9 h-9 rounded-full object-cover ring-2 ring-[#09090b] group-hover:ring-amber-400/40 group-hover:scale-110 transition-all duration-300"
+                      className="w-9 h-9 rounded-full object-cover ring-2 ring-(--g-09090b) group-hover:ring-amber-400/40 group-hover:scale-110 transition-all duration-300"
                     />
                   </div>
                 ))}
               </div>
-              <span className="text-[11px] tracking-wide text-[#52525b]">trusted by guild leaders and guild managers worldwide</span>
+              <span className="text-[11px] tracking-wide text-(--g-52525b)">trusted by guild leaders and guild managers worldwide</span>
             </div>
           </div>
         </div>
@@ -545,15 +545,15 @@ export function LandingPage() {
 
       {/* ── Games We Support ── */}
       {games.length > 0 && (
-        <section id="stats" className="relative bg-[#09090b] px-6 py-16 border-b border-white/[0.04]" style={{ scrollSnapAlign: "start" }}>
+        <section id="stats" className="relative bg-(--g-09090b) px-6 py-16 border-b border-(--g-ink)/[0.04]" style={{ scrollSnapAlign: "start" }}>
           <div className="max-w-5xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.06] text-[#a1a1aa] text-xs font-medium mb-6 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-(--g-ink)/[0.03] border border-(--g-ink)/[0.06] text-(--g-a1a1aa) text-xs font-medium mb-6 backdrop-blur-sm">
               <Globe className="w-3.5 h-3.5" /> MULTI-GAME PLATFORM
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#fafafa] mb-3">
+            <h2 className="text-2xl md:text-3xl font-bold text-(--g-fafafa) mb-3">
               One Platform, Any MMO
             </h2>
-            <p className="text-[#71717a] text-sm max-w-xl mx-auto mb-10">
+            <p className="text-(--g-71717a) text-sm max-w-xl mx-auto mb-10">
               RaidScout works with any game that has timed boss spawns, scheduled events, guild activities, loot drops, or gear progression.
               Select a game when creating your server and get pre-built templates — or start from scratch.
             </p>
@@ -563,25 +563,25 @@ export function LandingPage() {
               {games.map((game) => (
                 <div
                   key={game.id}
-                  className="group relative p-5 rounded-2xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.12] hover:bg-white/[0.02] hover:-translate-y-1 transition-all duration-300 text-center w-44"
+                  className="group relative p-5 rounded-2xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.12] hover:bg-(--g-ink)/[0.02] hover:-translate-y-1 transition-all duration-300 text-center w-44"
                 >
                   <div className="flex flex-col items-center gap-3">
                     {game.icon_url ? (
                       <img
                         src={game.icon_url}
                         alt={game.name}
-                        className="w-12 h-12 rounded-xl object-cover ring-1 ring-white/[0.06] group-hover:ring-white/[0.15] transition-all"
+                        className="w-12 h-12 rounded-xl object-cover ring-1 ring-(--g-ink)/[0.06] group-hover:ring-(--g-ink)/[0.15] transition-all"
                       />
                     ) : (
-                      <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center group-hover:border-white/[0.15] transition-all">
-                        <Gamepad2 className="w-6 h-6 text-[#52525b] group-hover:text-[#a1a1aa] transition-colors" />
+                      <div className="w-12 h-12 rounded-xl bg-(--g-ink)/[0.04] border border-(--g-ink)/[0.06] flex items-center justify-center group-hover:border-(--g-ink)/[0.15] transition-all">
+                        <Gamepad2 className="w-6 h-6 text-(--g-52525b) group-hover:text-(--g-a1a1aa) transition-colors" />
                       </div>
                     )}
                     <div>
-                      <p className="text-sm font-semibold text-[#d4d4d8] group-hover:text-[#fafafa] transition-colors">
+                      <p className="text-sm font-semibold text-(--g-d4d4d8) group-hover:text-(--g-fafafa) transition-colors">
                         {game.name}
                       </p>
-                      <p className="text-[11px] text-[#52525b] mt-0.5">
+                      <p className="text-[11px] text-(--g-52525b) mt-0.5">
                         {(game.supported_spawn_types || []).length} spawn types
                       </p>
                     </div>
@@ -590,16 +590,16 @@ export function LandingPage() {
               ))}
 
               {/* Custom Game Card */}
-              <div className="group relative p-5 rounded-2xl bg-[#18181b] border border-dashed border-white/[0.06] hover:border-white/[0.15] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300 text-center w-44">
+              <div className="group relative p-5 rounded-2xl bg-(--g-18181b) border border-dashed border-(--g-ink)/[0.06] hover:border-(--g-ink)/[0.15] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300 text-center w-44">
                 <div className="flex flex-col items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-white/[0.02] border border-dashed border-white/[0.08] flex items-center justify-center group-hover:border-white/[0.2] transition-all">
-                    <Sparkles className="w-5 h-5 text-[#52525b] group-hover:text-[#a1a1aa] transition-colors" />
+                  <div className="w-12 h-12 rounded-xl bg-(--g-ink)/[0.02] border border-dashed border-(--g-ink)/[0.08] flex items-center justify-center group-hover:border-(--g-ink)/[0.2] transition-all">
+                    <Sparkles className="w-5 h-5 text-(--g-52525b) group-hover:text-(--g-a1a1aa) transition-colors" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-[#d4d4d8] group-hover:text-[#fafafa] transition-colors">
+                    <p className="text-sm font-semibold text-(--g-d4d4d8) group-hover:text-(--g-fafafa) transition-colors">
                       Custom Game
                     </p>
-                    <p className="text-[11px] text-[#52525b] mt-0.5">
+                    <p className="text-[11px] text-(--g-52525b) mt-0.5">
                       Start from scratch
                     </p>
                   </div>
@@ -607,7 +607,7 @@ export function LandingPage() {
               </div>
             </div>
 
-            <p className="text-[11px] text-[#52525b] mt-6 font-mono">
+            <p className="text-[11px] text-(--g-52525b) mt-6 font-mono">
               Don't see your game? Create a server with "Custom Game" and add your own bosses & activities.
             </p>
           </div>
@@ -615,17 +615,17 @@ export function LandingPage() {
       )}
 
       {/* ── Features Grid ── */}
-      <section id="features" className="relative bg-[#09090b] px-6 py-24" style={{ scrollSnapAlign: "start" }}>
+      <section id="features" className="relative bg-(--g-09090b) px-6 py-24" style={{ scrollSnapAlign: "start" }}>
         <div className="max-w-5xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#27272a] text-[#71717a] text-xs font-medium mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-(--g-27272a) text-(--g-71717a) text-xs font-medium mb-6">
               <Sparkles className="w-3.5 h-3.5" /> PLATFORM CAPABILITIES
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#fafafa] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-(--g-fafafa) mb-4">
               Everything Your Guild Needs
             </h2>
-            <p className="text-[#71717a] text-lg">One platform to track, rotate, scan, and dominate.</p>
+            <p className="text-(--g-71717a) text-lg">One platform to track, rotate, scan, and dominate.</p>
           </div>
 
           {/* Bento Grid */}
@@ -633,65 +633,65 @@ export function LandingPage() {
             {/* Row 1: Featured cards */}
             <div className="grid sm:grid-cols-2 gap-4">
               {/* Live Countdown Timers (2×) */}
-              <div className="group relative p-6 rounded-2xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10]  hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+              <div className="group relative p-6 rounded-2xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10]  hover:-translate-y-1 transition-all duration-300 overflow-hidden">
                 <div className="absolute inset-0 opacity-0" />
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] group-hover:scale-110 transition-transform duration-200">
+                    <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) group-hover:scale-110 transition-transform duration-200">
                       <Timer className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors">Live Countdown Timers</h3>
-                      <p className="text-xs text-[#71717a]">Multi-game boss & activity tracking</p>
+                      <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors">Live Countdown Timers</h3>
+                      <p className="text-xs text-(--g-71717a)">Multi-game boss & activity tracking</p>
                     </div>
                   </div>
                   {/* Mini countdown mock */}
                   <div className="space-y-2 mb-4">
                     {[{ name: "Venatus", time: "00:42:17", alive: true }, { name: "Viorent", time: "03:12:05", alive: false }, { name: "Lady Dalia", time: "07:58:33", alive: false }].map(b => (
-                      <div key={b.name} className="flex items-center justify-between px-3 py-2 rounded-lg bg-white/[0.02] border border-white/[0.03]">
-                        <span className="text-xs text-[#a1a1aa] font-mono">{b.name}</span>
+                      <div key={b.name} className="flex items-center justify-between px-3 py-2 rounded-lg bg-(--g-ink)/[0.02] border border-(--g-ink)/[0.03]">
+                        <span className="text-xs text-(--g-a1a1aa) font-mono">{b.name}</span>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-mono tabular-nums text-[#d4d4d8]">{b.time}</span>
-                          <span className={`w-1.5 h-1.5 rounded-full ${b.alive ? 'bg-[#a1a1aa] ' : 'bg-[#3f3f46]'}`} />
+                          <span className="text-xs font-mono tabular-nums text-(--g-d4d4d8)">{b.time}</span>
+                          <span className={`w-1.5 h-1.5 rounded-full ${b.alive ? 'bg-(--g-a1a1aa) ' : 'bg-(--g-3f3f46)'}`} />
                         </div>
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs text-[#fafafa]/80 leading-relaxed">Real-time countdowns for every boss. Know exactly when each spawns, no guessing.</p>
+                  <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Real-time countdowns for every boss. Know exactly when each spawns, no guessing.</p>
                 </div>
               </div>
 
               {/* AI Rally Scanning (2×) */}
-              <div className="group relative p-6 rounded-2xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10]  hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+              <div className="group relative p-6 rounded-2xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10]  hover:-translate-y-1 transition-all duration-300 overflow-hidden">
                 <div className="absolute inset-0 opacity-0" />
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] group-hover:scale-110 transition-transform duration-200">
+                    <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) group-hover:scale-110 transition-transform duration-200">
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors">AI Rally Scanning</h3>
-                      <p className="text-xs text-[#71717a]">Auto-detect players from screenshots</p>
+                      <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors">AI Rally Scanning</h3>
+                      <p className="text-xs text-(--g-71717a)">Auto-detect players from screenshots</p>
                     </div>
                   </div>
                   {/* Mini upload mock */}
-                  <div className="mb-4 p-4 rounded-xl border-2 border-dashed border-white/[0.06] bg-white/[0.01] text-center">
+                  <div className="mb-4 p-4 rounded-xl border-2 border-dashed border-(--g-ink)/[0.06] bg-(--g-ink)/[0.01] text-center">
                     <div className="flex items-center justify-center gap-2 mb-3">
                       {[1, 2, 3].map(i => (
-                        <div key={i} className="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-[#52525b]"><Image className="w-4 h-4" /></div>
+                        <div key={i} className="w-10 h-10 rounded-lg bg-(--g-ink)/[0.03] border border-(--g-ink)/[0.05] flex items-center justify-center text-(--g-52525b)"><Image className="w-4 h-4" /></div>
                       ))}
                     </div>
-                    <p className="text-[11px] text-[#71717a]">Drop rally screenshots here</p>
+                    <p className="text-[11px] text-(--g-71717a)">Drop rally screenshots here</p>
                   </div>
                   <div className="flex items-center gap-2 flex-wrap">
                     {["DonAlas", "xSupladoo", "Livera"].map(n => (
-                      <span key={n} className="text-[11px] px-2 py-0.5 rounded-full bg-[#18181b] border border-[#27272a] text-[#a1a1aa] border border-emerald-400/20 flex items-center gap-1">
+                      <span key={n} className="text-[11px] px-2 py-0.5 rounded-full bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) border border-emerald-400/20 flex items-center gap-1">
                         <CheckCircle className="w-2.5 h-2.5" />{n}
                       </span>
                     ))}
-                    <span className="text-[11px] text-[#71717a]">+3 detected</span>
+                    <span className="text-[11px] text-(--g-71717a)">+3 detected</span>
                   </div>
-                  <p className="text-xs text-[#fafafa]/80 leading-relaxed mt-4">Upload a rally screenshot and AI auto-detects player names. No manual typing.</p>
+                  <p className="text-xs text-(--g-fafafa)/80 leading-relaxed mt-4">Upload a rally screenshot and AI auto-detects player names. No manual typing.</p>
                 </div>
               </div>
             </div>
@@ -699,93 +699,93 @@ export function LandingPage() {
             {/* Row 2 & 3: Standard cards */}
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Multi-Guild Rotation */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <Shield className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">Multi-Guild Rotation</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Assign bosses to guilds. Per-kill or daily rotation. Weighted turns.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">Multi-Guild Rotation</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Assign bosses to guilds. Per-kill or daily rotation. Weighted turns.</p>
               </div>
 
               {/* Leaderboard & Points */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <BarChart3 className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">Leaderboard & Points</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Configurable points per boss. Weekly, monthly, and all-time rankings.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">Leaderboard & Points</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Configurable points per boss. Weekly, monthly, and all-time rankings.</p>
               </div>
 
               {/* Discord Alerts */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <MessageSquare className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">Discord Alerts</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Auto-post boss kills, 5-min spawn warnings, and spawn confirmations.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">Discord Alerts</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Auto-post boss kills, 5-min spawn warnings, and spawn confirmations.</p>
               </div>
 
               {/* Weekly Schedule */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <Calendar className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">Weekly Schedule</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Full week grid. See which guild owns which boss on every day.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">Weekly Schedule</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Full week grid. See which guild owns which boss on every day.</p>
               </div>
 
               {/* Death History */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <Skull className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">Death History</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Complete kill log with guild badges. Attendance tracking per kill.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">Death History</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Complete kill log with guild badges. Attendance tracking per kill.</p>
               </div>
 
               {/* Gear & Equipment Tracking */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <Package className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">Gear & Equipment</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Track every member's gear across all slots. Click-to-equip, enhancement badges, gear score summary.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">Gear & Equipment</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Track every member's gear across all slots. Click-to-equip, enhancement badges, gear score summary.</p>
               </div>
 
               {/* Inventory & Loot */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <Archive className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">Inventory & Loot</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Full item catalog with rarity system. Track distributions, view recipient history, and analyze loot analytics.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">Inventory & Loot</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Full item catalog with rarity system. Track distributions, view recipient history, and analyze loot analytics.</p>
               </div>
 
               {/* DKP Auctions */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">DKP Auctions</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Live DKP bidding with auto-resolve, outbid refunds, soft-close, guild restrictions, and full auction history.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">DKP Auctions</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Live DKP bidding with auto-resolve, outbid refunds, soft-close, guild restrictions, and full auction history.</p>
               </div>
 
               {/* Member Profiles */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300 lg:col-span-2">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300 lg:col-span-2">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <User className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">Member Profiles</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Per-member pages with CP trends, loot history, attendance stats, activity timeline, and equipped gear grid.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">Member Profiles</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Per-member pages with CP trends, loot history, attendance stats, activity timeline, and equipped gear grid.</p>
               </div>
 
               {/* Viewer Mode (spans 2 cols on lg) */}
-              <div className="group p-5 rounded-xl bg-[#18181b] border border-white/[0.04] hover:border-white/[0.10] hover:bg-white/[0.01] hover:-translate-y-1 transition-all duration-300 lg:col-span-2">
-                <div className="p-2.5 rounded-xl bg-[#18181b] border border-[#27272a] text-[#a1a1aa] w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
+              <div className="group p-5 rounded-xl bg-(--g-18181b) border border-(--g-ink)/[0.04] hover:border-(--g-ink)/[0.10] hover:bg-(--g-ink)/[0.01] hover:-translate-y-1 transition-all duration-300 lg:col-span-2">
+                <div className="p-2.5 rounded-xl bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) w-fit mb-4 group-hover:scale-110 transition-transform duration-200">
                   <Eye className="w-5 h-5" />
                 </div>
-                <h3 className="font-semibold text-sm text-[#fafafa] group-hover:text-[#fafafa] transition-colors mb-2">Viewer Mode</h3>
-                <p className="text-xs text-[#fafafa]/80 leading-relaxed">Share a link so your members can watch timers. No account or login required.</p>
+                <h3 className="font-semibold text-sm text-(--g-fafafa) group-hover:text-(--g-fafafa) transition-colors mb-2">Viewer Mode</h3>
+                <p className="text-xs text-(--g-fafafa)/80 leading-relaxed">Share a link so your members can watch timers. No account or login required.</p>
               </div>
             </div>
           </div>
@@ -793,72 +793,72 @@ export function LandingPage() {
       </section>
 
       {/* ── Discord Bot Commands ── */}
-      <section id="how-it-works" className="relative bg-[#09090b] px-6 py-24" style={{ scrollSnapAlign: "start" }}>
+      <section id="how-it-works" className="relative bg-(--g-09090b) px-6 py-24" style={{ scrollSnapAlign: "start" }}>
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.06] text-[#a1a1aa] text-xs font-medium mb-6 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-(--g-ink)/[0.03] border border-(--g-ink)/[0.06] text-(--g-a1a1aa) text-xs font-medium mb-6 backdrop-blur-sm">
               <Bot className="w-3.5 h-3.5" /> DISCORD BOT
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#fafafa] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-(--g-fafafa) mb-4">
               Control RaidScout from Discord
-              <div className="mx-auto mt-4 w-12 h-0.5 bg-[#52525b] rounded-full" />
+              <div className="mx-auto mt-4 w-12 h-0.5 bg-(--g-52525b) rounded-full" />
             </h2>
-            <p className="text-[#fafafa]/60 text-sm max-w-xl mx-auto">
-              Invite the bot, set alerts with <code className="bg-white/[0.05] px-1.5 py-0.5 rounded text-[#a1a1aa] font-mono text-xs">!notifhere</code>, restrict commands with <code className="bg-white/[0.05] px-1.5 py-0.5 rounded text-[#a1a1aa] font-mono text-xs">!cmdhere</code>, and auto-create spawn threads with <code className="bg-white/[0.05] px-1.5 py-0.5 rounded text-[#a1a1aa] font-mono text-xs">!threadhere</code>.
+            <p className="text-(--g-fafafa)/60 text-sm max-w-xl mx-auto">
+              Invite the bot, set alerts with <code className="bg-(--g-ink)/[0.05] px-1.5 py-0.5 rounded text-(--g-a1a1aa) font-mono text-xs">!notifhere</code>, restrict commands with <code className="bg-(--g-ink)/[0.05] px-1.5 py-0.5 rounded text-(--g-a1a1aa) font-mono text-xs">!cmdhere</code>, and auto-create spawn threads with <code className="bg-(--g-ink)/[0.05] px-1.5 py-0.5 rounded text-(--g-a1a1aa) font-mono text-xs">!threadhere</code>.
             </p>
           </div>
 
           {/* Terminal Window */}
-          <div className="rounded-2xl overflow-hidden border border-white/[0.06] shadow-2xl shadow-black/40">
+          <div className="rounded-2xl overflow-hidden border border-(--g-ink)/[0.06] shadow-2xl shadow-black/40">
             {/* Window Chrome */}
-            <div className="flex items-center gap-2 px-4 py-3 bg-[#18181b] border-b border-white/[0.05]">
+            <div className="flex items-center gap-2 px-4 py-3 bg-(--g-18181b) border-b border-(--g-ink)/[0.05]">
               <div className="flex items-center gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-[#52525b]" />
-                <div className="w-3 h-3 rounded-full bg-[#52525b]" />
-                <div className="w-3 h-3 rounded-full bg-[#52525b]" />
+                <div className="w-3 h-3 rounded-full bg-(--g-52525b)" />
+                <div className="w-3 h-3 rounded-full bg-(--g-52525b)" />
+                <div className="w-3 h-3 rounded-full bg-(--g-52525b)" />
               </div>
               <div className="flex-1 text-center">
-                <span className="text-[11px] text-[#71717a] font-mono tracking-wider">raidscout — terminal</span>
+                <span className="text-[11px] text-(--g-71717a) font-mono tracking-wider">raidscout — terminal</span>
               </div>
-              <Terminal className="w-3.5 h-3.5 text-[#52525b]" />
+              <Terminal className="w-3.5 h-3.5 text-(--g-52525b)" />
             </div>
 
             {/* Command Lines */}
             <AnimatedCommandList />
           </div>
 
-          <p className="text-[#fafafa]/30 text-xs text-center mt-5 font-mono">💡 Also on the web: export attendance and analytics to Excel with styled tables.</p>
+          <p className="text-(--g-fafafa)/30 text-xs text-center mt-5 font-mono">💡 Also on the web: export attendance and analytics to Excel with styled tables.</p>
         </div>
       </section>
 
       {/* ── Screenshot Showcase ── */}
       {/* ── Terminal Mockup ── */}
-      <section id="guides" className="relative bg-[#09090b] px-4 py-24 flex items-center justify-center" style={{ scrollSnapAlign: "start" }}>
+      <section id="guides" className="relative bg-(--g-09090b) px-4 py-24 flex items-center justify-center" style={{ scrollSnapAlign: "start" }}>
         {/* Backdrop Radial Laser Ambient Illumination Effect */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(147,51,234,0.08),rgba(6,182,212,0.03),transparent_70%)] pointer-events-none animate-pulse" style={{ animationDuration: '4s' }} />
 
         <div className="relative w-full max-w-3xl mx-auto">
           <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.06] text-violet-300/80 text-xs font-medium mb-6 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-(--g-ink)/[0.03] border border-(--g-ink)/[0.06] text-violet-300/80 text-xs font-medium mb-6 backdrop-blur-sm">
               <Eye className="w-3.5 h-3.5" /> SEE IT IN ACTION
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#fafafa] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-(--g-fafafa) mb-4">
               Kill Tracking at Warp Speed
               <div className="mx-auto mt-4 w-12 h-0.5 bg-violet-400/60 rounded-full" />
             </h2>
-            <p className="text-[#fafafa]/60 text-sm">Real-time kill tracking and Discord integration.</p>
+            <p className="text-(--g-fafafa)/60 text-sm">Real-time kill tracking and Discord integration.</p>
           </div>
 
           {/* Perspective Mockup Canvas */}
-          <div className="relative w-full transform transition-all duration-700 hover:scale-105 hover:-translate-y-4 shadow-[25px_35px_60px_-15px_rgba(0,0,0,0.8)] rounded-xl border border-white/5 bg-[#18181b] backdrop-blur-md overflow-hidden animate-float-mockup">
+          <div className="relative w-full transform transition-all duration-700 hover:scale-105 hover:-translate-y-4 shadow-[25px_35px_60px_-15px_rgba(0,0,0,0.8)] rounded-xl border border-(--g-ink)/5 bg-(--g-18181b) backdrop-blur-md overflow-hidden animate-float-mockup">
             {/* Top Terminal Window Title Bar */}
-            <div className="bg-[#09090b] px-4 py-3 flex items-center justify-between border-b border-white/[0.03]">
+            <div className="bg-(--g-09090b) px-4 py-3 flex items-center justify-between border-b border-(--g-ink)/[0.03]">
               <div className="flex items-center space-x-2">
                 <span className="text-purple-400 font-black text-base font-mono">#</span>
                 <span className="text-neutral-300 font-semibold text-xs tracking-wide">raidscout-terminal</span>
-                <span className="bg-[#18181b] text-[#a1a1aa] text-[11px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-widest border border-[#27272a] flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#a1a1aa] animate-ping" /> Live Feed
+                <span className="bg-(--g-18181b) text-(--g-a1a1aa) text-[11px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-widest border border-(--g-27272a) flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-(--g-a1a1aa) animate-ping" /> Live Feed
                 </span>
               </div>
               <div className="flex space-x-2">
@@ -873,7 +873,7 @@ export function LandingPage() {
               {/* LEFT BAR: Quick Status */}
               <div className="md:col-span-4 space-y-3 text-xs">
                 <AnimatedCommandInput />
-                <div className="p-3 rounded-lg bg-[#18181b] border border-white/[0.03]">
+                <div className="p-3 rounded-lg bg-(--g-18181b) border border-(--g-ink)/[0.03]">
                   <span className="text-purple-300 block font-bold tracking-wider text-[11px] uppercase mb-1">Automation Dispatch</span>
                   <p className="text-neutral-300 leading-relaxed">Instantly syncs rotation matrix updates back to web dashboards.</p>
                 </div>
@@ -889,7 +889,7 @@ export function LandingPage() {
       </section>
 
       {/* ── Pricing ── */}
-      <section id="pricing" className="relative bg-[#09090b] px-6 py-24 overflow-hidden" style={{ scrollSnapAlign: "start" }}>
+      <section id="pricing" className="relative bg-(--g-09090b) px-6 py-24 overflow-hidden" style={{ scrollSnapAlign: "start" }}>
         {/* Background glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none" />
 
@@ -898,26 +898,26 @@ export function LandingPage() {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-6">
               <Shield className="w-3.5 h-3.5" /> SIMPLE PRICING
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#fafafa] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-(--g-fafafa) mb-4">
               One price. Everything included.
               <div className="mx-auto mt-4 w-12 h-0.5 bg-emerald-400/30 rounded-full" />
             </h2>
-            <p className="text-[#71717a] text-lg max-w-xl mx-auto">
+            <p className="text-(--g-71717a) text-lg max-w-xl mx-auto">
               No plans, no tiers, no hidden fees. Every feature unlocked for every server.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 items-stretch">
             {/* Price Card */}
-            <div className="relative rounded-2xl bg-[#0a0a0f] border border-[#27272a] p-8 flex flex-col group hover:border-emerald-500/20 transition-colors duration-300">
+            <div className="relative rounded-2xl bg-(--g-0a0a0f) border border-(--g-27272a) p-8 flex flex-col group hover:border-emerald-500/20 transition-colors duration-300">
               {/* Price */}
               <div className="mb-6">
                 <div className="flex items-baseline gap-1 mb-1">
-                  <span className="text-[#52525b] text-lg">$</span>
-                  <span className="text-5xl font-extrabold text-[#fafafa] tracking-tight">9.99</span>
-                  <span className="text-[#52525b] text-lg">/ 30 days</span>
+                  <span className="text-(--g-52525b) text-lg">$</span>
+                  <span className="text-5xl font-extrabold text-(--g-fafafa) tracking-tight">9.99</span>
+                  <span className="text-(--g-52525b) text-lg">/ 30 days</span>
                 </div>
-                <p className="text-[#52525b] text-sm">That's just <span className="text-[#a1a1aa] font-medium">$0.33/day</span></p>
+                <p className="text-(--g-52525b) text-sm">That's just <span className="text-(--g-a1a1aa) font-medium">$0.33/day</span></p>
               </div>
 
               {/* What you get */}
@@ -935,7 +935,7 @@ export function LandingPage() {
                 ].map((feat) => (
                   <div key={feat} className="flex items-start gap-3">
                     <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                    <span className="text-sm text-[#a1a1aa]">{feat}</span>
+                    <span className="text-sm text-(--g-a1a1aa)">{feat}</span>
                   </div>
                 ))}
               </div>
@@ -947,7 +947,7 @@ export function LandingPage() {
               </div>
 
               <a href="#get-started"
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-semibold text-sm bg-[#fafafa] text-[#09090b] hover:bg-white transition-all duration-200 group/btn">
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl font-semibold text-sm bg-(--g-fafafa) text-(--g-09090b) hover:bg-white transition-all duration-200 group/btn">
                 Start Free Trial
                 <span className="inline-block group-hover/btn:translate-x-0.5 transition-transform">→</span>
               </a>
@@ -956,53 +956,53 @@ export function LandingPage() {
             {/* Value Props Card */}
             <div className="space-y-4">
               {/* No surprises */}
-              <div className="rounded-2xl bg-[#0a0a0f] border border-[#27272a] p-6 hover:border-[#3f3f46] transition-colors duration-300">
+              <div className="rounded-2xl bg-(--g-0a0a0f) border border-(--g-27272a) p-6 hover:border-(--g-3f3f46) transition-colors duration-300">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
                     <Sparkles className="w-5 h-5 text-amber-400" />
                   </div>
                   <div>
-                    <h4 className="text-[#fafafa] font-semibold text-sm mb-1">Pay as you go</h4>
-                    <p className="text-[#71717a] text-sm leading-relaxed">No auto-renewing subscriptions. Pay once, get 30 days. Days stack — extend anytime without losing your balance.</p>
+                    <h4 className="text-(--g-fafafa) font-semibold text-sm mb-1">Pay as you go</h4>
+                    <p className="text-(--g-71717a) text-sm leading-relaxed">No auto-renewing subscriptions. Pay once, get 30 days. Days stack — extend anytime without losing your balance.</p>
                   </div>
                 </div>
               </div>
 
               {/* Cancel anytime */}
-              <div className="rounded-2xl bg-[#0a0a0f] border border-[#27272a] p-6 hover:border-[#3f3f46] transition-colors duration-300">
+              <div className="rounded-2xl bg-(--g-0a0a0f) border border-(--g-27272a) p-6 hover:border-(--g-3f3f46) transition-colors duration-300">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center shrink-0">
                     <Activity className="w-5 h-5 text-sky-400" />
                   </div>
                   <div>
-                    <h4 className="text-[#fafafa] font-semibold text-sm mb-1">Runs itself</h4>
-                    <p className="text-[#71717a] text-sm leading-relaxed">The Discord bot handles kill recording, spawn announcements, and member tracking automatically. Set it and forget it.</p>
+                    <h4 className="text-(--g-fafafa) font-semibold text-sm mb-1">Runs itself</h4>
+                    <p className="text-(--g-71717a) text-sm leading-relaxed">The Discord bot handles kill recording, spawn announcements, and member tracking automatically. Set it and forget it.</p>
                   </div>
                 </div>
               </div>
 
               {/* Trust */}
-              <div className="rounded-2xl bg-[#0a0a0f] border border-[#27272a] p-6 hover:border-[#3f3f46] transition-colors duration-300">
+              <div className="rounded-2xl bg-(--g-0a0a0f) border border-(--g-27272a) p-6 hover:border-(--g-3f3f46) transition-colors duration-300">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center shrink-0">
                     <Users className="w-5 h-5 text-violet-400" />
                   </div>
                   <div>
-                    <h4 className="text-[#fafafa] font-semibold text-sm mb-1">Built for guilds, by guilds</h4>
-                    <p className="text-[#71717a] text-sm leading-relaxed">Trusted by top MMO guilds. Every feature is built from real guild officer workflows — not guesses.</p>
+                    <h4 className="text-(--g-fafafa) font-semibold text-sm mb-1">Built for guilds, by guilds</h4>
+                    <p className="text-(--g-71717a) text-sm leading-relaxed">Trusted by top MMO guilds. Every feature is built from real guild officer workflows — not guesses.</p>
                   </div>
                 </div>
               </div>
 
               {/* Trial */}
-              <div className="rounded-2xl bg-[#0a0a0f] border border-[#27272a] p-6 hover:border-[#3f3f46] transition-colors duration-300">
+              <div className="rounded-2xl bg-(--g-0a0a0f) border border-(--g-27272a) p-6 hover:border-(--g-3f3f46) transition-colors duration-300">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
                     <Clock className="w-5 h-5 text-emerald-400" />
                   </div>
                   <div>
-                    <h4 className="text-[#fafafa] font-semibold text-sm mb-1">7-day free trial</h4>
-                    <p className="text-[#71717a] text-sm leading-relaxed">No credit card required. Full access to every feature. Only pay when you're convinced it's right for your guild.</p>
+                    <h4 className="text-(--g-fafafa) font-semibold text-sm mb-1">7-day free trial</h4>
+                    <p className="text-(--g-71717a) text-sm leading-relaxed">No credit card required. Full access to every feature. Only pay when you're convinced it's right for your guild.</p>
                   </div>
                 </div>
               </div>
@@ -1010,7 +1010,7 @@ export function LandingPage() {
           </div>
 
           {/* Trust bar */}
-          <div className="mt-14 flex flex-wrap items-center justify-center gap-6 text-[#3f3f46] text-xs">
+          <div className="mt-14 flex flex-wrap items-center justify-center gap-6 text-(--g-3f3f46) text-xs">
             <div className="flex items-center gap-2">
               <Shield className="w-3.5 h-3.5" />
               <span>PayPal secure payments</span>
@@ -1030,14 +1030,14 @@ export function LandingPage() {
       </section>
 
       {/* ── Auth Section ── */}
-      <section id="get-started" className="relative bg-[#09090b] px-6 py-24" style={{ scrollSnapAlign: "start" }}>
+      <section id="get-started" className="relative bg-(--g-09090b) px-6 py-24" style={{ scrollSnapAlign: "start" }}>
         <div className="max-w-md mx-auto">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/20 text-emerald-400/60 text-xs font-medium mb-6 font-mono">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>{">>"}</span> GET STARTED
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#fafafa] mb-4 cyber-glow">
+            <h2 className="text-3xl md:text-4xl font-bold text-(--g-fafafa) mb-4 cyber-glow">
               Ready to start?
               <div className="mx-auto mt-4 w-12 h-0.5 bg-emerald-400/30 rounded-full" />
             </h2>
@@ -1045,36 +1045,36 @@ export function LandingPage() {
           </div>
 
           {/* Auth Card */}
-          <div className="relative rounded-2xl bg-[#09090b] border border-[#27272a] p-6 shadow-2xl shadow-black/40 overflow-hidden">
+          <div className="relative rounded-2xl bg-(--g-09090b) border border-(--g-27272a) p-6 shadow-2xl shadow-black/40 overflow-hidden">
             <div className="relative z-10">
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {/* Sign In / Sign Up tabs */}
-                  <div className="flex bg-[#18181b] rounded-xl p-1 mb-2">
+                  <div className="flex bg-(--g-18181b) rounded-xl p-1 mb-2">
                     <button type="button" onClick={() => { setIsSignUp(false); setError(null); setSuccess(null); setResetSent(false); setAcceptedTerms(false); setConfirmPassword(""); }}
-                      className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all duration-200 ${!isSignUp ? "bg-white/[0.06] text-[#fafafa] shadow-sm" : "text-[#fafafa]/40 hover:text-[#fafafa]/70"}`}>Sign In</button>
+                      className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all duration-200 ${!isSignUp ? "bg-(--g-ink)/[0.06] text-(--g-fafafa) shadow-sm" : "text-(--g-fafafa)/40 hover:text-(--g-fafafa)/70"}`}>Sign In</button>
                     <button type="button" onClick={() => { setIsSignUp(true); setError(null); setSuccess(null); setResetSent(false); setAcceptedTerms(false); setConfirmPassword(""); }}
-                      className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all duration-200 ${isSignUp ? "bg-white/[0.06] text-[#fafafa] shadow-sm" : "text-[#fafafa]/40 hover:text-[#fafafa]/70"}`}>Sign Up</button>
+                      className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all duration-200 ${isSignUp ? "bg-(--g-ink)/[0.06] text-(--g-fafafa) shadow-sm" : "text-(--g-fafafa)/40 hover:text-(--g-fafafa)/70"}`}>Sign Up</button>
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-emerald-400/50 mb-2 ml-1 font-mono tracking-wider uppercase">{">>"} Email</label>
                     <div className="relative">
-                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#fafafa]/30" />
+                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-(--g-fafafa)/30" />
                       <input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="you@example.com"
-                        className="w-full pl-10 pr-4 py-3 bg-[#18181b] border border-[#27272a] rounded-xl text-[#fafafa] placeholder-[#71717a] text-sm outline-none focus:border-[#52525b] transition" />
+                        className="w-full pl-10 pr-4 py-3 bg-(--g-18181b) border border-(--g-27272a) rounded-xl text-(--g-fafafa) placeholder-(--g-71717a) text-sm outline-none focus:border-(--g-52525b) transition" />
                     </div>
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-emerald-400/50 mb-2 ml-1 font-mono tracking-wider uppercase">{">>"} Password</label>
                     <div className="relative">
                       <input type={showPassword ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} required minLength={6} placeholder="••••••••"
-                        className="w-full px-4 py-3 bg-[#18181b] border border-[#27272a] rounded-xl text-[#fafafa] placeholder-[#71717a] text-sm outline-none focus:border-[#52525b] transition pr-10" />
-                      <button type="button" onClick={() => { setShowPassword(!showPassword); if (isSignUp) setShowConfirmPassword(!showPassword); }} className={`absolute right-3 top-1/2 -translate-y-1/2 transition ${showPassword ? "text-sky-400" : "text-[#fafafa]/25 hover:text-[#fafafa]/50"}`} tabIndex={-1}>
+                        className="w-full px-4 py-3 bg-(--g-18181b) border border-(--g-27272a) rounded-xl text-(--g-fafafa) placeholder-(--g-71717a) text-sm outline-none focus:border-(--g-52525b) transition pr-10" />
+                      <button type="button" onClick={() => { setShowPassword(!showPassword); if (isSignUp) setShowConfirmPassword(!showPassword); }} className={`absolute right-3 top-1/2 -translate-y-1/2 transition ${showPassword ? "text-sky-400" : "text-(--g-fafafa)/25 hover:text-(--g-fafafa)/50"}`} tabIndex={-1}>
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
                     </div>
                     {strengthLabel && (
                       <div className="flex items-center gap-2 mt-1.5">
-                        <div className="flex-1 h-1 rounded-full bg-white/[0.06] overflow-hidden">
+                        <div className="flex-1 h-1 rounded-full bg-(--g-ink)/[0.06] overflow-hidden">
                           <div className={`h-full rounded-full transition-all duration-300 ${
                             strengthLabel === "weak" ? "w-1/3 bg-red-500" :
                             strengthLabel === "medium" ? "w-2/3 bg-amber-500" :
@@ -1094,14 +1094,14 @@ export function LandingPage() {
                       <label className="block text-xs font-medium text-emerald-400/50 mb-2 ml-1 font-mono tracking-wider uppercase">{">>"} Confirm Password</label>
                       <div className="relative">
                         <input type={showConfirmPassword ? "text" : "password"} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} required minLength={6} placeholder="••••••••"
-                          className={`w-full px-4 py-3 bg-[#18181b] border rounded-xl text-[#fafafa] placeholder-[#71717a] text-sm outline-none transition pr-10 ${
+                          className={`w-full px-4 py-3 bg-(--g-18181b) border rounded-xl text-(--g-fafafa) placeholder-(--g-71717a) text-sm outline-none transition pr-10 ${
                             confirmPassword && password !== confirmPassword
                               ? "border-red-500/50 focus:border-red-500/50 focus:ring-1 focus:ring-red-500/20"
                               : confirmPassword && password === confirmPassword
                                 ? "border-emerald-500/50 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20"
-                                : "border-[#27272a] focus:border-[#52525b]"
+                                : "border-(--g-27272a) focus:border-(--g-52525b)"
                           }`} />
-                        <button type="button" onClick={() => { setShowConfirmPassword(!showConfirmPassword); setShowPassword(!showConfirmPassword); }} className={`absolute right-3 top-1/2 -translate-y-1/2 transition ${showConfirmPassword ? "text-sky-400" : "text-[#fafafa]/25 hover:text-[#fafafa]/50"}`} tabIndex={-1}>
+                        <button type="button" onClick={() => { setShowConfirmPassword(!showConfirmPassword); setShowPassword(!showConfirmPassword); }} className={`absolute right-3 top-1/2 -translate-y-1/2 transition ${showConfirmPassword ? "text-sky-400" : "text-(--g-fafafa)/25 hover:text-(--g-fafafa)/50"}`} tabIndex={-1}>
                           {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
                       </div>
@@ -1121,8 +1121,8 @@ export function LandingPage() {
                   {isSignUp && (
                     <label className="flex items-start gap-2 cursor-pointer">
                       <input type="checkbox" checked={acceptedTerms} onChange={e => setAcceptedTerms(e.target.checked)}
-                        className="mt-0.5 w-4 h-4 rounded border-white/[0.15] bg-white/[0.03] text-sky-500 focus:ring-sky-500 focus:ring-offset-0" />
-                      <span className="text-xs text-[#fafafa]/50 leading-relaxed">
+                        className="mt-0.5 w-4 h-4 rounded border-(--g-ink)/[0.15] bg-(--g-ink)/[0.03] text-sky-500 focus:ring-sky-500 focus:ring-offset-0" />
+                      <span className="text-xs text-(--g-fafafa)/50 leading-relaxed">
                         I agree to the <Link to="/terms" className="text-sky-400 hover:text-sky-300 underline" target="_blank">Terms of Service</Link> and <Link to="/privacy" className="text-sky-400 hover:text-sky-300 underline" target="_blank">Privacy Policy</Link>
                       </span>
                     </label>
@@ -1131,8 +1131,8 @@ export function LandingPage() {
                   {success && <div className="flex items-start gap-2 text-emerald-400 text-sm bg-emerald-400/10 border border-emerald-400/20 rounded-xl px-3 py-2"><CheckCircle className="w-4 h-4 shrink-0 mt-0.5" /><span>{success}</span></div>}
                   {error && !resetSent && !success && <div className="flex items-start gap-2 text-red-400 text-sm bg-red-400/10 border border-red-400/20 rounded-xl px-3 py-2"><AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" /><span>{error}</span></div>}
                   <button type="submit" disabled={loading || (isSignUp && !acceptedTerms)}
-                    className="w-full relative group flex items-center justify-center gap-2 py-3 rounded-xl font-semibold bg-[#F8FAFC] text-[#040816] hover:bg-white disabled:opacity-40 transition-all duration-200  text-sm">
-                    {loading ? <span className="w-4 h-4 border-2 border-[#040816]/30 border-t-[#040816] rounded-full animate-spin" /> : <>{isSignUp ? <UserPlus className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}{isSignUp ? "Create Account" : "Sign In"} <span className="inline-block group-hover:translate-x-0.5 transition-transform">→</span></>}
+                    className="w-full relative group flex items-center justify-center gap-2 py-3 rounded-xl font-semibold bg-(--g-f8fafc) text-(--g-040816) hover:bg-white disabled:opacity-40 transition-all duration-200  text-sm">
+                    {loading ? <span className="w-4 h-4 border-2 border-(--g-040816)/30 border-t-(--g-040816) rounded-full animate-spin" /> : <>{isSignUp ? <UserPlus className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}{isSignUp ? "Create Account" : "Sign In"} <span className="inline-block group-hover:translate-x-0.5 transition-transform">→</span></>}
                   </button>
                 </form>
             </div>
@@ -1141,44 +1141,44 @@ export function LandingPage() {
       </section>
 
       {/* ── FAQ Section ── */}
-      <section id="faq" className="relative bg-[#09090b] px-6 py-24" style={{ scrollSnapAlign: "start" }}>
+      <section id="faq" className="relative bg-(--g-09090b) px-6 py-24" style={{ scrollSnapAlign: "start" }}>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.06] text-sky-300/80 text-xs font-medium mb-6 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-(--g-ink)/[0.03] border border-(--g-ink)/[0.06] text-sky-300/80 text-xs font-medium mb-6 backdrop-blur-sm">
               <MessageSquare className="w-3.5 h-3.5" /> FAQ
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#fafafa] mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-(--g-fafafa) mb-4">
               Frequently Asked Questions
-              <div className="mx-auto mt-4 w-12 h-0.5 bg-[#a1a1aa]/60 rounded-full" />
+              <div className="mx-auto mt-4 w-12 h-0.5 bg-(--g-a1a1aa)/60 rounded-full" />
             </h2>
-            <p className="text-[#fafafa]/50 text-sm">Everything you need to know.</p>
+            <p className="text-(--g-fafafa)/50 text-sm">Everything you need to know.</p>
           </div>
           <FAQ />
         </div>
       </section>
 
       {/* ── Footer ── */}
-      <footer className="border-t border-white/[0.04] bg-[#09090b] py-20 px-6">
+      <footer className="border-t border-(--g-ink)/[0.04] bg-(--g-09090b) py-20 px-6">
         <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-10 mb-16">
           <div>
-            <h4 className="text-sm font-semibold text-[#fafafa] mb-5">Resources</h4>
-            <div className="space-y-3 text-sm text-[#fafafa]/40">
-              <a href="https://discord.gg/738AmkeQtU" target="_blank" rel="noopener noreferrer" className="block hover:text-[#fafafa] transition-colors">RaidScout Support</a>
-              <a href="mailto:admin@raidscout.com" className="block hover:text-[#fafafa] transition-colors">admin@raidscout.com</a>
-              <Link to="/changelog" className="block hover:text-[#fafafa] transition-colors">Changelog</Link>
+            <h4 className="text-sm font-semibold text-(--g-fafafa) mb-5">Resources</h4>
+            <div className="space-y-3 text-sm text-(--g-fafafa)/40">
+              <a href="https://discord.gg/738AmkeQtU" target="_blank" rel="noopener noreferrer" className="block hover:text-(--g-fafafa) transition-colors">RaidScout Support</a>
+              <a href="mailto:admin@raidscout.com" className="block hover:text-(--g-fafafa) transition-colors">admin@raidscout.com</a>
+              <Link to="/changelog" className="block hover:text-(--g-fafafa) transition-colors">Changelog</Link>
             </div>
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-[#fafafa] mb-5">Company</h4>
-            <div className="space-y-3 text-sm text-[#fafafa]/40">
-              <Link to="/terms" className="block hover:text-[#fafafa] transition-colors">Terms of Service</Link>
-              <Link to="/privacy" className="block hover:text-[#fafafa] transition-colors">Privacy Policy</Link>
-              <Link to="/refund" className="block hover:text-[#fafafa] transition-colors">Refund Policy</Link>
+            <h4 className="text-sm font-semibold text-(--g-fafafa) mb-5">Company</h4>
+            <div className="space-y-3 text-sm text-(--g-fafafa)/40">
+              <Link to="/terms" className="block hover:text-(--g-fafafa) transition-colors">Terms of Service</Link>
+              <Link to="/privacy" className="block hover:text-(--g-fafafa) transition-colors">Privacy Policy</Link>
+              <Link to="/refund" className="block hover:text-(--g-fafafa) transition-colors">Refund Policy</Link>
             </div>
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-[#fafafa] mb-5">Community</h4>
-            <div className="space-y-3 text-sm text-[#fafafa]/40">
+            <h4 className="text-sm font-semibold text-(--g-fafafa) mb-5">Community</h4>
+            <div className="space-y-3 text-sm text-(--g-fafafa)/40">
               <a href="https://discord.gg/738AmkeQtU" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-sky-400 transition-colors">
                 <svg className="w-4 h-4 text-[#5865f2]" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>Discord
               </a>
@@ -1188,12 +1188,12 @@ export function LandingPage() {
             </div>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto pt-8 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-[#fafafa]/30">
+        <div className="max-w-6xl mx-auto pt-8 border-t border-(--g-ink)/[0.04] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-(--g-fafafa)/30">
             <img src="/logo.png" alt="" className="w-5 h-5 rounded opacity-40" />
             <span className="text-sm">&copy; {new Date().toLocaleDateString("en-US", { timeZone: detectTimezone(), year: "numeric" })} RaidScout. All rights reserved.</span>
           </div>
-          <span className="text-xs text-[#fafafa]/20 font-mono">v{formatVersionInTimezone(APP_VERSION, browserTz)}</span>
+          <span className="text-xs text-(--g-fafafa)/20 font-mono">v{formatVersionInTimezone(APP_VERSION, browserTz)}</span>
         </div>
       </footer>
 
@@ -1201,15 +1201,15 @@ export function LandingPage() {
       {showVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/80" onClick={() => { setShowVideo(false); setActiveGuide(null); }} />
-          <div className="relative bg-[#09090b] border border-[#27272a] rounded-xl w-full max-w-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div className="flex items-center justify-between p-4 border-b border-[#27272a] shrink-0">
-              <h3 className="text-sm font-medium text-[#fafafa] flex items-center gap-2">
+          <div className="relative bg-(--g-09090b) border border-(--g-27272a) rounded-xl w-full max-w-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="flex items-center justify-between p-4 border-b border-(--g-27272a) shrink-0">
+              <h3 className="text-sm font-medium text-(--g-fafafa) flex items-center gap-2">
                 <Play className="w-4 h-4" fill="currentColor" />
                 {activeGuide ? (GUIDES.find(g => g.id === activeGuide)?.title ?? "Watch Guide") : "RaidScout Video Guides"}
               </h3>
               <button
                 onClick={() => { setShowVideo(false); setActiveGuide(null); }}
-                className="p-1 text-[#71717a] hover:text-[#fafafa] transition"
+                className="p-1 text-(--g-71717a) hover:text-(--g-fafafa) transition"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1218,7 +1218,7 @@ export function LandingPage() {
               <>
                 <button
                   onClick={() => setActiveGuide(null)}
-                  className="flex items-center gap-1 px-4 py-2 text-xs text-[#71717a] hover:text-[#fafafa] transition shrink-0"
+                  className="flex items-center gap-1 px-4 py-2 text-xs text-(--g-71717a) hover:text-(--g-fafafa) transition shrink-0"
                 >
                   ← Back to guides
                 </button>
@@ -1237,7 +1237,7 @@ export function LandingPage() {
                     href={`https://www.youtube.com/watch?v=${activeGuide}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-[#71717a] hover:text-[#fafafa] transition underline underline-offset-2"
+                    className="text-xs text-(--g-71717a) hover:text-(--g-fafafa) transition underline underline-offset-2"
                   >
                     Open on YouTube ↗
                   </a>
@@ -1249,7 +1249,7 @@ export function LandingPage() {
                   <button
                     key={guide.id}
                     onClick={() => setActiveGuide(guide.id)}
-                    className="w-full flex items-start gap-4 p-3 rounded-lg bg-[#18181b] border border-[#27272a] hover:border-[#3f3f46] hover:bg-[#1f1f23] transition text-left group"
+                    className="w-full flex items-start gap-4 p-3 rounded-lg bg-(--g-18181b) border border-(--g-27272a) hover:border-(--g-3f3f46) hover:bg-(--g-1f1f23) transition text-left group"
                   >
                     <div className="relative shrink-0 w-40 aspect-video rounded-md overflow-hidden bg-black">
                       <img
@@ -1264,8 +1264,8 @@ export function LandingPage() {
                       </div>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-sm font-medium text-[#fafafa] group-hover:text-white transition-colors leading-snug">{guide.title}</h4>
-                      <p className="text-xs text-[#71717a] mt-1 leading-relaxed line-clamp-2">{guide.description}</p>
+                      <h4 className="text-sm font-medium text-(--g-fafafa) group-hover:text-white transition-colors leading-snug">{guide.title}</h4>
+                      <p className="text-xs text-(--g-71717a) mt-1 leading-relaxed line-clamp-2">{guide.description}</p>
                     </div>
                   </button>
                 ))}
@@ -1339,7 +1339,7 @@ function AnimatedCommandInput() {
 
 
   return (
-    <div className="p-3 rounded-lg bg-[#18181b] border border-white/[0.03]">
+    <div className="p-3 rounded-lg bg-(--g-18181b) border border-(--g-ink)/[0.03]">
       <span className="text-neutral-400 block font-bold tracking-wider text-[11px] uppercase mb-1">Command Input</span>
       <div className="flex items-center space-x-0.5 relative">
         <code className="text-emerald-400 font-mono font-bold text-sm block tracking-wide">
@@ -1371,39 +1371,39 @@ function AnimatedBotResponse() {
       </div>
       <div className="w-full">
         <div className="flex items-baseline space-x-1.5 mb-1.5">
-          <span className="font-bold text-[#fafafa] text-sm">RaidScout Bot</span>
-          <span className="bg-[#18181b] text-[#fafafa] text-[11px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">APP</span>
+          <span className="font-bold text-(--g-fafafa) text-sm">RaidScout Bot</span>
+          <span className="bg-(--g-18181b) text-(--g-fafafa) text-[11px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">APP</span>
           <span className="text-[11px] text-neutral-400 font-mono ml-2">{visible ? "Synced just now" : "Waiting for input..."}</span>
         </div>
 
         {/* Embed Panel */}
-        <div className={`border-l-4 border-[#27272a] bg-[#18181b] rounded-r-xl p-5 shadow-2xl relative overflow-hidden border-y border-white/[0.02] border-r-white/[0.02] transition-all duration-500 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+        <div className={`border-l-4 border-(--g-27272a) bg-(--g-18181b) rounded-r-xl p-5 shadow-2xl relative overflow-hidden border-y border-(--g-ink)/[0.02] border-r-(--g-ink)/[0.02] transition-all duration-500 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
           {/* Scanner Line */}
           <div className="absolute inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-red-500/50 to-transparent pointer-events-none z-20 animate-scan-line" />
           {/* Grid Pattern */}
           <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
 
-          <div className="text-sm font-black text-[#fafafa] tracking-wide mb-4 flex items-center gap-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
+          <div className="text-sm font-black text-(--g-fafafa) tracking-wide mb-4 flex items-center gap-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
             <span className="text-red-400 text-base animate-pulse">☠️</span>
             <span>Icaruthia Killed by <span className="text-red-400 tracking-widest font-mono">PANORTH</span></span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 relative z-10">
-            <div className="bg-[#18181b] p-2.5 rounded-lg border border-white/[0.03]">
-              <span className="text-[#a1a1aa] block font-bold text-[11px] tracking-wider uppercase mb-1">Death Time</span>
-              <span className="font-mono text-[11px] text-[#fafafa] block font-semibold">June 2, 2026 9:09 PM</span>
+            <div className="bg-(--g-18181b) p-2.5 rounded-lg border border-(--g-ink)/[0.03]">
+              <span className="text-(--g-a1a1aa) block font-bold text-[11px] tracking-wider uppercase mb-1">Death Time</span>
+              <span className="font-mono text-[11px] text-(--g-fafafa) block font-semibold">June 2, 2026 9:09 PM</span>
             </div>
-            <div className="bg-[#18181b] p-2.5 rounded-lg border border-white/[0.03]">
-              <span className="text-[#a1a1aa] block font-bold text-[11px] tracking-wider uppercase mb-1">Recorded By</span>
-              <span className="font-mono text-[11px] text-[#d4d4d8] block font-semibold">._.r0cky</span>
+            <div className="bg-(--g-18181b) p-2.5 rounded-lg border border-(--g-ink)/[0.03]">
+              <span className="text-(--g-a1a1aa) block font-bold text-[11px] tracking-wider uppercase mb-1">Recorded By</span>
+              <span className="font-mono text-[11px] text-(--g-d4d4d8) block font-semibold">._.r0cky</span>
             </div>
-            <div className="bg-[#18181b] p-2.5 rounded-lg border border-white/[0.03] border-b-[#3f3f46]">
-              <span className="text-[#a1a1aa] block font-bold text-[11px] tracking-wider uppercase mb-1">Next Spawn</span>
+            <div className="bg-(--g-18181b) p-2.5 rounded-lg border border-(--g-ink)/[0.03] border-b-(--g-3f3f46)">
+              <span className="text-(--g-a1a1aa) block font-bold text-[11px] tracking-wider uppercase mb-1">Next Spawn</span>
               <span className="font-mono text-[11px] text-emerald-400 block font-bold tracking-tight">June 5, 2026 9:00 PM</span>
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-white/[0.03] text-[11px] text-neutral-500 flex items-center justify-between font-mono">
+          <div className="mt-4 pt-3 border-t border-(--g-ink)/[0.03] text-[11px] text-neutral-500 flex items-center justify-between font-mono">
             <span>Core Analytics Instance #04</span>
             <span className="text-purple-400/70 font-semibold tracking-wider animate-pulse">Powered by RaidScout</span>
           </div>
@@ -1438,7 +1438,7 @@ function CopyCodeBadge({ code, className = "" }: { code: string; className?: str
         className={[
           "absolute -top-8 left-1/2 -translate-x-1/2",
           "px-2 py-0.5 rounded-md text-[11px] font-bold font-mono",
-          "bg-emerald-500/90 text-[#fafafa] shadow-lg shadow-emerald-500/20",
+          "bg-emerald-500/90 text-(--g-fafafa) shadow-lg shadow-emerald-500/20",
           "pointer-events-none whitespace-nowrap z-50",
           "transition-all duration-200",
           show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1",
@@ -1513,7 +1513,7 @@ function AnimatedCommandList() {
   }, [typingIndex, charIndex, loopKey, isVisible]);
 
   return (
-    <div ref={containerRef} className="bg-[#18181b] divide-y divide-white/[0.03] min-h-[80px]">
+    <div ref={containerRef} className="bg-(--g-18181b) divide-y divide-(--g-ink)/[0.03] min-h-[80px]">
       {!isVisible && (
         <div className="flex items-center gap-4 px-5 py-3.5 font-mono">
           <span className="shrink-0 mt-0.5 text-emerald-400/60 select-none">❯</span>
@@ -1544,7 +1544,7 @@ function CommandLine({ cmd, desc, detail, last, visible = true, typedCmd, isTypi
   if (!visible && !isTyping) return <div className="h-[3px]" />;
 
   return (
-    <div className={`group flex items-start gap-4 px-5 py-3.5 hover:bg-white/[0.02] transition cursor-pointer font-mono ${last ? '' : ''}`} onClick={copyCmd}>
+    <div className={`group flex items-start gap-4 px-5 py-3.5 hover:bg-(--g-ink)/[0.02] transition cursor-pointer font-mono ${last ? '' : ''}`} onClick={copyCmd}>
       {/* Prompt arrow */}
       <span className="shrink-0 mt-0.5 text-emerald-400/60 select-none">❯</span>
       {/* Command */}
@@ -1552,22 +1552,22 @@ function CommandLine({ cmd, desc, detail, last, visible = true, typedCmd, isTypi
         <div className="flex items-center gap-2 flex-wrap">
           {displayCmd ? (
             <>
-              <span className="text-[#a1a1aa] text-sm font-semibold">{displayCmd.split(' ')[0]}</span>
+              <span className="text-(--g-a1a1aa) text-sm font-semibold">{displayCmd.split(' ')[0]}</span>
               {displayCmd.split(' ').slice(1).map((arg, i) => (
-                <span key={i} className={arg.startsWith('!') ? 'text-[#a1a1aa] text-sm font-semibold' : 'text-amber-300/80 text-sm'}>{arg}</span>
+                <span key={i} className={arg.startsWith('!') ? 'text-(--g-a1a1aa) text-sm font-semibold' : 'text-amber-300/80 text-sm'}>{arg}</span>
               ))}
               {isTyping && <span className="w-1.5 h-4 bg-emerald-400/70 animate-pulse" />}
             </>
           ) : null}
           {/* Copy button */}
-          <button className="ml-auto opacity-0 group-hover:opacity-100 transition p-1 rounded hover:bg-white/[0.05]" onClick={e => { e.stopPropagation(); copyCmd(); }}>
-            {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-[#71717a]" />}
+          <button className="ml-auto opacity-0 group-hover:opacity-100 transition p-1 rounded hover:bg-(--g-ink)/[0.05]" onClick={e => { e.stopPropagation(); copyCmd(); }}>
+            {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 text-(--g-71717a)" />}
           </button>
         </div>
         {visible && !isTyping && (
           <>
-            <p className="text-[#fafafa]/80 text-xs mt-0.5">{desc}</p>
-            <p className="text-[#fafafa]/30 text-[11px] mt-0.5">{detail}</p>
+            <p className="text-(--g-fafafa)/80 text-xs mt-0.5">{desc}</p>
+            <p className="text-(--g-fafafa)/30 text-[11px] mt-0.5">{detail}</p>
           </>
         )}
       </div>
@@ -1643,7 +1643,7 @@ function ScreenshotShowcase() {
     <section className="max-w-6xl mx-auto px-6 pb-24 overflow-hidden" style={{ scrollSnapAlign: "start" }}>
       <div className="text-center mb-12">
         <h2 className="text-3xl font-bold">See It in Action</h2>
-        <p className="text-[#a1a1aa] mt-2">Everything you need to dominate boss rotations.</p>
+        <p className="text-(--g-a1a1aa) mt-2">Everything you need to dominate boss rotations.</p>
       </div>
 
       {/* Laptop mockup */}
@@ -1655,9 +1655,9 @@ function ScreenshotShowcase() {
             </div>
           </div>
           <div className="relative mx-auto bg-slate-700 rounded-b-lg rounded-t-sm w-[105%] -mt-[2px] h-4">
-            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-[#3f3f46] rounded-b-sm" />
+            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-(--g-3f3f46) rounded-b-sm" />
           </div>
-          <p className="text-center mt-3 text-sm text-[#a1a1aa]">Live Countdown Timers</p>
+          <p className="text-center mt-3 text-sm text-(--g-a1a1aa)">Live Countdown Timers</p>
         </div>
       </div>
 
@@ -1705,7 +1705,7 @@ function ScreenshotShowcase() {
           <button
             key={i}
             onClick={() => setActive(i)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${i === active ? "bg-[#a1a1aa] w-6" : "bg-[#3f3f46] hover:bg-[#52525b]"}`}
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${i === active ? "bg-(--g-a1a1aa) w-6" : "bg-(--g-3f3f46) hover:bg-(--g-52525b)"}`}
           />
         ))}
       </div>
@@ -1791,14 +1791,14 @@ function FAQ() {
   return (
     <div className="space-y-4">
       {faqs.map((faq, i) => (
-        <div key={i} className={`bg-white/[0.03] border rounded-xl overflow-hidden backdrop-blur-sm transition-all duration-200 hover:border-white/[0.12] ${openIndex === i ? 'border-white/[0.12]' : 'border-white/[0.06]'}`}>
+        <div key={i} className={`bg-(--g-ink)/[0.03] border rounded-xl overflow-hidden backdrop-blur-sm transition-all duration-200 hover:border-(--g-ink)/[0.12] ${openIndex === i ? 'border-(--g-ink)/[0.12]' : 'border-(--g-ink)/[0.06]'}`}>
           <button
             onClick={() => setOpenIndex(openIndex === i ? null : i)}
-            className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-white/[0.02] transition-colors"
+            className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-(--g-ink)/[0.02] transition-colors"
           >
-            <span className="text-base font-medium text-[#fafafa] pr-4">{faq.q}</span>
+            <span className="text-base font-medium text-(--g-fafafa) pr-4">{faq.q}</span>
             <ChevronDown
-              className={`w-4 h-4 text-[#fafafa]/40 shrink-0 transition-transform duration-300 ${openIndex === i ? "rotate-180" : ""}`}
+              className={`w-4 h-4 text-(--g-fafafa)/40 shrink-0 transition-transform duration-300 ${openIndex === i ? "rotate-180" : ""}`}
             />
           </button>
           {/* Animated collapsible panel */}
@@ -1813,7 +1813,7 @@ function FAQ() {
               ref={el => { contentRefs.current[i] = el; }}
               className="px-6 pb-6 pt-2"
             >
-              <p className="text-base text-[#fafafa]/65 leading-relaxed">{faq.a}</p>
+              <p className="text-base text-(--g-fafafa)/65 leading-relaxed">{faq.a}</p>
             </div>
           </div>
         </div>

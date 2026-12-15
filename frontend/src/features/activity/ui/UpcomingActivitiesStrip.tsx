@@ -72,12 +72,12 @@ export function UpcomingActivitiesStrip() {
     d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 
   return (
-    <div className="rounded-xl border border-[#27272a] bg-[#18181b] overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-[#27272a]">
-        <Clock className="w-4 h-4 text-[#71717a]" />
-        <span className="text-sm font-medium text-[#fafafa]">{tr("Upcoming Activities")}</span>
+    <div className="rounded-xl border border-(--g-27272a) bg-(--g-18181b) overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-(--g-27272a)">
+        <Clock className="w-4 h-4 text-(--g-71717a)" />
+        <span className="text-sm font-medium text-(--g-fafafa)">{tr("Upcoming Activities")}</span>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.04]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-(--g-ink)/[0.04]">
         {upcoming.map((info) => (
           <UpcomingActivitySlot
             key={info.activity.id}
@@ -88,7 +88,7 @@ export function UpcomingActivitiesStrip() {
           />
         ))}
         {Array.from({ length: Math.max(0, 3 - upcoming.length) }).map((_, i) => (
-          <div key={`empty-${i}`} className="flex items-center justify-center p-6 text-[#3f3f46] text-sm font-mono">
+          <div key={`empty-${i}`} className="flex items-center justify-center p-6 text-(--g-3f3f46) text-sm font-mono">
             —
           </div>
         ))}
@@ -120,15 +120,15 @@ function UpcomingActivitySlot({
   return (
     <div className={`relative flex items-center gap-3 p-4 ${threatLevel === "critical" ? "boss-card-urgent" : threatLevel === "warning" ? "boss-card-warning" : ""}`}>
       {activity.image_url ? (
-        <img src={activity.image_url} alt={activity.name} className="w-8 h-8 rounded-xl object-cover border border-[#27272a] shrink-0" />
+        <img src={activity.image_url} alt={activity.name} className="w-8 h-8 rounded-xl object-cover border border-(--g-27272a) shrink-0" />
       ) : (
-        <div className="w-8 h-8 rounded-xl bg-[#09090b] border border-[#27272a] flex items-center justify-center shrink-0">
-          <Clock className="w-4 h-4 text-[#52525b]" />
+        <div className="w-8 h-8 rounded-xl bg-(--g-09090b) border border-(--g-27272a) flex items-center justify-center shrink-0">
+          <Clock className="w-4 h-4 text-(--g-52525b)" />
         </div>
       )}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className={`font-medium text-sm truncate ${threatLevel === "critical" ? "text-red-400" : threatLevel === "warning" ? "text-amber-400" : "text-[#fafafa]"}`}>
+          <span className={`font-medium text-sm truncate ${threatLevel === "critical" ? "text-red-400" : threatLevel === "warning" ? "text-amber-400" : "text-(--g-fafafa)"}`}>
             {activity.name}
           </span>
         </div>
@@ -146,9 +146,9 @@ function UpcomingActivitySlot({
           </div>
         )}
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-xs text-[#52525b] font-mono">{formatTime(startTime)}</span>
-          <span className={`inline-flex items-center gap-1 text-[11px] ${threatLevel === "critical" ? "text-red-400" : threatLevel === "warning" ? "text-amber-400" : "text-[#71717a]"}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${threatLevel === "critical" ? "bg-red-500" : threatLevel === "warning" ? "bg-amber-500" : "bg-[#52525b]"}`} />
+          <span className="text-xs text-(--g-52525b) font-mono">{formatTime(startTime)}</span>
+          <span className={`inline-flex items-center gap-1 text-[11px] ${threatLevel === "critical" ? "text-red-400" : threatLevel === "warning" ? "text-amber-400" : "text-(--g-71717a)"}`}>
+            <span className={`w-1.5 h-1.5 rounded-full ${threatLevel === "critical" ? "bg-red-500" : threatLevel === "warning" ? "bg-amber-500" : "bg-(--g-52525b)"}`} />
             {threatLevel === "critical" ? tr("Now") : threatLevel === "warning" ? tr("Soon") : tr("Upcoming")}
           </span>
         </div>

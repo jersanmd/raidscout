@@ -10,18 +10,18 @@ interface FullScreenLoaderProps {
  */
 export function FullScreenLoader({ message }: FullScreenLoaderProps) {
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#09090b]">
+    <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-(--g-09090b)">
       {/* Spinner */}
       <div className="relative">
         {/* Outer ring */}
-        <div className="w-12 h-12 rounded-full border-2 border-[#1e1e2a]" />
+        <div className="w-12 h-12 rounded-full border-2 border-(--g-1e1e2a)" />
         {/* Spinning arc */}
         <div className="absolute inset-0 w-12 h-12 rounded-full border-2 border-transparent border-t-red-500 animate-spin" />
       </div>
 
       {/* Message */}
       {message && (
-        <p className="mt-4 text-sm text-[#52525b] animate-pulse">{message}</p>
+        <p className="mt-4 text-sm text-(--g-52525b) animate-pulse">{message}</p>
       )}
     </div>
   );

@@ -33,7 +33,7 @@ export function BillingView() {
   if (isViewer) {
     return (
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-20 text-center">
-        <p className="text-[#71717a] text-sm">Billing is not available in viewer mode.</p>
+        <p className="text-(--g-71717a) text-sm">Billing is not available in viewer mode.</p>
       </div>
     );
   }
@@ -41,7 +41,7 @@ export function BillingView() {
   if (!currentServer) {
     return (
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-20 text-center">
-        <p className="text-[#71717a] text-sm">Select a server to manage billing.</p>
+        <p className="text-(--g-71717a) text-sm">Select a server to manage billing.</p>
       </div>
     );
   }
@@ -88,9 +88,9 @@ export function BillingView() {
   const state = isSubActive ? "active" : isTrialActive ? "trial" : "expired";
 
   const stateConfig = {
-    active:   { cardBg: "bg-[#0d0d11] border-[#1e1e2a]", iconBg: "bg-emerald-500/10", iconColor: "text-emerald-400", accent: "text-[#fafafa]", muted: "text-emerald-400/60", badge: "bg-emerald-500/10 text-emerald-300 border border-emerald-500/20", ring: "ring-emerald-500/10", bar: "bg-emerald-500", icon: Crown, days: subDaysLeft, date: subEnd, label: "Active until", statusLabel: "Pro Plan" },
-    trial:    { cardBg: "bg-[#0d0d11] border-[#1e1e2a]", iconBg: "bg-[#27272a]", iconColor: "text-[#a1a1aa]", accent: "text-[#fafafa]", muted: "text-[#71717a]", badge: "bg-[#27272a] text-[#d4d4d8] border border-[#3f3f46]", ring: "ring-[#27272a]", bar: "bg-[#52525b]", icon: Clock, days: trialDaysLeft, date: trialEnd, label: "Trial ends", statusLabel: "Free Trial" },
-    expired:  { cardBg: "bg-[#0d0d11] border-[#1e1e2a]", iconBg: "bg-red-500/10", iconColor: "text-red-400", accent: "text-[#fafafa]", muted: "text-red-400/60", badge: "bg-red-500/10 text-red-300 border border-red-500/20", ring: "ring-red-500/10", bar: "bg-red-500", icon: AlertTriangle, days: 0, date: subEnd, label: "Expired on", statusLabel: "Expired" },
+    active:   { cardBg: "bg-(--g-0d0d11) border-(--g-1e1e2a)", iconBg: "bg-emerald-500/10", iconColor: "text-emerald-400", accent: "text-(--g-fafafa)", muted: "text-emerald-400/60", badge: "bg-emerald-500/10 text-emerald-300 border border-emerald-500/20", ring: "ring-emerald-500/10", bar: "bg-emerald-500", icon: Crown, days: subDaysLeft, date: subEnd, label: "Active until", statusLabel: "Pro Plan" },
+    trial:    { cardBg: "bg-(--g-0d0d11) border-(--g-1e1e2a)", iconBg: "bg-(--g-27272a)", iconColor: "text-(--g-a1a1aa)", accent: "text-(--g-fafafa)", muted: "text-(--g-71717a)", badge: "bg-(--g-27272a) text-(--g-d4d4d8) border border-(--g-3f3f46)", ring: "ring-(--g-27272a)", bar: "bg-(--g-52525b)", icon: Clock, days: trialDaysLeft, date: trialEnd, label: "Trial ends", statusLabel: "Free Trial" },
+    expired:  { cardBg: "bg-(--g-0d0d11) border-(--g-1e1e2a)", iconBg: "bg-red-500/10", iconColor: "text-red-400", accent: "text-(--g-fafafa)", muted: "text-red-400/60", badge: "bg-red-500/10 text-red-300 border border-red-500/20", ring: "ring-red-500/10", bar: "bg-red-500", icon: AlertTriangle, days: 0, date: subEnd, label: "Expired on", statusLabel: "Expired" },
   }[state];
 
   const StatusIcon = stateConfig.icon;
@@ -112,11 +112,11 @@ export function BillingView() {
       />
       <div className="max-w-[100%] 2xl:max-w-[1600px] mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-6">
         <div className="flex items-center gap-3 mb-3 sm:mb-0">
-          <button onClick={() => navigate("/server-settings")} className="text-[#a1a1aa] hover:text-[#fafafa] p-1">
+          <button onClick={() => navigate("/server-settings")} className="text-(--g-a1a1aa) hover:text-(--g-fafafa) p-1">
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h2 className="text-lg sm:text-xl font-bold text-[#fafafa]">Billing &amp; Plan</h2>
-          <span className="text-xs text-[#52525b] mt-0.5">Manage your billing and server access</span>
+          <h2 className="text-lg sm:text-xl font-bold text-(--g-fafafa)">Billing &amp; Plan</h2>
+          <span className="text-xs text-(--g-52525b) mt-0.5">Manage your billing and server access</span>
         </div>
 
       <div className="max-w-3xl mx-auto space-y-6 mt-8">
@@ -134,13 +134,13 @@ export function BillingView() {
                 <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${stateConfig.badge} mb-1.5`}>
                   {stateConfig.statusLabel}
                 </span>
-                <p className="text-sm text-[#71717a] mt-1.5">
+                <p className="text-sm text-(--g-71717a) mt-1.5">
                   {stateConfig.date
                     ? `${stateConfig.label} ${stateConfig.date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`
                     : stateConfig.label}
                 </p>
                 {isSubActive && (
-                  <p className="text-[11px] text-[#52525b] mt-0.5">$9.99 extends access by 30 days</p>
+                  <p className="text-[11px] text-(--g-52525b) mt-0.5">$9.99 extends access by 30 days</p>
                 )}
               </div>
             </div>
@@ -178,17 +178,17 @@ export function BillingView() {
             </div>
           </div>
         ) : (
-        <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-5 space-y-4">
-          <h3 className="text-sm font-semibold text-[#fafafa] flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#52525b]" />
+        <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-5 space-y-4">
+          <h3 className="text-sm font-semibold text-(--g-fafafa) flex items-center gap-2">
+            <Shield className="w-4 h-4 text-(--g-52525b)" />
             {isOwner ? "Payment" : "Information"}
           </h3>
 
           {isOwner ? (
             isSubActive ? (
               <div className="text-center space-y-3">
-                <p className="text-sm text-[#a1a1aa]">Your server has <span className="font-semibold text-[#fafafa]">{subDaysLeft} day{subDaysLeft !== 1 ? "s" : ""}</span> of access remaining.</p>
-                <p className="text-xs text-[#52525b]">Extend anytime — days stack on top of your current balance.</p>
+                <p className="text-sm text-(--g-a1a1aa)">Your server has <span className="font-semibold text-(--g-fafafa)">{subDaysLeft} day{subDaysLeft !== 1 ? "s" : ""}</span> of access remaining.</p>
+                <p className="text-xs text-(--g-52525b)">Extend anytime — days stack on top of your current balance.</p>
                 <div className="flex justify-center">
                   <PayPalSubscribeButton
                     serverId={currentServer.id}
@@ -201,8 +201,8 @@ export function BillingView() {
             ) : (
               <div className="space-y-3">
                 <div className="text-center space-y-1">
-                  <p className="text-2xl font-bold text-[#fafafa]">$9.99<span className="text-sm text-[#71717a] font-normal"> / 30 days</span></p>
-                  <p className="text-xs text-[#71717a]">{isTrialActive ? "Subscribe now to keep your server running" : "Restore full access to your server"}</p>
+                  <p className="text-2xl font-bold text-(--g-fafafa)">$9.99<span className="text-sm text-(--g-71717a) font-normal"> / 30 days</span></p>
+                  <p className="text-xs text-(--g-71717a)">{isTrialActive ? "Subscribe now to keep your server running" : "Restore full access to your server"}</p>
                 </div>
                 <div className="flex justify-center">
                   <PayPalSubscribeButton
@@ -216,8 +216,8 @@ export function BillingView() {
             )
           ) : (
             <div className="flex items-start gap-3">
-              <Shield className="w-4 h-4 text-[#52525b] mt-0.5 shrink-0" />
-              <p className="text-xs text-[#71717a]">Only the server owner can manage billing.</p>
+              <Shield className="w-4 h-4 text-(--g-52525b) mt-0.5 shrink-0" />
+              <p className="text-xs text-(--g-71717a)">Only the server owner can manage billing.</p>
             </div>
           )}
         </div>
@@ -226,26 +226,26 @@ export function BillingView() {
 
       {/* ── Payment History ── */}
       {isOwner && isEmailVerified && (
-      <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-[#fafafa] flex items-center gap-2">
-          <Receipt className="w-4 h-4 text-[#52525b]" />
+      <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-5 space-y-4">
+        <h3 className="text-sm font-semibold text-(--g-fafafa) flex items-center gap-2">
+          <Receipt className="w-4 h-4 text-(--g-52525b)" />
           Payment History
         </h3>
 
         {paymentsLoading ? (
           <div className="flex items-center justify-center py-6">
-            <Loader2 className="w-5 h-5 text-[#52525b] animate-spin" />
+            <Loader2 className="w-5 h-5 text-(--g-52525b) animate-spin" />
           </div>
         ) : payments.length === 0 ? (
           <div className="text-center py-6">
-            <CreditCard className="w-8 h-8 text-[#3f3f46] mx-auto mb-2" />
-            <p className="text-sm text-[#71717a]">No payments yet</p>
-            <p className="text-xs text-[#52525b] mt-1">Your payment history will appear here after your first purchase.</p>
+            <CreditCard className="w-8 h-8 text-(--g-3f3f46) mx-auto mb-2" />
+            <p className="text-sm text-(--g-71717a)">No payments yet</p>
+            <p className="text-xs text-(--g-52525b) mt-1">Your payment history will appear here after your first purchase.</p>
           </div>
         ) : (
           <div className="space-y-2">
             {/* Header */}
-            <div className="grid grid-cols-12 gap-3 text-[11px] font-semibold text-[#52525b] uppercase tracking-wider px-3 pb-2 border-b border-[#1e1e2a]">
+            <div className="grid grid-cols-12 gap-3 text-[11px] font-semibold text-(--g-52525b) uppercase tracking-wider px-3 pb-2 border-b border-(--g-1e1e2a)">
               <span className="col-span-3">Date</span>
               <span className="col-span-2">Amount</span>
               <span className="col-span-2">Days</span>
@@ -253,22 +253,22 @@ export function BillingView() {
               <span className="col-span-2 text-right">Receipt</span>
             </div>
             {payments.map((p) => (
-              <div key={p.id} className="flex flex-col sm:grid sm:grid-cols-12 gap-1.5 sm:gap-3 items-start sm:items-center px-3 py-2.5 rounded-lg hover:bg-[#18181b] transition-colors">
+              <div key={p.id} className="flex flex-col sm:grid sm:grid-cols-12 gap-1.5 sm:gap-3 items-start sm:items-center px-3 py-2.5 rounded-lg hover:bg-(--g-18181b) transition-colors">
                 <div className="sm:col-span-3 flex items-center justify-between sm:block">
-                  <span className="text-xs text-[#d4d4d8] font-medium">
+                  <span className="text-xs text-(--g-d4d4d8) font-medium">
                     {new Date(p.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                   </span>
-                  <span className="text-[11px] text-[#52525b] font-normal sm:hidden">
+                  <span className="text-[11px] text-(--g-52525b) font-normal sm:hidden">
                     {new Date(p.created_at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
                   </span>
                 </div>
                 <div className="sm:col-span-2 flex items-center gap-2">
-                  <span className="text-[11px] text-[#52525b] sm:hidden">Amount:</span>
-                  <span className="text-xs text-[#fafafa] font-semibold">${p.amount}</span>
+                  <span className="text-[11px] text-(--g-52525b) sm:hidden">Amount:</span>
+                  <span className="text-xs text-(--g-fafafa) font-semibold">${p.amount}</span>
                 </div>
                 <div className="sm:col-span-2 flex items-center gap-2">
-                  <span className="text-[11px] text-[#52525b] sm:hidden">Days:</span>
-                  <span className="text-xs text-[#d4d4d8]">+{p.days_added}d</span>
+                  <span className="text-[11px] text-(--g-52525b) sm:hidden">Days:</span>
+                  <span className="text-xs text-(--g-d4d4d8)">+{p.days_added}d</span>
                 </div>
                 <div className="sm:col-span-3">
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${
@@ -289,7 +289,7 @@ export function BillingView() {
                       Receipt
                     </a>
                   ) : (
-                    <span className="text-[11px] text-[#d1d5db]">—</span>
+                    <span className="text-[11px] text-(--g-d1d5db)">—</span>
                   )}
                 </span>
               </div>
@@ -300,16 +300,16 @@ export function BillingView() {
       )}
 
       {/* ── All Features ── */}
-      <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-[#fafafa] flex items-center gap-2">
-          <Zap className="w-4 h-4 text-[#52525b]" />
+      <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-5 space-y-4">
+        <h3 className="text-sm font-semibold text-(--g-fafafa) flex items-center gap-2">
+          <Zap className="w-4 h-4 text-(--g-52525b)" />
           All RaidScout Features
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {FEATURES.map((f) => (
-            <div key={f.label} className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-[#18181b] border border-[#27272a]">
-              <f.icon className="w-3.5 h-3.5 text-[#52525b] shrink-0" />
-              <span className="text-xs text-[#d4d4d8]">{f.label}</span>
+            <div key={f.label} className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a)">
+              <f.icon className="w-3.5 h-3.5 text-(--g-52525b) shrink-0" />
+              <span className="text-xs text-(--g-d4d4d8)">{f.label}</span>
             </div>
           ))}
         </div>
@@ -325,32 +325,32 @@ export function BillingView() {
       </div>
 
       {/* ── Notes ── */}
-      <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-5 space-y-3">
-        <h3 className="text-sm font-semibold text-[#fafafa] flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-[#52525b]" />
+      <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-5 space-y-3">
+        <h3 className="text-sm font-semibold text-(--g-fafafa) flex items-center gap-2">
+          <AlertTriangle className="w-4 h-4 text-(--g-52525b)" />
           Note
         </h3>
         <ol className="space-y-2.5 list-decimal list-inside">
-          <li className="text-xs text-[#a1a1aa] leading-relaxed pl-1">
-            <span className="font-medium text-[#d4d4d8]">Server access is per-server.</span> Each payment extends <strong className="text-[#d4d4d8]">one server</strong> by 30 days. If you own multiple servers, each needs its own subscription. Days stack — pay early to build up a buffer.
+          <li className="text-xs text-(--g-a1a1aa) leading-relaxed pl-1">
+            <span className="font-medium text-(--g-d4d4d8)">Server access is per-server.</span> Each payment extends <strong className="text-(--g-d4d4d8)">one server</strong> by 30 days. If you own multiple servers, each needs its own subscription. Days stack — pay early to build up a buffer.
           </li>
-          <li className="text-xs text-[#a1a1aa] leading-relaxed pl-1">
-            <span className="font-medium text-[#d4d4d8]">Payments usually process within minutes.</span> If your balance doesn't update immediately, wait a few minutes and refresh the page. If it's still not showing after 2 hours, check your email for a PayPal receipt or contact us at <a href="mailto:admin@raidscout.com" className="text-[#a1a1aa] underline underline-offset-2 hover:text-[#fafafa] transition">admin@raidscout.com</a> or on <a href="https://discord.gg/738AmkeQtU" target="_blank" rel="noopener noreferrer" className="text-[#a1a1aa] underline underline-offset-2 hover:text-[#fafafa] transition">Discord</a>.
+          <li className="text-xs text-(--g-a1a1aa) leading-relaxed pl-1">
+            <span className="font-medium text-(--g-d4d4d8)">Payments usually process within minutes.</span> If your balance doesn't update immediately, wait a few minutes and refresh the page. If it's still not showing after 2 hours, check your email for a PayPal receipt or contact us at <a href="mailto:admin@raidscout.com" className="text-(--g-a1a1aa) underline underline-offset-2 hover:text-(--g-fafafa) transition">admin@raidscout.com</a> or on <a href="https://discord.gg/738AmkeQtU" target="_blank" rel="noopener noreferrer" className="text-(--g-a1a1aa) underline underline-offset-2 hover:text-(--g-fafafa) transition">Discord</a>.
           </li>
-          <li className="text-xs text-[#a1a1aa] leading-relaxed pl-1">
-            <span className="font-medium text-[#d4d4d8]">All features included — no tiers, no hidden fees.</span> $9.99 unlocks everything: boss tracking, Discord bot, leaderboards, analytics, inventory, multi-guild rotation, AI rally scanning, and more. No per-feature upsells.
+          <li className="text-xs text-(--g-a1a1aa) leading-relaxed pl-1">
+            <span className="font-medium text-(--g-d4d4d8)">All features included — no tiers, no hidden fees.</span> $9.99 unlocks everything: boss tracking, Discord bot, leaderboards, analytics, inventory, multi-guild rotation, AI rally scanning, and more. No per-feature upsells.
           </li>
-          <li className="text-xs text-[#a1a1aa] leading-relaxed pl-1">
-            <span className="font-medium text-[#d4d4d8]">Refunds are available within 7 days</span> of purchase if you haven't used the service. See our <a href="/refund" className="text-[#a1a1aa] underline underline-offset-2 hover:text-[#fafafa] transition">Refund Policy</a> for details.
+          <li className="text-xs text-(--g-a1a1aa) leading-relaxed pl-1">
+            <span className="font-medium text-(--g-d4d4d8)">Refunds are available within 7 days</span> of purchase if you haven't used the service. See our <a href="/refund" className="text-(--g-a1a1aa) underline underline-offset-2 hover:text-(--g-fafafa) transition">Refund Policy</a> for details.
           </li>
-          <li className="text-xs text-[#a1a1aa] leading-relaxed pl-1">
-            <span className="font-medium text-[#d4d4d8]">Payments are secure.</span> All transactions are processed by PayPal — we never see or store your card or banking details.
+          <li className="text-xs text-(--g-a1a1aa) leading-relaxed pl-1">
+            <span className="font-medium text-(--g-d4d4d8)">Payments are secure.</span> All transactions are processed by PayPal — we never see or store your card or banking details.
           </li>
         </ol>
       </div>
 
       {/* ── Footer note ── */}
-      <p className="text-center text-[11px] text-[#52525b]">
+      <p className="text-center text-[11px] text-(--g-52525b)">
         Payments are processed securely by PayPal. Each payment extends server access by 30 days.
       </p>
 

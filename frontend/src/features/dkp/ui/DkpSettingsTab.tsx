@@ -16,7 +16,7 @@ export function DkpSettingsTab() {
   const [saveError, setSaveError] = useState<string | null>(null);
 
   if (!canManageDkp) {
-    return <div className="p-6 text-center"><p className="text-xs text-[#71717a]">{tr("Only the server owner can manage DKP settings.")}</p></div>;
+    return <div className="p-6 text-center"><p className="text-xs text-(--g-71717a)">{tr("Only the server owner can manage DKP settings.")}</p></div>;
   }
 
   const { data: config, isLoading } = useQuery({
@@ -91,7 +91,7 @@ export function DkpSettingsTab() {
   };
 
   if (isLoading) {
-    return <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-[#52525b] animate-spin" /></div>;
+    return <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-(--g-52525b) animate-spin" /></div>;
   }
 
   const hasChanges = !config || (
@@ -107,42 +107,42 @@ export function DkpSettingsTab() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-2">
-        <Coins className="w-5 h-5 text-[#a1a1aa]" />
-        <h3 className="text-lg font-bold text-[#fafafa]">{tr("DKP Settings")}</h3>
+        <Coins className="w-5 h-5 text-(--g-a1a1aa)" />
+        <h3 className="text-lg font-bold text-(--g-fafafa)">{tr("DKP Settings")}</h3>
       </div>
 
       {/* Enable/Disable */}
-      <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-5 space-y-4">
+      <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-semibold text-[#fafafa]">{tr("Enable DKP")}</p>
-            <p className="text-xs text-[#71717a] mt-0.5">{tr("Members earn DKP from boss kills. DKP can be spent on item bidding.")}</p>
+            <p className="text-sm font-semibold text-(--g-fafafa)">{tr("Enable DKP")}</p>
+            <p className="text-xs text-(--g-71717a) mt-0.5">{tr("Members earn DKP from boss kills. DKP can be spent on item bidding.")}</p>
           </div>
           <label className="relative inline-flex items-center cursor-pointer">
             <input type="checkbox" checked={enabled} onChange={e => setEnabled(e.target.checked)} className="sr-only peer" />
-            <div className="w-9 h-5 bg-[#3f3f46] rounded-full peer-checked:bg-[#52525b] transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-[#a1a1aa] after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-[#fafafa]" />
+            <div className="w-9 h-5 bg-(--g-3f3f46) rounded-full peer-checked:bg-(--g-52525b) transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-(--g-a1a1aa) after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-(--g-fafafa)" />
           </label>
         </div>
-        <div className="flex items-center justify-between pt-3 border-t border-[#27272a]">
+        <div className="flex items-center justify-between pt-3 border-t border-(--g-27272a)">
           <div>
-            <p className="text-sm font-semibold text-[#fafafa]">{tr("Hide DKP from players")}</p>
-            <p className="text-xs text-[#71717a] mt-0.5">{tr("When enabled, only staff can see DKP leaderboards, auctions, and history.")}</p>
+            <p className="text-sm font-semibold text-(--g-fafafa)">{tr("Hide DKP from players")}</p>
+            <p className="text-xs text-(--g-71717a) mt-0.5">{tr("When enabled, only staff can see DKP leaderboards, auctions, and history.")}</p>
           </div>
           <label className="relative inline-flex items-center cursor-pointer">
             <input type="checkbox" checked={hideFromPlayers} onChange={e => setHideFromPlayers(e.target.checked)} className="sr-only peer" />
-            <div className="w-9 h-5 bg-[#3f3f46] rounded-full peer-checked:bg-[#52525b] transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-[#a1a1aa] after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-[#fafafa]" />
+            <div className="w-9 h-5 bg-(--g-3f3f46) rounded-full peer-checked:bg-(--g-52525b) transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-(--g-a1a1aa) after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-(--g-fafafa)" />
           </label>
         </div>
       </section>
 
       {/* DKP Multiplier */}
-      <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-5 space-y-3">
-        <p className="text-sm font-semibold text-[#fafafa]">{tr("DKP Multiplier")}</p>
-        <p className="text-xs text-[#71717a]">{tr("DKP awarded = boss points × multiplier. 1.0 = same as leaderboard points.")}</p>
+      <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-5 space-y-3">
+        <p className="text-sm font-semibold text-(--g-fafafa)">{tr("DKP Multiplier")}</p>
+        <p className="text-xs text-(--g-71717a)">{tr("DKP awarded = boss points × multiplier. 1.0 = same as leaderboard points.")}</p>
         <select
           value={multiplier}
           onChange={e => setMultiplier(parseFloat(e.target.value))}
-          className="bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] outline-none focus:border-[#52525b]"
+          className="bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) outline-none focus:border-(--g-52525b)"
         >
           <option value={0.5}>{tr("0.5x (half points)")}</option>
           <option value={1.0}>{tr("1.0x (same as points)")}</option>
@@ -152,47 +152,47 @@ export function DkpSettingsTab() {
       </section>
 
       {/* Transfer of DKP between players */}
-      <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-5 space-y-4">
+      <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-semibold text-[#fafafa]">{tr("DKP transfers")}</p>
-            <p className="text-xs text-[#71717a] mt-0.5">{tr("Players can hand points to each other and record what was paid and how.")}</p>
+            <p className="text-sm font-semibold text-(--g-fafafa)">{tr("DKP transfers")}</p>
+            <p className="text-xs text-(--g-71717a) mt-0.5">{tr("Players can hand points to each other and record what was paid and how.")}</p>
           </div>
           <label className="relative inline-flex items-center cursor-pointer">
             <input type="checkbox" checked={transfersEnabled} onChange={e => setTransfersEnabled(e.target.checked)} className="sr-only peer" />
-            <div className="w-9 h-5 bg-[#3f3f46] rounded-full peer-checked:bg-[#52525b] transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-[#a1a1aa] after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-[#fafafa]" />
+            <div className="w-9 h-5 bg-(--g-3f3f46) rounded-full peer-checked:bg-(--g-52525b) transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-(--g-a1a1aa) after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-(--g-fafafa)" />
           </label>
         </div>
 
         {transfersEnabled && (
           <>
-            <div className="pt-3 border-t border-[#27272a] space-y-2">
-              <p className="text-xs font-medium text-[#a1a1aa]">{tr("Allowed ways to pay")}</p>
+            <div className="pt-3 border-t border-(--g-27272a) space-y-2">
+              <p className="text-xs font-medium text-(--g-a1a1aa)">{tr("Allowed ways to pay")}</p>
               {([
                 [allowGift, setAllowGift, tr("Gift without payment")],
                 [allowGameCurrency, setAllowGameCurrency, tr("Game currency")],
                 [allowRealMoney, setAllowRealMoney, tr("Real money")],
               ] as [boolean, (v: boolean) => void, string][]).map(([value, set, label]) => (
-                <label key={label} className="flex items-center gap-2 text-xs text-[#d4d4d8] cursor-pointer">
+                <label key={label} className="flex items-center gap-2 text-xs text-(--g-d4d4d8) cursor-pointer">
                   <input type="checkbox" checked={value} onChange={e => set(e.target.checked)} className="accent-amber-500" />
                   {label}
                 </label>
               ))}
             </div>
 
-            <div className="pt-3 border-t border-[#27272a] grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="pt-3 border-t border-(--g-27272a) grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#a1a1aa] mb-1">{tr("Max DKP per transfer")}</label>
+                <label className="block text-xs font-medium text-(--g-a1a1aa) mb-1">{tr("Max DKP per transfer")}</label>
                 <input
                   type="text"
                   inputMode="numeric"
                   value={maxPoints || ""}
                   onChange={e => setMaxPoints(parseInt(e.target.value, 10) || 0)}
-                  className="w-full bg-[#0d0d11] border border-[#27272a] rounded px-2 py-1.5 text-xs text-[#d4d4d8] outline-none focus:border-[#52525b]"
+                  className="w-full bg-(--g-0d0d11) border border-(--g-27272a) rounded px-2 py-1.5 text-xs text-(--g-d4d4d8) outline-none focus:border-(--g-52525b)"
                 />
               </div>
               <div className="flex items-end pb-1">
-                <label className="flex items-center gap-2 text-xs text-[#d4d4d8] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-(--g-d4d4d8) cursor-pointer">
                   <input type="checkbox" checked={requireProof} onChange={e => setRequireProof(e.target.checked)} className="accent-amber-500" />
                   {tr("Sale requires a payment proof link")}
                 </label>
@@ -207,7 +207,7 @@ export function DkpSettingsTab() {
         <button
           onClick={handleSave}
           disabled={saving || !hasChanges}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition disabled:opacity-50 ${hasChanges ? "bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7]" : "bg-[#27272a] text-[#71717a]"}`}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition disabled:opacity-50 ${hasChanges ? "bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7)" : "bg-(--g-27272a) text-(--g-71717a)"}`}
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}{tr("Save DKP Settings")}</button>
       </div>

@@ -10,7 +10,7 @@ import {
   type PrimeSlot,
 } from "@/shared/lib/primeTime";
 
-const inputCls = "px-2.5 py-2 bg-[#09090b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] placeholder-[#52525b] focus:outline-none focus:border-[#52525b]";
+const inputCls = "px-2.5 py-2 bg-(--g-09090b) border border-(--g-27272a) rounded-lg text-sm text-(--g-fafafa) placeholder-(--g-52525b) focus:outline-none focus:border-(--g-52525b)";
 const WEEKDAYS = [1, 2, 3, 4, 5];
 const WEEKENDS = [6, 7];
 
@@ -45,12 +45,12 @@ export function MemberContactInfo({ memberId, memberName, serverTz, canEdit, own
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-[11px]">
       {slots.length > 0 && (
-        <span className="inline-flex items-center gap-1 text-[#d4d4d8]" title={tr("Prime time, clan time ({tz})", { tz })}>
-          <Clock className="w-3 h-3 text-[#71717a] shrink-0" />
-          <span>{slots.map(formatSlot).join(" · ")} <span className="text-[#52525b]">{tz}</span></span>
+        <span className="inline-flex items-center gap-1 text-(--g-d4d4d8)" title={tr("Prime time, clan time ({tz})", { tz })}>
+          <Clock className="w-3 h-3 text-(--g-71717a) shrink-0" />
+          <span>{slots.map(formatSlot).join(" · ")} <span className="text-(--g-52525b)">{tz}</span></span>
         </span>
       )}
-      {contact?.prime_note && <span className="text-[#a1a1aa] italic break-words">{contact.prime_note}</span>}
+      {contact?.prime_note && <span className="text-(--g-a1a1aa) italic break-words">{contact.prime_note}</span>}
       {contact?.telegram && (
         <a
           href={`https://t.me/${encodeURIComponent(contact.telegram)}`}
@@ -63,7 +63,7 @@ export function MemberContactInfo({ memberId, memberName, serverTz, canEdit, own
         </a>
       )}
       {canEdit && (
-        <button onClick={() => setEditing(true)} className="text-[#71717a] hover:text-[#fafafa] inline-flex items-center gap-1 transition">
+        <button onClick={() => setEditing(true)} className="text-(--g-71717a) hover:text-(--g-fafafa) inline-flex items-center gap-1 transition">
           {empty
             ? <><Clock className="w-3 h-3" />{tr("Add prime time and Telegram")}</>
             : <><Pencil className="w-3 h-3" />{tr("Edit prime time")}</>}
@@ -123,54 +123,54 @@ function PrimeTimeModal({ memberId, memberName, own, tz, initial, onClose }: {
     }
   };
 
-  const presetCls = "text-[11px] text-[#71717a] hover:text-[#fafafa] transition";
+  const presetCls = "text-[11px] text-(--g-71717a) hover:text-(--g-fafafa) transition";
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={onClose}>
       <div role="dialog" aria-label={own ? tr("My prime time") : tr("Prime time: {name}", { name: memberName })}
-        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-[#0c0c0e] border border-[#27272a] rounded-xl p-5 space-y-4" onClick={(e) => e.stopPropagation()}>
+        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-(--g-0c0c0e) border border-(--g-27272a) rounded-xl p-5 space-y-4" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-[#fafafa]">{own ? tr("My prime time") : tr("Prime time")}</h3>
-            <p className="text-xs text-[#71717a]">{memberName}</p>
+            <h3 className="text-sm font-semibold text-(--g-fafafa)">{own ? tr("My prime time") : tr("Prime time")}</h3>
+            <p className="text-xs text-(--g-71717a)">{memberName}</p>
           </div>
-          <button onClick={onClose} className="text-[#52525b] hover:text-[#fafafa]" aria-label={tr("Close")}><X className="w-4 h-4" /></button>
+          <button onClick={onClose} className="text-(--g-52525b) hover:text-(--g-fafafa)" aria-label={tr("Close")}><X className="w-4 h-4" /></button>
         </div>
 
         <div>
-          <p className="text-[11px] text-[#71717a] uppercase tracking-wider mb-1">{tr("When I play · clan time ({tz})", { tz })}</p>
+          <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-1">{tr("When I play · clan time ({tz})", { tz })}</p>
           <div className="space-y-2">
             {slots.map((slot, i) => (
-              <div key={i} className="rounded-lg border border-[#27272a] bg-[#09090b]/60 p-3 space-y-2.5">
+              <div key={i} className="rounded-lg border border-(--g-27272a) bg-(--g-09090b)/60 p-3 space-y-2.5">
                 <div className="flex flex-wrap items-center gap-1">
                   {WEEK_DAYS.map((day) => {
                     const on = slot.days.includes(day);
                     return (
                       <button key={day} type="button" aria-pressed={on} onClick={() => toggleDay(i, day)}
                         className={`w-9 py-1.5 rounded-md text-xs font-medium border transition ${on
-                          ? "bg-[#fafafa] text-[#09090b] border-[#fafafa]"
-                          : `bg-[#09090b] border-[#27272a] hover:text-[#fafafa] ${day >= 6 ? "text-[#f87171]/80" : "text-[#a1a1aa]"}`}`}>
+                          ? "bg-(--g-fafafa) text-(--g-09090b) border-(--g-fafafa)"
+                          : `bg-(--g-09090b) border-(--g-27272a) hover:text-(--g-fafafa) ${day >= 6 ? "text-[#f87171]/80" : "text-(--g-a1a1aa)"}`}`}>
                         {dayShort(day)}
                       </button>
                     );
                   })}
                   {slots.length > 1 && (
                     <button type="button" onClick={() => setSlots((prev) => prev.filter((_, j) => j !== i))} title={tr("Remove this time")}
-                      aria-label={tr("Remove this time")} className="ml-auto p-1.5 text-[#52525b] hover:text-[#f87171] transition">
+                      aria-label={tr("Remove this time")} className="ml-auto p-1.5 text-(--g-52525b) hover:text-[#f87171] transition">
                       <X className="w-4 h-4" />
                     </button>
                   )}
                 </div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <label className="flex items-center gap-1.5 text-xs text-[#a1a1aa]">
+                  <label className="flex items-center gap-1.5 text-xs text-(--g-a1a1aa)">
                     {tr("from")}
                     <input type="time" step={300} value={slot.from} onChange={(e) => update(i, { from: e.target.value })} className={`${inputCls} py-1.5`} />
                   </label>
-                  <label className="flex items-center gap-1.5 text-xs text-[#a1a1aa]">
+                  <label className="flex items-center gap-1.5 text-xs text-(--g-a1a1aa)">
                     {tr("until")}
                     <input type="time" step={300} value={slot.to} onChange={(e) => update(i, { to: e.target.value })} className={`${inputCls} py-1.5`} />
                   </label>
-                  {slot.from && slot.to && slot.to < slot.from && <span className="text-[11px] text-[#52525b]">{tr("past midnight")}</span>}
+                  {slot.from && slot.to && slot.to < slot.from && <span className="text-[11px] text-(--g-52525b)">{tr("past midnight")}</span>}
                 </div>
                 <div className="flex flex-wrap gap-x-3 gap-y-1">
                   <button type="button" className={presetCls} onClick={() => update(i, { days: WEEKDAYS })}>{tr("Weekdays")}</button>
@@ -181,7 +181,7 @@ function PrimeTimeModal({ memberId, memberName, own, tz, initial, onClose }: {
             ))}
             {slots.length < MAX_PRIME_SLOTS && (
               <button type="button" onClick={() => setSlots((prev) => [...prev, { days: [], from: "12:00", to: "18:00" }])}
-                className="inline-flex items-center gap-1 text-xs text-[#a1a1aa] hover:text-[#fafafa] transition">
+                className="inline-flex items-center gap-1 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">
                 <Plus className="w-3.5 h-3.5" />{tr("Add other days or hours")}
               </button>
             )}
@@ -189,27 +189,27 @@ function PrimeTimeModal({ memberId, memberName, own, tz, initial, onClose }: {
         </div>
 
         <label className="block">
-          <span className="block text-[11px] text-[#71717a] uppercase tracking-wider mb-1">{tr("Note")}</span>
+          <span className="block text-[11px] text-(--g-71717a) uppercase tracking-wider mb-1">{tr("Note")}</span>
           <input type="text" value={note} maxLength={PRIME_NOTE_MAX} onChange={(e) => setNote(e.target.value)}
             placeholder={tr("For example: on weekdays after 21:00, all day at weekends")} className={`${inputCls} w-full`} />
         </label>
 
         <label className="block">
-          <span className="block text-[11px] text-[#71717a] uppercase tracking-wider mb-1">Telegram</span>
+          <span className="block text-[11px] text-(--g-71717a) uppercase tracking-wider mb-1">Telegram</span>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#52525b]">@</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-(--g-52525b)">@</span>
             <input type="text" value={telegram} onChange={(e) => setTelegram(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false}
               placeholder="username" className={`${inputCls} w-full pl-7`} />
           </div>
         </label>
 
-        <p className="text-[11px] text-[#52525b]">{tr("Only members of your clan see the prime time and Telegram. Days with nothing chosen are not saved.")}</p>
+        <p className="text-[11px] text-(--g-52525b)">{tr("Only members of your clan see the prime time and Telegram. Days with nothing chosen are not saved.")}</p>
         {error && <p className="text-xs text-red-400">{error}</p>}
 
         <div className="flex justify-end gap-2">
-          <button onClick={onClose} className="px-3 py-2 rounded-lg text-sm text-[#a1a1aa] hover:text-[#fafafa] transition">{tr("Cancel")}</button>
+          <button onClick={onClose} className="px-3 py-2 rounded-lg text-sm text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">{tr("Cancel")}</button>
           <button onClick={save} disabled={saving}
-            className="px-4 py-2 rounded-lg text-sm font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50">
+            className="px-4 py-2 rounded-lg text-sm font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50">
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : tr("Save")}
           </button>
         </div>

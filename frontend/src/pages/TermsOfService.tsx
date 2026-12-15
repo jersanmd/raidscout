@@ -13,15 +13,15 @@ export function TermsOfServiceView() {
         noindex
       />
       <div className="max-w-2xl mx-auto px-4 py-8 space-y-6 text-slate-300 text-sm leading-relaxed">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-slate-500 hover:text-[#fafafa] transition text-xs mb-2">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-slate-500 hover:text-(--g-fafafa) transition text-xs mb-2">
           <ArrowLeft className="w-3.5 h-3.5" />
           Back
         </button>
-      <h1 className="text-2xl font-bold text-[#fafafa]">Terms of Service</h1>
+      <h1 className="text-2xl font-bold text-(--g-fafafa)">Terms of Service</h1>
       <p className="text-slate-500 text-xs">Last updated: July 15, 2026</p>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">1. Acceptance of Terms</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">1. Acceptance of Terms</h2>
         <p>
           By accessing or using RaidScout (&ldquo;the Service&rdquo;), you acknowledge that you have read,
           understood, and agree to be legally bound by these Terms of Service and our Privacy Policy. These
@@ -36,7 +36,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">2. Description of Service</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">2. Description of Service</h2>
         <p>
           RaidScout is a web-based guild operations platform designed for competitive MMO communities. The
           Service provides:
@@ -60,7 +60,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">3. Eligibility &amp; User Accounts</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">3. Eligibility &amp; User Accounts</h2>
         <p>
           To create an account and access the Service, you represent and warrant that:
         </p>
@@ -83,7 +83,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">4. Acceptable Use</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">4. Acceptable Use</h2>
         <p>In using the Service, you agree not to engage in any of the following prohibited activities:</p>
         <ul className="list-disc pl-5 space-y-1">
           <li>Using the Service for any unlawful purpose or in violation of any applicable local, state, national, or international laws or regulations</li>
@@ -104,7 +104,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">5. Server Management &amp; Ownership</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">5. Server Management &amp; Ownership</h2>
         <p>
           Servers created within the Service are owned by the user who created them (&ldquo;Server Owner&rdquo;).
           Server Owners have the following rights and responsibilities:
@@ -126,7 +126,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">6. Viewer Mode</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">6. Viewer Mode</h2>
         <p>
           Server Owners may generate read-only viewer links that allow anyone in possession of the link to view
           boss timers, schedules, leaderboards, and activity data for the linked server without creating an
@@ -147,7 +147,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">7. User-Generated Content</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">7. User-Generated Content</h2>
         <p>
           By creating, uploading, or submitting content within the Service — including but not limited to server
           names, guild names, member names, boss configurations, guild assignment overrides, and uploaded
@@ -169,7 +169,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">8. Third-Party Services &amp; Integrations</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">8. Third-Party Services &amp; Integrations</h2>
         <p>The Service relies on and integrates with the following third-party providers:</p>
         <ul className="list-disc pl-5 space-y-1">
           <li><strong>Supabase</strong> — Database, authentication, and backend infrastructure. Subject to Supabase's <a href="https://supabase.com/terms" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">Terms of Service</a>.</li>
@@ -188,7 +188,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">9. Payments, Trials &amp; Refunds</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">9. Payments, Trials &amp; Refunds</h2>
         <p>
           RaidScout currently offers server access extensions as one-time payments. New servers receive a 7-day
           free trial with full access to all features. The following payment terms apply:
@@ -205,7 +205,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">10. Intellectual Property Rights</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">10. Intellectual Property Rights</h2>
         <p>
           The RaidScout name, logo, branding, website design, user interface, source code, and all associated
           original content are the exclusive intellectual property of RaidScout and are protected by copyright,
@@ -222,7 +222,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">11. Disclaimer of Warranties</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">11. Disclaimer of Warranties</h2>
         <p>
           TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, THE SERVICE IS PROVIDED ON AN &ldquo;AS IS&rdquo;
           AND &ldquo;AS AVAILABLE&rdquo; BASIS WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED,
@@ -244,7 +244,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">12. Limitation of Liability</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">12. Limitation of Liability</h2>
         <p>
           TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL RAID SCOUT, ITS AFFILIATES,
           OFFICERS, DIRECTORS, EMPLOYEES, AGENTS, OR LICENSORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
@@ -272,7 +272,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">13. Indemnification</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">13. Indemnification</h2>
         <p>
           You agree to defend, indemnify, and hold harmless RaidScout, its affiliates, officers, directors,
           employees, and agents from and against any and all claims, damages, obligations, losses, liabilities,
@@ -285,7 +285,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">14. Termination</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">14. Termination</h2>
         <p>
           We reserve the right, in our sole discretion and without prior notice or liability, to suspend,
           restrict, or terminate your access to the Service, in whole or in part, for any reason, including
@@ -312,7 +312,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">15. Modifications to the Service &amp; Terms</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">15. Modifications to the Service &amp; Terms</h2>
         <p>
           We reserve the right, at our sole discretion, to modify, suspend, or discontinue the Service (or any
           part thereof) at any time, with or without notice. We shall not be liable to you or any third party
@@ -332,7 +332,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">16. Governing Law &amp; Dispute Resolution</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">16. Governing Law &amp; Dispute Resolution</h2>
         <p>
           These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which
           the Service operator resides, without regard to conflict of law principles.
@@ -351,7 +351,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">17. General Provisions</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">17. General Provisions</h2>
         <ul className="list-disc pl-5 space-y-1">
           <li><strong>Severability:</strong> If any provision of these Terms is found to be unenforceable or invalid by a court of competent jurisdiction, that provision shall be limited or eliminated to the minimum extent necessary, and the remaining provisions shall remain in full force and effect</li>
           <li><strong>Waiver:</strong> Our failure to enforce any right or provision of these Terms shall not constitute a waiver of such right or provision. Any waiver must be in writing and signed by an authorized representative</li>
@@ -362,7 +362,7 @@ export function TermsOfServiceView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">18. Contact</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">18. Contact</h2>
         <p>
           For questions, concerns, feedback, or legal inquiries regarding these Terms, please email us at{" "}
           <a href="mailto:admin@raidscout.com" className="text-indigo-400 hover:text-indigo-300 transition">

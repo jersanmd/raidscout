@@ -92,13 +92,13 @@ export function ClassEmblem({ name, size = "sm" }: { name?: string | null; size?
 
 /** "Gladiator 74", coloured by role. */
 export function ClassBadge({ name, level, dim }: { name?: string | null; level?: number | null; dim?: boolean }) {
-  if (!name && level == null) return <span className="text-[#52525b] text-xs">{tr("not filled in")}</span>;
+  if (!name && level == null) return <span className="text-(--g-52525b) text-xs">{tr("not filled in")}</span>;
   const role = findClass(name)?.role;
   return (
     <span className={`inline-flex items-center gap-1 text-xs ${dim ? "opacity-80" : ""}`}>
       <ClassEmblem name={name} size="xs" />
       <span style={{ color: role ? ROLE_META[role].color : "#d4d4d8" }}>{name ? classLabel(name) : tr("No class")}</span>
-      {level != null && <span className="text-[#a1a1aa] tabular-nums">{level}</span>}
+      {level != null && <span className="text-(--g-a1a1aa) tabular-nums">{level}</span>}
     </span>
   );
 }
@@ -106,12 +106,12 @@ export function ClassBadge({ name, level, dim }: { name?: string | null; level?:
 /** Subclasses as "Bishop 76 · Warlock 60"; `compact` shows the sign and level only. */
 export function SubclassList({ subclasses, compact }: { subclasses?: Subclass[] | null; compact?: boolean }) {
   const subs = (subclasses ?? []).filter(s => s.class);
-  if (!subs.length) return <span className="text-[#3f3f46] text-xs">—</span>;
+  if (!subs.length) return <span className="text-(--g-3f3f46) text-xs">—</span>;
   if (compact) {
     return (
       <span className="inline-flex items-center gap-1.5" title={subs.map(s => `${classLabel(s.class)} ${s.level ?? "?"}`).join(", ")}>
         {subs.map((s, i) => (
-          <span key={i} className="inline-flex items-center gap-0.5 text-[11px] text-[#a1a1aa] tabular-nums">
+          <span key={i} className="inline-flex items-center gap-0.5 text-[11px] text-(--g-a1a1aa) tabular-nums">
             <ClassEmblem name={s.class} size="xs" />{s.level ?? "?"}
           </span>
         ))}
@@ -135,10 +135,10 @@ export function RoleChips({ counts, size = "sm" }: { counts: Partial<Record<Clas
         const { icon: Icon, color, label } = ROLE_META[r];
         return (
           <span key={r} title={label}
-            className={`inline-flex items-center gap-1 rounded-md border border-[#27272a] bg-[#09090b] ${size === "md" ? "px-2 py-1 text-xs" : "px-1.5 py-0.5 text-[11px]"}`}>
+            className={`inline-flex items-center gap-1 rounded-md border border-(--g-27272a) bg-(--g-09090b) ${size === "md" ? "px-2 py-1 text-xs" : "px-1.5 py-0.5 text-[11px]"}`}>
             <Icon className="w-3 h-3" style={{ color }} />
-            {size === "md" && <span className="text-[#a1a1aa]">{label}</span>}
-            <span className="text-[#fafafa] tabular-nums">{counts[r]}</span>
+            {size === "md" && <span className="text-(--g-a1a1aa)">{label}</span>}
+            <span className="text-(--g-fafafa) tabular-nums">{counts[r]}</span>
           </span>
         );
       })}

@@ -29,7 +29,7 @@ function SentinelAdminAudit({ onVisible, loading }: { onVisible: () => void; loa
   }, [loading]);
   return (
     <div ref={ref} className="flex justify-center py-3">
-      {loading && <Loader2 className="w-4 h-4 text-[#a1a1aa] animate-spin" />}
+      {loading && <Loader2 className="w-4 h-4 text-(--g-a1a1aa) animate-spin" />}
     </div>
   );
 }
@@ -154,11 +154,11 @@ export function SupabaseConnectionCard({ pings, pingLoading, metrics, metricsLoa
   const totalRows = metrics ? Object.values(metrics.tableCounts).reduce((a, b) => a + b, 0) : 0;
 
   return (
-    <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl space-y-3">
+    <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl space-y-3">
       <div className="px-3 sm:px-4 pt-3 sm:pt-4 space-y-3">
       <div className="flex items-center justify-between">
-        <h4 className="text-sm font-semibold text-[#fafafa]">Supabase Connection</h4>
-        <span className="text-[11px] text-[#52525b] font-mono truncate max-w-[160px]" title={projectUrl}>
+        <h4 className="text-sm font-semibold text-(--g-fafafa)">Supabase Connection</h4>
+        <span className="text-[11px] text-(--g-52525b) font-mono truncate max-w-[160px]" title={projectUrl}>
           {projectUrl}
         </span>
       </div>
@@ -167,8 +167,8 @@ export function SupabaseConnectionCard({ pings, pingLoading, metrics, metricsLoa
       <div className="flex items-center gap-2">
         <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: statusColor }} />
         <span className="text-sm font-medium" style={{ color: statusColor }}>{statusLabel}</span>
-        {latest && <span className="text-[11px] text-[#52525b] ml-auto">{latest.ms.toFixed(0)}ms</span>}
-        {isLoading && <Loader2 className="w-3 h-3 text-[#52525b] animate-spin ml-1" />}
+        {latest && <span className="text-[11px] text-(--g-52525b) ml-auto">{latest.ms.toFixed(0)}ms</span>}
+        {isLoading && <Loader2 className="w-3 h-3 text-(--g-52525b) animate-spin ml-1" />}
       </div>
       </div>
 
@@ -281,9 +281,9 @@ export function SupabaseConnectionCard({ pings, pingLoading, metrics, metricsLoa
             const ts = pings[tip.i]?.ts;
             const dateStr = ts ? new Date(ts).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) : null;
             return (
-              <div className="absolute z-20 pointer-events-none px-2.5 py-1.5 rounded-lg bg-[#18181b] border border-[#3f3f46] shadow-xl"
+              <div className="absolute z-20 pointer-events-none px-2.5 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-3f3f46) shadow-xl"
                 style={{ top: `${pctY}%`, ...xStyle }}>
-                {dateStr && <div className="text-[11px] text-[#71717a] font-mono whitespace-nowrap mb-0.5">{dateStr}</div>}
+                {dateStr && <div className="text-[11px] text-(--g-71717a) font-mono whitespace-nowrap mb-0.5">{dateStr}</div>}
                 <div className="text-xs font-medium text-[#4ade80] font-mono whitespace-nowrap">{tip.v.toFixed(0)}ms</div>
               </div>
             );
@@ -293,22 +293,22 @@ export function SupabaseConnectionCard({ pings, pingLoading, metrics, metricsLoa
 
       {/* Latency stats bar (SpawnCron style) */}
       <div className="px-3 sm:px-4 pb-3 sm:pb-4 space-y-3">
-      <div className="relative flex items-center justify-center gap-3 sm:gap-10 pt-1 border-t border-[#1e1e2a]">
+      <div className="relative flex items-center justify-center gap-3 sm:gap-10 pt-1 border-t border-(--g-1e1e2a)">
         <div className="text-center">
-          <p className="text-[11px] text-[#52525b] uppercase tracking-wider">Average</p>
-          <p className="text-sm font-bold text-[#fafafa] font-mono">
+          <p className="text-[11px] text-(--g-52525b) uppercase tracking-wider">Average</p>
+          <p className="text-sm font-bold text-(--g-fafafa) font-mono">
             {pings.length > 0 ? `${avgMs.toFixed(0)}ms` : "—"}
           </p>
         </div>
         <div className="text-center">
-          <p className="text-[11px] text-[#52525b] uppercase tracking-wider">Current</p>
-          <p className="text-sm font-bold text-[#fafafa] font-mono">
+          <p className="text-[11px] text-(--g-52525b) uppercase tracking-wider">Current</p>
+          <p className="text-sm font-bold text-(--g-fafafa) font-mono">
             {latest ? `${latest.ms.toFixed(0)}ms` : "—"}
           </p>
         </div>
         <div className="text-center">
-          <p className="text-[11px] text-[#52525b] uppercase tracking-wider">Peak</p>
-          <p className="text-sm font-bold text-[#fafafa] font-mono">
+          <p className="text-[11px] text-(--g-52525b) uppercase tracking-wider">Peak</p>
+          <p className="text-sm font-bold text-(--g-fafafa) font-mono">
             {pings.length > 0 ? `${maxMs.toFixed(0)}ms` : "—"}
           </p>
         </div>
@@ -316,47 +316,47 @@ export function SupabaseConnectionCard({ pings, pingLoading, metrics, metricsLoa
 
       {/* Database Overview */}
       <div>
-        <p className="text-[11px] text-[#71717a] uppercase tracking-wider mb-2">Database Overview</p>
+        <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-2">Database Overview</p>
         <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
           {metricsLoading ? (
             <div className="col-span-2 flex justify-center py-2">
-              <Loader2 className="w-4 h-4 text-[#52525b] animate-spin" />
+              <Loader2 className="w-4 h-4 text-(--g-52525b) animate-spin" />
             </div>
           ) : metrics ? (
             <>
               <div className="flex justify-between col-span-2">
-                <span className="text-[11px] text-[#a1a1aa]">Region</span>
-                <span className="text-[11px] text-[#d4d4d8] font-mono">{metrics.region}</span>
+                <span className="text-[11px] text-(--g-a1a1aa)">Region</span>
+                <span className="text-[11px] text-(--g-d4d4d8) font-mono">{metrics.region}</span>
               </div>
               {metrics.dbSizePretty && (
                 <div className="flex justify-between col-span-2">
-                  <span className="text-[11px] text-[#a1a1aa]">DB Size</span>
-                  <span className="text-[11px] text-[#d4d4d8] font-mono">{metrics.dbSizePretty}</span>
+                  <span className="text-[11px] text-(--g-a1a1aa)">DB Size</span>
+                  <span className="text-[11px] text-(--g-d4d4d8) font-mono">{metrics.dbSizePretty}</span>
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-[11px] text-[#a1a1aa]">Total Rows</span>
-                <span className="text-[11px] text-[#d4d4d8] font-mono">{totalRows.toLocaleString()}</span>
+                <span className="text-[11px] text-(--g-a1a1aa)">Total Rows</span>
+                <span className="text-[11px] text-(--g-d4d4d8) font-mono">{totalRows.toLocaleString()}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[11px] text-[#a1a1aa]">Tables</span>
-                <span className="text-[11px] text-[#d4d4d8] font-mono">{metrics.tableCount ?? `${Object.keys(metrics.tableCounts).length}+`}</span>
+                <span className="text-[11px] text-(--g-a1a1aa)">Tables</span>
+                <span className="text-[11px] text-(--g-d4d4d8) font-mono">{metrics.tableCount ?? `${Object.keys(metrics.tableCounts).length}+`}</span>
               </div>
               {metrics.activeConnections != null && (
                 <>
                   <div className="flex justify-between">
-                    <span className="text-[11px] text-[#a1a1aa]">Active Conns</span>
-                    <span className="text-[11px] text-[#d4d4d8] font-mono">{metrics.activeConnections}</span>
+                    <span className="text-[11px] text-(--g-a1a1aa)">Active Conns</span>
+                    <span className="text-[11px] text-(--g-d4d4d8) font-mono">{metrics.activeConnections}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[11px] text-[#a1a1aa]">Total Conns</span>
-                    <span className="text-[11px] text-[#d4d4d8] font-mono">{metrics.totalConnections}</span>
+                    <span className="text-[11px] text-(--g-a1a1aa)">Total Conns</span>
+                    <span className="text-[11px] text-(--g-d4d4d8) font-mono">{metrics.totalConnections}</span>
                   </div>
                 </>
               )}
             </>
           ) : (
-            <p className="text-[11px] text-[#52525b] col-span-2">No metrics available</p>
+            <p className="text-[11px] text-(--g-52525b) col-span-2">No metrics available</p>
           )}
         </div>
       </div>
@@ -811,26 +811,26 @@ export function AdminPanelView() {
   }, [serverFilter, tab, servers]);
 
   return (
-    <div className="min-h-screen bg-[#09090b] flex flex-col">
+    <div className="min-h-screen bg-(--g-09090b) flex flex-col">
       {/* Top bar */}
-      <div className="w-full border-b border-[#1e1e2a] bg-[#0d0d11]/80 backdrop-blur-xl">
+      <div className="w-full border-b border-(--g-1e1e2a) bg-(--g-0d0d11)/80 backdrop-blur-xl">
         <div className="max-w-[100%] 2xl:max-w-[1600px] mx-auto px-4 h-14 flex items-center">
           {/* Left: Logo + Admin badge */}
           <div className="flex items-center gap-3 flex-1">
-            <span className="font-bold text-[#fafafa]">{SITE_NAME}</span>
-            <span className="text-xs bg-[#1e1e2a] text-[#a1a1aa] px-2 py-0.5 rounded">Admin</span>
+            <span className="font-bold text-(--g-fafafa)">{SITE_NAME}</span>
+            <span className="text-xs bg-(--g-1e1e2a) text-(--g-a1a1aa) px-2 py-0.5 rounded">Admin</span>
           </div>
 
           {/* Center: Timezone */}
-          <div className="flex items-center gap-1.5 text-xs text-[#52525b] shrink-0">
+          <div className="flex items-center gap-1.5 text-xs text-(--g-52525b) shrink-0">
             <Globe className="w-3.5 h-3.5" />
             <select
               value={timezone}
               onChange={e => setTimezone(e.target.value)}
-              className="bg-[#0d0d11] border border-[#1e1e2a] rounded px-2 py-1 text-[#d4d4d8] text-xs focus:outline-none focus:ring-1 focus:ring-violet-500/30"
+              className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded px-2 py-1 text-(--g-d4d4d8) text-xs focus:outline-none focus:ring-1 focus:ring-violet-500/30"
             >
               {TIMEZONES.map(tz => (
-                <option key={tz.value} value={tz.value} className="bg-[#0d0d11]">{tz.label}</option>
+                <option key={tz.value} value={tz.value} className="bg-(--g-0d0d11)">{tz.label}</option>
               ))}
             </select>
           </div>
@@ -838,20 +838,20 @@ export function AdminPanelView() {
           {/* Right: User menu */}
           <div className="flex items-center gap-3 flex-1 justify-end">
             <div className="relative">
-              <button onClick={() => setShowUserMenu(!showUserMenu)} className="flex items-center gap-1 text-[#a1a1aa] hover:text-[#fafafa] text-sm transition p-1.5 rounded-md hover:bg-[#1e1e2a]" title="Menu">
+              <button onClick={() => setShowUserMenu(!showUserMenu)} className="flex items-center gap-1 text-(--g-a1a1aa) hover:text-(--g-fafafa) text-sm transition p-1.5 rounded-md hover:bg-(--g-1e1e2a)" title="Menu">
                 <span className="text-xs hidden md:block">{user?.email?.split("@")[0]}</span>
                 <ChevronDown className={`w-3 h-3 transition ${showUserMenu ? "rotate-180" : ""}`} />
               </button>
               {showUserMenu && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowUserMenu(false)} />
-                  <div className="absolute right-0 top-full mt-1 w-56 bg-[#0d0d11] border border-[#1e1e2a] rounded-xl shadow-2xl z-50 overflow-hidden">
-                    <div className="px-4 py-3 border-b border-[#1e1e2a]">
-                      <div className="text-sm font-semibold text-[#fafafa]">{user?.email?.split("@")[0]}</div>
-                      <div className="text-xs text-[#52525b]">{user?.email}</div>
+                  <div className="absolute right-0 top-full mt-1 w-56 bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl shadow-2xl z-50 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-(--g-1e1e2a)">
+                      <div className="text-sm font-semibold text-(--g-fafafa)">{user?.email?.split("@")[0]}</div>
+                      <div className="text-xs text-(--g-52525b)">{user?.email}</div>
                     </div>
                     <div className="py-1">
-                      <button onClick={() => { setShowUserMenu(false); setShowLogoutConfirm(true); }} className="w-full text-left flex items-center gap-2 px-4 py-2 text-sm text-[#d4d4d8] hover:bg-[#1e1e2a] transition">
+                      <button onClick={() => { setShowUserMenu(false); setShowLogoutConfirm(true); }} className="w-full text-left flex items-center gap-2 px-4 py-2 text-sm text-(--g-d4d4d8) hover:bg-(--g-1e1e2a) transition">
                         <LogOut className="w-4 h-4" /> Sign Out
                       </button>
                     </div>
@@ -866,19 +866,19 @@ export function AdminPanelView() {
       <div className="w-full max-w-[100%] 2xl:max-w-[1600px] mx-auto px-3 sm:px-4 py-4 sm:py-6 flex-1 overflow-x-hidden min-w-0 pb-20">
       {/* Header */}
       <div className="flex items-center gap-3 mb-4">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#0d0d11] border border-[#1e1e2a]">
-          <Shield className="w-5 h-5 text-[#fafafa]" />
+        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-(--g-0d0d11) border border-(--g-1e1e2a)">
+          <Shield className="w-5 h-5 text-(--g-fafafa)" />
         </div>
         <div>
-          <h2 className="text-xl font-bold text-[#fafafa]">Admin Panel</h2>
-          <p className="text-sm text-[#52525b]">Oversee all servers and users</p>
+          <h2 className="text-xl font-bold text-(--g-fafafa)">Admin Panel</h2>
+          <p className="text-sm text-(--g-52525b)">Oversee all servers and users</p>
         </div>
       </div>
 
       {/* Layout: Sidebar + Content */}
       <div className="flex gap-4 items-start">
         {/* Sidebar — vertical tab list */}
-        <div className="hidden md:flex flex-col w-44 shrink-0 bg-[#0d0d11] border border-[#1e1e2a] rounded-lg p-1 gap-0.5 sticky top-4">
+        <div className="hidden md:flex flex-col w-44 shrink-0 bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg p-1 gap-0.5 sticky top-4">
           {([
             { id: "infra", icon: Radio, label: "Infra" },
             { id: "games", icon: Gamepad2, label: "Games" },
@@ -893,7 +893,7 @@ export function AdminPanelView() {
             <button
               key={id}
               onClick={() => setTab(id)}
-              className={`flex items-center gap-2 px-3 py-2 rounded-md text-xs font-medium transition text-left ${tab === id ? "bg-[#1e1e2a] text-[#fafafa]" : "text-[#a1a1aa] hover:text-[#e4e4e7] hover:bg-[#1e1e2a]/50"}`}
+              className={`flex items-center gap-2 px-3 py-2 rounded-md text-xs font-medium transition text-left ${tab === id ? "bg-(--g-1e1e2a) text-(--g-fafafa)" : "text-(--g-a1a1aa) hover:text-(--g-e4e4e7) hover:bg-(--g-1e1e2a)/50"}`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" />
               {label}
@@ -908,9 +908,9 @@ export function AdminPanelView() {
       {tab === "servers" && (
         <div className="space-y-2">
           {srvLoading ? (
-            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-[#71717a] animate-spin" /></div>
+            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" /></div>
           ) : servers.length === 0 ? (
-            <p className="text-[#71717a] text-sm text-center py-12">No servers yet.</p>
+            <p className="text-(--g-71717a) text-sm text-center py-12">No servers yet.</p>
           ) : (
             (() => {
               const testServers = servers.filter((s: any) => s.name.toLowerCase().includes('test') && !s.deleted_at);
@@ -946,7 +946,7 @@ export function AdminPanelView() {
                 ? { cls: "bg-amber-500/10 text-amber-300 border-amber-500/20", label: `Trial ${trialDays}d` }
                 : { cls: "bg-red-500/10 text-red-300 border-red-500/20", label: "Expired" };
               return (
-              <div key={s.id} ref={expandedServer === s.id ? expandedRef : undefined} className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl overflow-hidden">
+              <div key={s.id} ref={expandedServer === s.id ? expandedRef : undefined} className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl overflow-hidden">
                 <button
                   onClick={async () => {
                     if (isExpanded) {
@@ -961,18 +961,18 @@ export function AdminPanelView() {
                       }
                     }
                   }}
-                  className="w-full p-3 sm:p-4 flex items-center justify-between hover:bg-[#0d0d11]/50 transition text-left"
+                  className="w-full p-3 sm:p-4 flex items-center justify-between hover:bg-(--g-0d0d11)/50 transition text-left"
                 >
                   <div className="min-w-0 flex-1 mr-2">
                     <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-semibold text-[#fafafa] truncate">{s.name}</h4>
+                      <h4 className="text-sm font-semibold text-(--g-fafafa) truncate">{s.name}</h4>
                       {!isExpanded && (
                         <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] border ${subBadge.cls} shrink-0`}>
                           {subBadge.label}
                         </span>
                       )}
                       {s.game_name && (
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] text-[#a1a1aa] bg-[#27272a] shrink-0">
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] text-(--g-a1a1aa) bg-(--g-27272a) shrink-0">
                           {s.game_icon_url ? (
                             <img src={s.game_icon_url} alt="" className="w-3 h-3 rounded object-cover" />
                           ) : (
@@ -982,23 +982,23 @@ export function AdminPanelView() {
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-[#71717a] font-mono">{s.id?.substring(0, 12)}...</p>
+                    <p className="text-[11px] text-(--g-71717a) font-mono">{s.id?.substring(0, 12)}...</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0d0d11] text-[11px] text-[#d4d4d8]">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-(--g-0d0d11) text-[11px] text-(--g-d4d4d8)">
                       <Users className="w-3.5 h-3.5" />
                       {s.raid_member_count ?? 0}
                     </span>
                     <div className="hidden sm:block text-right">
-                      <p className="text-[11px] text-[#a1a1aa]">Created {new Date(s.created_at).toLocaleDateString()}</p>
+                      <p className="text-[11px] text-(--g-a1a1aa)">Created {new Date(s.created_at).toLocaleDateString()}</p>
                     </div>
-                    {isExpanded ? <ChevronUp className="w-4 h-4 text-[#a1a1aa]" /> : <ChevronDown className="w-4 h-4 text-[#a1a1aa]" />}
+                    {isExpanded ? <ChevronUp className="w-4 h-4 text-(--g-a1a1aa)" /> : <ChevronDown className="w-4 h-4 text-(--g-a1a1aa)" />}
                   </div>
                 </button>
                 {isExpanded && (
-                  <div className="border-t border-[#1e1e2a] px-4 py-3 space-y-3">
+                  <div className="border-t border-(--g-1e1e2a) px-4 py-3 space-y-3">
                     {!stats ? (
-                      <Loader2 className="w-4 h-4 text-[#71717a] animate-spin" />
+                      <Loader2 className="w-4 h-4 text-(--g-71717a) animate-spin" />
                     ) : (stats as any).error ? (
                       <p className="text-xs text-[#f87171]">Failed to load stats</p>
                     ) : (
@@ -1006,53 +1006,53 @@ export function AdminPanelView() {
                         {/* Telemetry Deck — pure typography, no colored boxes */}
                         <div className="grid grid-cols-5 gap-4">
                           <div className="text-center">
-                            <p className="text-lg font-bold text-[#fafafa] tabular-nums">{stats.total_raid_members ?? 0}</p>
-                            <p className="text-[11px] text-[#71717a] uppercase tracking-wider">Players</p>
+                            <p className="text-lg font-bold text-(--g-fafafa) tabular-nums">{stats.total_raid_members ?? 0}</p>
+                            <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">Players</p>
                           </div>
                           <div className="text-center">
-                            <p className="text-lg font-bold text-[#fafafa] tabular-nums">{stats.member_count ?? 0}</p>
-                            <p className="text-[11px] text-[#71717a] uppercase tracking-wider">Mods</p>
+                            <p className="text-lg font-bold text-(--g-fafafa) tabular-nums">{stats.member_count ?? 0}</p>
+                            <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">Mods</p>
                           </div>
                           <div className="text-center">
-                            <p className="text-lg font-bold text-[#fafafa] tabular-nums">{stats.boss_count ?? 0}</p>
-                            <p className="text-[11px] text-[#71717a] uppercase tracking-wider">Bosses</p>
+                            <p className="text-lg font-bold text-(--g-fafafa) tabular-nums">{stats.boss_count ?? 0}</p>
+                            <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">Bosses</p>
                           </div>
                           <div className="text-center">
-                            <p className="text-lg font-bold text-[#fafafa] tabular-nums">{stats.death_count ?? 0}</p>
-                            <p className="text-[11px] text-[#71717a] uppercase tracking-wider">Kills</p>
+                            <p className="text-lg font-bold text-(--g-fafafa) tabular-nums">{stats.death_count ?? 0}</p>
+                            <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">Kills</p>
                           </div>
                           <div className="text-center">
-                            <p className={`text-lg font-bold tabular-nums ${stats.has_webhook ? 'text-emerald-300' : 'text-[#71717a]'}`}>
+                            <p className={`text-lg font-bold tabular-nums ${stats.has_webhook ? 'text-emerald-300' : 'text-(--g-71717a)'}`}>
                               {stats.has_webhook ? 'ON' : 'OFF'}
                             </p>
-                            <p className={`text-[11px] uppercase tracking-wider ${stats.has_webhook ? 'text-emerald-400/60' : 'text-[#52525b]'}`}>Bot Alerts</p>
+                            <p className={`text-[11px] uppercase tracking-wider ${stats.has_webhook ? 'text-emerald-400/60' : 'text-(--g-52525b)'}`}>Bot Alerts</p>
                           </div>
                         </div>
 
                         {/* Subscription Status */}
-                        <div key={`sub-${s.id}-${effectiveSubEnd ?? 'none'}`} className="border-t border-[#1e1e2a] pt-3">
-                          <p className="text-[11px] text-[#71717a] uppercase tracking-wider mb-2">Subscription</p>
+                        <div key={`sub-${s.id}-${effectiveSubEnd ?? 'none'}`} className="border-t border-(--g-1e1e2a) pt-3">
+                          <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-2">Subscription</p>
                           <div className="flex items-center gap-4">
                             {isActive ? (
                               <>
                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
                                   ● Active — {subDays}d remaining
                                 </span>
-                                <span className="text-[11px] text-[#52525b]">Until {subEnd!.toLocaleDateString()}</span>
+                                <span className="text-[11px] text-(--g-52525b)">Until {subEnd!.toLocaleDateString()}</span>
                               </>
                             ) : isTrialing ? (
                               <>
                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-amber-500/10 text-amber-300 border border-amber-500/20">
                                   ● Trial — {trialDays}d remaining
                                 </span>
-                                <span className="text-[11px] text-[#52525b]">Until {trialEnd!.toLocaleDateString()}</span>
+                                <span className="text-[11px] text-(--g-52525b)">Until {trialEnd!.toLocaleDateString()}</span>
                               </>
                             ) : (
                               <>
                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-red-500/10 text-red-300 border border-red-500/20">
                                   ● Expired
                                 </span>
-                                {subEnd && <span className="text-[11px] text-[#52525b]">Ended {subEnd.toLocaleDateString()}</span>}
+                                {subEnd && <span className="text-[11px] text-(--g-52525b)">Ended {subEnd.toLocaleDateString()}</span>}
                               </>
                             )}
                           </div>
@@ -1060,9 +1060,9 @@ export function AdminPanelView() {
 
                         {/* Guild Tags — monochrome text, 40% opacity for zero-count */}
                         {stats.guild_members && stats.guild_members.length > 0 && (
-                          <div className="border-t border-[#1e1e2a] pt-3">
-                            <p className="text-[11px] text-[#71717a] uppercase tracking-wider mb-2">
-                              Players by Guild <span className="text-[#52525b]">({stats.total_raid_members ?? 0} total)</span>
+                          <div className="border-t border-(--g-1e1e2a) pt-3">
+                            <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-2">
+                              Players by Guild <span className="text-(--g-52525b)">({stats.total_raid_members ?? 0} total)</span>
                             </p>
                             <div className="flex flex-wrap gap-1.5">
                               {stats.guild_members.map((g: any) => {
@@ -1071,8 +1071,8 @@ export function AdminPanelView() {
                                 <span key={g.guild}
                                   className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] border transition ${
                                     isEmpty
-                                      ? 'border-[#1e1e2a] text-[#52525b] opacity-40'
-                                      : 'border-[#3f3f46] text-[#d4d4d8] bg-[#0d0d11]'
+                                      ? 'border-(--g-1e1e2a) text-(--g-52525b) opacity-40'
+                                      : 'border-(--g-3f3f46) text-(--g-d4d4d8) bg-(--g-0d0d11)'
                                   }`}
                                 >
                                   <span className="truncate max-w-[140px]">{g.guild}</span>
@@ -1085,7 +1085,7 @@ export function AdminPanelView() {
                         )}
 
                         {/* View Server + Extend Sub + Force Spawn All buttons */}
-                        <div className="flex items-center justify-end gap-2 pt-1 border-t border-[#1e1e2a]">
+                        <div className="flex items-center justify-end gap-2 pt-1 border-t border-(--g-1e1e2a)">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
@@ -1123,7 +1123,7 @@ export function AdminPanelView() {
                               });
                               navigate("/");
                             }}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[#3f3f46] text-[#d4d4d8] hover:bg-[#0d0d11] hover:border-[#52525b] transition"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-(--g-3f3f46) text-(--g-d4d4d8) hover:bg-(--g-0d0d11) hover:border-(--g-52525b) transition"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             View Server
@@ -1131,8 +1131,8 @@ export function AdminPanelView() {
                         </div>
 
                         {/* Add Moderator — inline */}
-                        <div className="flex items-center gap-2 pt-2 border-t border-[#1e1e2a]">
-                          <span className="text-[11px] text-[#71717a] uppercase tracking-wider shrink-0">Add Mod:</span>
+                        <div className="flex items-center gap-2 pt-2 border-t border-(--g-1e1e2a)">
+                          <span className="text-[11px] text-(--g-71717a) uppercase tracking-wider shrink-0">Add Mod:</span>
                           <input
                             type="email"
                             value={modEmailByServer[s.id] ?? ""}
@@ -1153,7 +1153,7 @@ export function AdminPanelView() {
                                 setAddingModForServer(prev => ({ ...prev, [s.id]: false }));
                               }
                             }}
-                            className="flex-1 bg-[#09090b] border border-[#1e1e2a] rounded-lg px-2.5 py-1.5 text-[11px] text-[#fafafa] placeholder-[#52525b] outline-none focus:border-[#52525b] transition"
+                            className="flex-1 bg-(--g-09090b) border border-(--g-1e1e2a) rounded-lg px-2.5 py-1.5 text-[11px] text-(--g-fafafa) placeholder-(--g-52525b) outline-none focus:border-(--g-52525b) transition"
                           />
                           <button
                             onClick={async () => {
@@ -1171,7 +1171,7 @@ export function AdminPanelView() {
                               }
                             }}
                             disabled={(addingModForServer[s.id] ?? false) || !(modEmailByServer[s.id] ?? "").trim()}
-                            className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50 shrink-0"
+                            className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50 shrink-0"
                           >
                             {addingModForServer[s.id] ? <Loader2 className="w-3 h-3 animate-spin" /> : <UserPlus className="w-3 h-3" />}
                             Add
@@ -1188,27 +1188,27 @@ export function AdminPanelView() {
               return (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">
+                    <h4 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">
                       Servers ({regularServers.length})
                     </h4>
                     <div className="flex items-center gap-1.5">
                       <div className="relative">
-                        <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-[#52525b]" />
+                        <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-(--g-52525b)" />
                         <input
                           type="text"
                           placeholder="Search servers…"
                           value={serverSearch}
                           onChange={e => setServerSearch(e.target.value)}
-                          className="w-36 pl-7 pr-2 py-1 text-[11px] bg-[#0d0d11] border border-[#1e1e2a] rounded text-[#fafafa] placeholder:text-[#52525b] focus:outline-none focus:border-[#52525b]"
+                          className="w-36 pl-7 pr-2 py-1 text-[11px] bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded text-(--g-fafafa) placeholder:text-(--g-52525b) focus:outline-none focus:border-(--g-52525b)"
                         />
                       </div>
-                      <span className="text-[11px] text-[#71717a]">Filter:</span>
+                      <span className="text-[11px] text-(--g-71717a)">Filter:</span>
                       <button onClick={() => setServerFilter("all")}
-                        className={`px-2 py-0.5 rounded text-[11px] font-medium transition ${serverFilter === "all" ? "bg-[#27272a] text-[#fafafa]" : "text-[#a1a1aa] hover:text-[#fafafa]"}`}>
+                        className={`px-2 py-0.5 rounded text-[11px] font-medium transition ${serverFilter === "all" ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-a1a1aa) hover:text-(--g-fafafa)"}`}>
                         All
                       </button>
                       <button onClick={() => setServerFilter("bot")}
-                        className={`px-2 py-0.5 rounded text-[11px] font-medium transition flex items-center gap-1 ${serverFilter === "bot" ? "bg-[#27272a] text-[#fafafa]" : "text-[#a1a1aa] hover:text-[#fafafa]"}`}>
+                        className={`px-2 py-0.5 rounded text-[11px] font-medium transition flex items-center gap-1 ${serverFilter === "bot" ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-a1a1aa) hover:text-(--g-fafafa)"}`}>
                         <Radio className="w-3 h-3" /> Bot Alerts
                       </button>
                     </div>
@@ -1224,7 +1224,7 @@ export function AdminPanelView() {
                       const sorted = [...byGame.entries()].sort(([a], [b]) => a === "Custom" ? 1 : b === "Custom" ? -1 : a.localeCompare(b));
                       return sorted.map(([game, svrs]) => (
                         <div key={game}>
-                          <h5 className="text-[11px] font-semibold text-[#71717a] uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                          <h5 className="text-[11px] font-semibold text-(--g-71717a) uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
                             <Gamepad2 className="w-3 h-3" /> {game} ({svrs.length})
                           </h5>
                           <div className="space-y-1.5 ml-2">
@@ -1236,7 +1236,7 @@ export function AdminPanelView() {
                   </div>
                   {testServers.length > 0 && (
                     <div>
-                      <h4 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                      <h4 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider mb-2 flex items-center gap-1.5">
                         <Clock className="w-3 h-3" /> Test Servers ({testServers.length})
                       </h4>
                       <div className="space-y-2">
@@ -1266,14 +1266,14 @@ export function AdminPanelView() {
         return (
         <div>
           <div className="flex items-center justify-between mb-3">
-            <h4 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">
+            <h4 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">
               Users ({filteredUsers.length}{userSearch || userRoleFilter !== "all" ? ` / ${users.length}` : ""})
             </h4>
             <div className="flex items-center gap-2">
               <select
                 value={userRoleFilter}
                 onChange={e => setUserRoleFilter(e.target.value as any)}
-                className="w-32 pl-2 pr-2 py-1.5 text-xs bg-[#0d0d11] border border-[#1e1e2a] rounded text-[#fafafa] focus:outline-none focus:border-[#52525b]"
+                className="w-32 pl-2 pr-2 py-1.5 text-xs bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded text-(--g-fafafa) focus:outline-none focus:border-(--g-52525b)"
               >
                 <option value="all">All Roles</option>
                 <option value="owner">Server Owners</option>
@@ -1281,27 +1281,27 @@ export function AdminPanelView() {
                 <option value="member">Members Only</option>
               </select>
               <div className="relative">
-                <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-[#52525b]" />
+                <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-(--g-52525b)" />
                 <input
                   type="text"
                   placeholder="Search by email…"
                   value={userSearch}
                   onChange={e => setUserSearch(e.target.value)}
-                  className="w-40 pl-7 pr-2 py-1.5 text-xs bg-[#0d0d11] border border-[#1e1e2a] rounded text-[#fafafa] placeholder:text-[#52525b] focus:outline-none focus:border-[#52525b]"
+                  className="w-40 pl-7 pr-2 py-1.5 text-xs bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded text-(--g-fafafa) placeholder:text-(--g-52525b) focus:outline-none focus:border-(--g-52525b)"
                 />
               </div>
             </div>
           </div>
           {usrLoading ? (
-            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-[#71717a] animate-spin" /></div>
+            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" /></div>
           ) : users.length === 0 ? (
-            <p className="text-[#71717a] text-sm text-center py-12">No users registered.</p>
+            <p className="text-(--g-71717a) text-sm text-center py-12">No users registered.</p>
           ) : filteredUsers.length === 0 ? (
-            <p className="text-[#71717a] text-sm text-center py-12">No users match "{userSearch}".</p>
+            <p className="text-(--g-71717a) text-sm text-center py-12">No users match "{userSearch}".</p>
           ) : (
-            <div className="border border-[#1e1e2a] rounded-xl overflow-hidden">
+            <div className="border border-(--g-1e1e2a) rounded-xl overflow-hidden">
               {/* Table Header — hidden on mobile */}
-              <div className="hidden sm:grid grid-cols-12 gap-3 px-4 py-2.5 border-b border-[#1e1e2a] bg-[#0d0d11]/50 text-[11px] font-semibold text-[#71717a] uppercase tracking-wider">
+              <div className="hidden sm:grid grid-cols-12 gap-3 px-4 py-2.5 border-b border-(--g-1e1e2a) bg-(--g-0d0d11)/50 text-[11px] font-semibold text-(--g-71717a) uppercase tracking-wider">
                 <div className="col-span-3">Email</div>
                 <div className="col-span-2">User ID</div>
                 <div className="col-span-2">Verified</div>
@@ -1329,13 +1329,13 @@ export function AdminPanelView() {
                         }
                       }
                     }}
-                    className="w-full grid grid-cols-12 gap-3 px-4 py-3 items-center hover:bg-[#0d0d11]/30 transition text-left border-b border-[#1e1e2a]/50 last:border-b-0"
+                    className="w-full grid grid-cols-12 gap-3 px-4 py-3 items-center hover:bg-(--g-0d0d11)/30 transition text-left border-b border-(--g-1e1e2a)/50 last:border-b-0"
                   >
                     <div className="col-span-3 min-w-0">
-                      <span className="text-sm text-[#fafafa] font-medium truncate block">{u.email ?? "No email"}</span>
+                      <span className="text-sm text-(--g-fafafa) font-medium truncate block">{u.email ?? "No email"}</span>
                     </div>
                     <div className="col-span-2 min-w-0">
-                      <code className="text-[11px] text-[#52525b] font-mono truncate block">{u.user_id?.substring(0, 12)}...</code>
+                      <code className="text-[11px] text-(--g-52525b) font-mono truncate block">{u.user_id?.substring(0, 12)}...</code>
                     </div>
                     <div className="col-span-2">
                       {(() => {
@@ -1344,7 +1344,7 @@ export function AdminPanelView() {
                         if (confirmedAt && createdAt && Math.abs(new Date(confirmedAt).getTime() - new Date(createdAt).getTime()) > 10_000) {
                           return <span className="text-[11px] text-emerald-400 font-medium flex items-center gap-1"><CheckCircle className="w-3 h-3" /> Verified</span>;
                         }
-                        return <span className="text-[11px] text-[#71717a] flex items-center gap-1"><XCircle className="w-3 h-3" /> Unverified</span>;
+                        return <span className="text-[11px] text-(--g-71717a) flex items-center gap-1"><XCircle className="w-3 h-3" /> Unverified</span>;
                       })()}
                     </div>
                     <div className="col-span-2">
@@ -1352,37 +1352,37 @@ export function AdminPanelView() {
                         if (u.role === "admin") return <span className="text-[11px] text-amber-400 font-medium">Admin</span>;
                         if (owners.has(u.user_id)) return <span className="text-[11px] text-emerald-400 font-medium">Owner</span>;
                         if (moderators.has(u.user_id)) return <span className="text-[11px] text-sky-400 font-medium">Mod</span>;
-                        return <span className="text-[11px] text-[#71717a]">Member</span>;
+                        return <span className="text-[11px] text-(--g-71717a)">Member</span>;
                       })()}
                     </div>
                     <div className="col-span-2">
-                      <span className="text-[11px] text-[#71717a]">{new Date(u.created_at).toLocaleDateString()}</span>
+                      <span className="text-[11px] text-(--g-71717a)">{new Date(u.created_at).toLocaleDateString()}</span>
                     </div>
                     <div className="col-span-1 text-right">
-                      {isExpanded ? <ChevronUp className="w-4 h-4 text-[#71717a] ml-auto" /> : <ChevronDown className="w-4 h-4 text-[#71717a] ml-auto" />}
+                      {isExpanded ? <ChevronUp className="w-4 h-4 text-(--g-71717a) ml-auto" /> : <ChevronDown className="w-4 h-4 text-(--g-71717a) ml-auto" />}
                     </div>
                   </button>
                   {isExpanded && (
-                    <div className="border-t border-[#1e1e2a] px-4 py-3 space-y-2 bg-[#09090b]/50">
-                      <p className="text-[11px] text-[#71717a] uppercase tracking-wider">Servers</p>
+                    <div className="border-t border-(--g-1e1e2a) px-4 py-3 space-y-2 bg-(--g-09090b)/50">
+                      <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">Servers</p>
                       {loadingServers ? (
-                        <Loader2 className="w-4 h-4 text-[#71717a] animate-spin" />
+                        <Loader2 className="w-4 h-4 text-(--g-71717a) animate-spin" />
                       ) : servers.length === 0 ? (
-                        <p className="text-xs text-[#71717a]">No servers.</p>
+                        <p className="text-xs text-(--g-71717a)">No servers.</p>
                       ) : (
                         [...servers].sort((a, b) => ((a as any).game_name || "ZZZ").localeCompare((b as any).game_name || "ZZZ")).map((s) => (
-                          <div key={s.server_id} className="flex items-center justify-between bg-[#0d0d11] rounded-lg px-3 py-2">
+                          <div key={s.server_id} className="flex items-center justify-between bg-(--g-0d0d11) rounded-lg px-3 py-2">
                             <div className="flex items-center gap-2">
-                              <Server className="w-3.5 h-3.5 text-[#71717a]" />
-                              <span className="text-sm text-[#fafafa] font-medium">{s.server_name}</span>
-                              <span className="text-[11px] text-[#71717a]">{s.role}</span>
+                              <Server className="w-3.5 h-3.5 text-(--g-71717a)" />
+                              <span className="text-sm text-(--g-fafafa) font-medium">{s.server_name}</span>
+                              <span className="text-[11px] text-(--g-71717a)">{s.role}</span>
                             </div>
                             <button
                               onClick={() => {
                                 setCurrentServer({ id: s.server_id, name: s.server_name, owner_id: u.user_id, invite_code: s.server_id?.substring(0, 8) ?? "", created_at: (s as any).created_at, role: s.role as "owner" | "moderator" });
                                 navigate("/");
                               }}
-                              className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#0d0d11] border border-[#1e1e2a] text-[#fafafa] hover:bg-[#27272a] transition"
+                              className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-(--g-0d0d11) border border-(--g-1e1e2a) text-(--g-fafafa) hover:bg-(--g-27272a) transition"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               View
@@ -1420,10 +1420,10 @@ export function AdminPanelView() {
           if (action.includes("transfer") || action.includes("ownership")) return { dot: "bg-violet-400", text: "text-violet-300" };
           if (action.includes("kill") || action.includes("death")) return { dot: "bg-rose-400", text: "text-rose-300" };
           if (action.includes("force") || action.includes("maintenance")) return { dot: "bg-amber-400", text: "text-amber-300" };
-          if (action.includes("update") || action.includes("edit") || action.includes("setting")) return { dot: "bg-[#71717a]", text: "text-[#a1a1aa]" };
+          if (action.includes("update") || action.includes("edit") || action.includes("setting")) return { dot: "bg-(--g-71717a)", text: "text-(--g-a1a1aa)" };
           if (action.includes("finalize")) return { dot: "bg-sky-400", text: "text-sky-300" };
           if (action.includes("extend") || action.includes("subscription")) return { dot: "bg-cyan-400", text: "text-cyan-300" };
-          return { dot: "bg-[#52525b]", text: "text-[#a1a1aa]" };
+          return { dot: "bg-(--g-52525b)", text: "text-(--g-a1a1aa)" };
         };
 
         // Shared formatter — this view used to keep its own fork that labelled
@@ -1435,30 +1435,30 @@ export function AdminPanelView() {
           {/* Toolbar */}
           <div className="flex flex-wrap items-center gap-2">
             {/* Search */}
-            <div className="flex items-center gap-1.5 bg-[#0d0d11] border border-[#1e1e2a] rounded-lg px-2.5 py-1.5 flex-1 min-w-[180px]">
-              <Search className="w-3.5 h-3.5 text-[#52525b] shrink-0" />
+            <div className="flex items-center gap-1.5 bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg px-2.5 py-1.5 flex-1 min-w-[180px]">
+              <Search className="w-3.5 h-3.5 text-(--g-52525b) shrink-0" />
               <input
                 type="text"
                 placeholder="Search events..."
                 value={auditSearchQuery}
                 onChange={e => setAuditSearchQuery(e.target.value)}
-                className="bg-transparent text-xs text-[#fafafa] outline-none flex-1 placeholder:text-[#52525b]"
+                className="bg-transparent text-xs text-(--g-fafafa) outline-none flex-1 placeholder:text-(--g-52525b)"
               />
               {auditSearchQuery && (
-                <button onClick={() => setAuditSearchQuery("")} className="text-[#52525b] hover:text-[#fafafa]"><X className="w-3 h-3" /></button>
+                <button onClick={() => setAuditSearchQuery("")} className="text-(--g-52525b) hover:text-(--g-fafafa)"><X className="w-3 h-3" /></button>
               )}
             </div>
             {servers.length > 0 && (
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-[#71717a]">Server</span>
+                <span className="text-xs text-(--g-71717a)">Server</span>
                 <select value={auditServerFilter} onChange={(e) => setAuditServerFilter(e.target.value)}
-                  className="bg-[#0d0d11] border border-[#1e1e2a] rounded-lg px-2.5 py-1.5 text-xs text-[#fafafa] outline-none focus:border-[#52525b]">
+                  className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg px-2.5 py-1.5 text-xs text-(--g-fafafa) outline-none focus:border-(--g-52525b)">
                   <option value="all">All Servers</option>
                   {[...servers].sort((a: any, b: any) => ((a as any).game_name || "ZZZ").localeCompare((b as any).game_name || "ZZZ") || a.name.localeCompare(b.name)).map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
               </div>
             )}
-            <span className="text-xs text-[#52525b] shrink-0">{auditLog.length} event{auditLog.length !== 1 ? "s" : ""}</span>
+            <span className="text-xs text-(--g-52525b) shrink-0">{auditLog.length} event{auditLog.length !== 1 ? "s" : ""}</span>
           </div>
 
           {/* Action filter — collapsible checkboxes (same pattern as activity log) */}
@@ -1466,13 +1466,13 @@ export function AdminPanelView() {
             <div className="flex items-center justify-between gap-2 mb-1">
               <div className="flex items-center gap-2">
                 {auditFiltersExpanded && (
-                  <label className="flex items-center gap-2 px-2 py-1 rounded border border-[#1e1e2a] cursor-pointer hover:border-[#3f3f46] transition">
-                    <span className="text-[11px] text-[#a1a1aa]">Simple</span>
+                  <label className="flex items-center gap-2 px-2 py-1 rounded border border-(--g-1e1e2a) cursor-pointer hover:border-(--g-3f3f46) transition">
+                    <span className="text-[11px] text-(--g-a1a1aa)">Simple</span>
                     <div className="relative">
                       <input type="checkbox" checked={auditFilterMode === "advanced"} onChange={() => { const next = auditFilterMode === "simple" ? "advanced" : "simple"; setAuditFilterMode(next); localStorage.setItem("rs_admin_audit_filter_mode", next); }} className="sr-only peer" />
-                      <div className="w-7 h-3.5 bg-[#27272a] rounded-full peer-checked:bg-violet-500/50 transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-2.5 after:h-2.5 after:bg-[#a1a1aa] after:rounded-full after:transition peer-checked:after:translate-x-3.5 peer-checked:after:bg-violet-300" />
+                      <div className="w-7 h-3.5 bg-(--g-27272a) rounded-full peer-checked:bg-violet-500/50 transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-2.5 after:h-2.5 after:bg-(--g-a1a1aa) after:rounded-full after:transition peer-checked:after:translate-x-3.5 peer-checked:after:bg-violet-300" />
                     </div>
-                    <span className="text-[11px] text-[#a1a1aa]">Advanced</span>
+                    <span className="text-[11px] text-(--g-a1a1aa)">Advanced</span>
                   </label>
                 )}
                 {auditActionFilters.size < allAuditActions.length ? (
@@ -1480,13 +1480,13 @@ export function AdminPanelView() {
                     Check All ({allAuditActions.length - auditActionFilters.size})
                   </button>
                 ) : (
-                  <button onClick={clearAuditFilters} className="px-2 py-1 rounded border border-[#3f3f46] text-[11px] text-[#71717a] hover:text-[#fafafa] hover:border-[#52525b] transition">
+                  <button onClick={clearAuditFilters} className="px-2 py-1 rounded border border-(--g-3f3f46) text-[11px] text-(--g-71717a) hover:text-(--g-fafafa) hover:border-(--g-52525b) transition">
                     Clear Filters
                   </button>
                 )}
               </div>
               <button onClick={() => setAuditFiltersExpanded(prev => { const next = !prev; localStorage.setItem("rs_admin_audit_filters_expanded", String(next)); return next; })}
-                className="flex items-center gap-1.5 px-2 py-1 rounded border border-[#1e1e2a] text-[#a1a1aa] hover:text-[#fafafa] hover:border-[#3f3f46] transition">
+                className="flex items-center gap-1.5 px-2 py-1 rounded border border-(--g-1e1e2a) text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:border-(--g-3f3f46) transition">
                 <Eye className="w-3 h-3" />
                 <span className="text-xs font-medium">{auditFiltersExpanded ? "Hide Filters" : "Show Filters"}</span>
                 <ChevronDown className={`w-3 h-3 transition ${auditFiltersExpanded ? "rotate-180" : ""}`} />
@@ -1506,19 +1506,19 @@ export function AdminPanelView() {
                         else { g.actions.forEach(a => next.add(a)); }
                         saveAuditFilters(next);
                       }}
-                        className={`flex items-center gap-1 px-1.5 py-0.5 rounded border transition font-medium ${allChecked ? "border-violet-500/50 text-violet-300 bg-violet-500/10" : someChecked ? "border-violet-500/30 text-violet-400/70 bg-violet-500/5" : "border-[#1e1e2a] text-[#71717a] hover:border-[#3f3f46] hover:text-[#a1a1aa]"}`}>
-                        <span className={`shrink-0 w-3 h-3 rounded border flex items-center justify-center ${allChecked ? "bg-violet-500 border-violet-500" : someChecked ? "border-violet-500/50" : "border-[#3f3f46]"}`}>
+                        className={`flex items-center gap-1 px-1.5 py-0.5 rounded border transition font-medium ${allChecked ? "border-violet-500/50 text-violet-300 bg-violet-500/10" : someChecked ? "border-violet-500/30 text-violet-400/70 bg-violet-500/5" : "border-(--g-1e1e2a) text-(--g-71717a) hover:border-(--g-3f3f46) hover:text-(--g-a1a1aa)"}`}>
+                        <span className={`shrink-0 w-3 h-3 rounded border flex items-center justify-center ${allChecked ? "bg-violet-500 border-violet-500" : someChecked ? "border-violet-500/50" : "border-(--g-3f3f46)"}`}>
                           {allChecked ? <Check className="w-2 h-2 text-white" /> : someChecked ? <Minus className="w-2 h-2 text-violet-400" /> : null}
                         </span>
                         <span className="whitespace-nowrap text-[11px]">{g.label}</span>
                       </button>
                     ) : (
                       <>
-                        <span className="text-[#52525b] font-semibold shrink-0">{g.label}</span>
+                        <span className="text-(--g-52525b) font-semibold shrink-0">{g.label}</span>
                         {g.actions.map(a => (
                           <button key={a} onClick={() => toggleAuditAction(a)}
-                            className={`flex items-center gap-1 px-1.5 py-0.5 rounded border transition ${auditActionFilters.has(a) ? "border-violet-500/50 text-violet-300 bg-violet-500/10" : "border-[#1e1e2a] text-[#71717a] hover:border-[#3f3f46] hover:text-[#a1a1aa]"}`}>
-                            <span className={`shrink-0 w-3 h-3 rounded border flex items-center justify-center ${auditActionFilters.has(a) ? "bg-violet-500 border-violet-500" : "border-[#3f3f46]"}`}>
+                            className={`flex items-center gap-1 px-1.5 py-0.5 rounded border transition ${auditActionFilters.has(a) ? "border-violet-500/50 text-violet-300 bg-violet-500/10" : "border-(--g-1e1e2a) text-(--g-71717a) hover:border-(--g-3f3f46) hover:text-(--g-a1a1aa)"}`}>
+                            <span className={`shrink-0 w-3 h-3 rounded border flex items-center justify-center ${auditActionFilters.has(a) ? "bg-violet-500 border-violet-500" : "border-(--g-3f3f46)"}`}>
                               {auditActionFilters.has(a) && <Check className="w-2 h-2 text-white" />}
                             </span>
                             <span className="whitespace-nowrap">{(() => { const actionFormat = a?.replace(/_/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase()); return actionFormat ?? a ?? ""; })()}</span>
@@ -1535,15 +1535,15 @@ export function AdminPanelView() {
 
           {/* Log Stream */}
           {auditLoading && auditLog.length === 0 ? (
-            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-[#71717a] animate-spin" /></div>
+            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" /></div>
           ) : auditLog.length === 0 ? (
-            <p className="text-[#71717a] text-sm text-center py-12">
+            <p className="text-(--g-71717a) text-sm text-center py-12">
               {auditServerFilter !== "all" ? `No events for "${serverMap[auditServerFilter] || auditServerFilter}".` : "No audit events yet."}
             </p>
           ) : (
-            <div className="border border-[#1e1e2a] rounded-xl overflow-hidden">
+            <div className="border border-(--g-1e1e2a) rounded-xl overflow-hidden">
               {/* Desktop header */}
-              <div className="hidden sm:grid grid-cols-12 gap-3 px-4 py-2 border-b border-[#1e1e2a] bg-[#0d0d11]/50 text-[11px] font-semibold text-[#71717a] uppercase tracking-wider">
+              <div className="hidden sm:grid grid-cols-12 gap-3 px-4 py-2 border-b border-(--g-1e1e2a) bg-(--g-0d0d11)/50 text-[11px] font-semibold text-(--g-71717a) uppercase tracking-wider">
                 <div className="col-span-3">Event</div>
                 <div className="col-span-2">Server</div>
                 <div className="col-span-3">Details</div>
@@ -1561,7 +1561,7 @@ export function AdminPanelView() {
                   : entry.actor_email || entry.details?.discord_user || "—";
 
                 return (
-                <div key={entry.id} className="border-b border-[#1e1e2a]/50 last:border-b-0 hover:bg-[#0d0d11]/20 transition">
+                <div key={entry.id} className="border-b border-(--g-1e1e2a)/50 last:border-b-0 hover:bg-(--g-0d0d11)/20 transition">
                   {/* Desktop row */}
                   <div className="hidden sm:grid grid-cols-12 gap-3 px-4 py-2.5 items-start">
                     <div className="col-span-3 flex items-center gap-2 min-w-0">
@@ -1569,17 +1569,17 @@ export function AdminPanelView() {
                       <span className={`text-xs font-medium truncate ${txt}`}>{formatActionLabel(entry.action)}</span>
                     </div>
                     <div className="col-span-2 min-w-0">
-                      {serverName ? <span className="text-[11px] text-[#a1a1aa] truncate block">{serverName}</span> : <span className="text-[#52525b]">—</span>}
+                      {serverName ? <span className="text-[11px] text-(--g-a1a1aa) truncate block">{serverName}</span> : <span className="text-(--g-52525b)">—</span>}
                     </div>
                     <div className="col-span-4 min-w-0">
-                      <span className="text-[11px] text-[#d4d4d8] whitespace-normal break-words leading-relaxed">{detailText}</span>
+                      <span className="text-[11px] text-(--g-d4d4d8) whitespace-normal break-words leading-relaxed">{detailText}</span>
                     </div>
                     <div className="col-span-1 min-w-0">
-                      <span className="text-[11px] text-[#71717a] truncate block">{actor}</span>
-                      {isViewer && <span className="text-[11px] text-[#52525b] ml-1">viewer</span>}
+                      <span className="text-[11px] text-(--g-71717a) truncate block">{actor}</span>
+                      {isViewer && <span className="text-[11px] text-(--g-52525b) ml-1">viewer</span>}
                     </div>
                     <div className="col-span-2 min-w-0">
-                      <span className="text-[11px] text-[#71717a] font-mono tabular-nums">{new Date(entry.created_at).toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" })} {new Date(entry.created_at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}</span>
+                      <span className="text-[11px] text-(--g-71717a) font-mono tabular-nums">{new Date(entry.created_at).toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" })} {new Date(entry.created_at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}</span>
                     </div>
                   </div>
                   {/* Mobile card */}
@@ -1587,14 +1587,14 @@ export function AdminPanelView() {
                     <div className="flex items-center gap-2">
                       <span className={`shrink-0 w-1.5 h-1.5 rounded-full ${dot}`} />
                       <span className={`text-xs font-medium ${txt}`}>{formatActionLabel(entry.action)}</span>
-                      {isViewer && <span className="text-[11px] text-[#52525b] ml-auto">viewer</span>}
+                      {isViewer && <span className="text-[11px] text-(--g-52525b) ml-auto">viewer</span>}
                     </div>
-                    <div className="text-[11px] text-[#d4d4d8]">{detailText}</div>
+                    <div className="text-[11px] text-(--g-d4d4d8)">{detailText}</div>
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="text-[#a1a1aa]">{serverName || "—"}</span>
-                      <span className="text-[#71717a] font-mono">{new Date(entry.created_at).toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" })} {new Date(entry.created_at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}</span>
+                      <span className="text-(--g-a1a1aa)">{serverName || "—"}</span>
+                      <span className="text-(--g-71717a) font-mono">{new Date(entry.created_at).toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" })} {new Date(entry.created_at).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}</span>
                     </div>
-                    <div className="text-[11px] text-[#52525b]">{actor}</div>
+                    <div className="text-[11px] text-(--g-52525b)">{actor}</div>
                   </div>
                 </div>
                 );
@@ -1613,62 +1613,62 @@ export function AdminPanelView() {
       {tab === "database" && (
         <div className="space-y-4">
           {dbLoading || planLoading ? (
-            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-[#71717a] animate-spin" /></div>
+            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" /></div>
           ) : !dbStats ? (
-            <p className="text-[#71717a] text-sm text-center py-12">Failed to load database stats.</p>
+            <p className="text-(--g-71717a) text-sm text-center py-12">Failed to load database stats.</p>
           ) : (
             <>
               {/* Overview cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4 text-center">
-                  <p className="text-2xl font-bold text-[#fafafa]">{planUsage?.db_size || dbStats.db_size || '—'}</p>
-                  <div className="w-full h-1.5 bg-[#0d0d11] rounded-full mt-2 overflow-hidden">
-                    <div className="h-full bg-[#a1a1aa] rounded-full" style={{ width: `${Math.min(100, ((planUsage?.db_size_bytes || 0) / (8 * 1024 * 1024 * 1024)) * 100)}%` }} />
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4 text-center">
+                  <p className="text-2xl font-bold text-(--g-fafafa)">{planUsage?.db_size || dbStats.db_size || '—'}</p>
+                  <div className="w-full h-1.5 bg-(--g-0d0d11) rounded-full mt-2 overflow-hidden">
+                    <div className="h-full bg-(--g-a1a1aa) rounded-full" style={{ width: `${Math.min(100, ((planUsage?.db_size_bytes || 0) / (8 * 1024 * 1024 * 1024)) * 100)}%` }} />
                   </div>
-                  <p className="text-[11px] text-[#71717a] mt-1">DB Size (8 GB limit)</p>
+                  <p className="text-[11px] text-(--g-71717a) mt-1">DB Size (8 GB limit)</p>
                 </div>
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4 text-center">
-                  <p className="text-2xl font-bold text-[#a1a1aa]">{dbStats.cache_hit_ratio ?? '—'}%</p>
-                  <p className="text-[11px] text-[#71717a] mt-1">Cache Hit Ratio</p>
-                  <p className="text-[11px] text-[#52525b] mt-2">{planUsage?.total_rows?.toLocaleString() ?? '—'} rows · {planUsage?.table_count ?? dbStats.table_stats?.length ?? 0} tables</p>
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4 text-center">
+                  <p className="text-2xl font-bold text-(--g-a1a1aa)">{dbStats.cache_hit_ratio ?? '—'}%</p>
+                  <p className="text-[11px] text-(--g-71717a) mt-1">Cache Hit Ratio</p>
+                  <p className="text-[11px] text-(--g-52525b) mt-2">{planUsage?.total_rows?.toLocaleString() ?? '—'} rows · {planUsage?.table_count ?? dbStats.table_stats?.length ?? 0} tables</p>
                 </div>
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4 text-center">
-                  <p className="text-2xl font-bold text-[#fafafa]">{planUsage?.active_connections ?? dbStats.active_connections ?? '—'}<span className="text-sm text-[#71717a]">/{planUsage?.max_connections ?? dbStats.total_connections ?? '—'}</span></p>
-                  <div className="w-full h-1.5 bg-[#0d0d11] rounded-full mt-2 overflow-hidden flex">
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4 text-center">
+                  <p className="text-2xl font-bold text-(--g-fafafa)">{planUsage?.active_connections ?? dbStats.active_connections ?? '—'}<span className="text-sm text-(--g-71717a)">/{planUsage?.max_connections ?? dbStats.total_connections ?? '—'}</span></p>
+                  <div className="w-full h-1.5 bg-(--g-0d0d11) rounded-full mt-2 overflow-hidden flex">
                     <div className="h-full bg-blue-500 rounded-l-full" style={{ width: `${((planUsage?.active_connections || dbStats.active_connections || 0) / (planUsage?.max_connections || dbStats.total_connections || 1)) * 100}%` }} />
-                    <div className="h-full bg-[#3f3f46] rounded-r-full" style={{ width: `${((planUsage?.idle_connections || 0) / (planUsage?.max_connections || dbStats.total_connections || 1)) * 100}%` }} />
+                    <div className="h-full bg-(--g-3f3f46) rounded-r-full" style={{ width: `${((planUsage?.idle_connections || 0) / (planUsage?.max_connections || dbStats.total_connections || 1)) * 100}%` }} />
                   </div>
                   <div className="flex items-center justify-center gap-3 mt-1.5 text-[11px]">
-                    <span className="text-[#a1a1aa] flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-blue-500 inline-block" />Active: {planUsage?.active_connections ?? dbStats.active_connections ?? 0}</span>
-                    {planUsage?.idle_connections != null && <span className="text-[#71717a] flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-[#3f3f46] inline-block" />Idle: {planUsage.idle_connections}</span>}
+                    <span className="text-(--g-a1a1aa) flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-blue-500 inline-block" />Active: {planUsage?.active_connections ?? dbStats.active_connections ?? 0}</span>
+                    {planUsage?.idle_connections != null && <span className="text-(--g-71717a) flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-(--g-3f3f46) inline-block" />Idle: {planUsage.idle_connections}</span>}
                   </div>
                 </div>
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4 text-center">
-                  <p className="text-xl font-bold text-[#fafafa]">{planUsage?.auth_users ?? '—'}</p>
-                  <p className="text-[11px] text-[#71717a] mt-1">Auth Users</p>
-                  <p className="text-[11px] text-[#52525b] mt-2">{planUsage?.active_auth_users_30d ?? 0} active 30d</p>
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4 text-center">
+                  <p className="text-xl font-bold text-(--g-fafafa)">{planUsage?.auth_users ?? '—'}</p>
+                  <p className="text-[11px] text-(--g-71717a) mt-1">Auth Users</p>
+                  <p className="text-[11px] text-(--g-52525b) mt-2">{planUsage?.active_auth_users_30d ?? 0} active 30d</p>
                 </div>
               </div>
 
               {/* Storage + Row count row */}
               {planUsage && (
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4">
-                    <p className="text-xs text-[#71717a] mb-1">Storage</p>
-                    <p className="text-xl font-bold text-[#fafafa]">{planUsage.storage_size_pretty || '0 bytes'}</p>
-                    <p className="text-[11px] text-[#52525b] mt-2">{planUsage.storage_objects ?? 0} objects</p>
+                  <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4">
+                    <p className="text-xs text-(--g-71717a) mb-1">Storage</p>
+                    <p className="text-xl font-bold text-(--g-fafafa)">{planUsage.storage_size_pretty || '0 bytes'}</p>
+                    <p className="text-[11px] text-(--g-52525b) mt-2">{planUsage.storage_objects ?? 0} objects</p>
                   </div>
-                  <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4">
-                    <h4 className="text-xs font-semibold text-[#71717a] mb-1">Plan Limits (Pro)</h4>
+                  <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4">
+                    <h4 className="text-xs font-semibold text-(--g-71717a) mb-1">Plan Limits (Pro)</h4>
                     <div className="grid grid-cols-2 gap-1 text-[11px]">
-                      <span className="text-[#71717a]">Database:</span><span className="text-[#fafafa] text-right">8 GB</span>
-                      <span className="text-[#71717a]">Users:</span><span className="text-[#fafafa] text-right">100K</span>
-                      <span className="text-[#71717a]">Storage:</span><span className="text-[#fafafa] text-right">100 GB</span>
-                      <span className="text-[#71717a]">Bandwidth:</span><span className="text-[#fafafa] text-right">250 GB</span>
-                      <span className="text-[#71717a]">Functions:</span><span className="text-[#fafafa] text-right">2M/mo</span>
-                      <span className="text-[#71717a]">Realtime:</span><span className="text-[#fafafa] text-right">500</span>
-                      <span className="text-[#71717a]">API:</span><span className="text-[#fafafa] text-right">Unlimited</span>
-                      <span className="text-[#71717a]">Backups:</span><span className="text-[#fafafa] text-right">7 days</span>
+                      <span className="text-(--g-71717a)">Database:</span><span className="text-(--g-fafafa) text-right">8 GB</span>
+                      <span className="text-(--g-71717a)">Users:</span><span className="text-(--g-fafafa) text-right">100K</span>
+                      <span className="text-(--g-71717a)">Storage:</span><span className="text-(--g-fafafa) text-right">100 GB</span>
+                      <span className="text-(--g-71717a)">Bandwidth:</span><span className="text-(--g-fafafa) text-right">250 GB</span>
+                      <span className="text-(--g-71717a)">Functions:</span><span className="text-(--g-fafafa) text-right">2M/mo</span>
+                      <span className="text-(--g-71717a)">Realtime:</span><span className="text-(--g-fafafa) text-right">500</span>
+                      <span className="text-(--g-71717a)">API:</span><span className="text-(--g-fafafa) text-right">Unlimited</span>
+                      <span className="text-(--g-71717a)">Backups:</span><span className="text-(--g-fafafa) text-right">7 days</span>
                     </div>
                   </div>
                 </div>
@@ -1676,31 +1676,31 @@ export function AdminPanelView() {
 
               {/* Table sizes */}
               <div>
-                <h4 className="text-sm font-semibold text-[#fafafa] mb-2">Table Sizes</h4>
+                <h4 className="text-sm font-semibold text-(--g-fafafa) mb-2">Table Sizes</h4>
                 <div className="space-y-1">
                   {(dbStats.table_stats || []).map((t: any) => (
-                    <div key={t.table_name} className="bg-[#0d0d11] border border-[#1e1e2a] rounded-lg px-3 sm:px-4 py-2.5">
+                    <div key={t.table_name} className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg px-3 sm:px-4 py-2.5">
                       <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="text-sm text-[#fafafa] font-medium truncate">{t.table_name}</span>
-                        <span className="text-[11px] text-[#71717a] shrink-0">~{t.row_estimate} rows</span>
+                        <span className="text-sm text-(--g-fafafa) font-medium truncate">{t.table_name}</span>
+                        <span className="text-[11px] text-(--g-71717a) shrink-0">~{t.row_estimate} rows</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="flex-1 h-2 bg-[#0d0d11] rounded-full overflow-hidden">
+                        <div className="flex-1 h-2 bg-(--g-0d0d11) rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-[#a1a1aa]/60 rounded-full"
+                            className="h-full bg-(--g-a1a1aa)/60 rounded-full"
                             style={{
                               width: `${Math.min(100, ((t.size_bytes || 0) / Math.max(1, ...(dbStats.table_stats || []).map((x: any) => x.size_bytes || 0))) * 100)}%`
                             }}
                           />
                         </div>
-                        <span className="text-[11px] text-[#71717a] w-14 text-right shrink-0">{t.size}</span>
+                        <span className="text-[11px] text-(--g-71717a) w-14 text-right shrink-0">{t.size}</span>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="text-[11px] text-[#52525b] text-right">
+              <p className="text-[11px] text-(--g-52525b) text-right">
                 Snapshot at {new Date(dbStats.timestamp).toLocaleString()}
               </p>
             </>
@@ -1712,62 +1712,62 @@ export function AdminPanelView() {
       {tab === "cron" && (
         <div className="space-y-4">
           {cronLoading ? (
-            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-[#71717a] animate-spin" /></div>
+            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" /></div>
           ) : !cronStatus ? (
-            <p className="text-[#71717a] text-sm text-center py-12">Failed to load cron status.</p>
+            <p className="text-(--g-71717a) text-sm text-center py-12">Failed to load cron status.</p>
           ) : (
             <>
               {/* Status cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className={`bg-[#0d0d11] border rounded-xl p-4 text-center ${cronStatus.active ? 'border-green-500/30' : 'border-[#1e1e2a]'}`}>
-                  <div className={`w-3 h-3 rounded-full mx-auto mb-2 ${cronStatus.active ? 'bg-green-500' : 'bg-[#71717a]'}`} />
+                <div className={`bg-(--g-0d0d11) border rounded-xl p-4 text-center ${cronStatus.active ? 'border-green-500/30' : 'border-(--g-1e1e2a)'}`}>
+                  <div className={`w-3 h-3 rounded-full mx-auto mb-2 ${cronStatus.active ? 'bg-green-500' : 'bg-(--g-71717a)'}`} />
                   <p className={`text-lg font-bold ${cronStatus.active ? 'text-green-400' : 'text-[#f87171]'}`}>
                     {cronStatus.active ? 'ACTIVE' : 'INACTIVE'}
                   </p>
-                  <p className="text-[11px] text-[#71717a] mt-1">Cron Status</p>
+                  <p className="text-[11px] text-(--g-71717a) mt-1">Cron Status</p>
                 </div>
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4 text-center">
-                  <Clock className="w-4 h-4 text-[#a1a1aa] mx-auto mb-2" />
-                  <p className="text-xs text-[#d4d4d8] font-mono">
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4 text-center">
+                  <Clock className="w-4 h-4 text-(--g-a1a1aa) mx-auto mb-2" />
+                  <p className="text-xs text-(--g-d4d4d8) font-mono">
                     {cronStatus.last_run ? cronStatus.last_run : 'Never'}
                   </p>
-                  <p className="text-[11px] text-[#71717a] mt-1">Last Run (Manila)</p>
+                  <p className="text-[11px] text-(--g-71717a) mt-1">Last Run (Manila)</p>
                 </div>
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4 text-center">
-                  <Server className="w-4 h-4 text-[#a1a1aa] mx-auto mb-2" />
-                  <p className="text-lg font-bold text-[#d4d4d8]">{cronStatus.servers?.length ?? 0}</p>
-                  <p className="text-[11px] text-[#71717a] mt-1">Test Servers</p>
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4 text-center">
+                  <Server className="w-4 h-4 text-(--g-a1a1aa) mx-auto mb-2" />
+                  <p className="text-lg font-bold text-(--g-d4d4d8)">{cronStatus.servers?.length ?? 0}</p>
+                  <p className="text-[11px] text-(--g-71717a) mt-1">Test Servers</p>
                 </div>
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4 text-center">
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4 text-center">
                   <Skull className="w-4 h-4 text-[#f87171] mx-auto mb-2" />
                   <p className="text-lg font-bold text-[#fca5a5]">{cronStatus.total_kills?.toLocaleString() ?? 0}</p>
-                  <p className="text-[11px] text-[#71717a] mt-1">Total Kills</p>
+                  <p className="text-[11px] text-(--g-71717a) mt-1">Total Kills</p>
                 </div>
               </div>
 
               {/* Per-server breakdown */}
               <div>
-                <h4 className="text-sm font-semibold text-[#fafafa] mb-2">Kills per Test Server</h4>
+                <h4 className="text-sm font-semibold text-(--g-fafafa) mb-2">Kills per Test Server</h4>
                 <div className="space-y-1">
                   {(cronStatus.servers || []).map((srv) => (
-                    <div key={srv.name} className="bg-[#0d0d11] border border-[#1e1e2a] rounded-lg px-4 py-2.5 flex items-center justify-between"
+                    <div key={srv.name} className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg px-4 py-2.5 flex items-center justify-between"
                       title={cronStatus.last_run ? `Last run: ${cronStatus.last_run}` : "No run data"}>
-                      <span className="text-sm text-[#fafafa]">{srv.name}</span>
+                      <span className="text-sm text-(--g-fafafa)">{srv.name}</span>
                       <div className="flex items-center gap-2">
-                        <div className="w-24 sm:w-32 h-2 bg-[#0d0d11] rounded-full overflow-hidden">
+                        <div className="w-24 sm:w-32 h-2 bg-(--g-0d0d11) rounded-full overflow-hidden">
                           <div
                             className="h-full bg-gradient-to-r from-red-500 to-orange-500 rounded-full"
                             style={{ width: `${Math.min(100, (srv.kills / Math.max(1, cronStatus.total_kills)) * 100)}%` }}
                           />
                         </div>
-                        <span className="text-sm font-mono text-[#a1a1aa] w-10 text-right">{srv.kills}</span>
+                        <span className="text-sm font-mono text-(--g-a1a1aa) w-10 text-right">{srv.kills}</span>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <p className="text-[11px] text-[#52525b]">Auto-refreshes every 30s. Cron runs every 5 min.</p>
+              <p className="text-[11px] text-(--g-52525b)">Auto-refreshes every 30s. Cron runs every 5 min.</p>
             </>
           )}
         </div>
@@ -1781,47 +1781,47 @@ export function AdminPanelView() {
         return (
         <div className="space-y-2">
           <div className="flex items-center justify-between mb-1">
-            <h4 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">
+            <h4 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">
               Deleted ({filteredDeleted.length}{deletedSearch ? ` / ${deletedServers.length}` : ""})
             </h4>
             <div className="relative">
-              <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-[#52525b]" />
+              <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-(--g-52525b)" />
               <input
                 type="text"
                 placeholder="Search deleted…"
                 value={deletedSearch}
                 onChange={e => setDeletedSearch(e.target.value)}
-                className="w-40 pl-7 pr-2 py-1 text-[11px] bg-[#0d0d11] border border-[#1e1e2a] rounded text-[#fafafa] placeholder:text-[#52525b] focus:outline-none focus:border-[#52525b]"
+                className="w-40 pl-7 pr-2 py-1 text-[11px] bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded text-(--g-fafafa) placeholder:text-(--g-52525b) focus:outline-none focus:border-(--g-52525b)"
               />
             </div>
           </div>
           {deletedLoading ? (
-            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-[#71717a] animate-spin" /></div>
+            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" /></div>
           ) : deletedServers.length === 0 ? (
-            <p className="text-[#71717a] text-sm text-center py-12">No deleted servers.</p>
+            <p className="text-(--g-71717a) text-sm text-center py-12">No deleted servers.</p>
           ) : filteredDeleted.length === 0 ? (
-            <p className="text-[#71717a] text-sm text-center py-12">No deleted servers match "{deletedSearch}".</p>
+            <p className="text-(--g-71717a) text-sm text-center py-12">No deleted servers match "{deletedSearch}".</p>
           ) : (
             filteredDeleted.map((s: any) => (
-              <div key={s.id} className="bg-[#0d0d11] border border-[#1e1e2a] rounded-lg px-4 py-3">
+              <div key={s.id} className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg px-4 py-3">
                 <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-[#fafafa] font-medium">{s.name}</p>
-                  <p className="text-xs text-[#71717a]">Deleted {new Date(s.deleted_at).toLocaleDateString()}</p>
+                  <p className="text-sm text-(--g-fafafa) font-medium">{s.name}</p>
+                  <p className="text-xs text-(--g-71717a)">Deleted {new Date(s.deleted_at).toLocaleDateString()}</p>
                 </div>
                 <button
                   onClick={() => { setRestoreConfirm({ id: s.id, name: s.name }); setRestoreInput(""); }}
-                  className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition"
+                  className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition"
                 >
                   <RefreshCw className="w-3 h-3" />
                   Restore
                 </button>
                 </div>
                 {restoreConfirm?.id === s.id && (
-                  <div className="mt-3 pt-3 border-t border-[#1e1e2a] space-y-2">
+                  <div className="mt-3 pt-3 border-t border-(--g-1e1e2a) space-y-2">
                     <div className="flex items-center gap-2 text-amber-400">
                       <AlertTriangle className="w-4 h-4" />
-                      <span className="text-xs font-medium">Type <code className="px-1 py-0.5 bg-[#27272a] rounded text-[#fafafa] text-[11px]">{s.name}</code> to confirm restore</span>
+                      <span className="text-xs font-medium">Type <code className="px-1 py-0.5 bg-(--g-27272a) rounded text-(--g-fafafa) text-[11px]">{s.name}</code> to confirm restore</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <input
@@ -1837,7 +1837,7 @@ export function AdminPanelView() {
                             finally { setRestoring(false); }
                           }
                         }}
-                        className="flex-1 px-2.5 py-1.5 text-xs bg-[#0d0d11] border border-[#1e1e2a] rounded text-[#fafafa] placeholder:text-[#52525b] focus:outline-none focus:border-[#52525b]"
+                        className="flex-1 px-2.5 py-1.5 text-xs bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded text-(--g-fafafa) placeholder:text-(--g-52525b) focus:outline-none focus:border-(--g-52525b)"
                         autoFocus
                       />
                       <button
@@ -1853,7 +1853,7 @@ export function AdminPanelView() {
                       >
                         {restoring ? <Loader2 className="w-3 h-3 animate-spin" /> : "Confirm Restore"}
                       </button>
-                      <button onClick={() => setRestoreConfirm(null)} className="px-2 py-1.5 rounded text-xs text-[#a1a1aa] hover:text-[#fafafa] transition">Cancel</button>
+                      <button onClick={() => setRestoreConfirm(null)} className="px-2 py-1.5 rounded text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">Cancel</button>
                     </div>
                   </div>
                 )}
@@ -1874,37 +1874,37 @@ export function AdminPanelView() {
         <div className="space-y-4">
           {/* Summary cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-lg p-3">
-              <p className="text-[11px] text-[#71717a] uppercase tracking-wider">Revenue</p>
+            <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg p-3">
+              <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">Revenue</p>
               <p className="text-lg font-semibold text-emerald-400 mt-0.5">${completedRevenue.toFixed(2)}</p>
               {refundedAmount > 0 && <p className="text-[11px] text-red-400">-${refundedAmount.toFixed(2)} refunded</p>}
             </div>
-            <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-lg p-3">
-              <p className="text-[11px] text-[#71717a] uppercase tracking-wider">Transactions</p>
-              <p className="text-lg font-semibold text-[#fafafa] mt-0.5">{payments.length}</p>
-              <p className="text-[11px] text-[#52525b]">{completedCount} completed{refundedCount > 0 ? `, ${refundedCount} refunded` : ""}</p>
+            <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg p-3">
+              <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">Transactions</p>
+              <p className="text-lg font-semibold text-(--g-fafafa) mt-0.5">{payments.length}</p>
+              <p className="text-[11px] text-(--g-52525b)">{completedCount} completed{refundedCount > 0 ? `, ${refundedCount} refunded` : ""}</p>
             </div>
-            <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-lg p-3">
-              <p className="text-[11px] text-[#71717a] uppercase tracking-wider">Net Revenue</p>
-              <p className="text-lg font-semibold text-[#fafafa] mt-0.5">${(completedRevenue - refundedAmount).toFixed(2)}</p>
+            <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg p-3">
+              <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">Net Revenue</p>
+              <p className="text-lg font-semibold text-(--g-fafafa) mt-0.5">${(completedRevenue - refundedAmount).toFixed(2)}</p>
             </div>
-            <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-lg p-3">
-              <p className="text-[11px] text-[#71717a] uppercase tracking-wider">Avg / Payment</p>
-              <p className="text-lg font-semibold text-[#fafafa] mt-0.5">${completedCount > 0 ? (completedRevenue / completedCount).toFixed(2) : "0.00"}</p>
+            <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg p-3">
+              <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">Avg / Payment</p>
+              <p className="text-lg font-semibold text-(--g-fafafa) mt-0.5">${completedCount > 0 ? (completedRevenue / completedCount).toFixed(2) : "0.00"}</p>
             </div>
           </div>
 
           {/* Payments table — all transactions */}
-          <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-lg overflow-hidden">
+          <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg overflow-hidden">
             {paymentsLoading ? (
-              <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-[#71717a] animate-spin" /></div>
+              <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" /></div>
             ) : payments.length === 0 ? (
-              <p className="text-[#71717a] text-sm text-center py-12">No payments yet.</p>
+              <p className="text-(--g-71717a) text-sm text-center py-12">No payments yet.</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="border-b border-[#1e1e2a] text-[#71717a]">
+                    <tr className="border-b border-(--g-1e1e2a) text-(--g-71717a)">
                       <th className="text-left px-3 py-2 font-medium">Date</th>
                       <th className="text-left px-3 py-2 font-medium">Server</th>
                       <th className="text-left px-3 py-2 font-medium">Payer</th>
@@ -1917,12 +1917,12 @@ export function AdminPanelView() {
                     {payments.map((p: any) => {
                       const serverName = servers.find((s: any) => s.id === p.server_id)?.name || p.server_id?.slice(0, 8) || "—";
                       return (
-                        <tr key={p.id} className="border-b border-[#1e1e2a]/50 hover:bg-[#18181b]/50 transition">
-                          <td className="px-3 py-2 text-[#a1a1aa] whitespace-nowrap">{new Date(p.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</td>
-                          <td className="px-3 py-2 text-[#fafafa] whitespace-nowrap">{serverName}</td>
-                          <td className="px-3 py-2 text-[#a1a1aa] max-w-[120px] truncate">{p.payer_email || "—"}</td>
-                          <td className="px-3 py-2 text-right whitespace-nowrap"><span className={p.status === "refunded" ? "text-red-400" : "text-[#fafafa]"}>${p.amount}</span></td>
-                          <td className="px-3 py-2 text-right whitespace-nowrap"><span className={p.status === "refunded" ? "text-red-400" : "text-[#a1a1aa]"}>+{p.days_added}d</span></td>
+                        <tr key={p.id} className="border-b border-(--g-1e1e2a)/50 hover:bg-(--g-18181b)/50 transition">
+                          <td className="px-3 py-2 text-(--g-a1a1aa) whitespace-nowrap">{new Date(p.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</td>
+                          <td className="px-3 py-2 text-(--g-fafafa) whitespace-nowrap">{serverName}</td>
+                          <td className="px-3 py-2 text-(--g-a1a1aa) max-w-[120px] truncate">{p.payer_email || "—"}</td>
+                          <td className="px-3 py-2 text-right whitespace-nowrap"><span className={p.status === "refunded" ? "text-red-400" : "text-(--g-fafafa)"}>${p.amount}</span></td>
+                          <td className="px-3 py-2 text-right whitespace-nowrap"><span className={p.status === "refunded" ? "text-red-400" : "text-(--g-a1a1aa)"}>+{p.days_added}d</span></td>
                           <td className="px-3 py-2 text-right whitespace-nowrap">
                             <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium ${p.status === "completed" ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400"}`}>
                               {p.status === "completed" ? <CheckCircle className="w-2.5 h-2.5" /> : <XCircle className="w-2.5 h-2.5" />}
@@ -1947,33 +1947,33 @@ export function AdminPanelView() {
           {/* Left column: Bot Logs */}
           <div className="space-y-3 sm:space-y-4 flex flex-col">
           {/* Bot Logs Terminal */}
-          <div className="bg-[#08080c] border border-[#1e1e2a] rounded-xl overflow-hidden shadow-inner">
+          <div className="bg-(--g-08080c) border border-(--g-1e1e2a) rounded-xl overflow-hidden shadow-inner">
             {/* Terminal header */}
-            <div className="flex items-center gap-1.5 px-2 sm:px-3 py-2 bg-[#0d0d11] border-b border-[#1e1e2a]">
+            <div className="flex items-center gap-1.5 px-2 sm:px-3 py-2 bg-(--g-0d0d11) border-b border-(--g-1e1e2a)">
               <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#ff5f57] shrink-0"></span>
               <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#febc2e] shrink-0"></span>
               <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#28c840] shrink-0"></span>
-              <span className="text-[11px] sm:text-[11px] text-[#52525b] ml-1 sm:ml-2 font-mono truncate">bot-logs — raidscout-bot</span>
+              <span className="text-[11px] sm:text-[11px] text-(--g-52525b) ml-1 sm:ml-2 font-mono truncate">bot-logs — raidscout-bot</span>
               <div className="flex-1" />
-              <button onClick={() => refetchLogs()} className="p-0.5 rounded text-[#52525b] hover:text-[#a1a1aa] transition shrink-0" title="Refresh">
+              <button onClick={() => refetchLogs()} className="p-0.5 rounded text-(--g-52525b) hover:text-(--g-a1a1aa) transition shrink-0" title="Refresh">
                 <RefreshCw className="w-3 h-3" />
               </button>
             </div>
             {/* Terminal body */}
             <div ref={logScrollRef} className="h-[36rem] sm:h-96 overflow-y-auto overflow-x-hidden font-mono text-[11px] sm:text-[11px] leading-relaxed p-1.5 sm:p-2">
               {logsLoading ? (
-                <div className="flex justify-center py-6"><Loader2 className="w-4 h-4 text-[#52525b] animate-spin" /></div>
+                <div className="flex justify-center py-6"><Loader2 className="w-4 h-4 text-(--g-52525b) animate-spin" /></div>
               ) : !botLogs?.logs?.length ? (
-                <p className="text-[#3f3f46] px-2 py-6 text-center select-none">No logs yet — waiting for bot events...</p>
+                <p className="text-(--g-3f3f46) px-2 py-6 text-center select-none">No logs yet — waiting for bot events...</p>
               ) : (
                 botLogs.logs.map((l: any, i: number) => (
-                  <div key={i} className="flex gap-1.5 py-[1px] hover:bg-[#0d0d11]/50">
-                    <span className="text-[#3f3f46] shrink-0 w-[52px] sm:w-[75px] select-none">{l.ts ? new Date(l.ts).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: timezone }) : "--:--:--"}</span>
+                  <div key={i} className="flex gap-1.5 py-[1px] hover:bg-(--g-0d0d11)/50">
+                    <span className="text-(--g-3f3f46) shrink-0 w-[52px] sm:w-[75px] select-none">{l.ts ? new Date(l.ts).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: timezone }) : "--:--:--"}</span>
                     <span className={`shrink-0 w-8 sm:w-10 text-right select-none text-[11px] sm:text-[11px] ${
-                      l.level === "error" ? "text-[#ff5f57]" : l.level === "warn" ? "text-[#febc2e]" : "text-[#52525b]"
+                      l.level === "error" ? "text-[#ff5f57]" : l.level === "warn" ? "text-[#febc2e]" : "text-(--g-52525b)"
                     }`}>{l.level}</span>
                     <span className={`whitespace-normal break-all sm:truncate text-[11px] sm:text-[11px] ${
-                      l.level === "error" ? "text-[#ff5f57]" : l.level === "warn" ? "text-[#febc2e]" : "text-[#a1a1aa]"
+                      l.level === "error" ? "text-[#ff5f57]" : l.level === "warn" ? "text-[#febc2e]" : "text-(--g-a1a1aa)"
                     }`}>{l.msg}</span>
                   </div>
                 ))
@@ -1990,9 +1990,9 @@ export function AdminPanelView() {
           {/* Right column: Bot Status */}
           <div className="space-y-3 sm:space-y-4 flex flex-col">
           {botLoading ? (
-            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-[#71717a] animate-spin" /></div>
+            <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" /></div>
           ) : !botStatus?.ok ? (
-            <p className="text-[#71717a] text-sm text-center py-12">Bot unreachable.</p>
+            <p className="text-(--g-71717a) text-sm text-center py-12">Bot unreachable.</p>
           ) : (
             <>
               {/* ── Spawn Cron Premium Card ── */}
@@ -2002,56 +2002,56 @@ export function AdminPanelView() {
 
               {/* Status Cards — Uptime, Memory, CPU */}
               <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-2 sm:p-4 text-center">
-                  <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#52525b] mx-auto mb-1 sm:mb-2" />
-                  <p className="text-[10px] sm:text-xs text-[#d4d4d8] font-mono">{liveUptime || botStatus.uptime_display}</p>
-                  <p className="text-[11px] sm:text-[11px] text-[#52525b] mt-0.5 sm:mt-1 uppercase tracking-wider">Uptime</p>
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-2 sm:p-4 text-center">
+                  <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-(--g-52525b) mx-auto mb-1 sm:mb-2" />
+                  <p className="text-[10px] sm:text-xs text-(--g-d4d4d8) font-mono">{liveUptime || botStatus.uptime_display}</p>
+                  <p className="text-[11px] sm:text-[11px] text-(--g-52525b) mt-0.5 sm:mt-1 uppercase tracking-wider">Uptime</p>
                 </div>
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-2 sm:p-4 text-center">
-                  <HardDrive className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#52525b] mx-auto mb-1 sm:mb-2" />
-                  <p className="text-[10px] sm:text-lg font-bold text-[#d4d4d8]">{botStatus.memory_mb} / {botStatus.total_memory_mb || 0} MB</p>
-                  <p className="text-[11px] sm:text-[11px] text-[#52525b] mt-0.5 sm:mt-1 uppercase tracking-wider">Memory (RSS)</p>
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-2 sm:p-4 text-center">
+                  <HardDrive className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-(--g-52525b) mx-auto mb-1 sm:mb-2" />
+                  <p className="text-[10px] sm:text-lg font-bold text-(--g-d4d4d8)">{botStatus.memory_mb} / {botStatus.total_memory_mb || 0} MB</p>
+                  <p className="text-[11px] sm:text-[11px] text-(--g-52525b) mt-0.5 sm:mt-1 uppercase tracking-wider">Memory (RSS)</p>
                 </div>
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-2 sm:p-4 text-center">
-                  <Cpu className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#52525b] mx-auto mb-1 sm:mb-2" />
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-2 sm:p-4 text-center">
+                  <Cpu className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-(--g-52525b) mx-auto mb-1 sm:mb-2" />
                   {(() => {
                     const cpu = botStatus.spawn_cron?.cpu;
                     const latest = cpu?.latest ?? 0;
-                    const color = latest > 80 ? "text-red-400" : latest > 50 ? "text-amber-400" : "text-[#d4d4d8]";
+                    const color = latest > 80 ? "text-red-400" : latest > 50 ? "text-amber-400" : "text-(--g-d4d4d8)";
                     return <p className={`text-[10px] sm:text-lg font-bold ${color}`}>{latest.toFixed(1)}%</p>;
                   })()}
-                  <p className="text-[9px] sm:text-[10px] text-[#52525b] mt-0.5">
+                  <p className="text-[9px] sm:text-[10px] text-(--g-52525b) mt-0.5">
                     {(() => {
                       const cpu = botStatus.spawn_cron?.cpu;
                       return `avg ${cpu?.avg_1min?.toFixed(1) ?? "—"}% · peak ${cpu?.peak_24h?.toFixed(1) ?? "—"}%`;
                     })()}
                   </p>
-                  <p className="text-[11px] sm:text-[11px] text-[#52525b] mt-0.5 uppercase tracking-wider">CPU</p>
+                  <p className="text-[11px] sm:text-[11px] text-(--g-52525b) mt-0.5 uppercase tracking-wider">CPU</p>
                 </div>
               </div>
 
               {/* Extra Info — Node.js + Platform */}
               <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-2 sm:p-3 text-center">
-                  <p className="text-[10px] sm:text-xs text-[#d4d4d8] font-mono">{botStatus.node_version}</p>
-                  <p className="text-[11px] sm:text-[11px] text-[#52525b] mt-0.5 uppercase tracking-wider">Node.js</p>
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-2 sm:p-3 text-center">
+                  <p className="text-[10px] sm:text-xs text-(--g-d4d4d8) font-mono">{botStatus.node_version}</p>
+                  <p className="text-[11px] sm:text-[11px] text-(--g-52525b) mt-0.5 uppercase tracking-wider">Node.js</p>
                 </div>
-                <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-2 sm:p-3 text-center">
-                  <p className="text-[11px] sm:text-xs text-[#d4d4d8] font-mono">fly.io</p>
-                  <p className="text-[11px] sm:text-[11px] text-[#52525b] mt-0.5 uppercase tracking-wider">Platform</p>
+                <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-2 sm:p-3 text-center">
+                  <p className="text-[11px] sm:text-xs text-(--g-d4d4d8) font-mono">fly.io</p>
+                  <p className="text-[11px] sm:text-[11px] text-(--g-52525b) mt-0.5 uppercase tracking-wider">Platform</p>
                 </div>
               </div>
 
 
 
-              <p className="text-[11px] text-[#3f3f46]">Auto-refreshes every 15s.</p>
+              <p className="text-[11px] text-(--g-3f3f46)">Auto-refreshes every 15s.</p>
 
               {/* Maintenance Mode */}
-              <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-3 sm:p-4 space-y-3">
+              <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-3 sm:p-4 space-y-3">
                 <div className="flex flex-col gap-2">
                   <div>
-                    <h4 className="text-sm font-semibold text-[#fafafa]">Maintenance Mode</h4>
-                    <p className="text-[11px] sm:text-xs text-[#71717a]">Block all non-admin users. Set an end time so users know when to return.</p>
+                    <h4 className="text-sm font-semibold text-(--g-fafafa)">Maintenance Mode</h4>
+                    <p className="text-[11px] sm:text-xs text-(--g-71717a)">Block all non-admin users. Set an end time so users know when to return.</p>
                   </div>
                   <button
                     onClick={async () => {
@@ -2079,9 +2079,9 @@ export function AdminPanelView() {
                 {!maintenance && (
                   <div className="flex flex-col gap-2">
                     <input type="date" value={maintEndDate} onChange={e => setMaintEndDate(e.target.value)}
-                      className="w-full px-2 py-1.5 bg-[#09090b] border border-[#1e1e2a] rounded text-xs text-[#fafafa]" />
+                      className="w-full px-2 py-1.5 bg-(--g-09090b) border border-(--g-1e1e2a) rounded text-xs text-(--g-fafafa)" />
                     <input type="time" value={maintEndTime} onChange={e => setMaintEndTime(e.target.value)}
-                      className="w-full px-2 py-1.5 bg-[#09090b] border border-[#1e1e2a] rounded text-xs text-[#fafafa]" />
+                      className="w-full px-2 py-1.5 bg-(--g-09090b) border border-(--g-1e1e2a) rounded text-xs text-(--g-fafafa)" />
                   </div>
                 )}
               </div>
@@ -2096,7 +2096,7 @@ export function AdminPanelView() {
     </div>
 
       {/* Mobile: bottom navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#09090b]/95 backdrop-blur-xl border-t border-[#1e1e2a] safe-area-bottom">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-(--g-09090b)/95 backdrop-blur-xl border-t border-(--g-1e1e2a) safe-area-bottom">
         <div className="flex items-center justify-around gap-0.5 h-14 max-w-full mx-auto overflow-x-auto px-1">
           {([
             { id: "infra" as const, icon: Radio, label: "Infra" },
@@ -2111,7 +2111,7 @@ export function AdminPanelView() {
             <button
               key={id}
               onClick={() => setTab(id)}
-              className={`flex flex-col items-center justify-center gap-0.5 px-1.5 py-1 min-w-[44px] rounded-lg transition-colors shrink-0 ${tab === id ? "text-[#fafafa]" : "text-[#52525b]"}`}
+              className={`flex flex-col items-center justify-center gap-0.5 px-1.5 py-1 min-w-[44px] rounded-lg transition-colors shrink-0 ${tab === id ? "text-(--g-fafafa)" : "text-(--g-52525b)"}`}
             >
               <Icon className="w-4 h-4" />
               <span className="text-[11px] font-medium leading-none">{label}</span>
@@ -2123,14 +2123,14 @@ export function AdminPanelView() {
       </div>{/* close content wrapper */}
 
       {/* Footer — same as main Layout */}
-      <footer className="block shrink-0 border-t border-[#1a1a1e] bg-[#09090b] mb-16 md:mb-0">
-        <div className="px-4 py-2 flex items-center justify-between text-[11px] text-[#52525b]">
+      <footer className="block shrink-0 border-t border-(--g-1a1a1e) bg-(--g-09090b) mb-16 md:mb-0">
+        <div className="px-4 py-2 flex items-center justify-between text-[11px] text-(--g-52525b)">
           <span>{SELF_HOSTED ? SITE_NAME : <>© {new Date().toLocaleDateString("en-US", { timeZone: timezone, year: "numeric" })} RaidScout. All rights reserved.</>}</span>
           <div className="flex items-center gap-3">
-            <Link to="/terms" className="hover:text-[#a1a1aa] transition">Terms</Link>
-            <Link to="/privacy" className="hover:text-[#a1a1aa] transition">Privacy</Link>
-            <Link to="/refund" className="hover:text-[#a1a1aa] transition">Refunds</Link>
-            <Link to="/changelog" className="hover:text-[#a1a1aa] transition">Changelog</Link>
+            <Link to="/terms" className="hover:text-(--g-a1a1aa) transition">Terms</Link>
+            <Link to="/privacy" className="hover:text-(--g-a1a1aa) transition">Privacy</Link>
+            <Link to="/refund" className="hover:text-(--g-a1a1aa) transition">Refunds</Link>
+            <Link to="/changelog" className="hover:text-(--g-a1a1aa) transition">Changelog</Link>
           </div>
         </div>
       </footer>
@@ -2184,9 +2184,9 @@ export function AdminPanelView() {
       {forceSpawnConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setForceSpawnConfirm(null)} />
-          <div className="relative bg-[#0d0d11] border border-[#1e1e2a] rounded-xl w-full max-w-md shadow-2xl p-6 space-y-4">
-            <h3 className="text-sm font-bold text-[#fafafa]">Force Spawn All</h3>
-            <p className="text-xs text-[#a1a1aa]">
+          <div className="relative bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl w-full max-w-md shadow-2xl p-6 space-y-4">
+            <h3 className="text-sm font-bold text-(--g-fafafa)">Force Spawn All</h3>
+            <p className="text-xs text-(--g-a1a1aa)">
               This will force-spawn <strong>all fixed-timer bosses</strong> in{" "}
               <strong className="text-amber-400">{forceSpawnConfirm.serverName}</strong>.
               Type the server name to confirm.
@@ -2197,7 +2197,7 @@ export function AdminPanelView() {
               onChange={(e) => setForceSpawnInput(e.target.value)}
               placeholder={forceSpawnConfirm.serverName}
               autoFocus
-              className="w-full px-3 py-2 bg-[#09090b] border border-[#1e1e2a] rounded-lg text-[#fafafa] text-sm placeholder-[#52525b] focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition"
+              className="w-full px-3 py-2 bg-(--g-09090b) border border-(--g-1e1e2a) rounded-lg text-(--g-fafafa) text-sm placeholder-(--g-52525b) focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition"
               onKeyDown={(e) => {
                 if (e.key === "Enter" && forceSpawnInput === forceSpawnConfirm.serverName) {
                   handleForceSpawn();
@@ -2207,14 +2207,14 @@ export function AdminPanelView() {
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => setForceSpawnConfirm(null)}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#3f3f46] text-[#a1a1aa] hover:bg-[#27272a] transition"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-(--g-3f3f46) text-(--g-a1a1aa) hover:bg-(--g-27272a) transition"
               >
                 Cancel
               </button>
               <button
                 onClick={handleForceSpawn}
                 disabled={forceSpawnInput !== forceSpawnConfirm.serverName}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500 text-[#fafafa] hover:bg-amber-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500 text-(--g-fafafa) hover:bg-amber-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Force Spawn All
               </button>
@@ -2337,7 +2337,7 @@ function SpawnCronCard({ data, connected, timezone, onRefresh, region, cpuCount,
   const labelStep = Math.max(1, Math.floor(history.length / (isNarrow ? 3 : 6)));
 
   return (
-    <div className="relative rounded-xl bg-[#0d0d11] border border-[#1e1e2a]">
+    <div className="relative rounded-xl bg-(--g-0d0d11) border border-(--g-1e1e2a)">
       {/* Ambient top glow bar */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/40 to-transparent" />
 
@@ -2346,22 +2346,22 @@ function SpawnCronCard({ data, connected, timezone, onRefresh, region, cpuCount,
         {/* Row 1: Connection status */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] text-[#52525b] font-mono uppercase tracking-wider w-14 shrink-0">Conn</span>
+            <span className="text-[10px] text-(--g-52525b) font-mono uppercase tracking-wider w-14 shrink-0">Conn</span>
             <div className="flex items-center gap-3 flex-wrap">
               <div className="flex items-center gap-2">
-                <span className={`w-2 h-2 rounded-full ${connected ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.5)]' : 'bg-[#52525b]'}`} />
-                <span className="text-[11px] font-semibold text-[#e4e4e7] tracking-wide">SPAWN CRON</span>
+                <span className={`w-2 h-2 rounded-full ${connected ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.5)]' : 'bg-(--g-52525b)'}`} />
+                <span className="text-[11px] font-semibold text-(--g-e4e4e7) tracking-wide">SPAWN CRON</span>
               </div>
               <span className={`text-[10px] font-medium ${connected ? 'text-emerald-400' : 'text-[#f87171]'}`}>{connected ? 'ONLINE' : 'OFFLINE'}</span>
               {gatewayLatencyMs != null && (
-                <span className={`text-[10px] font-medium ${gatewayLatencyMs > 500 ? 'text-red-400' : gatewayLatencyMs > 200 ? 'text-amber-400' : 'text-[#a1a1aa]'}`}>{gatewayLatencyMs}ms</span>
+                <span className={`text-[10px] font-medium ${gatewayLatencyMs > 500 ? 'text-red-400' : gatewayLatencyMs > 200 ? 'text-amber-400' : 'text-(--g-a1a1aa)'}`}>{gatewayLatencyMs}ms</span>
               )}
-              {region && <span className="text-[10px] text-[#52525b]">{region.toUpperCase()} · {cpuCount || 1}vCPU · {totalMemoryMb || 0}MB</span>}
-              <span className="text-[11px] text-[#52525b] font-mono">every {intervalLabel}</span>
+              {region && <span className="text-[10px] text-(--g-52525b)">{region.toUpperCase()} · {cpuCount || 1}vCPU · {totalMemoryMb || 0}MB</span>}
+              <span className="text-[11px] text-(--g-52525b) font-mono">every {intervalLabel}</span>
               <select
                 value={timeRange}
                 onChange={e => setTimeRange(e.target.value)}
-                className="bg-[#0d0d11] border border-[#1e1e2a] rounded px-1.5 py-0.5 text-[11px] text-[#a1a1aa] font-mono focus:outline-none focus:border-emerald-500/30 cursor-pointer"
+                className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded px-1.5 py-0.5 text-[11px] text-(--g-a1a1aa) font-mono focus:outline-none focus:border-emerald-500/30 cursor-pointer"
               >
                 <option value="live">Live</option>
                 <option value="1h">1 Hour</option>
@@ -2378,7 +2378,7 @@ function SpawnCronCard({ data, connected, timezone, onRefresh, region, cpuCount,
             </div>
           </div>
           {onRefresh && (
-            <button onClick={onRefresh} className="p-1 rounded text-[#52525b] hover:text-[#a1a1aa] transition shrink-0" title="Refresh bot status">
+            <button onClick={onRefresh} className="p-1 rounded text-(--g-52525b) hover:text-(--g-a1a1aa) transition shrink-0" title="Refresh bot status">
               <RefreshCw className="w-3 h-3" />
             </button>
           )}
@@ -2386,38 +2386,38 @@ function SpawnCronCard({ data, connected, timezone, onRefresh, region, cpuCount,
 
         {/* Row 2: Tick performance */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[10px] text-[#52525b] font-mono uppercase tracking-wider w-14 shrink-0">Tick</span>
+          <span className="text-[10px] text-(--g-52525b) font-mono uppercase tracking-wider w-14 shrink-0">Tick</span>
           <div className="flex items-center gap-1.5 sm:gap-3 flex-wrap">
-            <div className="flex items-center gap-1 sm:gap-1.5 bg-[#18181b] rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border border-[#27272a] h-[34px]">
-              <span className="text-[11px] sm:text-[11px] text-[#71717a] font-mono uppercase tracking-wider">avg</span>
-              <span className="text-xs sm:text-sm font-bold text-[#fafafa] font-mono">{(avg / 1000).toFixed(2)}<span className="text-[11px] sm:text-[11px] text-[#71717a] ml-0.5">s</span></span>
+            <div className="flex items-center gap-1 sm:gap-1.5 bg-(--g-18181b) rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border border-(--g-27272a) h-[34px]">
+              <span className="text-[11px] sm:text-[11px] text-(--g-71717a) font-mono uppercase tracking-wider">avg</span>
+              <span className="text-xs sm:text-sm font-bold text-(--g-fafafa) font-mono">{(avg / 1000).toFixed(2)}<span className="text-[11px] sm:text-[11px] text-(--g-71717a) ml-0.5">s</span></span>
             </div>
-            <div className={`flex items-center gap-1 sm:gap-1.5 rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border h-[34px] ${trend === "up" ? "bg-emerald-500/10 border-emerald-500/20" : trend === "down" ? "bg-rose-500/10 border-rose-500/20" : "bg-[#18181b] border-[#27272a]"}`}>
-              <span className={`text-[11px] sm:text-xs ${trend === "up" ? "text-emerald-400" : trend === "down" ? "text-rose-400" : "text-[#71717a]"}`}>
+            <div className={`flex items-center gap-1 sm:gap-1.5 rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border h-[34px] ${trend === "up" ? "bg-emerald-500/10 border-emerald-500/20" : trend === "down" ? "bg-rose-500/10 border-rose-500/20" : "bg-(--g-18181b) border-(--g-27272a)"}`}>
+              <span className={`text-[11px] sm:text-xs ${trend === "up" ? "text-emerald-400" : trend === "down" ? "text-rose-400" : "text-(--g-71717a)"}`}>
                 {trend === "up" ? "▲" : trend === "down" ? "▼" : "─"}
               </span>
-              <span className={`text-xs sm:text-sm font-bold font-mono ${trend === "up" ? "text-emerald-300" : trend === "down" ? "text-rose-300" : "text-[#a1a1aa]"}`}>{(latest / 1000).toFixed(2)}<span className="text-[11px] sm:text-[11px] opacity-60 ml-0.5">s</span></span>
+              <span className={`text-xs sm:text-sm font-bold font-mono ${trend === "up" ? "text-emerald-300" : trend === "down" ? "text-rose-300" : "text-(--g-a1a1aa)"}`}>{(latest / 1000).toFixed(2)}<span className="text-[11px] sm:text-[11px] opacity-60 ml-0.5">s</span></span>
             </div>
             {peakTime && (
-              <div className="flex items-center gap-1 bg-[#18181b] rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border border-[#27272a] h-[34px]">
-                <span className="text-[11px] text-[#71717a] font-mono uppercase tracking-wider">peak</span>
-                <span className="text-[11px] sm:text-xs font-bold text-amber-300 font-mono">{(peakTime.ms / 1000).toFixed(2)}<span className="text-[11px] text-[#71717a] ml-0.5">s</span></span>
-                <span className="text-[8px] text-[#52525b] hidden sm:inline">{peakTime.time}</span>
+              <div className="flex items-center gap-1 bg-(--g-18181b) rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border border-(--g-27272a) h-[34px]">
+                <span className="text-[11px] text-(--g-71717a) font-mono uppercase tracking-wider">peak</span>
+                <span className="text-[11px] sm:text-xs font-bold text-amber-300 font-mono">{(peakTime.ms / 1000).toFixed(2)}<span className="text-[11px] text-(--g-71717a) ml-0.5">s</span></span>
+                <span className="text-[8px] text-(--g-52525b) hidden sm:inline">{peakTime.time}</span>
               </div>
             )}
             {data?.loop && (
               <div className={`flex items-center gap-1 rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border h-[34px] ${
                 data.loop.latest > 100 ? "bg-red-500/10 border-red-500/20" :
                 data.loop.latest > 50 ? "bg-amber-500/10 border-amber-500/20" :
-                "bg-[#18181b] border-[#27272a]"
+                "bg-(--g-18181b) border-(--g-27272a)"
               }`} title="Event loop lag: setTimeout(0) delay. <20ms excellent, 20-50ms good, >100ms blocked.">
-                <span className="text-[11px] text-[#71717a] font-mono uppercase tracking-wider">loop</span>
+                <span className="text-[11px] text-(--g-71717a) font-mono uppercase tracking-wider">loop</span>
                 <span className={`text-[11px] sm:text-xs font-bold font-mono ${
                   data.loop.latest > 100 ? "text-red-400" :
                   data.loop.latest > 50 ? "text-amber-400" :
-                  "text-[#d4d4d8]"
-                }`}>{data.loop.latest}<span className="text-[11px] text-[#71717a] ml-0.5">ms</span></span>
-                <span className="text-[9px] text-[#52525b] cursor-help ml-0.5" title="Event loop lag: setTimeout(0) delay. <20ms excellent, 20-50ms good, >100ms blocked.">ⓘ</span>
+                  "text-(--g-d4d4d8)"
+                }`}>{data.loop.latest}<span className="text-[11px] text-(--g-71717a) ml-0.5">ms</span></span>
+                <span className="text-[9px] text-(--g-52525b) cursor-help ml-0.5" title="Event loop lag: setTimeout(0) delay. <20ms excellent, 20-50ms good, >100ms blocked.">ⓘ</span>
               </div>
             )}
           </div>
@@ -2426,16 +2426,16 @@ function SpawnCronCard({ data, connected, timezone, onRefresh, region, cpuCount,
         {/* Row 3: Discord API */}
         {data?.discord && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] text-[#52525b] font-mono uppercase tracking-wider w-14 shrink-0">Discord</span>
-            <div className="flex items-center gap-1 bg-[#18181b] rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border border-[#27272a] h-[34px]" title="Discord API stats for today">
-              <span className="text-[11px] text-[#71717a] font-mono uppercase tracking-wider">msg</span>
-              <span className="text-[11px] sm:text-xs font-bold text-[#d4d4d8] font-mono">{data.discord.messages_sent_today.toLocaleString()}</span>
-              <span className="text-[10px] text-[#52525b] mx-0.5">·</span>
-              <span className="text-[11px] text-[#71717a] font-mono uppercase tracking-wider">429</span>
-              <span className={`text-[11px] sm:text-xs font-bold font-mono ${data.discord.rate_limits_today > 0 ? 'text-amber-300' : 'text-[#d4d4d8]'}`}>{data.discord.rate_limits_today}</span>
-              <span className="text-[10px] text-[#52525b] mx-0.5">·</span>
-              <span className="text-[11px] text-[#71717a] font-mono uppercase tracking-wider">retry</span>
-              <span className={`text-[11px] sm:text-xs font-bold font-mono ${data.discord.retries_today > 10 ? 'text-red-400' : data.discord.retries_today > 0 ? 'text-amber-300' : 'text-[#d4d4d8]'}`}>{data.discord.retries_today}</span>
+            <span className="text-[10px] text-(--g-52525b) font-mono uppercase tracking-wider w-14 shrink-0">Discord</span>
+            <div className="flex items-center gap-1 bg-(--g-18181b) rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border border-(--g-27272a) h-[34px]" title="Discord API stats for today">
+              <span className="text-[11px] text-(--g-71717a) font-mono uppercase tracking-wider">msg</span>
+              <span className="text-[11px] sm:text-xs font-bold text-(--g-d4d4d8) font-mono">{data.discord.messages_sent_today.toLocaleString()}</span>
+              <span className="text-[10px] text-(--g-52525b) mx-0.5">·</span>
+              <span className="text-[11px] text-(--g-71717a) font-mono uppercase tracking-wider">429</span>
+              <span className={`text-[11px] sm:text-xs font-bold font-mono ${data.discord.rate_limits_today > 0 ? 'text-amber-300' : 'text-(--g-d4d4d8)'}`}>{data.discord.rate_limits_today}</span>
+              <span className="text-[10px] text-(--g-52525b) mx-0.5">·</span>
+              <span className="text-[11px] text-(--g-71717a) font-mono uppercase tracking-wider">retry</span>
+              <span className={`text-[11px] sm:text-xs font-bold font-mono ${data.discord.retries_today > 10 ? 'text-red-400' : data.discord.retries_today > 0 ? 'text-amber-300' : 'text-(--g-d4d4d8)'}`}>{data.discord.retries_today}</span>
             </div>
           </div>
         )}
@@ -2575,10 +2575,10 @@ function SpawnCronCard({ data, connected, timezone, onRefresh, region, cpuCount,
         const dateStr = ts ? new Date(ts).toLocaleString("en-US", { timeZone: timezone, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : null;
 
         return (
-          <div className="absolute z-20 pointer-events-none px-2.5 py-1.5 rounded-lg bg-[#18181b] border border-[#3f3f46] shadow-xl"
+          <div className="absolute z-20 pointer-events-none px-2.5 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-3f3f46) shadow-xl"
             style={{ top: `${pctY}%`, ...xStyle }}>
-            {dateStr && <div className="text-[11px] text-[#71717a] font-mono whitespace-nowrap mb-0.5">{dateStr}</div>}
-            <div className="text-[11px] font-mono text-[#fafafa] whitespace-nowrap">
+            {dateStr && <div className="text-[11px] text-(--g-71717a) font-mono whitespace-nowrap mb-0.5">{dateStr}</div>}
+            <div className="text-[11px] font-mono text-(--g-fafafa) whitespace-nowrap">
               Tick {tooltip.i + 1}: <span className="text-[#4ade80] font-bold">{(tooltip.v / 1000).toFixed(2)}s</span>
             </div>
           </div>
@@ -2586,24 +2586,24 @@ function SpawnCronCard({ data, connected, timezone, onRefresh, region, cpuCount,
       })()}
 
       {/* Stats bar */}
-      <div className="relative flex items-center justify-center gap-3 sm:gap-10 px-3 sm:px-4 pb-3 sm:pb-4 pt-1 border-t border-[#1e1e2a]">
+      <div className="relative flex items-center justify-center gap-3 sm:gap-10 px-3 sm:px-4 pb-3 sm:pb-4 pt-1 border-t border-(--g-1e1e2a)">
         <div className="text-center">
-          <p className="text-[11px] text-[#52525b] uppercase tracking-wider">Duration</p>
-          <p className="text-sm font-bold text-[#fafafa] font-mono">
-            {durationMs > 0 ? (durationMs / 1000).toFixed(2) : "—"}<span className="text-[11px] text-[#71717a] ml-0.5">s</span>
+          <p className="text-[11px] text-(--g-52525b) uppercase tracking-wider">Duration</p>
+          <p className="text-sm font-bold text-(--g-fafafa) font-mono">
+            {durationMs > 0 ? (durationMs / 1000).toFixed(2) : "—"}<span className="text-[11px] text-(--g-71717a) ml-0.5">s</span>
           </p>
         </div>
         <div className="text-center">
-          <p className="text-[11px] text-[#52525b] uppercase tracking-wider">Servers</p>
-          <p className="text-sm font-bold text-[#fafafa] font-mono">{servers}</p>
+          <p className="text-[11px] text-(--g-52525b) uppercase tracking-wider">Servers</p>
+          <p className="text-sm font-bold text-(--g-fafafa) font-mono">{servers}</p>
         </div>
         <div className="text-center">
-          <p className="text-[11px] text-[#52525b] uppercase tracking-wider">Bosses</p>
-          <p className="text-sm font-bold text-[#fafafa] font-mono">{bosses}</p>
+          <p className="text-[11px] text-(--g-52525b) uppercase tracking-wider">Bosses</p>
+          <p className="text-sm font-bold text-(--g-fafafa) font-mono">{bosses}</p>
         </div>
         <div className="text-center">
-          <p className="text-[11px] text-[#52525b] uppercase tracking-wider">Ticks</p>
-          <p className="text-sm font-bold text-[#fafafa] font-mono">{history.length || "—"}</p>
+          <p className="text-[11px] text-(--g-52525b) uppercase tracking-wider">Ticks</p>
+          <p className="text-sm font-bold text-(--g-fafafa) font-mono">{history.length || "—"}</p>
         </div>
       </div>
     </div>

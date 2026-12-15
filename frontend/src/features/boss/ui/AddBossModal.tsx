@@ -106,12 +106,12 @@ export function AddBossModal({ open, onClose }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-[#09090b] border border-[#27272a] rounded-xl w-full max-w-2xl shadow-2xl max-h-[90vh] flex flex-col">
-        <div className="flex items-center justify-between p-4 border-b border-[#27272a]">
-          <h2 className="text-base font-semibold text-[#fafafa]">{tr("Add Custom Boss")}</h2>
+      <div className="relative bg-(--g-09090b) border border-(--g-27272a) rounded-xl w-full max-w-2xl shadow-2xl max-h-[90vh] flex flex-col">
+        <div className="flex items-center justify-between p-4 border-b border-(--g-27272a)">
+          <h2 className="text-base font-semibold text-(--g-fafafa)">{tr("Add Custom Boss")}</h2>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#71717a] hover:text-[#fafafa] hover:bg-[#27272a] transition"
+            className="p-1.5 rounded-lg text-(--g-71717a) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -129,12 +129,12 @@ export function AddBossModal({ open, onClose }: Props) {
 
           {/* Guild Assignment Section */}
           {guilds.length > 0 && (
-            <div className="bg-[#18181b] border border-[#27272a] rounded-lg p-3 space-y-2">
-              <h3 className="text-xs font-medium text-[#fafafa]">{tr("Guild Assignment")}</h3>
-              <p className="text-[11px] text-[#71717a]">{tr("Optionally assign this boss to a guild now. You can change this later in Server Settings.")}</p>
+            <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-lg p-3 space-y-2">
+              <h3 className="text-xs font-medium text-(--g-fafafa)">{tr("Guild Assignment")}</h3>
+              <p className="text-[11px] text-(--g-71717a)">{tr("Optionally assign this boss to a guild now. You can change this later in Server Settings.")}</p>
 
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-[#71717a] w-10">{tr("Mode:")}</span>
+                <span className="text-[11px] text-(--g-71717a) w-10">{tr("Mode:")}</span>
                 <select
                   value={guildMode}
                   onChange={(e) => {
@@ -142,7 +142,7 @@ export function AddBossModal({ open, onClose }: Props) {
                     setSelectedGuildIds([]);
                     setScheduleDays({});
                   }}
-                  className="flex-1 bg-[#18181b] border border-[#3f3f46] rounded px-2 py-1.5 text-xs text-[#fafafa] outline-none focus:ring-1 focus:ring-[#52525b]"
+                  className="flex-1 bg-(--g-18181b) border border-(--g-3f3f46) rounded px-2 py-1.5 text-xs text-(--g-fafafa) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                 >
                   <option value="none">{tr("None")}</option>
                   <option value="rotation">{tr("Rotation (per kill)")}</option>
@@ -154,19 +154,19 @@ export function AddBossModal({ open, onClose }: Props) {
               {/* Rotation & Daily modes */}
               {(guildMode === "rotation" || guildMode === "daily") && (
                 <div className="space-y-1.5">
-                  <p className="text-[11px] text-[#71717a]">{tr("Guild order (first → last):")}</p>
+                  <p className="text-[11px] text-(--g-71717a)">{tr("Guild order (first → last):")}</p>
                   {selectedGuildIds.length === 0 ? (
-                    <p className="text-[11px] text-[#52525b] italic">{tr("No guilds selected. Add at least one.")}</p>
+                    <p className="text-[11px] text-(--g-52525b) italic">{tr("No guilds selected. Add at least one.")}</p>
                   ) : (
                     selectedGuildIds.map((gid, idx) => {
                       const guild = guilds.find(g => g.id === gid);
                       return (
-                        <div key={`${idx}-${gid}`} className="flex items-center gap-1 bg-[#09090b]/50 rounded px-2 py-1.5">
-                          <span className="text-[11px] text-[#71717a] w-4">{idx + 1}.</span>
-                          <span className="text-xs text-[#e4e4e7] flex-1">{guild?.name ?? tr("Unknown")}</span>
-                          <button onClick={() => moveGuild(idx, "up")} disabled={idx === 0} className="p-0.5 text-[#71717a] hover:text-[#a1a1aa] disabled:opacity-30"><ChevronUp className="w-3 h-3" /></button>
-                          <button onClick={() => moveGuild(idx, "down")} disabled={idx === selectedGuildIds.length - 1} className="p-0.5 text-[#71717a] hover:text-[#a1a1aa] disabled:opacity-30"><ChevronDown className="w-3 h-3" /></button>
-                          <button onClick={() => removeGuild(idx)} className="p-0.5 text-[#71717a] hover:text-[#f87171]"><X className="w-3 h-3" /></button>
+                        <div key={`${idx}-${gid}`} className="flex items-center gap-1 bg-(--g-09090b)/50 rounded px-2 py-1.5">
+                          <span className="text-[11px] text-(--g-71717a) w-4">{idx + 1}.</span>
+                          <span className="text-xs text-(--g-e4e4e7) flex-1">{guild?.name ?? tr("Unknown")}</span>
+                          <button onClick={() => moveGuild(idx, "up")} disabled={idx === 0} className="p-0.5 text-(--g-71717a) hover:text-(--g-a1a1aa) disabled:opacity-30"><ChevronUp className="w-3 h-3" /></button>
+                          <button onClick={() => moveGuild(idx, "down")} disabled={idx === selectedGuildIds.length - 1} className="p-0.5 text-(--g-71717a) hover:text-(--g-a1a1aa) disabled:opacity-30"><ChevronDown className="w-3 h-3" /></button>
+                          <button onClick={() => removeGuild(idx)} className="p-0.5 text-(--g-71717a) hover:text-[#f87171]"><X className="w-3 h-3" /></button>
                         </div>
                       );
                     })
@@ -175,7 +175,7 @@ export function AddBossModal({ open, onClose }: Props) {
                     <select
                       value=""
                       onChange={(e) => addGuild(e.target.value)}
-                      className="w-full bg-[#18181b] border border-[#3f3f46] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:ring-1 focus:ring-[#52525b]"
+                      className="w-full bg-(--g-18181b) border border-(--g-3f3f46) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                     >
                       <option value="">{tr("+ Add guild...")}</option>
                       {availableGuilds.map(g => (
@@ -189,14 +189,14 @@ export function AddBossModal({ open, onClose }: Props) {
               {/* Schedule mode */}
               {guildMode === "schedule" && (
                 <div className="space-y-1.5">
-                  <p className="text-[11px] text-[#71717a]">{tr("Assign a guild per day of the week:")}</p>
+                  <p className="text-[11px] text-(--g-71717a)">{tr("Assign a guild per day of the week:")}</p>
                   {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, i) => (
                     <div key={i} className="flex items-center gap-2">
-                      <span className="text-[11px] text-[#71717a] w-8">{tr(day)}</span>
+                      <span className="text-[11px] text-(--g-71717a) w-8">{tr(day)}</span>
                       <select
                         value={scheduleDays[i] ?? ""}
                         onChange={(e) => setScheduleDays(prev => ({ ...prev, [i]: e.target.value || null }))}
-                        className="flex-1 bg-[#18181b] border border-[#3f3f46] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:ring-1 focus:ring-[#52525b]"
+                        className="flex-1 bg-(--g-18181b) border border-(--g-3f3f46) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                       >
                         <option value="">—</option>
                         {guilds.map(g => (
@@ -209,18 +209,18 @@ export function AddBossModal({ open, onClose }: Props) {
               )}
 
               {submitting && (
-                <p className="text-[11px] text-[#71717a] mt-1">{tr("Assigning guilds to boss...")}</p>
+                <p className="text-[11px] text-(--g-71717a) mt-1">{tr("Assigning guilds to boss...")}</p>
               )}
             </div>
           )}
         </div>
 
         {/* Footer with Add button */}
-        <div className="p-4 border-t border-[#27272a]">
+        <div className="p-4 border-t border-(--g-27272a)">
           <button
             onClick={() => formRef.current?.requestSubmit()}
             disabled={submitting || formSaving}
-            className="w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-(--g-fafafa) hover:bg-(--g-e4e4e7) text-(--g-09090b) transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {submitting || formSaving ? <><Loader2 className="w-4 h-4 animate-spin" />{" "}{tr("Creating...")}</> : tr("Add Boss")}
           </button>

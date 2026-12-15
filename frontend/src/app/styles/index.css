@@ -62,8 +62,81 @@ html:not(.dark) {
   --color-slate-950: #f8f9fb;
 }
 
-/* Light mode overrides */
-html:not(.dark) .text-white { color: var(--c-text-primary) !important; }
+/* ── Site greys: dark values, and the light theme's ──────── */
+/* The pages use bg-(--g-18181b) and the like: the name is the dark colour, the value follows the theme. */
+:root {
+  /* faint see-through lines and fills: white on the dark theme, black on the light one */
+  --g-ink: #ffffff;
+  --g-fafafa: #fafafa;
+  --g-f8fafc: #f8fafc;
+  --g-e4e4e7: #e4e4e7;
+  --g-d4d4d8: #d4d4d8;
+  --g-d1d5db: #d1d5db;
+  --g-a1a1aa: #a1a1aa;
+  --g-94a3b8: #94a3b8;
+  --g-71717a: #71717a;
+  --g-52525b: #52525b;
+  --g-3f3f46: #3f3f46;
+  --g-2a2a35: #2a2a35;
+  --g-27272a: #27272a;
+  --g-1e1e2a: #1e1e2a;
+  --g-1a1a1e: #1a1a1e;
+  --g-1f1f23: #1f1f23;
+  --g-1c1c20: #1c1c20;
+  --g-1c1d22: #1c1d22;
+  --g-18191d: #18191d;
+  --g-18181b: #18181b;
+  --g-131316: #131316;
+  --g-121316: #121316;
+  --g-11161e: #11161e;
+  --g-0f0f12: #0f0f12;
+  --g-0d0e11: #0d0e11;
+  --g-0d0d11: #0d0d11;
+  --g-0d0d10: #0d0d10;
+  --g-0c0c0e: #0c0c0e;
+  --g-0a0a0f: #0a0a0f;
+  --g-0a0a0c: #0a0a0c;
+  --g-09090b: #09090b;
+  --g-08080c: #08080c;
+  --g-040816: #040816;
+}
+html:not(.dark) {
+  --g-ink: #000000;
+  --g-fafafa: #18181b;
+  --g-f8fafc: #18181b;
+  --g-e4e4e7: #27272a;
+  --g-d4d4d8: #3f3f46;
+  --g-d1d5db: #374151;
+  --g-a1a1aa: #52525b;
+  --g-94a3b8: #475569;
+  --g-71717a: #6b6b74;
+  --g-52525b: #8a8a93;
+  --g-3f3f46: #d4d4d8;
+  --g-2a2a35: #d4d4d8;
+  --g-27272a: #e4e4e7;
+  --g-1e1e2a: #e4e4e7;
+  --g-1a1a1e: #e4e4e7;
+  --g-1f1f23: #f4f4f5;
+  --g-1c1c20: #ffffff;
+  --g-1c1d22: #ffffff;
+  --g-18191d: #ffffff;
+  --g-18181b: #ffffff;
+  --g-131316: #ffffff;
+  --g-121316: #ffffff;
+  --g-11161e: #ffffff;
+  --g-0f0f12: #f4f4f5;
+  --g-0d0e11: #f4f4f5;
+  --g-0d0d11: #f4f4f5;
+  --g-0d0d10: #f4f4f5;
+  --g-0c0c0e: #fafafa;
+  --g-0a0a0f: #fafafa;
+  --g-0a0a0c: #fafafa;
+  --g-09090b: #f4f4f5;
+  --g-08080c: #f4f4f5;
+  --g-040816: #f4f4f5;
+}
+
+/* Light mode overrides (white text stays white: it sits on coloured buttons and badges) */
 html:not(.dark) .bg-slate-950 { background-color: var(--c-bg) !important; }
 html:not(.dark) .bg-slate-900 { background-color: var(--c-surface) !important; }
 html:not(.dark) .bg-slate-800 { background-color: var(--c-bg-alt) !important; }

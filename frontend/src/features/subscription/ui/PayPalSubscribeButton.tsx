@@ -191,7 +191,7 @@ export function PayPalSubscribeButton({
     // ── PayPal ──
     const ppLabel = document.createElement("p");
     ppLabel.textContent = "Pay with PayPal";
-    ppLabel.className = "text-[11px] text-[#71717a] font-medium mb-1.5";
+    ppLabel.className = "text-[11px] text-(--g-71717a) font-medium mb-1.5";
     containerRef.current.appendChild(ppLabel);
 
     const ppWrapper = document.createElement("div");
@@ -261,7 +261,7 @@ export function PayPalSubscribeButton({
 
   if (!sdkReady) {
     return (
-      <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-[#a1a1aa] bg-[#27272a] animate-pulse ${className}`}>
+      <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-(--g-a1a1aa) bg-(--g-27272a) animate-pulse ${className}`}>
         <Loader2 className="w-3.5 h-3.5 animate-spin" />
         Loading...
       </div>
@@ -273,7 +273,7 @@ export function PayPalSubscribeButton({
       {/* Full-screen processing overlay */}
       {processing && (
         <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="flex flex-col items-center gap-6 p-8 rounded-2xl bg-[#0a0a0f] border border-[#27272a] shadow-2xl">
+          <div className="flex flex-col items-center gap-6 p-8 rounded-2xl bg-(--g-0a0a0f) border border-(--g-27272a) shadow-2xl">
             {/* Animated payment icon */}
             <div className="relative w-16 h-16">
               <div className="absolute inset-0 rounded-full border-4 border-emerald-500/20" />
@@ -286,9 +286,9 @@ export function PayPalSubscribeButton({
             </div>
             {/* Text */}
             <div className="text-center space-y-2">
-              <p className="text-lg font-bold text-[#fafafa]">Processing Payment</p>
-              <p className="text-sm text-[#71717a]">Securing your transaction with PayPal...</p>
-              <p className="text-xs text-[#52525b]">Extending server access by 30 days</p>
+              <p className="text-lg font-bold text-(--g-fafafa)">Processing Payment</p>
+              <p className="text-sm text-(--g-71717a)">Securing your transaction with PayPal...</p>
+              <p className="text-xs text-(--g-52525b)">Extending server access by 30 days</p>
             </div>
             {/* Progress dots */}
             <div className="flex items-center gap-2">

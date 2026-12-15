@@ -17,8 +17,8 @@ export function CheckinView() {
           <KeyRound className="w-5 h-5 text-emerald-400" />
         </div>
         <div>
-          <h1 className="text-xl font-bold text-[#fafafa]">{tr("Check in")}</h1>
-          <p className="text-sm text-[#a1a1aa]">{tr("Enter the code the raid leader announced")}</p>
+          <h1 className="text-xl font-bold text-(--g-fafafa)">{tr("Check in")}</h1>
+          <p className="text-sm text-(--g-a1a1aa)">{tr("Enter the code the raid leader announced")}</p>
         </div>
       </div>
       <CheckinForm initialCode={params.get("code") || ""} />

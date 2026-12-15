@@ -49,14 +49,14 @@ export function SubscriptionBanner() {
 
   const config = {
     trial: {
-      bg: "bg-[#18181b]/60 border-[#27272a]",
-      iconBg: "bg-[#27272a]",
-      icon: <Clock className="w-4 h-4 text-[#a1a1aa]" />,
+      bg: "bg-(--g-18181b)/60 border-(--g-27272a)",
+      iconBg: "bg-(--g-27272a)",
+      icon: <Clock className="w-4 h-4 text-(--g-a1a1aa)" />,
       title: tr("Free trial — {trialDaysLeft} day{v1} remaining", { trialDaysLeft, v1: trialDaysLeft !== 1 ? "s" : "" }),
       subtitle: trialEnd ? tr("Ends {toLocaleDateString}. We hope you're enjoying RaidScout!", { toLocaleDateString: trialEnd.toLocaleDateString(LOCALE, { month: "long", day: "numeric", year: "numeric" }) }) : "",
-      titleColor: "text-[#d4d4d8]",
-      subColor: "text-[#71717a]",
-      linkColor: "text-[#a1a1aa] hover:text-white border-[#3f3f46] hover:border-[#52525b]",
+      titleColor: "text-(--g-d4d4d8)",
+      subColor: "text-(--g-71717a)",
+      linkColor: "text-(--g-a1a1aa) hover:text-white border-(--g-3f3f46) hover:border-(--g-52525b)",
     },
     expired: {
       bg: "bg-red-950/60 border-red-800/60",

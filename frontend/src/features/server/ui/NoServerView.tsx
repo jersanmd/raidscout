@@ -155,18 +155,18 @@ export function NoServerView() {
       <div className="min-h-[60vh] flex items-center justify-center p-4">
         <div className="text-center space-y-5">
           <div className="relative mx-auto w-12 h-12">
-            <div className="absolute inset-0 rounded-full border-3 border-[#27272a]" />
-            <div className="absolute inset-0 rounded-full border-3 border-t-[#a1a1aa] border-r-transparent border-b-transparent border-l-transparent animate-spin" />
+            <div className="absolute inset-0 rounded-full border-3 border-(--g-27272a)" />
+            <div className="absolute inset-0 rounded-full border-3 border-t-(--g-a1a1aa) border-r-transparent border-b-transparent border-l-transparent animate-spin" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-[#fafafa]">{tr("Creating your server")}</h2>
-            <p className="text-sm text-[#71717a] mt-1">
+            <h2 className="text-lg font-bold text-(--g-fafafa)">{tr("Creating your server")}</h2>
+            <p className="text-sm text-(--g-71717a) mt-1">
               {isSeeded ? tr("Seeding from {name}...", { name: selectedGame?.name ?? tr("templates") }) : tr("Setting up empty server...")}
             </p>
             {guildName.trim() && (
-              <p className="text-xs text-[#52525b] mt-1">{trj("Assigning all bosses to {trim} (rotation mode)...", { trim: guildName.trim() })}</p>
+              <p className="text-xs text-(--g-52525b) mt-1">{trj("Assigning all bosses to {trim} (rotation mode)...", { trim: guildName.trim() })}</p>
             )}
-            <p className="text-xs text-[#52525b] mt-2">{tr("This may take a few seconds")}</p>
+            <p className="text-xs text-(--g-52525b) mt-2">{tr("This may take a few seconds")}</p>
           </div>
         </div>
       </div>
@@ -200,13 +200,13 @@ export function NoServerView() {
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-neutral-600 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input type="text" value={clanFilter} onChange={e => setClanFilter(e.target.value)}
-                  placeholder={tr("Search your server...")} className="w-full bg-[#0d0e11] border border-neutral-800 rounded-lg pl-8 pr-3 py-2 text-xs text-white placeholder-neutral-600 outline-none focus:border-neutral-700 transition" />
+                  placeholder={tr("Search your server...")} className="w-full bg-(--g-0d0e11) border border-neutral-800 rounded-lg pl-8 pr-3 py-2 text-xs text-white placeholder-neutral-600 outline-none focus:border-neutral-700 transition" />
               </div>
             )}
             <div className="max-h-60 overflow-y-auto space-y-1.5">
               {shownClans.map(s => (
                 <button key={s.id} onClick={() => { setClaimServer(s); setClaimName(""); setClaimError(null); }}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-[#18191d]/60 border border-neutral-800/60 hover:bg-[#1c1d22] transition text-left">
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-(--g-18191d)/60 border border-neutral-800/60 hover:bg-(--g-1c1d22) transition text-left">
                   <Server className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
                   <span className="text-xs text-neutral-200">{s.name}</span>
                 </button>
@@ -218,7 +218,7 @@ export function NoServerView() {
           </div>
         ) : (
           <div className="space-y-2">
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#18191d] border border-neutral-700">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-(--g-18191d) border border-neutral-700">
               <Server className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
               <span className="text-xs text-neutral-200">{claimServer.name}</span>
               {clans.length > 1 && (
@@ -226,7 +226,7 @@ export function NoServerView() {
               )}
             </div>
             <input type="text" value={claimName} onChange={e => setClaimName(e.target.value)} onKeyDown={e => e.key === "Enter" && handleSubmitClaim()}
-              placeholder={tr("Your in-game name...")} className="w-full bg-[#0d0e11] border border-neutral-800 rounded-lg px-3 py-2 text-xs text-white placeholder-neutral-600 outline-none focus:border-neutral-700 transition" />
+              placeholder={tr("Your in-game name...")} className="w-full bg-(--g-0d0e11) border border-neutral-800 rounded-lg px-3 py-2 text-xs text-white placeholder-neutral-600 outline-none focus:border-neutral-700 transition" />
             <button onClick={handleSubmitClaim} disabled={claimSubmitting || !claimName.trim()}
               className="w-full py-2 rounded-lg text-xs font-bold bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition disabled:opacity-40">
               {claimSubmitting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Submit Claim")}
@@ -239,7 +239,7 @@ export function NoServerView() {
           <div className="space-y-1">
             <p className="text-[11px] text-neutral-600">{tr("Your Claims")}</p>
             {myClaims.map(c => (
-              <div key={c.id} className="px-3 py-1.5 rounded bg-[#18191d]/40 border border-neutral-800/40 text-xs space-y-0.5">
+              <div key={c.id} className="px-3 py-1.5 rounded bg-(--g-18191d)/40 border border-neutral-800/40 text-xs space-y-0.5">
                 <div className="flex items-center gap-2">
                   <span className="text-neutral-300 truncate flex-1">{c.server_name} · {c.requested_name}</span>
                   {c.status === "pending" && <span className="text-[11px] text-amber-400 flex items-center gap-0.5 shrink-0"><Clock className="w-3 h-3" />{tr("Pending")}</span>}
@@ -266,7 +266,7 @@ export function NoServerView() {
             onChange={(e) => setInviteCode(e.target.value)}
             placeholder={tr("Invite code...")}
             onKeyDown={(e) => e.key === "Enter" && handleJoin()}
-            className="flex-1 bg-[#0d0e11] border border-neutral-800 rounded-lg px-3 py-2 text-xs text-white placeholder-neutral-600 outline-none focus:border-neutral-700 transition-all duration-200 text-center font-mono"
+            className="flex-1 bg-(--g-0d0e11) border border-neutral-800 rounded-lg px-3 py-2 text-xs text-white placeholder-neutral-600 outline-none focus:border-neutral-700 transition-all duration-200 text-center font-mono"
           />
           <button
             onClick={handleJoin}
@@ -284,12 +284,12 @@ export function NoServerView() {
       <div className="min-h-[60vh] flex items-center justify-center p-4">
         <div className="w-full max-w-sm">
           {/* ── Centered card ── */}
-          <div className="rounded-xl border border-neutral-800/70 bg-[#121316] p-6 space-y-5">
+          <div className="rounded-xl border border-neutral-800/70 bg-(--g-121316) p-6 space-y-5">
 
             {/* ── Header ── */}
             <div className="text-center space-y-2">
               <span className="text-[11px] font-bold text-neutral-500 uppercase tracking-widest font-mono">{SITE_NAME}</span>
-              <h2 className="text-[#fafafa] text-lg font-bold tracking-tight">{creating ? tr("Select a Game") : tr("Claim your existing profile")}</h2>
+              <h2 className="text-(--g-fafafa) text-lg font-bold tracking-tight">{creating ? tr("Select a Game") : tr("Claim your existing profile")}</h2>
               <p className="text-xs text-neutral-400 max-w-[260px] mx-auto leading-relaxed">
                 {creating
                   ? tr("Choose a game to start tracking bosses and activities.")
@@ -320,7 +320,7 @@ export function NoServerView() {
                       <button
                         key={g.id}
                         onClick={() => { setSelectedGame(g); setMode("create"); }}
-                        className="group w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-[#18191d]/60 border border-neutral-800/60 hover:bg-[#1c1d22] transition-all duration-200 text-left"
+                        className="group w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-(--g-18191d)/60 border border-neutral-800/60 hover:bg-(--g-1c1d22) transition-all duration-200 text-left"
                       >
                         {g.icon_url ? (
                           <img src={g.icon_url} alt={g.name} className="w-8 h-8 rounded-lg object-cover shrink-0" />
@@ -339,7 +339,7 @@ export function NoServerView() {
                   )}
                   <button
                     onClick={() => { setSelectedGame({ id: "custom", name: "Custom (no seed)" }); setMode("create"); }}
-                    className="group w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-[#18191d]/60 border border-neutral-800/60 hover:bg-[#1c1d22] transition-all duration-200 text-left"
+                    className="group w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-(--g-18191d)/60 border border-neutral-800/60 hover:bg-(--g-1c1d22) transition-all duration-200 text-left"
                   >
                     <Plus className="w-4 h-4 text-neutral-500 shrink-0 group-hover:text-neutral-300 transition-colors duration-200" />
                     <div className="flex-1 min-w-0">
@@ -380,22 +380,22 @@ export function NoServerView() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center p-4">
         <div className="w-full max-w-sm">
-          <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-6 space-y-4">
+          <div className="rounded-2xl border border-(--g-27272a) bg-(--g-18181b) p-6 space-y-4">
             <div className="text-center space-y-2">
-              <span className="text-xs font-semibold tracking-widest uppercase text-[#71717a]">{SITE_NAME}</span>
-              <h2 className="text-lg font-bold text-[#fafafa]">{tr("Create Server")}</h2>
-              <p className="text-sm text-[#71717a]">
+              <span className="text-xs font-semibold tracking-widest uppercase text-(--g-71717a)">{SITE_NAME}</span>
+              <h2 className="text-lg font-bold text-(--g-fafafa)">{tr("Create Server")}</h2>
+              <p className="text-sm text-(--g-71717a)">
                 {isCustom ? tr("Start with an empty server.") : tr("Based on {name}.", { name: selectedGame?.name ?? tr("templates") })}
               </p>
             </div>
 
             {hasSeeds && (
-              <label className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#18181b] border border-[#27272a] cursor-pointer hover:border-[#3f3f46] transition">
+              <label className="flex items-center justify-between px-4 py-3 rounded-xl bg-(--g-18181b) border border-(--g-27272a) cursor-pointer hover:border-(--g-3f3f46) transition">
                 <div className="text-left">
-                  <p className="text-sm text-[#fafafa]">{trj("Seed with {name} templates", { name: selectedGame?.name })}</p>
-                  <p className="text-xs text-[#71717a]">{tr("Pre-load bosses and activities")}</p>
+                  <p className="text-sm text-(--g-fafafa)">{trj("Seed with {name} templates", { name: selectedGame?.name })}</p>
+                  <p className="text-xs text-(--g-71717a)">{tr("Pre-load bosses and activities")}</p>
                 </div>
-                <input type="checkbox" checked={seed} onChange={(e) => setSeed(e.target.checked)} className="w-4 h-4 rounded border-[#3f3f46] bg-[#18181b] text-[#a1a1aa] focus:ring-[#52525b]/50" />
+                <input type="checkbox" checked={seed} onChange={(e) => setSeed(e.target.checked)} className="w-4 h-4 rounded border-(--g-3f3f46) bg-(--g-18181b) text-(--g-a1a1aa) focus:ring-(--g-52525b)/50" />
               </label>
             )}
 
@@ -406,7 +406,7 @@ export function NoServerView() {
               placeholder={tr("Server name...")}
               autoFocus
               onKeyDown={(e) => e.key === "Enter" && handleCreate()}
-              className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition"
+              className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition"
             />
             <input
               type="text"
@@ -414,16 +414,16 @@ export function NoServerView() {
               onChange={(e) => setGuildName(e.target.value)}
               placeholder={tr("Default guild name (required)...")}
               onKeyDown={(e) => e.key === "Enter" && handleCreate()}
-              className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition"
+              className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition"
             />
             {error && <p className="text-xs text-[#f87171]">{error}</p>}
             <button
               onClick={handleCreate}
               disabled={loading || !serverName.trim() || !guildName.trim()}
-              className="w-full py-2.5 rounded-lg font-medium text-sm bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-40 flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded-lg font-medium text-sm bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-40 flex items-center justify-center gap-2"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Server className="w-4 h-4" />}{tr("Create Server")}</button>
-            <button onClick={() => { setMode("choose"); setError(null); }} className="w-full text-xs text-[#52525b] hover:text-[#a1a1aa] transition">{tr("← Back")}</button>
+            <button onClick={() => { setMode("choose"); setError(null); }} className="w-full text-xs text-(--g-52525b) hover:text-(--g-a1a1aa) transition">{tr("← Back")}</button>
           </div>
         </div>
       </div>
@@ -433,17 +433,17 @@ export function NoServerView() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
-        <div className="rounded-2xl border border-[#27272a] bg-[#18181b] p-6 space-y-4">
+        <div className="rounded-2xl border border-(--g-27272a) bg-(--g-18181b) p-6 space-y-4">
           <div className="text-center space-y-2">
-            <span className="text-xs font-semibold tracking-widest uppercase text-[#71717a]">{SITE_NAME}</span>
-            <h2 className="text-lg font-bold text-[#fafafa]">{tr("Join as Moderator")}</h2>
-            <p className="text-sm text-[#71717a]">{tr("Ask the server owner for their invite code.")}</p>
+            <span className="text-xs font-semibold tracking-widest uppercase text-(--g-71717a)">{SITE_NAME}</span>
+            <h2 className="text-lg font-bold text-(--g-fafafa)">{tr("Join as Moderator")}</h2>
+            <p className="text-sm text-(--g-71717a)">{tr("Ask the server owner for their invite code.")}</p>
           </div>
-          <input type="text" value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder={tr("Enter invite code...")} autoFocus onKeyDown={(e) => e.key === "Enter" && handleJoin()} className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition text-center" />
+          <input type="text" value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder={tr("Enter invite code...")} autoFocus onKeyDown={(e) => e.key === "Enter" && handleJoin()} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition text-center" />
           {error && <p className="text-xs text-[#f87171]">{error}</p>}
-          <button onClick={handleJoin} disabled={joining || !inviteCode.trim()} className="w-full py-2.5 rounded-lg font-medium text-sm bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-40 flex items-center justify-center gap-2">
+          <button onClick={handleJoin} disabled={joining || !inviteCode.trim()} className="w-full py-2.5 rounded-lg font-medium text-sm bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-40 flex items-center justify-center gap-2">
             {joining ? <Loader2 className="w-4 h-4 animate-spin" /> : <Key className="w-4 h-4" />}{tr("Join Server")}</button>
-          <button onClick={() => { setMode("choose"); setError(null); }} className="w-full text-xs text-[#52525b] hover:text-[#a1a1aa] transition">{tr("← Back")}</button>
+          <button onClick={() => { setMode("choose"); setError(null); }} className="w-full text-xs text-(--g-52525b) hover:text-(--g-a1a1aa) transition">{tr("← Back")}</button>
         </div>
       </div>
     </div>

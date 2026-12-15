@@ -49,10 +49,10 @@ export function DkpTransfersSection({ serverId, myMemberId, isStaff, enabled, al
 
   if (!enabled) {
     return (
-      <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-5 text-center space-y-2">
-        <ShieldOff className="w-6 h-6 text-[#52525b] mx-auto" />
-        <p className="text-xs text-[#71717a]">{tr("Transfers are off")}</p>
-        <p className="text-[11px] text-[#52525b] leading-relaxed">
+      <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-5 text-center space-y-2">
+        <ShieldOff className="w-6 h-6 text-(--g-52525b) mx-auto" />
+        <p className="text-xs text-(--g-71717a)">{tr("Transfers are off")}</p>
+        <p className="text-[11px] text-(--g-52525b) leading-relaxed">
           {isStaff ? tr("Turn them on in DKP settings to let players trade points.") : tr("Ask an officer to enable DKP transfers in the server settings.")}
         </p>
       </div>
@@ -60,16 +60,16 @@ export function DkpTransfersSection({ serverId, myMemberId, isStaff, enabled, al
   }
 
   return (
-    <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl overflow-hidden">
-      <div className="px-4 py-3 border-b border-[#1e1e2a] flex items-center justify-between gap-2">
+    <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl overflow-hidden">
+      <div className="px-4 py-3 border-b border-(--g-1e1e2a) flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 shrink-0">
-          <ArrowLeftRight className="w-4 h-4 text-[#52525b]" />
-          <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider">{tr("DKP Transfers")}</span>
-          {total > 0 && <span className="text-[11px] text-[#52525b] tabular-nums">{total}</span>}
+          <ArrowLeftRight className="w-4 h-4 text-(--g-52525b)" />
+          <span className="text-xs font-semibold text-(--g-71717a) uppercase tracking-wider">{tr("DKP Transfers")}</span>
+          {total > 0 && <span className="text-[11px] text-(--g-52525b) tabular-nums">{total}</span>}
         </div>
         <div className="flex items-center gap-2 min-w-0">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#52525b] absolute left-2 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-(--g-52525b) absolute left-2 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder={tr("Search by what for...")}
@@ -78,7 +78,7 @@ export function DkpTransfersSection({ serverId, myMemberId, isStaff, enabled, al
                 setSearch(e.target.value);
                 setPages(1);
               }}
-              className="bg-[#18181b] border border-[#27272a] rounded pl-7 pr-2 py-1 text-xs text-[#d4d4d8] outline-none focus:border-[#52525b] w-32 sm:w-44"
+              className="bg-(--g-18181b) border border-(--g-27272a) rounded pl-7 pr-2 py-1 text-xs text-(--g-d4d4d8) outline-none focus:border-(--g-52525b) w-32 sm:w-44"
             />
           </div>
           <button
@@ -92,24 +92,24 @@ export function DkpTransfersSection({ serverId, myMemberId, isStaff, enabled, al
 
       {isLoading ? (
         <div className="flex justify-center py-8">
-          <Loader2 className="w-5 h-5 text-[#52525b] animate-spin" />
+          <Loader2 className="w-5 h-5 text-(--g-52525b) animate-spin" />
         </div>
       ) : rows.length === 0 ? (
-        <p className="px-4 py-6 text-center text-[11px] text-[#52525b]">{tr("No transfers yet.")}</p>
+        <p className="px-4 py-6 text-center text-[11px] text-(--g-52525b)">{tr("No transfers yet.")}</p>
       ) : (
-        <div className="divide-y divide-[#1e1e2a]">
+        <div className="divide-y divide-(--g-1e1e2a)">
           {rows.map((t) => (
-            <div key={t.id} className="px-4 py-2.5 hover:bg-[#18181b] transition">
+            <div key={t.id} className="px-4 py-2.5 hover:bg-(--g-18181b) transition">
               <div className="flex items-start gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-[#d4d4d8]">
-                    <span className="text-[#71717a]">{t.from_name}</span>
-                    <span className="mx-1.5 text-[#52525b]">→</span>
-                    <span className="text-[#71717a]">{t.to_name}</span>
+                  <p className="text-xs text-(--g-d4d4d8)">
+                    <span className="text-(--g-71717a)">{t.from_name}</span>
+                    <span className="mx-1.5 text-(--g-52525b)">→</span>
+                    <span className="text-(--g-71717a)">{t.to_name}</span>
                     <span className="ml-2 font-bold text-amber-400 tabular-nums">{trj("{points} DKP", { points: t.points })}</span>
                   </p>
-                  <p className="text-[11px] text-[#a1a1aa] mt-0.5 break-words">{t.description}</p>
-                  <p className="text-[10px] text-[#52525b] mt-0.5">
+                  <p className="text-[11px] text-(--g-a1a1aa) mt-0.5 break-words">{t.description}</p>
+                  <p className="text-[10px] text-(--g-52525b) mt-0.5">
                     {new Date(t.created_at).toLocaleString(LOCALE, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                     {t.kind !== "gift" && ` · ${tr(KIND_LABEL[t.kind] ?? t.kind)}`}
                     {t.amount != null && ` · ${money(t.currency, t.amount)}`}
@@ -135,7 +135,7 @@ export function DkpTransfersSection({ serverId, myMemberId, isStaff, enabled, al
                       setCancelId(t.id);
                       setReason("");
                     }}
-                    className="shrink-0 text-[11px] px-1.5 py-0.5 rounded border border-[#27272a] text-[#71717a] hover:text-red-400 hover:border-red-500/40 transition"
+                    className="shrink-0 text-[11px] px-1.5 py-0.5 rounded border border-(--g-27272a) text-(--g-71717a) hover:text-red-400 hover:border-red-500/40 transition"
                     title={tr("Cancel transfer")}
                   >
                     <X className="w-3 h-3" />
@@ -150,11 +150,11 @@ export function DkpTransfersSection({ serverId, myMemberId, isStaff, enabled, al
                     placeholder={tr("Reason for cancelling")}
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
-                    className="flex-1 bg-[#0d0d11] border border-[#27272a] rounded px-2 py-1 text-xs text-[#d4d4d8] outline-none focus:border-[#52525b]"
+                    className="flex-1 bg-(--g-0d0d11) border border-(--g-27272a) rounded px-2 py-1 text-xs text-(--g-d4d4d8) outline-none focus:border-(--g-52525b)"
                   />
                   <button
                     onClick={() => setCancelId(null)}
-                    className="text-[11px] px-2 py-1 rounded bg-[#27272a] text-[#d4d4d8]"
+                    className="text-[11px] px-2 py-1 rounded bg-(--g-27272a) text-(--g-d4d4d8)"
                   >
                     {tr("Cancel")}
                   </button>
@@ -176,7 +176,7 @@ export function DkpTransfersSection({ serverId, myMemberId, isStaff, enabled, al
             <button
               onClick={() => setPages((p) => p + 1)}
               disabled={isFetching}
-              className="w-full px-4 py-2 text-xs text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition"
+              className="w-full px-4 py-2 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition"
             >
               {isFetching ? "..." : tr("Show more...")}
             </button>

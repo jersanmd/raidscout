@@ -76,25 +76,25 @@ export function ChangelogView() {
       let line = lines[i];
 
       // Code blocks
-      if (line.startsWith("```")) { inCode = !inCode; html.push(inCode ? '<pre class="bg-[#18181b] rounded-lg p-3 my-2 overflow-x-auto text-xs text-[#a1a1aa] font-mono">' : "</pre>"); continue; }
+      if (line.startsWith("```")) { inCode = !inCode; html.push(inCode ? '<pre class="bg-(--g-18181b) rounded-lg p-3 my-2 overflow-x-auto text-xs text-(--g-a1a1aa) font-mono">' : "</pre>"); continue; }
       if (inCode) { html.push(escapeHtml(line)); continue; }
 
       // Headings
       if (line.startsWith("## ")) {
         if (inList) { html.push("</ul>"); inList = false; }
-        html.push(`<h2 class="text-sm font-semibold text-[#fafafa] mt-4 mb-2">${escapeHtml(line.replace(/^##\s*/, ""))}</h2>`);
+        html.push(`<h2 class="text-sm font-semibold text-(--g-fafafa) mt-4 mb-2">${escapeHtml(line.replace(/^##\s*/, ""))}</h2>`);
         continue;
       }
       if (line.startsWith("### ")) {
         if (inList) { html.push("</ul>"); inList = false; }
-        html.push(`<h3 class="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider mt-3 mb-1.5">${escapeHtml(line.replace(/^###\s*/, ""))}</h3>`);
+        html.push(`<h3 class="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider mt-3 mb-1.5">${escapeHtml(line.replace(/^###\s*/, ""))}</h3>`);
         continue;
       }
 
       // List items
       if (line.match(/^[-*]\s/)) {
         if (!inList) { html.push('<ul class="space-y-0.5 my-1">'); inList = true; }
-        html.push(`<li class="text-xs text-[#a1a1aa] ml-4 list-disc">${renderInline(line.replace(/^[-*]\s*/, ""))}</li>`);
+        html.push(`<li class="text-xs text-(--g-a1a1aa) ml-4 list-disc">${renderInline(line.replace(/^[-*]\s*/, ""))}</li>`);
         continue;
       }
 
@@ -103,7 +103,7 @@ export function ChangelogView() {
 
       // Bold text lines
       if (line.trim()) {
-        html.push(`<p class="text-xs text-[#a1a1aa] my-1">${renderInline(line)}</p>`);
+        html.push(`<p class="text-xs text-(--g-a1a1aa) my-1">${renderInline(line)}</p>`);
       }
     }
     if (inList) html.push("</ul>");
@@ -112,8 +112,8 @@ export function ChangelogView() {
 
   const renderInline = (text: string) => {
     return escapeHtml(text)
-      .replace(/\*\*(.+?)\*\*/g, '<strong class="text-[#d4d4d8] font-semibold">$1</strong>')
-      .replace(/`([^`]+)`/g, '<code class="bg-[#18181b] px-1 rounded text-[#a1a1aa] font-mono text-[11px]">$1</code>');
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="text-(--g-d4d4d8) font-semibold">$1</strong>')
+      .replace(/`([^`]+)`/g, '<code class="bg-(--g-18181b) px-1 rounded text-(--g-a1a1aa) font-mono text-[11px]">$1</code>');
   };
 
   const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -121,7 +121,7 @@ export function ChangelogView() {
   if (loading) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-12">
-        <div className="text-center text-[#71717a]">Loading changelog…</div>
+        <div className="text-center text-(--g-71717a)">Loading changelog…</div>
       </div>
     );
   }
@@ -135,42 +135,42 @@ export function ChangelogView() {
       />
       <button
         onClick={() => navigate("/")}
-        className="flex items-center gap-1 text-[#71717a] hover:text-[#fafafa] transition text-xs"
+        className="flex items-center gap-1 text-(--g-71717a) hover:text-(--g-fafafa) transition text-xs"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         Back to RaidScout
       </button>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <FileText className="w-5 h-5 text-[#a1a1aa]" />
-          <h1 className="text-lg font-bold text-[#fafafa]">Changelog</h1>
-          <span className="text-xs text-[#71717a]">v{formatVersionInTimezone(APP_VERSION, browserTz)}</span>
+          <FileText className="w-5 h-5 text-(--g-a1a1aa)" />
+          <h1 className="text-lg font-bold text-(--g-fafafa)">Changelog</h1>
+          <span className="text-xs text-(--g-71717a)">v{formatVersionInTimezone(APP_VERSION, browserTz)}</span>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={expandAll} className="text-xs text-[#a1a1aa] hover:text-[#fafafa] transition">Expand all</button>
-          <button onClick={collapseAll} className="text-xs text-[#a1a1aa] hover:text-[#fafafa] transition">Collapse all</button>
+          <button onClick={expandAll} className="text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">Expand all</button>
+          <button onClick={collapseAll} className="text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">Collapse all</button>
         </div>
       </div>
 
       <div className="space-y-2">
         {entries.map(entry => (
-          <div key={entry.date} className="rounded-xl border border-[#27272a] bg-[#18181b] overflow-hidden">
+          <div key={entry.date} className="rounded-xl border border-(--g-27272a) bg-(--g-18181b) overflow-hidden">
             <button
               onClick={() => toggleExpand(entry.date)}
-              className="w-full flex items-center gap-2 px-4 py-3 text-left hover:bg-[#09090b]/30 transition"
+              className="w-full flex items-center gap-2 px-4 py-3 text-left hover:bg-(--g-09090b)/30 transition"
             >
               {expanded.has(entry.date) ? (
-                <ChevronDown className="w-4 h-4 text-[#71717a] shrink-0" />
+                <ChevronDown className="w-4 h-4 text-(--g-71717a) shrink-0" />
               ) : (
-                <ChevronRight className="w-4 h-4 text-[#71717a] shrink-0" />
+                <ChevronRight className="w-4 h-4 text-(--g-71717a) shrink-0" />
               )}
-              <span className="text-sm font-medium text-[#fafafa]">{entry.title}</span>
-              <span className="text-xs text-[#52525b] ml-auto">{entry.date}</span>
+              <span className="text-sm font-medium text-(--g-fafafa)">{entry.title}</span>
+              <span className="text-xs text-(--g-52525b) ml-auto">{entry.date}</span>
             </button>
             {expanded.has(entry.date) && (
               <div
                 ref={(el) => { if (el) contentRefs.current.set(entry.date, el); }}
-                className="px-4 pb-4 border-t border-[#27272a] pt-2"
+                className="px-4 pb-4 border-t border-(--g-27272a) pt-2"
               >
                 <div dangerouslySetInnerHTML={{ __html: renderMarkdown(entry.content) }} />
               </div>

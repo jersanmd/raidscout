@@ -53,19 +53,19 @@ export function PlayerCheckinModal({ item, skew, onClose }: { item: OpenCheckin;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-label={`${tr("Check in")}: ${item.name}`}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-[#11161e] border border-[#27272a] rounded-xl p-6 w-full max-w-md shadow-2xl shadow-black/40">
+      <div className="relative bg-(--g-11161e) border border-(--g-27272a) rounded-xl p-6 w-full max-w-md shadow-2xl shadow-black/40">
         <div className="flex items-center justify-between mb-1">
-          <h3 className="text-lg font-bold text-[#fafafa] flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-emerald-400" />{tr("Check in")}:{" "}<span className="text-[#d4d4d8]">{item.name}</span>
+          <h3 className="text-lg font-bold text-(--g-fafafa) flex items-center gap-2">
+            <KeyRound className="w-5 h-5 text-emerald-400" />{tr("Check in")}:{" "}<span className="text-(--g-d4d4d8)">{item.name}</span>
           </h3>
-          <button onClick={onClose} className="p-1 rounded-md text-[#71717a] hover:text-[#fafafa] hover:bg-[#27272a] transition" aria-label={tr("Close")}>
+          <button onClick={onClose} className="p-1 rounded-md text-(--g-71717a) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition" aria-label={tr("Close")}>
             <X className="w-5 h-5" />
           </button>
         </div>
-        <p className="text-sm text-[#a1a1aa] mb-4">
+        <p className="text-sm text-(--g-a1a1aa) mb-4">
           {tr("Enter the code the raid leader announced")}.{" "}
           {ms > 0
-            ? <>{tr("Closes in")}{" "}<span className="font-mono text-[#fafafa]">{label}</span></>
+            ? <>{tr("Closes in")}{" "}<span className="font-mono text-(--g-fafafa)">{label}</span></>
             : <span className="text-[#f87171]">{tr("Check-in has closed.")}</span>}
           {item.require_screenshot && <span className="ml-2 inline-flex items-center gap-1 text-amber-300"><Camera className="w-3.5 h-3.5" />{tr("screenshot required")}</span>}
         </p>

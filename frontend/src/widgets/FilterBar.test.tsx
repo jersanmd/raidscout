@@ -51,13 +51,13 @@ describe("FilterBar", () => {
   it("highlights active filter type button", () => {
     render(<FilterBar {...defaultProps} filterType="fixed_hours" />);
     const timerBtn = screen.getByRole("button", { name: "Timer" });
-    expect(timerBtn.className).toContain("border-[#3f3f46]");
+    expect(timerBtn.className).toContain("border-(--g-3f3f46)");
   });
 
   it("highlights active window filter button", () => {
     render(<FilterBar {...defaultProps} filterWindow={8} />);
     const btn8h = screen.getByRole("button", { name: "8h" });
-    expect(btn8h.className).toContain("border-[#3f3f46]");
+    expect(btn8h.className).toContain("border-(--g-3f3f46)");
   });
 
   it("calls onFilterTypeChange when Timer is clicked", async () => {

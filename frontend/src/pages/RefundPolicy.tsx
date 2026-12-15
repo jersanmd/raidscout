@@ -13,15 +13,15 @@ export function RefundPolicyView() {
         noindex
       />
       <div className="max-w-2xl mx-auto px-4 py-8 space-y-6 text-slate-300 text-sm leading-relaxed">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-slate-500 hover:text-[#fafafa] transition text-xs mb-2">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-slate-500 hover:text-(--g-fafafa) transition text-xs mb-2">
           <ArrowLeft className="w-3.5 h-3.5" />
           Back
         </button>
-      <h1 className="text-2xl font-bold text-[#fafafa]">Refund Policy</h1>
+      <h1 className="text-2xl font-bold text-(--g-fafafa)">Refund Policy</h1>
       <p className="text-slate-500 text-xs">Last updated: June 16, 2026</p>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">1. Digital Service Nature</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">1. Digital Service Nature</h2>
         <p>
           RaidScout provides a digital service — access to a web-based guild operations platform. When you make a payment,
           you receive immediate access to all features for your server. Due to the digital nature of the service, all sales
@@ -30,7 +30,7 @@ export function RefundPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">2. Eligibility for Refunds</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">2. Eligibility for Refunds</h2>
         <p>We may, at our sole discretion, issue a refund in the following circumstances:</p>
         <ul className="list-disc pl-5 space-y-1">
           <li><strong>Duplicate charges</strong> — if you were charged multiple times for the same transaction due to a technical error</li>
@@ -44,7 +44,7 @@ export function RefundPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">3. Non-Refundable Circumstances</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">3. Non-Refundable Circumstances</h2>
         <p>The following are NOT eligible for refunds:</p>
         <ul className="list-disc pl-5 space-y-1">
           <li>Change of mind after purchasing</li>
@@ -57,7 +57,7 @@ export function RefundPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">4. How to Request a Refund</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">4. How to Request a Refund</h2>
         <p>To request a refund, email us at{" "}
           <a href="mailto:admin@raidscout.com" className="text-indigo-400 hover:text-indigo-300 transition">
             admin@raidscout.com
@@ -80,7 +80,7 @@ export function RefundPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">5. Chargebacks</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">5. Chargebacks</h2>
         <p>
           If you dispute a charge through your bank or PayPal (a &ldquo;chargeback&rdquo;) without first
           contacting us, we reserve the right to immediately suspend your RaidScout account and all associated
@@ -90,7 +90,7 @@ export function RefundPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">6. Changes to This Policy</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">6. Changes to This Policy</h2>
         <p>
           We reserve the right to modify this Refund Policy at any time. Changes will be posted on this page
           with an updated date. Continued use of the Service after changes are posted constitutes acceptance
@@ -99,7 +99,7 @@ export function RefundPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">7. Contact</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">7. Contact</h2>
         <p>
           For refund inquiries, email us at{" "}
           <a href="mailto:admin@raidscout.com" className="text-indigo-400 hover:text-indigo-300 transition">

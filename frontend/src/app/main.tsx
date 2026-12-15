@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { registerSW } from "virtual:pwa-register";
 import { SELF_HOSTED } from "@/shared/config/selfHosted";
 import App from "./App";
+import { ThemeProvider } from "@/shared/ui/ThemeContext";
 import "./styles/index.css";
 
 // ── localStorage wipe control ──────────────────────────────
@@ -56,7 +57,9 @@ registerSW({ immediate: true });
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <HelmetProvider>
-      <App />
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
       {!SELF_HOSTED && <Analytics />}
     </HelmetProvider>
   </StrictMode>

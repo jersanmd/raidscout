@@ -79,7 +79,7 @@ function LazyCard({ children }: { children: ReactNode }) {
 
   return (
     <div ref={ref} className="min-h-[80px] h-full">
-      {visible ? children : <div className="animate-pulse bg-[#18181b] rounded-xl h-24" />}
+      {visible ? children : <div className="animate-pulse bg-(--g-18181b) rounded-xl h-24" />}
     </div>
   );
 }
@@ -394,7 +394,7 @@ export function BossListView() {
     // "All Guilds" mode — show a single "All Guilds" badge
     if (mode === "all") {
       return {
-        guilds: [{ name: "All Guilds", color: { bg: "bg-[#27272a]", text: "text-[#a1a1aa]", border: "border-[#3f3f46]" } }],
+        guilds: [{ name: "All Guilds", color: { bg: "bg-(--g-27272a)", text: "text-(--g-a1a1aa)", border: "border-(--g-3f3f46)" } }],
         currentIndex: 0,
         mode: "all",
       };
@@ -747,7 +747,7 @@ export function BossListView() {
   if (isLoading || activitiesLoading) {
     return (
       <div className="flex items-center justify-center py-32">
-        <div className="w-8 h-8 border-2 border-[#27272a] border-t-cyan-400 rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-(--g-27272a) border-t-cyan-400 rounded-full animate-spin" />
       </div>
     );
   }
@@ -758,10 +758,10 @@ export function BossListView() {
     <div className="max-w-[100%] 2xl:max-w-[1600px] mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-6">
       {/* Guild loading overlay — shown when switching servers */}
       {guildsLoading && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#09090b]/80">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-(--g-09090b)/80">
           <div className="flex flex-col items-center gap-3">
-            <div className="w-8 h-8 border-2 border-[#27272a] border-t-[#a1a1aa] rounded-full animate-spin" />
-            <span className="text-sm text-[#71717a]">{tr("Loading guild data...")}</span>
+            <div className="w-8 h-8 border-2 border-(--g-27272a) border-t-(--g-a1a1aa) rounded-full animate-spin" />
+            <span className="text-sm text-(--g-71717a)">{tr("Loading guild data...")}</span>
           </div>
         </div>
       )}
@@ -770,23 +770,23 @@ export function BossListView() {
       {savingMessage && <SavingOverlay message={savingMessage} />}
 
       {/* ── Stats Banner — tactical status bar ── */}
-      <div className="flex items-center gap-2 sm:gap-4 flex-wrap rounded-xl border border-[#27272a] bg-[#18181b] backdrop-blur-sm px-3 sm:px-4 py-2 sm:py-3">
+      <div className="flex items-center gap-2 sm:gap-4 flex-wrap rounded-xl border border-(--g-27272a) bg-(--g-18181b) backdrop-blur-sm px-3 sm:px-4 py-2 sm:py-3">
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#18181b] border border-[#27272a] flex items-center justify-center">
-            <Skull className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#a1a1aa]" />
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-(--g-18181b) border border-(--g-27272a) flex items-center justify-center">
+            <Skull className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-(--g-a1a1aa)" />
           </div>
-          <span className="text-[#fafafa] font-bold text-xs sm:text-sm">{trj("{length} Boss{v1}{v2}", { length: spawns.length, v1: spawns.length !== 1 ? "es" : "", v2: enabledActivityCount > 0 ? tr(" · {enabledActivityCount} Activit{v1}", { enabledActivityCount, v1: enabledActivityCount !== 1 ? "ies" : "y" }) : "" })}</span>
+          <span className="text-(--g-fafafa) font-bold text-xs sm:text-sm">{trj("{length} Boss{v1}{v2}", { length: spawns.length, v1: spawns.length !== 1 ? "es" : "", v2: enabledActivityCount > 0 ? tr(" · {enabledActivityCount} Activit{v1}", { enabledActivityCount, v1: enabledActivityCount !== 1 ? "ies" : "y" }) : "" })}</span>
         </div>
-        <span className="w-px h-5 sm:h-6 bg-[#27272a]" />
+        <span className="w-px h-5 sm:h-6 bg-(--g-27272a)" />
         <div className="flex gap-2 sm:gap-4 text-[11px] sm:text-xs">
-          <span className="flex items-center gap-1 sm:gap-1.5 text-[#a1a1aa]">
+          <span className="flex items-center gap-1 sm:gap-1.5 text-(--g-a1a1aa)">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 " />{trj("{length} Alive", { length: spawns.filter((s) => s.status === "alive" && !(s as any).activity).length })}</span>
         </div>
 
         {/* Right side: volume + viewer controls */}
         <div className="flex items-center gap-3 ml-auto flex-wrap">
           <div className="flex items-center gap-1.5 text-xs">
-            <span className="hidden sm:inline text-[#71717a] font-mono">{tr("VOL")}</span>
+            <span className="hidden sm:inline text-(--g-71717a) font-mono">{tr("VOL")}</span>
             <input
               type="range"
               min="0"
@@ -819,7 +819,7 @@ export function BossListView() {
             />
             <button
               onClick={() => { const m = localStorage.getItem("raidscout-alert-muted") !== "true"; localStorage.setItem("raidscout-alert-muted", String(m)); setIsMuted(m); }}
-              className={`p-1 rounded transition ${isMuted ? "text-[#a1a1aa] hover:text-[#a1a1aa]" : "text-[#71717a] hover:text-[#a1a1aa]"}`}
+              className={`p-1 rounded transition ${isMuted ? "text-(--g-a1a1aa) hover:text-(--g-a1a1aa)" : "text-(--g-71717a) hover:text-(--g-a1a1aa)"}`}
               title={isMuted ? tr("Unmute alerts") : tr("Mute alerts")}
             >
               {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
@@ -830,12 +830,12 @@ export function BossListView() {
         {!isViewer && isStaff && (
           <>
             {viewerKey && (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#18181b] border border-[#27272a]">
-                <Eye className="w-3.5 h-3.5 text-[#71717a]" />
-                <code className="text-xs text-[#a1a1aa] font-mono select-all">{window.location.origin}/view/{viewerKey}</code>
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a)">
+                <Eye className="w-3.5 h-3.5 text-(--g-71717a)" />
+                <code className="text-xs text-(--g-a1a1aa) font-mono select-all">{window.location.origin}/view/{viewerKey}</code>
                 <button
                   onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/view/${viewerKey}`); setToast({ type: "success", message: tr("Viewer link copied!") }); }}
-                  className="p-1 rounded text-[#71717a] hover:text-[#fafafa] hover:bg-[#27272a] transition"
+                  className="p-1 rounded text-(--g-71717a) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition"
                   title={tr("Copy viewer link")}
                 >
                   <Copy className="w-3 h-3" />
@@ -843,19 +843,19 @@ export function BossListView() {
               </div>
             )}
             <div className="flex items-center gap-3 ml-auto">
-            <span className="text-[11px] text-[#52525b] uppercase tracking-wider font-mono hidden lg:inline">{tr("Viewer Permissions")}</span>
-            <label className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#18181b] border border-[#27272a] cursor-pointer hover:border-[#3f3f46] transition">
-              <span className="text-[11px] text-[#a1a1aa]">{tr("Allow editing spawn time")}</span>
+            <span className="text-[11px] text-(--g-52525b) uppercase tracking-wider font-mono hidden lg:inline">{tr("Viewer Permissions")}</span>
+            <label className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a) cursor-pointer hover:border-(--g-3f3f46) transition">
+              <span className="text-[11px] text-(--g-a1a1aa)">{tr("Allow editing spawn time")}</span>
               <div className="relative">
                 <input type="checkbox" checked={viewerCanEdit} onChange={handleToggleViewerEdit} className="sr-only peer" />
-                <div className="w-8 h-4 bg-[#27272a] rounded-full peer-checked:bg-white transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3 after:h-3 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-[#09090b]" />
+                <div className="w-8 h-4 bg-(--g-27272a) rounded-full peer-checked:bg-white transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3 after:h-3 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-(--g-09090b)" />
               </div>
             </label>
-            <label className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#18181b] border border-[#27272a] cursor-pointer hover:border-[#3f3f46] transition">
-              <span className="text-[11px] text-[#a1a1aa]">{tr("Allow marking as died")}</span>
+            <label className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a) cursor-pointer hover:border-(--g-3f3f46) transition">
+              <span className="text-[11px] text-(--g-a1a1aa)">{tr("Allow marking as died")}</span>
               <div className="relative">
                 <input type="checkbox" checked={viewerCanMarkDied} onChange={handleToggleViewerMarkDied} className="sr-only peer" />
-                <div className="w-8 h-4 bg-[#27272a] rounded-full peer-checked:bg-white transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3 after:h-3 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-[#09090b]" />
+                <div className="w-8 h-4 bg-(--g-27272a) rounded-full peer-checked:bg-white transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3 after:h-3 after:bg-white after:rounded-full after:transition peer-checked:after:translate-x-4 peer-checked:after:bg-(--g-09090b)" />
               </div>
             </label>
           </div>
@@ -889,12 +889,12 @@ export function BossListView() {
               <>
                 <button
                   onClick={() => setShowAddBoss(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18181b] border border-[#27272a] text-[#71717a] hover:text-[#d4d4d8] hover:border-[#3f3f46] transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-(--g-18181b) border border-(--g-27272a) text-(--g-71717a) hover:text-(--g-d4d4d8) hover:border-(--g-3f3f46) transition"
                 >
                   <Plus className="w-3.5 h-3.5" />{tr("Add Boss")}</button>
                 <button
                   onClick={() => setShowAddActivity(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#18181b] border border-[#27272a] text-[#71717a] hover:text-[#d4d4d8] hover:border-[#3f3f46] transition"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-(--g-18181b) border border-(--g-27272a) text-(--g-71717a) hover:text-(--g-d4d4d8) hover:border-(--g-3f3f46) transition"
                 >
                   <Plus className="w-3.5 h-3.5" />{tr("Add Activity")}</button>
               </>
@@ -904,8 +904,8 @@ export function BossListView() {
               onClick={() => { if (multiMode) clearSelection(); setMultiMode(!multiMode); }}
               className={`ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
                 multiMode
-                  ? "bg-[#27272a] border border-[#3f3f46] text-[#a1a1aa] "
-                  : "bg-[#18181b] border border-[#27272a] text-[#71717a] hover:text-[#d4d4d8] hover:border-[#3f3f46]"
+                  ? "bg-(--g-27272a) border border-(--g-3f3f46) text-(--g-a1a1aa) "
+                  : "bg-(--g-18181b) border border-(--g-27272a) text-(--g-71717a) hover:text-(--g-d4d4d8) hover:border-(--g-3f3f46)"
               }`}
             >
               <CheckSquare className="w-3.5 h-3.5" />
@@ -920,29 +920,29 @@ export function BossListView() {
       {groupedSpawns.length === 0 ? (
         (searchText || filterType !== "all" || filterWindow) ? (
         <div className="text-center py-16">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#18181b] border border-[#27272a] flex items-center justify-center mb-4">
-            <Search className="w-6 h-6 text-[#52525b]" />
+          <div className="w-14 h-14 mx-auto rounded-2xl bg-(--g-18181b) border border-(--g-27272a) flex items-center justify-center mb-4">
+            <Search className="w-6 h-6 text-(--g-52525b)" />
           </div>
-          <p className="text-[#71717a] text-lg">{tr("No bosses match your filters")}</p>
+          <p className="text-(--g-71717a) text-lg">{tr("No bosses match your filters")}</p>
           <button
             onClick={() => {
               setSearchText("");
               setFilterType("all");
               setFilterWindow(null);
             }}
-            className="mt-2 text-[#a1a1aa] hover:text-cyan-300 text-sm transition"
+            className="mt-2 text-(--g-a1a1aa) hover:text-cyan-300 text-sm transition"
           >{tr("Clear filters")}</button>
         </div>
         ) : (
         <div className="text-center py-16 space-y-4">
-          <div className="flex items-center justify-center w-16 h-16 mx-auto rounded-2xl bg-[#18181b] border border-[#27272a]">
+          <div className="flex items-center justify-center w-16 h-16 mx-auto rounded-2xl bg-(--g-18181b) border border-(--g-27272a)">
             <span className="text-2xl">📋</span>
           </div>
-          <p className="text-[#71717a] text-lg">{tr("Nothing to track yet")}</p>
-          <p className="text-[#52525b] text-sm max-w-sm mx-auto">{tr("Add bosses or activities in Server Settings to get started.")}</p>
+          <p className="text-(--g-71717a) text-lg">{tr("Nothing to track yet")}</p>
+          <p className="text-(--g-52525b) text-sm max-w-sm mx-auto">{tr("Add bosses or activities in Server Settings to get started.")}</p>
           <button
             onClick={() => navigate("/server-settings")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-[#27272a] border border-[#27272a] text-[#a1a1aa] hover:bg-violet-500/20 transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-(--g-27272a) border border-(--g-27272a) text-(--g-a1a1aa) hover:bg-violet-500/20 transition"
           >
             <Settings className="w-4 h-4" />{tr("Go to Server Settings")}</button>
         </div>
@@ -963,10 +963,10 @@ export function BossListView() {
                 if (bossCount > 0) parts.push(bossCount === 1 ? tr("{count} boss", { count: bossCount }) : tr("{count} bosses", { count: bossCount }));
                 if (activityCount > 0) parts.push(activityCount === 1 ? tr("{count} activity", { count: activityCount }) : tr("{count} activities", { count: activityCount }));
                 return (
-                  <h3 className="col-span-full text-xs font-bold uppercase tracking-[0.15em] mb-4 flex items-center gap-2 text-[#a1a1aa]">
+                  <h3 className="col-span-full text-xs font-bold uppercase tracking-[0.15em] mb-4 flex items-center gap-2 text-(--g-a1a1aa)">
                     <span className={`w-2 h-2 rounded-full ${dotColor}`} />
                     {group.label}
-                    <span className="text-[#3f3f46] font-mono font-normal normal-case tracking-normal text-[11px] ml-2">
+                    <span className="text-(--g-3f3f46) font-mono font-normal normal-case tracking-normal text-[11px] ml-2">
                       {parts.join(" · ")}
                     </span>
                   </h3>
@@ -1078,15 +1078,15 @@ export function BossListView() {
 
       {/* Floating multi-select action bar */}
       {multiMode && selectedIds.size > 0 && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 bg-[#11161e] border border-[#3f3f46] rounded-xl px-4 py-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
-          <span className="text-sm text-[#fafafa] font-semibold">{trj("{size} selected", { size: selectedIds.size })}</span>
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 bg-(--g-11161e) border border-(--g-3f3f46) rounded-xl px-4 py-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
+          <span className="text-sm text-(--g-fafafa) font-semibold">{trj("{size} selected", { size: selectedIds.size })}</span>
           <button
             onClick={clearSelection}
-            className="text-xs text-[#71717a] hover:text-[#fafafa] transition"
+            className="text-xs text-(--g-71717a) hover:text-(--g-fafafa) transition"
           >{tr("Clear")}</button>
           <button
             onClick={() => setShowBulkDeathModal(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#27272a] border border-[#3f3f46] text-[#a1a1aa] text-sm font-semibold hover:bg-red-500/25 hover: transition"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-(--g-27272a) border border-(--g-3f3f46) text-(--g-a1a1aa) text-sm font-semibold hover:bg-red-500/25 hover: transition"
           >
             <Skull className="w-3.5 h-3.5" />{tr("Mark as Died")}</button>
         </div>
@@ -1147,17 +1147,17 @@ function ToastMessage({
       <div
         className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border ${
           isSuccess
-            ? "bg-[#18181b] border-[#27272a] text-[#fafafa]"
-            : "bg-[#18181b] border-[#27272a] text-[#fafafa]"
+            ? "bg-(--g-18181b) border-(--g-27272a) text-(--g-fafafa)"
+            : "bg-(--g-18181b) border-(--g-27272a) text-(--g-fafafa)"
         }`}
       >
         {isSuccess ? (
-          <CheckCircle className="w-5 h-5 shrink-0 text-[#a1a1aa]" />
+          <CheckCircle className="w-5 h-5 shrink-0 text-(--g-a1a1aa)" />
         ) : (
-          <AlertTriangle className="w-5 h-5 shrink-0 text-[#a1a1aa]" />
+          <AlertTriangle className="w-5 h-5 shrink-0 text-(--g-a1a1aa)" />
         )}
         <p className="text-sm font-medium">{toast.message}</p>
-        <button onClick={onDismiss} className="ml-2 text-[#71717a] hover:text-[#fafafa] transition">
+        <button onClick={onDismiss} className="ml-2 text-(--g-71717a) hover:text-(--g-fafafa) transition">
           <X className="w-4 h-4" />
         </button>
       </div>

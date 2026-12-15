@@ -98,7 +98,7 @@ export function RallyImageOverlay({
           {alreadyAttended.map((name) => (
             <span
               key={`att-${name}`}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-[#3f3f46] text-[#a1a1aa] border border-[#52525b]"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-(--g-3f3f46) text-(--g-a1a1aa) border border-(--g-52525b)"
               title={tr("Already attending: {name}", { name })}
             >
               <Sparkles className="w-2.5 h-2.5 shrink-0" />

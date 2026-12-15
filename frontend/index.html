@@ -2,6 +2,8 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
+    <!-- The saved light theme is applied before the page draws, so it does not flash dark first -->
+    <script>try{if(localStorage.getItem("raidscout-theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
     <link rel="icon" type="image/png" href="/emblem-favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />

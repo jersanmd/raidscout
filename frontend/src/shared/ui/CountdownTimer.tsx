@@ -43,7 +43,7 @@ export function CountdownTimer({ target, bossName, onUrgent, onCritical, onSpawn
   }, [justSpawned, bossName, onSpawned, SpawnedKey]);
 
   if (!target) {
-    return <span className="text-[#52525b] font-mono text-sm">--:--:--</span>;
+    return <span className="text-(--g-52525b) font-mono text-sm">--:--:--</span>;
   }
 
   if (timer.isPast) {
@@ -63,7 +63,7 @@ export function CountdownTimer({ target, bossName, onUrgent, onCritical, onSpawn
             ? "text-red-400 animate-pulse"
             : timer.totalSeconds < 3600
               ? "text-amber-400"
-              : "text-[#fafafa]"
+              : "text-(--g-fafafa)"
       }`}
     >
       {timer.display}

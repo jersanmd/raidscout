@@ -63,14 +63,14 @@ export function ApprovedItemsTab({ gameSlug, onCountChange }: { gameSlug: string
   };
 
   if (loading) {
-    return <div className="flex justify-center py-8"><Loader2 className="w-5 h-5 animate-spin text-[#a1a1aa]" /></div>;
+    return <div className="flex justify-center py-8"><Loader2 className="w-5 h-5 animate-spin text-(--g-a1a1aa)" /></div>;
   }
 
   if (items.length === 0) {
     return (
       <div className="text-center py-8">
-        <Package className="w-8 h-8 text-[#27272a] mx-auto mb-2" />
-        <p className="text-xs text-[#52525b]">{tr("No approved items in the catalog yet.")}</p>
+        <Package className="w-8 h-8 text-(--g-27272a) mx-auto mb-2" />
+        <p className="text-xs text-(--g-52525b)">{tr("No approved items in the catalog yet.")}</p>
       </div>
     );
   }
@@ -78,14 +78,14 @@ export function ApprovedItemsTab({ gameSlug, onCountChange }: { gameSlug: string
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <h4 className="text-xs font-semibold text-[#d4d4d8]">{trj("Approved Items ({total})", { total })}</h4>
+        <h4 className="text-xs font-semibold text-(--g-d4d4d8)">{trj("Approved Items ({total})", { total })}</h4>
         <div className="relative w-48">
-          <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-[#52525b]" />
+          <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-(--g-52525b)" />
           <input
             value={search}
             onChange={e => handleSearch(e.target.value)}
             placeholder={tr("Search approved…")}
-            className="w-full pl-7 pr-2 py-1.5 text-xs bg-[#18181b] border border-[#27272a] rounded text-[#fafafa] placeholder:text-[#52525b] focus:outline-none focus:border-[#52525b]"
+            className="w-full pl-7 pr-2 py-1.5 text-xs bg-(--g-18181b) border border-(--g-27272a) rounded text-(--g-fafafa) placeholder:text-(--g-52525b) focus:outline-none focus:border-(--g-52525b)"
           />
         </div>
       </div>
@@ -96,7 +96,7 @@ export function ApprovedItemsTab({ gameSlug, onCountChange }: { gameSlug: string
             return colors[item.rarity?.toLowerCase()] || "#71717a";
           })();
           return (
-            <div key={item.id} className="flex items-center gap-3 px-3 py-2 bg-[#18181b]/30 rounded text-sm">
+            <div key={item.id} className="flex items-center gap-3 px-3 py-2 bg-(--g-18181b)/30 rounded text-sm">
               <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${rarityColor}18` }}>
                 {item.image_url ? (
                   <img src={item.image_url} alt="" className="w-6 h-6 rounded object-cover" />
@@ -105,14 +105,14 @@ export function ApprovedItemsTab({ gameSlug, onCountChange }: { gameSlug: string
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[#fafafa] truncate text-[13px]">{item.name}</p>
+                <p className="text-(--g-fafafa) truncate text-[13px]">{item.name}</p>
                 <div className="flex items-center gap-2 text-[11px]">
                   <span style={{ color: rarityColor }} className="uppercase font-semibold">{item.rarity}</span>
-                  {item.created_by_username && <span className="text-[#52525b]">{trj("by {created_by_username}", { created_by_username: item.created_by_username })}</span>}
-                  {item.created_at && <span className="text-[#3f3f46]">{new Date(item.created_at).toLocaleDateString()}</span>}
+                  {item.created_by_username && <span className="text-(--g-52525b)">{trj("by {created_by_username}", { created_by_username: item.created_by_username })}</span>}
+                  {item.created_at && <span className="text-(--g-3f3f46)">{new Date(item.created_at).toLocaleDateString()}</span>}
                 </div>
               </div>
-              <button onClick={() => handleDelete(item.id)} className="p-1.5 rounded text-[#52525b] hover:text-[#f87171] hover:bg-red-400/10 transition" title={tr("Delete")}>
+              <button onClick={() => handleDelete(item.id)} className="p-1.5 rounded text-(--g-52525b) hover:text-[#f87171] hover:bg-red-400/10 transition" title={tr("Delete")}>
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -120,7 +120,7 @@ export function ApprovedItemsTab({ gameSlug, onCountChange }: { gameSlug: string
         })}
       </div>
       {items.length < total && (
-        <button onClick={() => loadPage(items.length, search || undefined)} disabled={loadingMore} className="w-full py-2 text-xs text-[#71717a] hover:text-[#d4d4d8] bg-[#18181b]/30 hover:bg-[#18181b]/60 rounded transition disabled:opacity-50">
+        <button onClick={() => loadPage(items.length, search || undefined)} disabled={loadingMore} className="w-full py-2 text-xs text-(--g-71717a) hover:text-(--g-d4d4d8) bg-(--g-18181b)/30 hover:bg-(--g-18181b)/60 rounded transition disabled:opacity-50">
           {loadingMore ? <Loader2 className="w-3 h-3 animate-spin mx-auto" /> : tr("Load More ({length} of {total})", { length: items.length, total })}
         </button>
       )}

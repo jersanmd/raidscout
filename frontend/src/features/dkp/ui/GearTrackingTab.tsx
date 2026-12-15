@@ -722,12 +722,12 @@ export function GearTrackingTab() {
     return (
       <tr
         key={m.id}
-        className="group border-b border-[#27272a]/30 hover:bg-[#09090b]/30 transition"
+        className="group border-b border-(--g-27272a)/30 hover:bg-(--g-09090b)/30 transition"
       >
-        <td className="py-2 px-3 sticky left-0 bg-[#18181b] group-hover:bg-[#131316] z-10 transition-colors">
+        <td className="py-2 px-3 sticky left-0 bg-(--g-18181b) group-hover:bg-(--g-131316) z-10 transition-colors">
           <div className="flex items-center gap-1.5">
             {idx != null && (
-              <span className="text-[11px] text-[#52525b] font-mono w-4 shrink-0 text-right">
+              <span className="text-[11px] text-(--g-52525b) font-mono w-4 shrink-0 text-right">
                 {idx + 1}
               </span>
             )}
@@ -743,7 +743,7 @@ export function GearTrackingTab() {
                   );
                 })()
               : null}
-            <span className="font-medium text-[#fafafa]">{m.name}</span>
+            <span className="font-medium text-(--g-fafafa)">{m.name}</span>
           </div>
           {m.class && (
             <span
@@ -755,11 +755,11 @@ export function GearTrackingTab() {
           )}
         </td>
         {!SELF_HOSTED && (
-        <td className="py-1.5 px-2 text-center text-xs text-[#a1a1aa] font-mono tabular-nums">
+        <td className="py-1.5 px-2 text-center text-xs text-(--g-a1a1aa) font-mono tabular-nums">
           {!SELF_HOSTED && m.combat_power ? (
             m.combat_power.toLocaleString()
           ) : (
-            <span className="text-[#3f3f46]">—</span>
+            <span className="text-(--g-3f3f46)">—</span>
           )}
         </td>
         )}
@@ -808,7 +808,7 @@ export function GearTrackingTab() {
           return (
             <td
               key={slotId}
-              className={`py-1.5 px-2 text-center ${canManage ? "cursor-pointer hover:bg-[#09090b]/50 transition" : ""}`}
+              className={`py-1.5 px-2 text-center ${canManage ? "cursor-pointer hover:bg-(--g-09090b)/50 transition" : ""}`}
               onClick={handleSlotClick}
               title={canManage ? tr("Click to change item") : undefined}
             >
@@ -839,7 +839,7 @@ export function GearTrackingTab() {
                   +{enh}
                 </span>
               ) : (
-                <span className="text-[11px] text-[#3f3f46]">—</span>
+                <span className="text-[11px] text-(--g-3f3f46)">—</span>
               )}
             </td>
           );
@@ -852,10 +852,10 @@ export function GearTrackingTab() {
   if (!slots.length) {
     return (
       <div className="text-center py-12">
-        <Package className="w-10 h-10 text-[#3f3f46] mx-auto mb-2" />
-        <p className="text-[#71717a] text-sm">{tr("No gear template configured for this server.")}</p>
+        <Package className="w-10 h-10 text-(--g-3f3f46) mx-auto mb-2" />
+        <p className="text-(--g-71717a) text-sm">{tr("No gear template configured for this server.")}</p>
         {canManage && (
-          <p className="text-[#52525b] text-xs mt-1">{tr("A default Throne & Liberty template will be created automatically.")}</p>
+          <p className="text-(--g-52525b) text-xs mt-1">{tr("A default Throne & Liberty template will be created automatically.")}</p>
         )}
       </div>
     );
@@ -870,7 +870,7 @@ export function GearTrackingTab() {
           {toast.message}
           <button
             onClick={() => setToast(null)}
-            className="ml-2 hover:text-[#fafafa]"
+            className="ml-2 hover:text-(--g-fafafa)"
           >
             <X className="w-3 h-3 inline" />
           </button>
@@ -881,15 +881,15 @@ export function GearTrackingTab() {
       {canManage && (
         <div
           ref={gearEditorRef}
-          className="bg-[#18181b] border border-[#27272a] rounded-xl p-4"
+          className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4"
         >
-          <h3 className="text-sm font-semibold text-[#fafafa] flex items-center gap-2 mb-3">
-            <Shield className="w-4 h-4 text-[#a1a1aa]" />{tr("Edit Member Gear")}</h3>
+          <h3 className="text-sm font-semibold text-(--g-fafafa) flex items-center gap-2 mb-3">
+            <Shield className="w-4 h-4 text-(--g-a1a1aa)" />{tr("Edit Member Gear")}</h3>
           <div className="mb-4">
             {/* Selected member pill or search input */}
             {selectedMember ? (
               <div className="flex items-center gap-2">
-                <div className="flex-1 flex items-center gap-2 bg-[#09090b] border border-[#27272a] rounded-lg px-3 py-2">
+                <div className="flex-1 flex items-center gap-2 bg-(--g-09090b) border border-(--g-27272a) rounded-lg px-3 py-2">
                   {(() => {
                     const m = members.find((x) => x.id === selectedMember);
                     if (!m) return null;
@@ -907,7 +907,7 @@ export function GearTrackingTab() {
                             style={{ color: cc }}
                           />
                         )}
-                        <span className="text-sm font-semibold text-[#fafafa] truncate">
+                        <span className="text-sm font-semibold text-(--g-fafafa) truncate">
                           {m.name}
                         </span>
                         {m.class && (
@@ -919,7 +919,7 @@ export function GearTrackingTab() {
                           </span>
                         )}
                         {!SELF_HOSTED && m.combat_power ? (
-                          <span className="text-[11px] text-[#71717a] font-mono tabular-nums ml-auto">{trj("{combat_power} CP", { combat_power: m.combat_power.toLocaleString() })}</span>
+                          <span className="text-[11px] text-(--g-71717a) font-mono tabular-nums ml-auto">{trj("{combat_power} CP", { combat_power: m.combat_power.toLocaleString() })}</span>
                         ) : null}
                       </div>
                     );
@@ -933,7 +933,7 @@ export function GearTrackingTab() {
                         return next;
                       });
                     }}
-                    className="text-[#52525b] hover:text-[#fafafa] transition shrink-0"
+                    className="text-(--g-52525b) hover:text-(--g-fafafa) transition shrink-0"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -941,16 +941,16 @@ export function GearTrackingTab() {
               </div>
             ) : (
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#71717a]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-(--g-71717a)" />
                 <input
                   value={memberSearch}
                   onChange={(e) => setMemberSearch(e.target.value)}
                   placeholder={tr("Search for a member to edit their gear...")}
-                  className="w-full pl-9 pr-4 py-2.5 bg-[#09090b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] placeholder-[#52525b] focus:outline-none focus:border-[#3f3f46] transition"
+                  className="w-full pl-9 pr-4 py-2.5 bg-(--g-09090b) border border-(--g-27272a) rounded-lg text-sm text-(--g-fafafa) placeholder-(--g-52525b) focus:outline-none focus:border-(--g-3f3f46) transition"
                   autoFocus
                 />
                 {memberSearch.trim() && (
-                  <div className="absolute top-full left-0 right-0 mt-1 bg-[#18181b] border border-[#27272a] rounded-lg max-h-64 overflow-y-auto z-10 shadow-xl">
+                  <div className="absolute top-full left-0 right-0 mt-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg max-h-64 overflow-y-auto z-10 shadow-xl">
                     {members
                       .filter((m) =>
                         m.name
@@ -973,7 +973,7 @@ export function GearTrackingTab() {
                               setSelectedMember(m.id);
                               setMemberSearch("");
                             }}
-                            className={`w-full text-left px-3 py-2 text-xs flex items-center gap-2 transition ${selectedMember === m.id ? "bg-[#fafafa] text-[#09090b]" : "text-[#a1a1aa] hover:bg-[#27272a] hover:text-[#fafafa]"}`}
+                            className={`w-full text-left px-3 py-2 text-xs flex items-center gap-2 transition ${selectedMember === m.id ? "bg-(--g-fafafa) text-(--g-09090b)" : "text-(--g-a1a1aa) hover:bg-(--g-27272a) hover:text-(--g-fafafa)"}`}
                           >
                             {CIcon && (
                               <CIcon
@@ -998,7 +998,7 @@ export function GearTrackingTab() {
                     {members.filter((m) =>
                       m.name.toLowerCase().includes(memberSearch.toLowerCase()),
                     ).length === 0 && (
-                      <p className="px-3 py-2 text-xs text-[#52525b]">{tr("No members found")}</p>
+                      <p className="px-3 py-2 text-xs text-(--g-52525b)">{tr("No members found")}</p>
                     )}
                   </div>
                 )}
@@ -1073,11 +1073,11 @@ export function GearTrackingTab() {
                           }}
                           className={`text-left rounded-xl p-3 border transition-all duration-200 ${
                             currentItem
-                              ? "bg-[#18181b] border-[#27272a] hover:border-[#3f3f46]"
-                              : "bg-[#18181b]/40 border-dashed border-[#27272a] hover:border-[#3f3f46] hover:bg-[#18181b]/60"
-                          } ${isActive ? "ring-1 ring-[#fafafa]/30 border-[#52525b]" : ""}`}
+                              ? "bg-(--g-18181b) border-(--g-27272a) hover:border-(--g-3f3f46)"
+                              : "bg-(--g-18181b)/40 border-dashed border-(--g-27272a) hover:border-(--g-3f3f46) hover:bg-(--g-18181b)/60"
+                          } ${isActive ? "ring-1 ring-(--g-fafafa)/30 border-(--g-52525b)" : ""}`}
                         >
-                          <p className="text-[11px] text-[#71717a] uppercase tracking-wider mb-2">
+                          <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-2">
                             {slotId}
                           </p>
                           {currentItem ? (
@@ -1112,7 +1112,7 @@ export function GearTrackingTab() {
                               </div>
                             </div>
                           ) : (
-                            <div className="flex items-center justify-center h-14 text-[#3f3f46] text-[11px]">{tr("Empty")}</div>
+                            <div className="flex items-center justify-center h-14 text-(--g-3f3f46) text-[11px]">{tr("Empty")}</div>
                           )}
                         </button>
                       );
@@ -1143,9 +1143,9 @@ export function GearTrackingTab() {
                       );
 
                       return (
-                        <div className="w-64 shrink-0 bg-[#18181b] border border-[#27272a] rounded-xl p-3 flex flex-col max-h-[400px]">
+                        <div className="w-64 shrink-0 bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-3 flex flex-col max-h-[400px]">
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className="text-xs font-semibold text-[#fafafa]">
+                            <h4 className="text-xs font-semibold text-(--g-fafafa)">
                               {slotId}
                             </h4>
                             <button
@@ -1153,7 +1153,7 @@ export function GearTrackingTab() {
                                 setOpenSlotPicker(null);
                                 setPickerSearch("");
                               }}
-                              className="text-[#52525b] hover:text-[#fafafa]"
+                              className="text-(--g-52525b) hover:text-(--g-fafafa)"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
@@ -1162,7 +1162,7 @@ export function GearTrackingTab() {
                             value={pickerSearch}
                             onChange={(e) => setPickerSearch(e.target.value)}
                             placeholder={tr("Search items...")}
-                            className="w-full px-2 py-1.5 bg-[#09090b] border border-[#27272a] rounded text-[11px] text-[#fafafa] placeholder-[#52525b] focus:outline-none mb-2 shrink-0"
+                            className="w-full px-2 py-1.5 bg-(--g-09090b) border border-(--g-27272a) rounded text-[11px] text-(--g-fafafa) placeholder-(--g-52525b) focus:outline-none mb-2 shrink-0"
                             autoFocus
                           />
                           <div className="overflow-y-auto flex-1 space-y-0.5">
@@ -1170,7 +1170,7 @@ export function GearTrackingTab() {
                               onClick={() => {
                                 setSlotEdit(slotId, "", currentEnh);
                               }}
-                              className={`w-full px-2 py-1.5 rounded text-left text-xs transition ${!currentItemId ? "bg-[#27272a] text-[#fafafa]" : "text-[#52525b] hover:bg-[#27272a]"}`}
+                              className={`w-full px-2 py-1.5 rounded text-left text-xs transition ${!currentItemId ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-52525b) hover:bg-(--g-27272a)"}`}
                             >{tr("— Empty —")}</button>
                             {filtered.map((item: any) => {
                               const rc =
@@ -1188,7 +1188,7 @@ export function GearTrackingTab() {
                                       item.name,
                                     );
                                   }}
-                                  className={`w-full px-2 py-1.5 rounded text-left text-xs flex items-center gap-2 transition ${isSelected ? "bg-[#27272a]" : "hover:bg-[#27272a]"}`}
+                                  className={`w-full px-2 py-1.5 rounded text-left text-xs flex items-center gap-2 transition ${isSelected ? "bg-(--g-27272a)" : "hover:bg-(--g-27272a)"}`}
                                 >
                                   <div
                                     className="w-7 h-7 rounded flex items-center justify-center shrink-0"
@@ -1214,7 +1214,7 @@ export function GearTrackingTab() {
                                     >
                                       {item.name}
                                     </p>
-                                    <p className="text-[11px] text-[#52525b] capitalize">
+                                    <p className="text-[11px] text-(--g-52525b) capitalize">
                                       {item.rarity}
                                     </p>
                                   </div>
@@ -1223,8 +1223,8 @@ export function GearTrackingTab() {
                             })}
                           </div>
                           {currentItemId && (
-                            <div className="mt-2 pt-2 border-t border-[#27272a] flex items-center gap-2 shrink-0">
-                              <span className="text-[11px] text-[#71717a]">{tr("Enhance:")}</span>
+                            <div className="mt-2 pt-2 border-t border-(--g-27272a) flex items-center gap-2 shrink-0">
+                              <span className="text-[11px] text-(--g-71717a)">{tr("Enhance:")}</span>
                               <input
                                 type="text"
                                 inputMode="numeric"
@@ -1239,7 +1239,7 @@ export function GearTrackingTab() {
                                     currentName,
                                   );
                                 }}
-                                className="w-16 px-2 py-1 bg-[#09090b] border border-[#27272a] rounded text-xs text-[#fafafa] text-center"
+                                className="w-16 px-2 py-1 bg-(--g-09090b) border border-(--g-27272a) rounded text-xs text-(--g-fafafa) text-center"
                               />
                             </div>
                           )}
@@ -1250,8 +1250,8 @@ export function GearTrackingTab() {
               );
             })()}
           {selectedMember && (
-            <div className="flex items-center justify-between pt-3 border-t border-[#27272a]">
-              <div className="text-xs text-[#a1a1aa]">
+            <div className="flex items-center justify-between pt-3 border-t border-(--g-27272a)">
+              <div className="text-xs text-(--g-a1a1aa)">
                 {gearSummaries[selectedMember] && (
                   <>{trj("{slots_filled}/{total_slots} slots", { slots_filled: gearSummaries[selectedMember].slots_filled, total_slots: gearSummaries[selectedMember].total_slots })}</>
                 )}
@@ -1275,19 +1275,19 @@ export function GearTrackingTab() {
       {/* Loading state */}
       {gearLoading ? (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="w-6 h-6 text-[#a1a1aa] animate-spin" />
-          <span className="ml-3 text-sm text-[#71717a]">{tr("Loading gear data...")}</span>
+          <Loader2 className="w-6 h-6 text-(--g-a1a1aa) animate-spin" />
+          <span className="ml-3 text-sm text-(--g-71717a)">{tr("Loading gear data...")}</span>
         </div>
       ) : (
         <>
           {/* Guild filter */}
           {orderedGuilds.length > 1 && (
             <div className="flex items-center gap-2 justify-end">
-              <label className="text-[11px] text-[#71717a] tracking-wider">{tr("Filter By Guild:")}</label>
+              <label className="text-[11px] text-(--g-71717a) tracking-wider">{tr("Filter By Guild:")}</label>
               <div className="relative">
                 <button
                   onClick={() => setGuildFilterOpen(!guildFilterOpen)}
-                  className="flex items-center gap-1.5 bg-[#18181b] border border-[#27272a] rounded px-2 py-1 text-xs text-[#a1a1aa] hover:border-[#52525b] transition min-w-[110px]"
+                  className="flex items-center gap-1.5 bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1 text-xs text-(--g-a1a1aa) hover:border-(--g-52525b) transition min-w-[110px]"
                 >
                   {guildFilter === "all" ? (
                     <span>{tr("All Guilds")}</span>
@@ -1314,19 +1314,19 @@ export function GearTrackingTab() {
                       className="fixed inset-0 z-40"
                       onClick={() => setGuildFilterOpen(false)}
                     />
-                    <div className="absolute right-0 top-full mt-1 z-50 bg-[#18181b] border border-[#27272a] rounded-lg shadow-xl py-1 min-w-[140px]">
+                    <div className="absolute right-0 top-full mt-1 z-50 bg-(--g-18181b) border border-(--g-27272a) rounded-lg shadow-xl py-1 min-w-[140px]">
                       <button
                         onClick={() => handleGuildFilterChange("all")}
-                        className={`flex items-center gap-2 w-full px-3 py-1.5 text-xs transition ${guildFilter === "all" ? "bg-[#09090b] text-[#fafafa]" : "text-[#a1a1aa] hover:bg-[#09090b]"}`}
+                        className={`flex items-center gap-2 w-full px-3 py-1.5 text-xs transition ${guildFilter === "all" ? "bg-(--g-09090b) text-(--g-fafafa)" : "text-(--g-a1a1aa) hover:bg-(--g-09090b)"}`}
                       >
-                        <span className="w-3 h-3 rounded-full border border-[#3f3f46]" />{tr("All Guilds")}</button>
+                        <span className="w-3 h-3 rounded-full border border-(--g-3f3f46)" />{tr("All Guilds")}</button>
                       {orderedGuilds.map((g) => {
                         const c = guildColor(g.name);
                         return (
                           <button
                             key={g.id}
                             onClick={() => handleGuildFilterChange(g.id)}
-                            className={`flex items-center gap-2 w-full px-3 py-1.5 text-xs transition ${guildFilter === g.id ? "bg-[#09090b] text-[#fafafa]" : "text-[#a1a1aa] hover:bg-[#09090b]"}`}
+                            className={`flex items-center gap-2 w-full px-3 py-1.5 text-xs transition ${guildFilter === g.id ? "bg-(--g-09090b) text-(--g-fafafa)" : "text-(--g-a1a1aa) hover:bg-(--g-09090b)"}`}
                           >
                             <Shield className={`w-3 h-3 ${c.text}`} />
                             {g.name}
@@ -1336,9 +1336,9 @@ export function GearTrackingTab() {
                       {(guildMembers.get(null) || []).length > 0 && (
                         <button
                           onClick={() => handleGuildFilterChange("__noguild__")}
-                          className={`flex items-center gap-2 w-full px-3 py-1.5 text-xs transition ${guildFilter === "__noguild__" ? "bg-[#09090b] text-[#fafafa]" : "text-[#a1a1aa] hover:bg-[#09090b]"}`}
+                          className={`flex items-center gap-2 w-full px-3 py-1.5 text-xs transition ${guildFilter === "__noguild__" ? "bg-(--g-09090b) text-(--g-fafafa)" : "text-(--g-a1a1aa) hover:bg-(--g-09090b)"}`}
                         >
-                          <div className="w-3 h-3 rounded-full bg-[#3f3f46]" />{tr("No Guild")}</button>
+                          <div className="w-3 h-3 rounded-full bg-(--g-3f3f46)" />{tr("No Guild")}</button>
                       )}
                     </div>
                   </>
@@ -1354,26 +1354,26 @@ export function GearTrackingTab() {
             return (
               <div
                 key={g.id}
-                className="bg-[#18181b] border border-[#27272a] rounded-xl overflow-hidden"
+                className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl overflow-hidden"
               >
-                <div className="px-4 py-2 border-b border-[#27272a] flex items-center gap-2">
+                <div className="px-4 py-2 border-b border-(--g-27272a) flex items-center gap-2">
                   <Shield className={`w-3.5 h-3.5 shrink-0 ${color.text}`} />
                   <span className={`text-xs font-semibold ${color.text}`}>
                     {g.name}
                   </span>
-                  <span className="text-[11px] text-[#52525b]">{trj("{length} member{v1}", { length: gMembers.length, v1: gMembers.length !== 1 ? "s" : "" })}</span>
+                  <span className="text-[11px] text-(--g-52525b)">{trj("{length} member{v1}", { length: gMembers.length, v1: gMembers.length !== 1 ? "s" : "" })}</span>
                   <div className="flex items-center gap-0.5 ml-auto">
                     <button
                       onClick={() => moveGuild(g.id, -1)}
                       disabled={gi === 0}
-                      className="p-0.5 text-[#52525b] hover:text-[#fafafa] disabled:opacity-30 transition"
+                      className="p-0.5 text-(--g-52525b) hover:text-(--g-fafafa) disabled:opacity-30 transition"
                     >
                       <ChevronUp className="w-3 h-3" />
                     </button>
                     <button
                       onClick={() => moveGuild(g.id, 1)}
                       disabled={gi === orderedGuilds.length - 1}
-                      className="p-0.5 text-[#52525b] hover:text-[#fafafa] disabled:opacity-30 transition"
+                      className="p-0.5 text-(--g-52525b) hover:text-(--g-fafafa) disabled:opacity-30 transition"
                     >
                       <ChevronDown className="w-3 h-3" />
                     </button>
@@ -1382,16 +1382,16 @@ export function GearTrackingTab() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="text-[11px] text-[#71717a] uppercase tracking-wider border-b border-[#27272a]">
+                      <tr className="text-[11px] text-(--g-71717a) uppercase tracking-wider border-b border-(--g-27272a)">
                         <th
                           onClick={() => toggleSort("name")}
-                          className="text-left py-2 px-3 sticky left-0 bg-[#18181b] z-10 cursor-pointer hover:bg-[#27272a]/30 transition select-none group"
+                          className="text-left py-2 px-3 sticky left-0 bg-(--g-18181b) z-10 cursor-pointer hover:bg-(--g-27272a)/30 transition select-none group"
                         >
                           <span
                             className={
                               sortCol === "name"
-                                ? "text-[#fafafa]"
-                                : "group-hover:text-[#a1a1aa]"
+                                ? "text-(--g-fafafa)"
+                                : "group-hover:text-(--g-a1a1aa)"
                             }
                           >{tr("Player")}</span>
                           <span className="ml-1 inline-block w-3 text-center">
@@ -1405,13 +1405,13 @@ export function GearTrackingTab() {
                         {!SELF_HOSTED && (
                         <th
                           onClick={() => toggleSort("cp")}
-                          className="text-center py-2 px-2 min-w-[60px] cursor-pointer hover:bg-[#27272a]/30 transition select-none group"
+                          className="text-center py-2 px-2 min-w-[60px] cursor-pointer hover:bg-(--g-27272a)/30 transition select-none group"
                         >
                           <span
                             className={
                               sortCol === "cp"
-                                ? "text-[#fafafa]"
-                                : "group-hover:text-[#a1a1aa]"
+                                ? "text-(--g-fafafa)"
+                                : "group-hover:text-(--g-a1a1aa)"
                             }
                           >{tr("CP")}</span>
                           <span className="ml-1 inline-block w-3 text-center">
@@ -1427,13 +1427,13 @@ export function GearTrackingTab() {
                           <th
                             key={slot}
                             onClick={() => toggleSort(slot)}
-                            className="text-center py-2 px-2 min-w-[80px] cursor-pointer hover:bg-[#27272a]/30 transition select-none group"
+                            className="text-center py-2 px-2 min-w-[80px] cursor-pointer hover:bg-(--g-27272a)/30 transition select-none group"
                           >
                             <span
                               className={
                                 sortCol === slot
-                                  ? "text-[#fafafa]"
-                                  : "group-hover:text-[#a1a1aa]"
+                                  ? "text-(--g-fafafa)"
+                                  : "group-hover:text-(--g-a1a1aa)"
                               }
                             >
                               {slot}
@@ -1461,25 +1461,25 @@ export function GearTrackingTab() {
           {/* No-guild members */}
           {(guildFilter === "all" || guildFilter === "__noguild__") &&
             (guildMembers.get(null) || []).length > 0 && (
-              <div className="bg-[#18181b] border border-[#27272a] rounded-xl overflow-hidden">
-                <div className="px-4 py-2 border-b border-[#27272a] flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full shrink-0 bg-[#3f3f46]" />
-                  <span className="text-xs font-semibold text-[#a1a1aa]">{tr("No Guild")}</span>
-                  <span className="text-[11px] text-[#52525b]">{trj("{length} member{v1}", { length: guildMembers.get(null)!.length, v1: guildMembers.get(null)!.length !== 1 ? "s" : "" })}</span>
+              <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl overflow-hidden">
+                <div className="px-4 py-2 border-b border-(--g-27272a) flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full shrink-0 bg-(--g-3f3f46)" />
+                  <span className="text-xs font-semibold text-(--g-a1a1aa)">{tr("No Guild")}</span>
+                  <span className="text-[11px] text-(--g-52525b)">{trj("{length} member{v1}", { length: guildMembers.get(null)!.length, v1: guildMembers.get(null)!.length !== 1 ? "s" : "" })}</span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="text-[11px] text-[#71717a] uppercase tracking-wider border-b border-[#27272a]">
+                      <tr className="text-[11px] text-(--g-71717a) uppercase tracking-wider border-b border-(--g-27272a)">
                         <th
                           onClick={() => toggleSort("name")}
-                          className="text-left py-2 px-3 sticky left-0 bg-[#18181b] z-10 cursor-pointer hover:bg-[#27272a]/30 transition select-none group"
+                          className="text-left py-2 px-3 sticky left-0 bg-(--g-18181b) z-10 cursor-pointer hover:bg-(--g-27272a)/30 transition select-none group"
                         >
                           <span
                             className={
                               sortCol === "name"
-                                ? "text-[#fafafa]"
-                                : "group-hover:text-[#a1a1aa]"
+                                ? "text-(--g-fafafa)"
+                                : "group-hover:text-(--g-a1a1aa)"
                             }
                           >{tr("Player")}</span>
                           <span className="ml-1 inline-block w-3 text-center">
@@ -1493,13 +1493,13 @@ export function GearTrackingTab() {
                         {!SELF_HOSTED && (
                         <th
                           onClick={() => toggleSort("cp")}
-                          className="text-center py-2 px-2 min-w-[60px] cursor-pointer hover:bg-[#27272a]/30 transition select-none group"
+                          className="text-center py-2 px-2 min-w-[60px] cursor-pointer hover:bg-(--g-27272a)/30 transition select-none group"
                         >
                           <span
                             className={
                               sortCol === "cp"
-                                ? "text-[#fafafa]"
-                                : "group-hover:text-[#a1a1aa]"
+                                ? "text-(--g-fafafa)"
+                                : "group-hover:text-(--g-a1a1aa)"
                             }
                           >{tr("CP")}</span>
                           <span className="ml-1 inline-block w-3 text-center">
@@ -1515,13 +1515,13 @@ export function GearTrackingTab() {
                           <th
                             key={slot}
                             onClick={() => toggleSort(slot)}
-                            className="text-center py-2 px-2 min-w-[80px] cursor-pointer hover:bg-[#27272a]/30 transition select-none group"
+                            className="text-center py-2 px-2 min-w-[80px] cursor-pointer hover:bg-(--g-27272a)/30 transition select-none group"
                           >
                             <span
                               className={
                                 sortCol === slot
-                                  ? "text-[#fafafa]"
-                                  : "group-hover:text-[#a1a1aa]"
+                                  ? "text-(--g-fafafa)"
+                                  : "group-hover:text-(--g-a1a1aa)"
                               }
                             >
                               {slot}

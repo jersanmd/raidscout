@@ -23,7 +23,7 @@ import { useNotifications, typeIcon } from "@/features/notifications/model/useNo
 import { ServerActivityLogTab } from "@/pages/ServerSettingsView";
 import { TIMEZONES } from "@/shared/lib/timezones";
 import { BotStatusIndicator } from "@/features/discord/ui/BotStatusIndicator";
-import { SidebarNav } from "@/widgets/SidebarNav";
+import { SidebarNav, NAV_ITEMS } from "@/widgets/SidebarNav";
 import { ClaimNotificationBadge } from "@/features/claim/ui/ClaimNotificationBadge";
 import { useClaimNotifications } from "@/features/claim/model/useClaimNotifications";
 import { useQueryClient, useIsFetching } from "@tanstack/react-query";
@@ -31,6 +31,7 @@ import { useQueryClient, useIsFetching } from "@tanstack/react-query";
 import { tr, trj, LOCALE } from "@/shared/i18n";
 import { SELF_HOSTED, SITE_NAME, SOURCE_URL } from "@/shared/config/selfHosted";
 import { LanguageSwitcher } from "@/features/language/ui/LanguageSwitcher";
+import { ThemeSwitcher } from "@/features/theme/ui/ThemeSwitcher";
 import { useMyMember } from "@/features/member/model/useMyMember";
 let _audioCtx: AudioContext | null = null;
 function getAudioContext(): AudioContext { if (!_audioCtx || _audioCtx.state === "closed") _audioCtx = new AudioContext(); return _audioCtx; }
@@ -220,8 +221,8 @@ export function Layout() {
   useSpawnAlerts((bossName) => { setSpawnToast(bossName.startsWith("\u26A0\uFE0F") ? bossName : tr("⚡ {bossName} spawning in ≤ 5 min!", { bossName })); playAlertSound(); setTimeout(() => setSpawnToast(null), 8000); });
 
   return (
-    <div className="h-dvh bg-[#09090b] flex flex-col overflow-hidden" onClick={() => { showUserMenu && setShowUserMenu(false); showNotifications && setShowNotifications(false); }}>
-      {adminJoining && (<div className="fixed inset-0 z-[100] bg-[#09090b]/80 flex items-center justify-center"><div className="text-center space-y-3"><Loader2 className="w-8 h-8 text-[#a1a1aa] animate-spin mx-auto" /><p className="text-sm text-[#a1a1aa]">{tr("Joining server as owner…")}</p></div></div>)}
+    <div className="h-dvh bg-(--g-09090b) flex flex-col overflow-hidden" onClick={() => { showUserMenu && setShowUserMenu(false); showNotifications && setShowNotifications(false); }}>
+      {adminJoining && (<div className="fixed inset-0 z-[100] bg-(--g-09090b)/80 flex items-center justify-center"><div className="text-center space-y-3"><Loader2 className="w-8 h-8 text-(--g-a1a1aa) animate-spin mx-auto" /><p className="text-sm text-(--g-a1a1aa)">{tr("Joining server as owner…")}</p></div></div>)}
       {/* DKP toast banners (outbid / won) — stacked bottom-right */}
       {toasts.length > 0 && (
         <div className="fixed bottom-4 right-4 z-[90] flex flex-col-reverse gap-2 max-w-md">
@@ -229,16 +230,16 @@ export function Layout() {
             <div key={t.id} className="animate-bounce-in-right">
               <button
                 onClick={() => { navigate(`/dkp?highlight=${t.itemId}`); dismissToast(t.id); }}
-                className={`flex items-center gap-3 rounded-xl px-4 py-3 shadow-2xl transition cursor-pointer border w-full ${t.type === "dkp_won" ? "bg-[#18181b] border-emerald-500/30 shadow-emerald-500/10 hover:border-emerald-500/60" : "bg-[#18181b] border-amber-500/30 shadow-amber-500/10 hover:border-amber-500/60"}`}
+                className={`flex items-center gap-3 rounded-xl px-4 py-3 shadow-2xl transition cursor-pointer border w-full ${t.type === "dkp_won" ? "bg-(--g-18181b) border-emerald-500/30 shadow-emerald-500/10 hover:border-emerald-500/60" : "bg-(--g-18181b) border-amber-500/30 shadow-amber-500/10 hover:border-amber-500/60"}`}
               >
                 {t.imageUrl ? (
-                  <img src={t.imageUrl} alt="" className="w-9 h-9 rounded object-cover border border-[#27272a] shrink-0" />
+                  <img src={t.imageUrl} alt="" className="w-9 h-9 rounded object-cover border border-(--g-27272a) shrink-0" />
                 ) : (
                   <span className="text-lg shrink-0">{t.type === "dkp_won" ? "🏆" : "↗️"}</span>
                 )}
                 <div className="text-left min-w-0">
                   <p className={`text-xs font-semibold ${t.type === "dkp_won" ? "text-emerald-400" : "text-amber-400"}`}>{t.title}</p>
-                  <p className="text-[11px] text-[#a1a1aa] line-clamp-2">
+                  <p className="text-[11px] text-(--g-a1a1aa) line-clamp-2">
                     {t.itemName
                       ? (() => {
                           const rc = (r?: string) => ({ common: "#a1a1aa", uncommon: "#22c55e", rare: "#3b82f6", epic: "#a855f7", legendary: "#f59e0b", mythic: "#ef4444" })[r?.toLowerCase() ?? ""] || "#a1a1aa";
@@ -251,7 +252,7 @@ export function Layout() {
                   </p>
                   <p className={`text-[11px] mt-1 ${t.type === "dkp_won" ? "text-emerald-500/70" : "text-amber-500/70"}`}>{tr("Tap to view →")}</p>
                 </div>
-                <button onClick={(e) => { e.stopPropagation(); dismissToast(t.id); }} className="text-[#71717a] hover:text-[#fafafa] shrink-0 self-start mt-1">
+                <button onClick={(e) => { e.stopPropagation(); dismissToast(t.id); }} className="text-(--g-71717a) hover:text-(--g-fafafa) shrink-0 self-start mt-1">
                   <X className="w-3.5 h-3.5" />
                 </button>
               </button>
@@ -261,57 +262,58 @@ export function Layout() {
       )}
       {/* Server switch overlay — covers tab content until data settles */}
       {serverSwitching && !adminJoining && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#09090b]">
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-(--g-09090b)">
           <div className="flex flex-col items-center gap-3">
-            <div className="w-8 h-8 border-2 border-[#27272a] border-t-[#a1a1aa] rounded-full animate-spin" />
-            <span className="text-sm text-[#71717a]">{trj("Loading {name}...", { name: currentServer?.name })}</span>
+            <div className="w-8 h-8 border-2 border-(--g-27272a) border-t-(--g-a1a1aa) rounded-full animate-spin" />
+            <span className="text-sm text-(--g-71717a)">{trj("Loading {name}...", { name: currentServer?.name })}</span>
           </div>
         </div>
       )}
       <a href="#main-content" className="skip-to-content">{tr("Skip to content")}</a>
 
       {/* -- Top Bar -- */}
-      <header className="shrink-0 h-12 bg-[#0a0a0c] border-b border-[#1a1a1e] flex items-center px-2 sm:px-4 gap-1.5 sm:gap-3 z-40">
+      <header className="shrink-0 h-12 bg-(--g-0a0a0c) border-b border-(--g-1a1a1e) flex items-center px-2 sm:px-4 gap-1.5 sm:gap-3 z-40">
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <img src="/emblem.png" alt={SITE_NAME} className="h-6 w-auto" />
-          <span className="hidden sm:inline font-semibold text-[#fafafa] text-sm tracking-tight">{SITE_NAME}</span>
+          <span className="hidden sm:inline font-semibold text-(--g-fafafa) text-sm tracking-tight">{SITE_NAME}</span>
         </div>
         {/* Mobile server name + Pro badge */}
         {currentServer && (
           <div className="md:hidden flex items-center gap-1 shrink-0 min-w-0 max-w-[40%]">
-            <Server className="w-3 h-3 text-[#a1a1aa] shrink-0" />
-            <span className="text-[11px] text-[#d4d4d8] truncate font-medium">{currentServer.name}</span>
+            <Server className="w-3 h-3 text-(--g-a1a1aa) shrink-0" />
+            <span className="text-[11px] text-(--g-d4d4d8) truncate font-medium">{currentServer.name}</span>
             {!SELF_HOSTED&&(()=>{const n=new Date();const e=currentServer.subscription_ends_at?new Date(currentServer.subscription_ends_at):null;if(!e)return null;const d=Math.ceil((e.getTime()-n.getTime())/86400000);if(d>0)return(<span className="shrink-0 inline-flex items-center gap-0.5 px-1 py-0.5 rounded-full text-[8px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20"><Crown className="w-2 h-2"/>{tr("Pro")}</span>);return(<span className="shrink-0 inline-flex items-center gap-0.5 px-1 py-0.5 rounded-full text-[8px] font-semibold bg-red-500/10 text-red-300 border border-red-500/20">{tr("Expired")}</span>)})()}
           </div>
         )}
         {/* Discord connection indicator */}
         {discordGuilds.length > 0 && (
-          <div className="hidden md:flex items-center gap-2.5 shrink-0 ml-1 pl-3 border-l border-[#27272a]">
-            <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#18181b]/60 border border-[#27272a]/60">
+          <div className="hidden md:flex items-center gap-2.5 shrink-0 ml-1 pl-3 border-l border-(--g-27272a)">
+            <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-(--g-18181b)/60 border border-(--g-27272a)/60">
               <span className="w-1.5 h-1.5 rounded-full bg-[#5865F2] shadow-[0_0_6px_rgba(88,101,242,0.5)]" />
               <span className="text-[11px] text-[#8686f0] font-semibold tracking-wide">{tr("DISCORD CONNECTED")}</span>
             </div>
             {discordGuilds.map((g, i) => (
-              <div key={g.guild_id} className="flex items-center gap-2 px-2 py-1 rounded-lg bg-[#18181b]/40 border border-[#27272a]/40 hover:border-[#3f3f46] transition-colors">
+              <div key={g.guild_id} className="flex items-center gap-2 px-2 py-1 rounded-lg bg-(--g-18181b)/40 border border-(--g-27272a)/40 hover:border-(--g-3f3f46) transition-colors">
                 {g.icon_url ? (
-                  <img src={g.icon_url} alt="" className="w-5 h-5 rounded-full ring-1 ring-[#5865F2]/30 ring-offset-1 ring-offset-[#09090b]" />
+                  <img src={g.icon_url} alt="" className="w-5 h-5 rounded-full ring-1 ring-[#5865F2]/30 ring-offset-1 ring-offset-(--g-09090b)" />
                 ) : (
-                  <div className="w-5 h-5 rounded-full bg-[#5865F2] ring-1 ring-[#5865F2]/30 ring-offset-1 ring-offset-[#09090b] flex items-center justify-center">
+                  <div className="w-5 h-5 rounded-full bg-[#5865F2] ring-1 ring-[#5865F2]/30 ring-offset-1 ring-offset-(--g-09090b) flex items-center justify-center">
                     <span className="text-[8px] text-white font-bold">{tr("D")}</span>
                   </div>
                 )}
-                <span className="text-[11px] text-[#d4d4d8] font-medium leading-none truncate max-w-[120px]">{g.name}</span>
+                <span className="text-[11px] text-(--g-d4d4d8) font-medium leading-none truncate max-w-[120px]">{g.name}</span>
               </div>
             ))}
           </div>
         )}
         <div className="flex-1" />
         <LanguageSwitcher />
+        <ThemeSwitcher />
         {/* Self check-in by code */}
         {!isViewer && (
           <Link
             to="/checkin"
-            className="flex items-center gap-1.5 px-1.5 py-1.5 rounded-md text-emerald-400 hover:text-emerald-300 hover:bg-[#18181b] transition text-xs font-medium sm:px-2"
+            className="flex items-center gap-1.5 px-1.5 py-1.5 rounded-md text-emerald-400 hover:text-emerald-300 hover:bg-(--g-18181b) transition text-xs font-medium sm:px-2"
             title={tr("Check in with a code")}
           >
             <KeyRound className="w-4 h-4" />
@@ -326,7 +328,7 @@ export function Layout() {
         {currentServer && !isViewer && (
           <button
             onClick={(e) => { e.stopPropagation(); setShowActivityLog(true); }}
-            className="relative flex items-center gap-1.5 px-1.5 py-1.5 rounded-md text-[#fafafa]/70 hover:text-[#fafafa] hover:bg-[#18181b] transition text-xs font-medium sm:px-2"
+            className="relative flex items-center gap-1.5 px-1.5 py-1.5 rounded-md text-(--g-fafafa)/70 hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition text-xs font-medium sm:px-2"
             title={tr("Activity Log")}
           >
             <ScrollText className="w-4 h-4" />
@@ -338,7 +340,7 @@ export function Layout() {
           <button
             ref={notifBtnRef}
             onClick={(e) => { e.stopPropagation(); if (!showNotifications && unreadCount > 0) markAllRead(); setShowNotifications(!showNotifications); }}
-            className="relative flex items-center justify-center p-1.5 rounded-md text-[#fafafa]/70 hover:text-[#fafafa] hover:bg-[#18181b] transition"
+            className="relative flex items-center justify-center p-1.5 rounded-md text-(--g-fafafa)/70 hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition"
             title={tr("Notifications")}
           >
             <Bell className="w-4 h-4" />
@@ -351,16 +353,16 @@ export function Layout() {
           {showNotifications && createPortal(
             <>
               <div className="fixed inset-0 z-[9998]" onClick={() => setShowNotifications(false)} />
-              <div className="fixed z-[9999] right-4 top-12 w-80 max-h-[420px] bg-[#18181b] border border-[#27272a] rounded-xl shadow-2xl overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
-                <div className="flex items-center justify-between px-4 py-3 border-b border-[#27272a] shrink-0">
-                  <span className="text-sm font-semibold text-[#fafafa]">{tr("Notifications")}</span>
+              <div className="fixed z-[9999] right-4 top-12 w-80 max-h-[420px] bg-(--g-18181b) border border-(--g-27272a) rounded-xl shadow-2xl overflow-hidden flex flex-col" onClick={(e) => e.stopPropagation()}>
+                <div className="flex items-center justify-between px-4 py-3 border-b border-(--g-27272a) shrink-0">
+                  <span className="text-sm font-semibold text-(--g-fafafa)">{tr("Notifications")}</span>
                   {unreadCount > 0 && (
-                    <button onClick={markAllRead} className="text-[11px] text-[#d4d4d8] hover:text-[#fafafa] transition">{tr("Mark all read")}</button>
+                    <button onClick={markAllRead} className="text-[11px] text-(--g-d4d4d8) hover:text-(--g-fafafa) transition">{tr("Mark all read")}</button>
                   )}
                 </div>
                 <div className="flex-1 overflow-y-auto">
                   {notifications.length === 0 ? (
-                    <div className="px-4 py-8 text-center text-xs text-[#a1a1aa]">{tr("No notifications yet")}</div>
+                    <div className="px-4 py-8 text-center text-xs text-(--g-a1a1aa)">{tr("No notifications yet")}</div>
                   ) : (
                     notifications.map((n) => (
                       <button
@@ -371,14 +373,14 @@ export function Layout() {
                           if (n.type.startsWith("dkp_")) { setShowNotifications(false); navigate("/dkp"); }
                           if (n.type === "member_unlinked") { setShowNotifications(false); navigate("/join"); }
                         }}
-                        className={`w-full text-left px-4 py-3 border-b border-white/[0.03] hover:bg-[#1a1a1e] transition ${!n.read ? "bg-amber-500/[0.03]" : ""}`}
+                        className={`w-full text-left px-4 py-3 border-b border-(--g-ink)/[0.03] hover:bg-(--g-1a1a1e) transition ${!n.read ? "bg-amber-500/[0.03]" : ""}`}
                       >
                         <div className="flex items-start gap-2.5">
                           <span className="text-sm shrink-0 mt-0.5">{typeIcon(n.type)}</span>
                           <div className="min-w-0 flex-1">
-                            <p className={`text-xs ${!n.read ? "text-[#fafafa] font-medium" : "text-[#d4d4d8]"}`}>{n.title}</p>
-                            {n.body && <p className={`text-[11px] text-[#d4d4d8] mt-0.5 ${expandedNotifId !== n.id ? "line-clamp-2" : ""}`}>{n.body}</p>}
-                            <p className="text-[11px] text-[#71717a] mt-1">
+                            <p className={`text-xs ${!n.read ? "text-(--g-fafafa) font-medium" : "text-(--g-d4d4d8)"}`}>{n.title}</p>
+                            {n.body && <p className={`text-[11px] text-(--g-d4d4d8) mt-0.5 ${expandedNotifId !== n.id ? "line-clamp-2" : ""}`}>{n.body}</p>}
+                            <p className="text-[11px] text-(--g-71717a) mt-1">
                               {new Date(n.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric" })}
                               {" � "}
                               {new Date(n.created_at).toLocaleTimeString(LOCALE, { hour: "numeric", minute: "2-digit" })}
@@ -416,8 +418,8 @@ export function Layout() {
         )}
         {/* User dropdown */}
         <div className="relative shrink-0">
-          <button ref={menuBtnRef} onClick={()=>{if(!showUserMenu&&menuBtnRef.current){const r=menuBtnRef.current.getBoundingClientRect();setMenuPos({top:r.bottom+4,right:Math.max(4,window.innerWidth-r.right)})}setShowUserMenu(!showUserMenu)}} className="flex items-center gap-1.5 text-[#fafafa]/70 hover:text-[#fafafa] text-sm transition p-1.5 rounded-md hover:bg-[#18181b]" title={tr("Account")}><MemberAvatar path={myMember?.avatar_path} className="w-5 h-5" fallback={<User className="w-4 h-4"/>}/><span className="hidden sm:block text-xs max-w-[120px] truncate">{displayName}</span><ChevronDown className={`w-3 h-3 transition ${showUserMenu?"rotate-180":""}`}/></button>
-          {showUserMenu&&createPortal(<><div className="fixed inset-0 z-[9998]" onClick={()=>setShowUserMenu(false)}/><div className="fixed z-[9999] w-56 bg-[#18181b] border border-[#27272a] rounded-xl shadow-2xl overflow-hidden max-h-[80vh] overflow-y-auto" style={menuPos?{top:menuPos.top,right:menuPos.right}:{}}><div className="px-4 py-3 border-b border-[#27272a]"><div className="text-sm font-semibold text-[#fafafa]">{displayName}</div><div className="text-xs text-[#71717a]">{user?.email}</div></div><div className="py-1"><div className="px-4 py-1.5 flex items-center gap-2 text-xs text-[#71717a]"><Globe className="w-3.5 h-3.5"/><select defaultValue={timezone} onChange={e=>setTimezone(e.target.value)} onClick={e=>e.stopPropagation()} className="flex-1 bg-transparent text-[#a1a1aa] text-xs focus:outline-none cursor-pointer">{TIMEZONES.map(tz=>(<option key={tz.value} value={tz.value} className="bg-[#11161e]">{tz.label}</option>))}</select></div>{hasServer&&!isViewer&&<div className="md:hidden"><NavLink to="/server-settings" onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-[#a1a1aa] hover:bg-[#18181b] transition"><Settings className="w-4 h-4"/>{tr("Server Settings")}</NavLink>{!SELF_HOSTED&&<NavLink to="/billing" onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-[#a1a1aa] hover:bg-[#18181b] transition"><CreditCard className="w-4 h-4"/>{tr("Billing")}</NavLink>}</div>}{myMember&&<NavLink to={`/members/${myMember.id}`} onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-[#a1a1aa] hover:bg-[#18181b] transition"><User className="w-4 h-4"/>{tr("My character")}</NavLink>}{isAdmin&&<NavLink to="/admin" onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-[#a1a1aa] hover:bg-[#18181b] transition"><Shield className="w-4 h-4"/>{tr("Admin Panel")}</NavLink>}{user&&!isViewer&&<NavLink to="/change-password" onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-[#a1a1aa] hover:bg-[#18181b] transition"><KeyRound className="w-4 h-4"/>{tr("Change Password")}</NavLink>}<button onClick={()=>{setShowUserMenu(false);setShowLogoutConfirm(true)}} className="w-full text-left flex items-center gap-2 px-4 py-2 text-sm text-[#a1a1aa] hover:bg-[#18181b] transition border-t border-white/[0.06]"><LogOut className="w-4 h-4"/>{tr("Sign Out")}</button></div></div></>,document.body)}
+          <button ref={menuBtnRef} onClick={()=>{if(!showUserMenu&&menuBtnRef.current){const r=menuBtnRef.current.getBoundingClientRect();setMenuPos({top:r.bottom+4,right:Math.max(4,window.innerWidth-r.right)})}setShowUserMenu(!showUserMenu)}} className="flex items-center gap-1.5 text-(--g-fafafa)/70 hover:text-(--g-fafafa) text-sm transition p-1.5 rounded-md hover:bg-(--g-18181b)" title={tr("Account")}><MemberAvatar path={myMember?.avatar_path} className="w-5 h-5" fallback={<User className="w-4 h-4"/>}/><span className="hidden sm:block text-xs max-w-[120px] truncate">{displayName}</span><ChevronDown className={`w-3 h-3 transition ${showUserMenu?"rotate-180":""}`}/></button>
+          {showUserMenu&&createPortal(<><div className="fixed inset-0 z-[9998]" onClick={()=>setShowUserMenu(false)}/><div className="fixed z-[9999] w-56 bg-(--g-18181b) border border-(--g-27272a) rounded-xl shadow-2xl overflow-hidden max-h-[80vh] overflow-y-auto" style={menuPos?{top:menuPos.top,right:menuPos.right}:{}}><div className="px-4 py-3 border-b border-(--g-27272a)"><div className="text-sm font-semibold text-(--g-fafafa)">{displayName}</div><div className="text-xs text-(--g-71717a)">{user?.email}</div></div><div className="py-1"><div className="px-4 py-1.5 flex items-center gap-2 text-xs text-(--g-71717a)"><Globe className="w-3.5 h-3.5"/><select defaultValue={timezone} onChange={e=>setTimezone(e.target.value)} onClick={e=>e.stopPropagation()} className="flex-1 bg-transparent text-(--g-a1a1aa) text-xs focus:outline-none cursor-pointer">{TIMEZONES.map(tz=>(<option key={tz.value} value={tz.value} className="bg-(--g-11161e)">{tz.label}</option>))}</select></div>{hasServer&&!isViewer&&<div className="md:hidden"><NavLink to="/server-settings" onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-(--g-a1a1aa) hover:bg-(--g-18181b) transition"><Settings className="w-4 h-4"/>{tr("Server Settings")}</NavLink>{!SELF_HOSTED&&<NavLink to="/billing" onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-(--g-a1a1aa) hover:bg-(--g-18181b) transition"><CreditCard className="w-4 h-4"/>{tr("Billing")}</NavLink>}</div>}{myMember&&<NavLink to={`/members/${myMember.id}`} onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-(--g-a1a1aa) hover:bg-(--g-18181b) transition"><User className="w-4 h-4"/>{tr("My character")}</NavLink>}{isAdmin&&<NavLink to="/admin" onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-(--g-a1a1aa) hover:bg-(--g-18181b) transition"><Shield className="w-4 h-4"/>{tr("Admin Panel")}</NavLink>}{user&&!isViewer&&<NavLink to="/change-password" onClick={()=>setShowUserMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-(--g-a1a1aa) hover:bg-(--g-18181b) transition"><KeyRound className="w-4 h-4"/>{tr("Change Password")}</NavLink>}<button onClick={()=>{setShowUserMenu(false);setShowLogoutConfirm(true)}} className="w-full text-left flex items-center gap-2 px-4 py-2 text-sm text-(--g-a1a1aa) hover:bg-(--g-18181b) transition border-t border-(--g-ink)/[0.06]"><LogOut className="w-4 h-4"/>{tr("Sign Out")}</button></div></div></>,document.body)}
         </div>
       </header>
 
@@ -426,11 +428,11 @@ export function Layout() {
         <aside
           onMouseEnter={() => sidebarCollapsed && setSidebarHovered(true)}
           onMouseLeave={() => setSidebarHovered(false)}
-          className={`hidden md:flex flex-col shrink-0 bg-[#0a0a0c] border-r border-[#1a1a1e] transition-all duration-200 ${sidebarCollapsed ? "w-[56px]" : "w-[220px]"}`}
+          className={`hidden md:flex flex-col shrink-0 bg-(--g-0a0a0c) border-r border-(--g-1a1a1e) transition-all duration-200 ${sidebarCollapsed ? "w-[56px]" : "w-[220px]"}`}
         >
           {/* Hover overlay (collapsed → expand on hover) */}
           {sidebarCollapsed && (
-            <div className={`absolute left-0 top-0 w-[220px] h-full bg-[#0a0a0c] border-r border-[#1a1a1e] shadow-2xl shadow-black/50 z-40 flex flex-col transition-all duration-200 ease-out ${sidebarHovered ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0 pointer-events-none"}`}>
+            <div className={`absolute left-0 top-0 w-[220px] h-full bg-(--g-0a0a0c) border-r border-(--g-1a1a1e) shadow-2xl shadow-black/50 z-40 flex flex-col transition-all duration-200 ease-out ${sidebarHovered ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0 pointer-events-none"}`}>
               <SidebarNav mode="full" onNavClick={() => setSidebarHovered(false)} servers={servers} currentServer={currentServer} serverLoading={serverLoading} isAdmin={isAdmin} isViewer={isViewer} viewerServerName={viewerServerName} setCurrentServer={setCurrentServer} setShowCreate={setShowCreate} sidebarCollapsed={sidebarCollapsed} toggleSidebar={toggleSidebar} />
             </div>
           )}
@@ -461,39 +463,35 @@ export function Layout() {
             </div>
           )}
           <main className="flex-1 overflow-y-auto pb-16 md:pb-0 flex flex-col"><div className="flex-1"><Outlet/></div>
-          <footer className="shrink-0 border-t border-[#1a1a1e] bg-[#09090b]"><div className="px-4 py-2 flex items-center justify-between text-[11px] text-[#52525b]"><span>{SELF_HOSTED ? `${SITE_NAME} · v${formatVersionInTimezone(APP_VERSION, timezone)}` : trj("© {toLocaleDateString} RaidScout · v{formatVersionInTimezone}", { toLocaleDateString: new Date().toLocaleDateString(LOCALE, { timeZone: timezone, year: "numeric" }), formatVersionInTimezone: formatVersionInTimezone(APP_VERSION, timezone) })}</span><div className="flex items-center gap-3">{SELF_HOSTED?(SOURCE_URL?<a href={SOURCE_URL} target="_blank" rel="noreferrer" className="hover:text-[#a1a1aa] transition">{tr("Source code (AGPL)")}</a>:null):<><Link to="/terms" className="hover:text-[#a1a1aa] transition">{tr("Terms")}</Link><Link to="/privacy" className="hover:text-[#a1a1aa] transition">{tr("Privacy")}</Link><Link to="/refund" className="hover:text-[#a1a1aa] transition">{tr("Refunds")}</Link><Link to="/changelog" className="hover:text-[#a1a1aa] transition">{tr("Changelog")}</Link></>}</div></div></footer>
+          <footer className="shrink-0 border-t border-(--g-1a1a1e) bg-(--g-09090b)"><div className="px-4 py-2 flex items-center justify-between text-[11px] text-(--g-52525b)"><span>{SELF_HOSTED ? `${SITE_NAME} · v${formatVersionInTimezone(APP_VERSION, timezone)}` : trj("© {toLocaleDateString} RaidScout · v{formatVersionInTimezone}", { toLocaleDateString: new Date().toLocaleDateString(LOCALE, { timeZone: timezone, year: "numeric" }), formatVersionInTimezone: formatVersionInTimezone(APP_VERSION, timezone) })}</span><div className="flex items-center gap-3">{SELF_HOSTED?(SOURCE_URL?<a href={SOURCE_URL} target="_blank" rel="noreferrer" className="hover:text-(--g-a1a1aa) transition">{tr("Source code (AGPL)")}</a>:null):<><Link to="/terms" className="hover:text-(--g-a1a1aa) transition">{tr("Terms")}</Link><Link to="/privacy" className="hover:text-(--g-a1a1aa) transition">{tr("Privacy")}</Link><Link to="/refund" className="hover:text-(--g-a1a1aa) transition">{tr("Refunds")}</Link><Link to="/changelog" className="hover:text-(--g-a1a1aa) transition">{tr("Changelog")}</Link></>}</div></div></footer>
           </main>
         </div>
       </div>
 
       {/* -- Mobile Bottom Nav -- */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#09090b]/95 backdrop-blur-xl border-t border-[#27272a] safe-area-bottom">
-        <div className="flex items-center justify-around h-14 max-w-lg mx-auto">
-          <NavLink to="/" end className={({isActive})=>`flex flex-col items-center justify-center gap-0.5 px-1 py-1 min-w-0 flex-1 rounded-lg transition-colors ${isActive?"text-[#fafafa]":"text-[#52525b]"}`}><Swords className="w-4 h-4"/><span className="text-[8px] font-medium">{tr("Bosses")}</span></NavLink>
-          <NavLink to="/schedule" className={({isActive})=>`flex flex-col items-center justify-center gap-0.5 px-1 py-1 min-w-0 flex-1 rounded-lg transition-colors ${isActive?"text-[#fafafa]":"text-[#52525b]"}`}><Calendar className="w-4 h-4"/><span className="text-[8px] font-medium">{tr("Sched")}</span></NavLink>
-          <NavLink to="/history" className={({isActive})=>`flex flex-col items-center justify-center gap-0.5 px-1 py-1 min-w-0 flex-1 rounded-lg transition-colors ${isActive?"text-[#fafafa]":"text-[#52525b]"}`}><Clock className="w-4 h-4"/><span className="text-[8px] font-medium">{tr("History")}</span></NavLink>
-          <NavLink to="/leaderboard" className={({isActive})=>`flex flex-col items-center justify-center gap-0.5 px-1 py-1 min-w-0 flex-1 rounded-lg transition-colors ${isActive?"text-[#fafafa]":"text-[#52525b]"}`}><Trophy className="w-4 h-4"/><span className="text-[8px] font-medium">{tr("Leaderboard")}</span></NavLink>
-          <NavLink to="/dkp" className={({isActive})=>`flex flex-col items-center justify-center gap-0.5 px-1 py-1 min-w-0 flex-1 rounded-lg transition-colors ${isActive?"text-[#fafafa]":"text-[#52525b]"}`}><Coins className="w-4 h-4"/><span className="text-[8px] font-medium">{tr("DKP")}</span></NavLink>
-          <NavLink to="/members" className={({isActive})=>`flex flex-col items-center justify-center gap-0.5 px-1 py-1 min-w-0 flex-1 rounded-lg transition-colors ${isActive?"text-[#fafafa]":"text-[#52525b]"}`}><Users className="w-4 h-4"/><span className="text-[8px] font-medium">{tr("Members")}</span></NavLink>
-          <NavLink to="/inventory" className={({isActive})=>`flex flex-col items-center justify-center gap-0.5 px-1 py-1 min-w-0 flex-1 rounded-lg transition-colors ${isActive?"text-[#fafafa]":"text-[#52525b]"}`}><Package className="w-4 h-4"/><span className="text-[8px] font-medium">{tr("Items")}</span></NavLink>
-          <NavLink to="/analytics" className={({isActive})=>`flex flex-col items-center justify-center gap-0.5 px-1 py-1 min-w-0 flex-1 rounded-lg transition-colors ${isActive?"text-[#fafafa]":"text-[#52525b]"}`}><BarChart3 className="w-4 h-4"/><span className="text-[8px] font-medium">{tr("Stats")}</span></NavLink>
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-(--g-09090b)/95 backdrop-blur-xl border-t border-(--g-27272a) safe-area-bottom">
+        {/* Every section of the sidebar, from the same list; on narrow phones the bar scrolls sideways */}
+        <div className="flex items-center h-14 max-w-2xl mx-auto overflow-x-auto scrollbar-none px-1">
+          {NAV_ITEMS.map(({ to, icon: Icon, short, end }) => (
+            <NavLink key={to} to={to} end={end} className={({isActive})=>`flex flex-col items-center justify-center gap-0.5 px-1 py-1 min-w-[48px] flex-1 shrink-0 rounded-lg transition-colors ${isActive?"text-(--g-fafafa)":"text-(--g-52525b)"}`}><Icon className="w-4 h-4"/><span className="text-[8px] font-medium whitespace-nowrap">{short}</span></NavLink>
+          ))}
         </div>
       </nav>
 
       {showCreate && <CreateServerModal onClose={() => setShowCreate(false)} />}
       <ConfirmDialog open={showLogoutConfirm} title={tr("Sign Out")} message={tr("Are you sure you want to sign out?")} confirmLabel={tr("Sign Out")} onConfirm={async () => { setShowLogoutConfirm(false); await signOut(); }} onCancel={() => setShowLogoutConfirm(false)} />
-      {spawnToast && (<div className="fixed bottom-16 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#18181b] border border-[#27272a] rounded-xl px-4 py-3 shadow-2xl animate-slide-up"><p className="text-sm text-[#fafafa]">{spawnToast}</p></div>)}
+      {spawnToast && (<div className="fixed bottom-16 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-(--g-18181b) border border-(--g-27272a) rounded-xl px-4 py-3 shadow-2xl animate-slide-up"><p className="text-sm text-(--g-fafafa)">{spawnToast}</p></div>)}
 
       {/* Activity Log Modal */}
       {showActivityLog && currentServer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm overflow-y-auto p-4" onClick={() => setShowActivityLog(false)}>
-          <div className="bg-[#0d0d11] border border-[#27272a] rounded-xl w-full max-w-6xl mx-4 shadow-2xl max-h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-5 py-3 border-b border-[#1e1e2a]">
+          <div className="bg-(--g-0d0d11) border border-(--g-27272a) rounded-xl w-full max-w-6xl mx-4 shadow-2xl max-h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-5 py-3 border-b border-(--g-1e1e2a)">
               <div className="flex items-center gap-2">
-                <ScrollText className="w-4 h-4 text-[#a1a1aa]" />
-                <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Activity Log")}</h3>
+                <ScrollText className="w-4 h-4 text-(--g-a1a1aa)" />
+                <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Activity Log")}</h3>
               </div>
-              <button onClick={() => setShowActivityLog(false)} className="p-1 rounded hover:bg-[#1e1e2a] text-[#a1a1aa] hover:text-[#fafafa] transition">
+              <button onClick={() => setShowActivityLog(false)} className="p-1 rounded hover:bg-(--g-1e1e2a) text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">
                 <X className="w-4 h-4" />
               </button>
             </div>

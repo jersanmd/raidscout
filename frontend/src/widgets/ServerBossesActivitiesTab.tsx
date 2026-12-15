@@ -194,7 +194,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-5 h-5 animate-spin text-[#71717a]" />
+        <Loader2 className="w-5 h-5 animate-spin text-(--g-71717a)" />
       </div>
     );
   }
@@ -203,11 +203,11 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
     <div className="space-y-6">
       {/* ── Bosses Section ── */}
       {mode !== "activities" && (
-      <section className="bg-[#09090b] border border-[#27272a] rounded-xl p-4">
+      <section className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-4">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <Skull className="w-4 h-4 text-[#a1a1aa]" />
-            <h3 className="text-sm font-semibold text-[#fafafa]">{trj("Bosses ({v1}{v2})", { v1: (() => {
+            <Skull className="w-4 h-4 text-(--g-a1a1aa)" />
+            <h3 className="text-sm font-semibold text-(--g-fafafa)">{trj("Bosses ({v1}{v2})", { v1: (() => {
               let c = bosses;
               if (bossFilter === "seeded") c = c.filter(b => !b.is_custom);
               if (bossFilter === "custom") c = c.filter(b => b.is_custom);
@@ -217,7 +217,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
             <select
               value={bossFilter}
               onChange={e => setBossFilter(e.target.value as typeof bossFilter)}
-              className="px-2 py-1 rounded-md text-[11px] bg-[#18181b] border border-[#27272a] text-[#a1a1aa] focus:outline-none focus:border-[#52525b] cursor-pointer ml-1"
+              className="px-2 py-1 rounded-md text-[11px] bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) focus:outline-none focus:border-(--g-52525b) cursor-pointer ml-1"
             >
               <option value="all">{tr("All")}</option>
               <option value="seeded">{tr("Seeded")}</option>
@@ -229,11 +229,11 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
               <>
                 {showSeedPicker ? (
                   <div className="flex items-center gap-1.5">
-                    <Gamepad2 className="w-3.5 h-3.5 text-[#71717a]" />
+                    <Gamepad2 className="w-3.5 h-3.5 text-(--g-71717a)" />
                     <select
                       value={selectedGameId}
                       onChange={e => setSelectedGameId(e.target.value)}
-                      className="px-2 py-1.5 rounded-lg text-xs bg-[#18181b] border border-[#27272a] text-[#fafafa] focus:outline-none focus:border-[#52525b]"
+                      className="px-2 py-1.5 rounded-lg text-xs bg-(--g-18181b) border border-(--g-27272a) text-(--g-fafafa) focus:outline-none focus:border-(--g-52525b)"
                     >
                       <option value="">{tr("Select game...")}</option>
                       {games.map((g: any) => (
@@ -243,11 +243,11 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                     <button
                       onClick={handleSeed}
                       disabled={seeding || !selectedGameId}
-                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] transition disabled:opacity-50"
+                      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-(--g-fafafa) hover:bg-(--g-e4e4e7) text-(--g-09090b) transition disabled:opacity-50"
                     >
                       {seeding ? <Loader2 className="w-3 h-3 animate-spin" /> : tr("Seed")}
                     </button>
-                    <button onClick={() => { setShowSeedPicker(false); setSelectedGameId(""); }} className="text-[#71717a] hover:text-[#fafafa]">
+                    <button onClick={() => { setShowSeedPicker(false); setSelectedGameId(""); }} className="text-(--g-71717a) hover:text-(--g-fafafa)">
                       <X className="w-3 h-3" />
                     </button>
                   </div>
@@ -255,13 +255,13 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                   <button
                     onClick={() => setShowSeedPicker(true)}
                     disabled={seeding}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#18181b] border border-[#27272a] text-[#a1a1aa] hover:bg-[#27272a] transition disabled:opacity-50"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) hover:bg-(--g-27272a) transition disabled:opacity-50"
                   >
                     {seeding ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}{tr("Re-seed")}</button>
                 )}
                 <button
                   onClick={() => setShowAddBoss(!showAddBoss)}
-                  className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] transition"
+                  className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-(--g-fafafa) hover:bg-(--g-e4e4e7) text-(--g-09090b) transition"
                 >
                   <Plus className="w-3 h-3" />{tr("Add Boss")}</button>
               </>
@@ -269,7 +269,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
           </div>
         </div>
         {seedResult && (
-          <div className="mb-3 flex items-center gap-2 text-xs text-[#a1a1aa] bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2">
+          <div className="mb-3 flex items-center gap-2 text-xs text-(--g-a1a1aa) bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2">
             {seedResult.includes("failed") || seedResult.includes("error") ? (
               <AlertTriangle className="w-3 h-3 text-[#f87171]" />
             ) : null}
@@ -277,7 +277,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
           </div>
         )}
         {showAddBoss && canManage && (
-          <div className="mb-3 bg-[#18181b] border border-[#27272a] rounded-lg p-3 space-y-3">
+          <div className="mb-3 bg-(--g-18181b) border border-(--g-27272a) rounded-lg p-3 space-y-3">
             <AddBossForm
               serverId={serverId}
               gameId=""
@@ -296,10 +296,10 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
             {/* Guild Assignment Section */}
             {guilds.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-xs font-medium text-[#fafafa]">{tr("Guild Assignment")}</h3>
+                <h3 className="text-xs font-medium text-(--g-fafafa)">{tr("Guild Assignment")}</h3>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] text-[#71717a] w-10">{tr("Mode:")}</span>
+                  <span className="text-[11px] text-(--g-71717a) w-10">{tr("Mode:")}</span>
                   <select
                     value={guildMode}
                     onChange={(e) => {
@@ -307,7 +307,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                       setSelectedGuildIds([]);
                       setScheduleDays({});
                     }}
-                    className="flex-1 bg-[#09090b] border border-[#3f3f46] rounded px-2 py-1.5 text-xs text-[#fafafa] outline-none focus:ring-1 focus:ring-[#52525b]"
+                    className="flex-1 bg-(--g-09090b) border border-(--g-3f3f46) rounded px-2 py-1.5 text-xs text-(--g-fafafa) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                   >
                     <option value="none">{tr("None")}</option>
                     <option value="rotation">{tr("Rotation (per kill)")}</option>
@@ -318,16 +318,16 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
 
                 {(guildMode === "rotation" || guildMode === "daily") && (
                   <div className="space-y-1.5">
-                    <p className="text-[11px] text-[#71717a]">{tr("Guild order (first → last):")}</p>
+                    <p className="text-[11px] text-(--g-71717a)">{tr("Guild order (first → last):")}</p>
                     {selectedGuildIds.map((gid, idx) => {
                       const g = guilds.find(x => x.id === gid);
                       return (
-                        <div key={gid} className="flex items-center gap-1 bg-[#09090b]/50 rounded px-2 py-1.5">
-                          <span className="text-[11px] text-[#71717a] w-4">{idx + 1}.</span>
-                          <span className="text-xs text-[#e4e4e7] flex-1">{g?.name ?? tr("Unknown")}</span>
-                          <button onClick={() => moveGuild(gid, "up")} disabled={idx === 0} className="p-0.5 text-[#71717a] hover:text-[#a1a1aa] disabled:opacity-30"><ChevronUp className="w-3 h-3" /></button>
-                          <button onClick={() => moveGuild(gid, "down")} disabled={idx === selectedGuildIds.length - 1} className="p-0.5 text-[#71717a] hover:text-[#a1a1aa] disabled:opacity-30"><ChevronDown className="w-3 h-3" /></button>
-                          <button onClick={() => removeGuild(gid)} className="p-0.5 text-[#71717a] hover:text-[#f87171]"><X className="w-3 h-3" /></button>
+                        <div key={gid} className="flex items-center gap-1 bg-(--g-09090b)/50 rounded px-2 py-1.5">
+                          <span className="text-[11px] text-(--g-71717a) w-4">{idx + 1}.</span>
+                          <span className="text-xs text-(--g-e4e4e7) flex-1">{g?.name ?? tr("Unknown")}</span>
+                          <button onClick={() => moveGuild(gid, "up")} disabled={idx === 0} className="p-0.5 text-(--g-71717a) hover:text-(--g-a1a1aa) disabled:opacity-30"><ChevronUp className="w-3 h-3" /></button>
+                          <button onClick={() => moveGuild(gid, "down")} disabled={idx === selectedGuildIds.length - 1} className="p-0.5 text-(--g-71717a) hover:text-(--g-a1a1aa) disabled:opacity-30"><ChevronDown className="w-3 h-3" /></button>
+                          <button onClick={() => removeGuild(gid)} className="p-0.5 text-(--g-71717a) hover:text-[#f87171]"><X className="w-3 h-3" /></button>
                         </div>
                       );
                     })}
@@ -335,7 +335,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                       <select
                         value=""
                         onChange={(e) => addGuild(e.target.value)}
-                        className="w-full bg-[#09090b] border border-[#3f3f46] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:ring-1 focus:ring-[#52525b]"
+                        className="w-full bg-(--g-09090b) border border-(--g-3f3f46) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                       >
                         <option value="">{tr("+ Add guild...")}</option>
                         {availableGuilds.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -346,14 +346,14 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
 
                 {guildMode === "schedule" && (
                   <div className="space-y-1.5">
-                    <p className="text-[11px] text-[#71717a]">{tr("Assign a guild per day:")}</p>
+                    <p className="text-[11px] text-(--g-71717a)">{tr("Assign a guild per day:")}</p>
                     {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, i) => (
                       <div key={i} className="flex items-center gap-2">
-                        <span className="text-[11px] text-[#71717a] w-8">{tr(day)}</span>
+                        <span className="text-[11px] text-(--g-71717a) w-8">{tr(day)}</span>
                         <select
                           value={scheduleDays[i] ?? ""}
                           onChange={(e) => setScheduleDays(prev => ({ ...prev, [i]: e.target.value || null }))}
-                          className="flex-1 bg-[#09090b] border border-[#3f3f46] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:ring-1 focus:ring-[#52525b]"
+                          className="flex-1 bg-(--g-09090b) border border-(--g-3f3f46) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                         >
                           <option value="">—</option>
                           {guilds.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -364,7 +364,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                 )}
 
                 {submittingGuilds && (
-                  <p className="text-[11px] text-[#71717a]">{tr("Assigning guilds to boss...")}</p>
+                  <p className="text-[11px] text-(--g-71717a)">{tr("Assigning guilds to boss...")}</p>
                 )}
               </div>
             )}
@@ -373,24 +373,24 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
             <button
               onClick={() => formRef.current?.requestSubmit()}
               disabled={submittingGuilds}
-              className="w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-(--g-fafafa) hover:bg-(--g-e4e4e7) text-(--g-09090b) transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submittingGuilds ? <><Loader2 className="w-4 h-4 animate-spin" />{" "}{tr("Creating...")}</> : tr("Add Boss")}
             </button>
           </div>
         )}
         {bosses.length === 0 ? (
-          <p className="text-sm text-[#71717a] py-4 text-center">{tr("No bosses in this server yet.")}</p>
+          <p className="text-sm text-(--g-71717a) py-4 text-center">{tr("No bosses in this server yet.")}</p>
         ) : (
           <>
             <div className="relative mb-3">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#52525b]" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-(--g-52525b)" />
               <input
                 type="text"
                 placeholder={tr("Search bosses...")}
                 value={bossSearch}
                 onChange={e => setBossSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-xs text-[#fafafa] placeholder-[#52525b] focus:outline-none focus:border-[#52525b]"
+                className="w-full pl-8 pr-3 py-2 bg-(--g-18181b) border border-(--g-27272a) rounded-lg text-xs text-(--g-fafafa) placeholder-(--g-52525b) focus:outline-none focus:border-(--g-52525b)"
               />
             </div>
           <div className="space-y-1">
@@ -405,18 +405,18 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
               const disabled = bosses.filter(b => !b.is_enabled && searchFilter(b));
               const renderRow = (boss: Boss) => (
                 <Fragment key={boss.id}>
-              <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#18181b] border border-[#27272a]">
+              <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-(--g-18181b) border border-(--g-27272a)">
                 <BossImage bossName={boss.name} imageUrl={boss.image_url} size="sm" />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-[#fafafa] truncate">{boss.name}</span>
+                    <span className="text-sm font-medium text-(--g-fafafa) truncate">{boss.name}</span>
                     {boss.is_custom ? (
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#27272a] text-[#a1a1aa]">{tr("Custom")}</span>
+                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-(--g-27272a) text-(--g-a1a1aa)">{tr("Custom")}</span>
                     ) : (
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#18181b] border border-[#27272a] text-[#71717a]">{tr("Seeded")}</span>
+                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-(--g-18181b) border border-(--g-27272a) text-(--g-71717a)">{tr("Seeded")}</span>
                     )}
                   </div>
-                  <span className="text-xs text-[#71717a]">
+                  <span className="text-xs text-(--g-71717a)">
                     {boss.spawn_type === "fixed_hours" ? tr("{respawn_hours}h respawn", { respawn_hours: boss.respawn_hours ?? "?" }) : tr("Schedule")}
                     {" · "}{boss.is_enabled ? tr("Enabled") : tr("Disabled")}
                   </span>
@@ -425,30 +425,30 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                   <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => handleToggleBoss(boss.id, !boss.is_enabled, boss.name)}
-                      className="p-1 rounded hover:bg-[#27272a] transition"
+                      className="p-1 rounded hover:bg-(--g-27272a) transition"
                       title={boss.is_enabled ? tr("Disable") : tr("Enable")}
                     >
                       {boss.is_enabled ? (
-                        <ToggleRight className="w-4 h-4 text-[#a1a1aa]" />
+                        <ToggleRight className="w-4 h-4 text-(--g-a1a1aa)" />
                       ) : (
-                        <ToggleLeft className="w-4 h-4 text-[#52525b]" />
+                        <ToggleLeft className="w-4 h-4 text-(--g-52525b)" />
                       )}
                     </button>
                     {canManage && (
                       <button
                         onClick={() => setEditingBossId(editingBossId === boss.id ? null : boss.id)}
-                        className="p-1 rounded hover:bg-[#27272a] transition"
+                        className="p-1 rounded hover:bg-(--g-27272a) transition"
                         title={tr("Edit")}
                       >
-                        <Pencil className="w-3.5 h-3.5 text-[#a1a1aa]" />
+                        <Pencil className="w-3.5 h-3.5 text-(--g-a1a1aa)" />
                       </button>
                     )}
                     <button
                       onClick={() => setDeleteTarget({ type: "boss", id: boss.id, name: boss.name })}
-                      className="p-1 rounded hover:bg-[#27272a] transition"
+                      className="p-1 rounded hover:bg-(--g-27272a) transition"
                       title={tr("Delete")}
                     >
-                      <Trash2 className="w-3.5 h-3.5 text-[#71717a] hover:text-[#f87171]" />
+                      <Trash2 className="w-3.5 h-3.5 text-(--g-71717a) hover:text-[#f87171]" />
                     </button>
                   </div>
                 )}
@@ -488,8 +488,8 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                   {disabled.length > 0 && (
                     <>
                       <div className="flex items-center gap-2 pt-4 pb-1">
-                        <span className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Disabled")}</span>
-                        <div className="flex-1 h-px bg-[#27272a]" />
+                        <span className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Disabled")}</span>
+                        <div className="flex-1 h-px bg-(--g-27272a)" />
                       </div>
                       {disabled.map(renderRow)}
                     </>
@@ -505,11 +505,11 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
 
       {/* ── Activities Section ── */}
       {mode !== "bosses" && (
-      <section className="bg-[#09090b] border border-[#27272a] rounded-xl p-4">
+      <section className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-4">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-[#a1a1aa]" />
-            <h3 className="text-sm font-semibold text-[#fafafa]">{trj("Activities ({v1}{v2})", { v1: (() => {
+            <Calendar className="w-4 h-4 text-(--g-a1a1aa)" />
+            <h3 className="text-sm font-semibold text-(--g-fafafa)">{trj("Activities ({v1}{v2})", { v1: (() => {
               let c = activities;
               if (activityFilter === "seeded") c = c.filter(a => !a.is_custom);
               if (activityFilter === "custom") c = c.filter(a => a.is_custom);
@@ -519,7 +519,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
             <select
               value={activityFilter}
               onChange={e => setActivityFilter(e.target.value as typeof activityFilter)}
-              className="px-2 py-1 rounded-md text-[11px] bg-[#18181b] border border-[#27272a] text-[#a1a1aa] focus:outline-none focus:border-[#52525b] cursor-pointer ml-1"
+              className="px-2 py-1 rounded-md text-[11px] bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) focus:outline-none focus:border-(--g-52525b) cursor-pointer ml-1"
             >
               <option value="all">{tr("All")}</option>
               <option value="seeded">{tr("Seeded")}</option>
@@ -529,13 +529,13 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
           {canManage && (
             <button
               onClick={() => setShowAddActivity(!showAddActivity)}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] transition"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-(--g-fafafa) hover:bg-(--g-e4e4e7) text-(--g-09090b) transition"
             >
               <Plus className="w-3 h-3" />{tr("Add Activity")}</button>
           )}
         </div>
         {showAddActivity && canManage && (
-          <div className="mb-3 bg-[#18181b] border border-[#27272a] rounded-lg p-3 space-y-3">
+          <div className="mb-3 bg-(--g-18181b) border border-(--g-27272a) rounded-lg p-3 space-y-3">
             <AddActivityForm
               serverId={serverId}
               gameId=""
@@ -576,10 +576,10 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
             {/* Guild Assignment Section */}
             {guilds.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-xs font-medium text-[#fafafa]">{tr("Guild Assignment")}</h3>
+                <h3 className="text-xs font-medium text-(--g-fafafa)">{tr("Guild Assignment")}</h3>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] text-[#71717a] w-10">{tr("Mode:")}</span>
+                  <span className="text-[11px] text-(--g-71717a) w-10">{tr("Mode:")}</span>
                   <select
                     value={guildMode}
                     onChange={(e) => {
@@ -587,7 +587,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                       setSelectedGuildIds([]);
                       setScheduleDays({});
                     }}
-                    className="flex-1 bg-[#09090b] border border-[#3f3f46] rounded px-2 py-1.5 text-xs text-[#fafafa] outline-none focus:ring-1 focus:ring-[#52525b]"
+                    className="flex-1 bg-(--g-09090b) border border-(--g-3f3f46) rounded px-2 py-1.5 text-xs text-(--g-fafafa) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                   >
                     <option value="none">{tr("None")}</option>
                     <option value="rotation">{tr("Rotation (per kill)")}</option>
@@ -598,16 +598,16 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
 
                 {(guildMode === "rotation" || guildMode === "daily") && (
                   <div className="space-y-1.5">
-                    <p className="text-[11px] text-[#71717a]">{tr("Guild order (first → last):")}</p>
+                    <p className="text-[11px] text-(--g-71717a)">{tr("Guild order (first → last):")}</p>
                     {selectedGuildIds.map((gid, idx) => {
                       const g = guilds.find(x => x.id === gid);
                       return (
-                        <div key={gid} className="flex items-center gap-1 bg-[#09090b]/50 rounded px-2 py-1.5">
-                          <span className="text-[11px] text-[#71717a] w-4">{idx + 1}.</span>
-                          <span className="text-xs text-[#e4e4e7] flex-1">{g?.name ?? tr("Unknown")}</span>
-                          <button onClick={() => moveGuild(gid, "up")} disabled={idx === 0} className="p-0.5 text-[#71717a] hover:text-[#a1a1aa] disabled:opacity-30"><ChevronUp className="w-3 h-3" /></button>
-                          <button onClick={() => moveGuild(gid, "down")} disabled={idx === selectedGuildIds.length - 1} className="p-0.5 text-[#71717a] hover:text-[#a1a1aa] disabled:opacity-30"><ChevronDown className="w-3 h-3" /></button>
-                          <button onClick={() => removeGuild(gid)} className="p-0.5 text-[#71717a] hover:text-[#f87171]"><X className="w-3 h-3" /></button>
+                        <div key={gid} className="flex items-center gap-1 bg-(--g-09090b)/50 rounded px-2 py-1.5">
+                          <span className="text-[11px] text-(--g-71717a) w-4">{idx + 1}.</span>
+                          <span className="text-xs text-(--g-e4e4e7) flex-1">{g?.name ?? tr("Unknown")}</span>
+                          <button onClick={() => moveGuild(gid, "up")} disabled={idx === 0} className="p-0.5 text-(--g-71717a) hover:text-(--g-a1a1aa) disabled:opacity-30"><ChevronUp className="w-3 h-3" /></button>
+                          <button onClick={() => moveGuild(gid, "down")} disabled={idx === selectedGuildIds.length - 1} className="p-0.5 text-(--g-71717a) hover:text-(--g-a1a1aa) disabled:opacity-30"><ChevronDown className="w-3 h-3" /></button>
+                          <button onClick={() => removeGuild(gid)} className="p-0.5 text-(--g-71717a) hover:text-[#f87171]"><X className="w-3 h-3" /></button>
                         </div>
                       );
                     })}
@@ -615,7 +615,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                       <select
                         value=""
                         onChange={(e) => addGuild(e.target.value)}
-                        className="w-full bg-[#09090b] border border-[#3f3f46] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:ring-1 focus:ring-[#52525b]"
+                        className="w-full bg-(--g-09090b) border border-(--g-3f3f46) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                       >
                         <option value="">{tr("+ Add guild...")}</option>
                         {availableGuilds.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -626,14 +626,14 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
 
                 {guildMode === "schedule" && (
                   <div className="space-y-1.5">
-                    <p className="text-[11px] text-[#71717a]">{tr("Assign a guild per day:")}</p>
+                    <p className="text-[11px] text-(--g-71717a)">{tr("Assign a guild per day:")}</p>
                     {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, i) => (
                       <div key={i} className="flex items-center gap-2">
-                        <span className="text-[11px] text-[#71717a] w-8">{tr(day)}</span>
+                        <span className="text-[11px] text-(--g-71717a) w-8">{tr(day)}</span>
                         <select
                           value={scheduleDays[i] ?? ""}
                           onChange={(e) => setScheduleDays(prev => ({ ...prev, [i]: e.target.value || null }))}
-                          className="flex-1 bg-[#09090b] border border-[#3f3f46] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:ring-1 focus:ring-[#52525b]"
+                          className="flex-1 bg-(--g-09090b) border border-(--g-3f3f46) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                         >
                           <option value="">—</option>
                           {guilds.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -644,7 +644,7 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                 )}
 
                 {submittingGuilds && (
-                  <p className="text-[11px] text-[#71717a]">{tr("Assigning guilds to activity...")}</p>
+                  <p className="text-[11px] text-(--g-71717a)">{tr("Assigning guilds to activity...")}</p>
                 )}
               </div>
             )}
@@ -653,24 +653,24 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
             <button
               onClick={() => formRef.current?.requestSubmit()}
               disabled={submittingGuilds}
-              className="w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-(--g-fafafa) hover:bg-(--g-e4e4e7) text-(--g-09090b) transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {submittingGuilds ? <><Loader2 className="w-4 h-4 animate-spin" />{" "}{tr("Creating...")}</> : tr("Add Activity")}
             </button>
           </div>
         )}
         {activities.length === 0 ? (
-          <p className="text-sm text-[#71717a] py-4 text-center">{tr("No activities in this server yet.")}</p>
+          <p className="text-sm text-(--g-71717a) py-4 text-center">{tr("No activities in this server yet.")}</p>
         ) : (
           <>
             <div className="relative mb-3">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#52525b]" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-(--g-52525b)" />
               <input
                 type="text"
                 placeholder={tr("Search activities...")}
                 value={activitySearch}
                 onChange={e => setActivitySearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-xs text-[#fafafa] placeholder-[#52525b] focus:outline-none focus:border-[#52525b]"
+                className="w-full pl-8 pr-3 py-2 bg-(--g-18181b) border border-(--g-27272a) rounded-lg text-xs text-(--g-fafafa) placeholder-(--g-52525b) focus:outline-none focus:border-(--g-52525b)"
               />
             </div>
           <div className="space-y-1">
@@ -685,53 +685,53 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
               const disabled = activities.filter(a => !a.is_enabled && searchFilter(a));
               const renderRow = (activity: Activity) => (
                 <Fragment key={activity.id}>
-              <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-[#18181b] border border-[#27272a]">
+              <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-(--g-18181b) border border-(--g-27272a)">
                 {activity.image_url ? (
-                  <img src={activity.image_url} alt={activity.name} className="w-8 h-8 rounded-lg object-cover border border-[#27272a] shrink-0" />
+                  <img src={activity.image_url} alt={activity.name} className="w-8 h-8 rounded-lg object-cover border border-(--g-27272a) shrink-0" />
                 ) : (
-                  <div className="w-8 h-8 rounded-lg bg-[#09090b] border border-[#27272a] flex items-center justify-center shrink-0">
-                    <Calendar className="w-4 h-4 text-[#52525b]" />
+                  <div className="w-8 h-8 rounded-lg bg-(--g-09090b) border border-(--g-27272a) flex items-center justify-center shrink-0">
+                    <Calendar className="w-4 h-4 text-(--g-52525b)" />
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-[#fafafa] truncate">{activity.name}</span>
+                    <span className="text-sm font-medium text-(--g-fafafa) truncate">{activity.name}</span>
                     {activity.is_custom ? (
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#27272a] text-[#a1a1aa]">{tr("Custom")}</span>
+                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-(--g-27272a) text-(--g-a1a1aa)">{tr("Custom")}</span>
                     ) : (
-                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#18181b] border border-[#27272a] text-[#71717a]">{tr("Seeded")}</span>
+                      <span className="text-[11px] px-1.5 py-0.5 rounded bg-(--g-18181b) border border-(--g-27272a) text-(--g-71717a)">{tr("Seeded")}</span>
                     )}
                   </div>
-                  <span className="text-xs text-[#71717a]">{trj("{schedule_type} · {points_per_participant}pts", { schedule_type: activity.schedule_type, points_per_participant: activity.points_per_participant })}</span>
+                  <span className="text-xs text-(--g-71717a)">{trj("{schedule_type} · {points_per_participant}pts", { schedule_type: activity.schedule_type, points_per_participant: activity.points_per_participant })}</span>
                 </div>
                 {canManage && (
                   <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => handleToggleActivity(activity.id, !activity.is_enabled, activity.name)}
-                      className="p-1 rounded hover:bg-[#27272a] transition"
+                      className="p-1 rounded hover:bg-(--g-27272a) transition"
                       title={activity.is_enabled ? tr("Disable") : tr("Enable")}
                     >
                       {activity.is_enabled ? (
-                        <ToggleRight className="w-4 h-4 text-[#a1a1aa]" />
+                        <ToggleRight className="w-4 h-4 text-(--g-a1a1aa)" />
                       ) : (
-                        <ToggleLeft className="w-4 h-4 text-[#52525b]" />
+                        <ToggleLeft className="w-4 h-4 text-(--g-52525b)" />
                       )}
                     </button>
                     {activity.is_custom && (
                       <button
                         onClick={() => setEditingActivityId(editingActivityId === activity.id ? null : activity.id)}
-                        className="p-1 rounded hover:bg-[#27272a] transition"
+                        className="p-1 rounded hover:bg-(--g-27272a) transition"
                         title={tr("Edit")}
                       >
-                        <Pencil className="w-3.5 h-3.5 text-[#a1a1aa]" />
+                        <Pencil className="w-3.5 h-3.5 text-(--g-a1a1aa)" />
                       </button>
                     )}
                     <button
                       onClick={() => setDeleteTarget({ type: "activity", id: activity.id, name: activity.name })}
-                      className="p-1 rounded hover:bg-[#27272a] transition"
+                      className="p-1 rounded hover:bg-(--g-27272a) transition"
                       title={tr("Delete")}
                     >
-                      <Trash2 className="w-3.5 h-3.5 text-[#71717a] hover:text-[#f87171]" />
+                      <Trash2 className="w-3.5 h-3.5 text-(--g-71717a) hover:text-[#f87171]" />
                     </button>
                   </div>
                 )}
@@ -772,8 +772,8 @@ export function ServerBossesActivitiesTab({ mode = "all" }: { mode?: "all" | "bo
                   {disabled.length > 0 && (
                     <>
                       <div className="flex items-center gap-2 pt-4 pb-1">
-                        <span className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Disabled")}</span>
-                        <div className="flex-1 h-px bg-[#27272a]" />
+                        <span className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Disabled")}</span>
+                        <div className="flex-1 h-px bg-(--g-27272a)" />
                       </div>
                       {disabled.map(renderRow)}
                     </>

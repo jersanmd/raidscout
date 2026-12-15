@@ -7,6 +7,7 @@ import {
   useRemoveAttendance,
 } from "@/features/checkin/model/useAttendance";
 import { RallyImageOverlay } from "@/features/activity/ui/RallyImageOverlay";
+import { KillScreenshotsAndDrops } from "@/features/kill/ui/KillScreenshotsAndDrops";
 import { useMembers } from "@/features/member/model/useMembers";
 import { useEscapeKey } from "@/shared/hooks/useEscapeKey";
 import { useServerId } from "@/entities/server/ServerContext";
@@ -120,27 +121,27 @@ function LooterSearch({
         onChange={(e) => { setSearch(e.target.value); setOpen(true); }}
         onFocus={() => { setSearch(""); setOpen(true); }}
         placeholder={selectedName ?? tr("Search looter…")}
-        className={`w-full px-2 py-1 pr-6 bg-[#18181b] border rounded text-xs placeholder-[#52525b] focus:outline-none focus:ring-1 focus:ring-[#27272a] ${selectedId ? "border-amber-500/30 text-amber-400" : "border-[#27272a] text-[#fafafa]"}`}
+        className={`w-full px-2 py-1 pr-6 bg-(--g-18181b) border rounded text-xs placeholder-(--g-52525b) focus:outline-none focus:ring-1 focus:ring-(--g-27272a) ${selectedId ? "border-amber-500/30 text-amber-400" : "border-(--g-27272a) text-(--g-fafafa)"}`}
       />
       {selectedId && (
         <button
           onClick={() => { setSearch(""); setOpen(false); onSelect(null); }}
-          className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[#52525b] hover:text-[#f87171]"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 text-(--g-52525b) hover:text-[#f87171]"
           title={tr("Clear looter")}
         >
           <X className="w-3 h-3" />
         </button>
       )}
       {open && (
-        <div className="absolute z-20 left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-[#18181b] border border-[#27272a] rounded shadow-lg">
+        <div className="absolute z-20 left-0 right-0 mt-1 max-h-40 overflow-y-auto bg-(--g-18181b) border border-(--g-27272a) rounded shadow-lg">
           {filtered.length === 0 ? (
-            <p className="px-2 py-1.5 text-[11px] text-[#52525b]">{tr("No attending member matches.")}</p>
+            <p className="px-2 py-1.5 text-[11px] text-(--g-52525b)">{tr("No attending member matches.")}</p>
           ) : (
             filtered.slice(0, 30).map((m) => (
               <button
                 key={m.id}
                 onClick={() => { onSelect(m.id); setSearch(""); setOpen(false); }}
-                className={`w-full text-left px-2 py-1 text-xs hover:bg-[#27272a] transition ${m.id === selectedId ? "text-amber-400 bg-[#27272a]" : "text-[#a1a1aa]"}`}
+                className={`w-full text-left px-2 py-1 text-xs hover:bg-(--g-27272a) transition ${m.id === selectedId ? "text-amber-400 bg-(--g-27272a)" : "text-(--g-a1a1aa)"}`}
               >
                 {m.name}
               </button>
@@ -715,11 +716,11 @@ export function ParticipantModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-[#18181b] border border-[#27272a] rounded-xl w-full max-w-2xl shadow-2xl max-h-[80vh] flex flex-col ">
-        <div className="flex items-center justify-between p-4 border-b border-[#27272a] shrink-0">
+      <div className="relative bg-(--g-18181b) border border-(--g-27272a) rounded-xl w-full max-w-2xl shadow-2xl max-h-[80vh] flex flex-col ">
+        <div className="flex items-center justify-between p-4 border-b border-(--g-27272a) shrink-0">
           <div>
-            <h3 className="text-sm font-bold text-[#fafafa]">{bossName}</h3>
-            <p className="text-[11px] text-[#71717a]">
+            <h3 className="text-sm font-bold text-(--g-fafafa)">{bossName}</h3>
+            <p className="text-[11px] text-(--g-71717a)">
               {new Date(deathTime).toLocaleString()}
             </p>
           </div>
@@ -727,24 +728,24 @@ export function ParticipantModal({
             {onChangeGuild && (
               <button
                 onClick={onChangeGuild}
-                className="text-xs text-[#a1a1aa]/80 hover:text-violet-300 transition px-2 py-1 rounded hover:bg-[#27272a]"
+                className="text-xs text-(--g-a1a1aa)/80 hover:text-violet-300 transition px-2 py-1 rounded hover:bg-(--g-27272a)"
               >{tr("Change Guild")}</button>
             )}
             {onEditDeathTime && (
               <button
                 onClick={onEditDeathTime}
-                className="text-xs text-[#a1a1aa]/80 hover:text-cyan-300 transition px-2 py-1 rounded hover:bg-[#27272a]"
+                className="text-xs text-(--g-a1a1aa)/80 hover:text-cyan-300 transition px-2 py-1 rounded hover:bg-(--g-27272a)"
               >{tr("Edit Time")}</button>
             )}
             {onDelete && (
               <button
                 onClick={onDelete}
-                className="text-xs text-[#a1a1aa]/80 hover:text-red-300 transition px-2 py-1 rounded hover:bg-[#18181b]"
+                className="text-xs text-(--g-a1a1aa)/80 hover:text-red-300 transition px-2 py-1 rounded hover:bg-(--g-18181b)"
               >{tr("Remove")}</button>
             )}
             <button
               onClick={onClose}
-              className="text-[#71717a] hover:text-[#fafafa] transition p-1"
+              className="text-(--g-71717a) hover:text-(--g-fafafa) transition p-1"
             >
               <X className="w-4 h-4" />
             </button>
@@ -754,14 +755,14 @@ export function ParticipantModal({
         <div className="p-4 overflow-y-auto flex-1 space-y-3">
           {isLoading ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="w-5 h-5 text-[#52525b] animate-spin" />
+              <Loader2 className="w-5 h-5 text-(--g-52525b) animate-spin" />
             </div>
           ) : (
             <div className="space-y-3">
               {/* Rally Screenshot (AI) */}
               {!readOnly && (
                 <div>
-                  <p className="text-[11px] text-[#71717a] uppercase tracking-wider mb-1">{tr("Rally Screenshot (AI)")}</p>
+                  <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-1">{tr("Rally Screenshot (AI)")}</p>
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -778,7 +779,7 @@ export function ParticipantModal({
                             <img
                               src={preview}
                               alt={tr("Rally {v1}", { v1: i + 1 })}
-                              className="w-16 h-16 object-cover rounded-lg border border-[#27272a] cursor-pointer hover:border-[#52525b] transition"
+                              className="w-16 h-16 object-cover rounded-lg border border-(--g-27272a) cursor-pointer hover:border-(--g-52525b) transition"
                               onClick={() => setFullscreenPreviewIndex(i)}
                             />
                             <button
@@ -791,7 +792,7 @@ export function ParticipantModal({
                                   prev.filter((_, j) => j !== i),
                                 );
                               }}
-                              className="absolute -top-1.5 -right-1.5 p-0.5 rounded-full bg-red-600 text-[#fafafa] opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition"
+                              className="absolute -top-1.5 -right-1.5 p-0.5 rounded-full bg-red-600 text-(--g-fafafa) opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition"
                             >
                               <X className="w-3 h-3" />
                             </button>
@@ -799,30 +800,30 @@ export function ParticipantModal({
                         ))}
                         <button
                           onClick={() => fileInputRef.current?.click()}
-                          className="w-16 h-16 rounded-lg border-2 border-dashed border-[#27272a] text-[#71717a] hover:text-[#a1a1aa] hover:border-[#3f3f46] transition flex items-center justify-center"
+                          className="w-16 h-16 rounded-lg border-2 border-dashed border-(--g-27272a) text-(--g-71717a) hover:text-(--g-a1a1aa) hover:border-(--g-3f3f46) transition flex items-center justify-center"
                         >
                           <Plus className="w-4 h-4" />
                         </button>
                       </div>
                       {aiLoading && (
-                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-[#27272a] text-[#a1a1aa]">
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-(--g-27272a) text-(--g-a1a1aa)">
                           <Loader2 className="w-3 h-3 animate-spin" />{" "}{tr("Scanning...")}</span>
                       )}
                       {aiError && (
-                        <p className="text-[11px] text-[#a1a1aa]">{aiError}</p>
+                        <p className="text-[11px] text-(--g-a1a1aa)">{aiError}</p>
                       )}
                       {aiDetectedNames && aiDetectedNames.length > 0 && (
-                        <div className="space-y-1.5 p-2 rounded-lg bg-[#18181b] border border-[#27272a]">
+                        <div className="space-y-1.5 p-2 rounded-lg bg-(--g-18181b) border border-(--g-27272a)">
                           {/* Already attended — gray */}
                           {alreadyAttendedNames.length > 0 && (
-                            <div className="text-[11px] text-[#71717a] px-1">
+                            <div className="text-[11px] text-(--g-71717a) px-1">
                               <Sparkles className="w-2.5 h-2.5 inline mr-1" />{trj("{length} already attending", { length: alreadyAttendedNames.length })}</div>
                           )}
 
                           {/* Unmatched — amber, individual add + edit */}
                           {unmatchedNames.length > 0 && (
-                            <div className="px-2 py-1.5 rounded bg-[#18181b] border border-[#27272a]">
-                              <span className="text-xs font-medium text-[#a1a1aa]">{trj("{length} new name{v1} — click + to add, name to edit", { length: unmatchedNames.length, v1: unmatchedNames.length !== 1 ? "s" : "" })}</span>
+                            <div className="px-2 py-1.5 rounded bg-(--g-18181b) border border-(--g-27272a)">
+                              <span className="text-xs font-medium text-(--g-a1a1aa)">{trj("{length} new name{v1} — click + to add, name to edit", { length: unmatchedNames.length, v1: unmatchedNames.length !== 1 ? "s" : "" })}</span>
                               <div className="flex flex-wrap gap-1.5 mt-1.5">
                                 {unmatchedNames.map((name) =>
                                   editingUnmatched === name ? (
@@ -835,12 +836,12 @@ export function ParticipantModal({
                                       }
                                       onBlur={saveEditUnmatched}
                                       onKeyDown={handleEditUnmatchedKeyDown}
-                                      className="px-2 py-1 rounded text-xs font-medium bg-[#27272a] text-amber-200 border border-[#3f3f46] outline-none w-28"
+                                      className="px-2 py-1 rounded text-xs font-medium bg-(--g-27272a) text-amber-200 border border-(--g-3f3f46) outline-none w-28"
                                     />
                                   ) : (
                                     <span
                                       key={name}
-                                      className="inline-flex items-center rounded text-xs font-medium bg-[#27272a] text-amber-300 border border-[#27272a] overflow-hidden"
+                                      className="inline-flex items-center rounded text-xs font-medium bg-(--g-27272a) text-amber-300 border border-(--g-27272a) overflow-hidden"
                                     >
                                       <button
                                         onClick={async () => {
@@ -875,14 +876,14 @@ export function ParticipantModal({
                                             });
                                           } catch (err) { console.error("[ParticipantModal] unmatched attendance operation failed:", err); }
                                         }}
-                                        className="px-1.5 py-1.5 hover:bg-[#27272a] transition"
+                                        className="px-1.5 py-1.5 hover:bg-(--g-27272a) transition"
                                         title={tr("Add to attendance")}
                                       >
                                         <Plus className="w-3.5 h-3.5" />
                                       </button>
                                       <button
                                         onClick={() => startEditUnmatched(name)}
-                                        className="flex items-center gap-1 px-2 py-1.5 hover:bg-[#27272a] transition border-l border-[#27272a]"
+                                        className="flex items-center gap-1 px-2 py-1.5 hover:bg-(--g-27272a) transition border-l border-(--g-27272a)"
                                         title={tr("Click to edit name")}
                                       >
                                         {name}
@@ -900,7 +901,7 @@ export function ParticipantModal({
                             <button
                               onClick={handleCreateAndAddNew}
                               disabled={aiLoading}
-                              className="w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs font-semibold bg-[#27272a] border border-[#27272a] text-[#a1a1aa] hover:bg-[#3f3f46] transition disabled:opacity-50"
+                              className="w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs font-semibold bg-(--g-27272a) border border-(--g-27272a) text-(--g-a1a1aa) hover:bg-(--g-3f3f46) transition disabled:opacity-50"
                             >
                               {aiLoading ? (
                                 <Loader2 className="w-3 h-3 animate-spin" />
@@ -914,24 +915,31 @@ export function ParticipantModal({
                   ) : (
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border-2 border-dashed border-[#27272a] text-[#71717a] hover:text-[#a1a1aa] hover:border-[#3f3f46] transition text-xs"
+                      className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border-2 border-dashed border-(--g-27272a) text-(--g-71717a) hover:text-(--g-a1a1aa) hover:border-(--g-3f3f46) transition text-xs"
                     >
                       <ImagePlus className="w-3.5 h-3.5" />{tr("Upload rally screenshot for AI scan")}</button>
                   )}
                 </div>
               )}
 
+              {/* Check-in screenshots (every clan member sees them) and the drop from the boss */}
+              <KillScreenshotsAndDrops
+                deathRecordId={deathRecordId || null}
+                activityInstanceId={activityInstanceId || null}
+                onOpenImage={(urls, i) => { setRallyPreviews(urls); setFullscreenPreviewIndex(i); }}
+              />
+
               {/* Saved rally images from DB */}
               {savedRallyUrls.length > 0 && (
                 <div className="mb-3">
-                  <p className="text-[11px] text-[#71717a] uppercase tracking-wider mb-1">{trj("Rally Screenshots ({length})", { length: savedRallyUrls.length })}</p>
+                  <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-1">{trj("Rally Screenshots ({length})", { length: savedRallyUrls.length })}</p>
                   <div className="flex flex-wrap gap-2">
                     {savedRallyUrls.map((url, i) => (
                       <div key={i} className="relative group">
                         <img
                           src={url}
                           alt={tr("Rally {v1}", { v1: i + 1 })}
-                          className="h-20 w-auto rounded-lg object-cover border border-[#27272a] cursor-pointer hover:border-[#3f3f46] transition"
+                          className="h-20 w-auto rounded-lg object-cover border border-(--g-27272a) cursor-pointer hover:border-(--g-3f3f46) transition"
                           onClick={() => {
                             setFullscreenPreviewIndex(i);
                             setRallyPreviews(savedRallyUrls);
@@ -949,7 +957,7 @@ export function ParticipantModal({
                                 removeRallyImageFromDeath(deathRecordId, url);
                               }
                             }}
-                            className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-500 text-[#fafafa] flex items-center justify-center opacity-0 group-hover:opacity-100 transition hover:bg-red-400"
+                            className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-red-500 text-(--g-fafafa) flex items-center justify-center opacity-0 group-hover:opacity-100 transition hover:bg-red-400"
                           >
                             <X className="w-2.5 h-2.5" />
                           </button>
@@ -963,7 +971,7 @@ export function ParticipantModal({
               {/* All Members — check = attending, uncheck = not */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <p className="text-[11px] text-[#71717a] uppercase tracking-wider">{trj("Participants ({length})", { length: attendance.length })}</p>
+                  <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{trj("Participants ({length})", { length: attendance.length })}</p>
                   {/* Looted by — boss kills only (activities have no drop) */}
                   {!activityInstanceId && !partyLeadersLoading && (
                     readOnly ? (
@@ -972,7 +980,7 @@ export function ParticipantModal({
                           <Gem className="w-3 h-3" />{trj("Looted by: {name}", { name: members.find((m) => m.id === lootedBy)?.name ?? "—" })}</span>
                       )
                     ) : (
-                      <label className="inline-flex items-center gap-1.5 text-xs text-[#a1a1aa]">
+                      <label className="inline-flex items-center gap-1.5 text-xs text-(--g-a1a1aa)">
                         <Gem className="w-3 h-3 text-amber-400" />{tr("Looted by")}<LooterSearch
                           // Strictly the kill's checked attendees. If the stored
                           // looter's attendance is later unchecked, the box shows
@@ -994,11 +1002,11 @@ export function ParticipantModal({
                   placeholder={tr("Search members…")}
                   value={memberSearch}
                   onChange={(e) => setMemberSearch(e.target.value)}
-                  className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#52525b] outline-none focus:border-[#52525b] focus:ring-1 focus:ring-[#27272a] transition mb-2"
+                  className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-52525b) outline-none focus:border-(--g-52525b) focus:ring-1 focus:ring-(--g-27272a) transition mb-2"
                 />
-                <div className="max-h-96 overflow-y-auto rounded-lg border border-[#27272a] bg-[#18181b] p-2 space-y-2">
+                <div className="max-h-96 overflow-y-auto rounded-lg border border-(--g-27272a) bg-(--g-18181b) p-2 space-y-2">
                   {guildGroups.length === 0 ? (
-                    <p className="text-xs text-[#52525b] text-center py-3">{tr("No members found.")}</p>
+                    <p className="text-xs text-(--g-52525b) text-center py-3">{tr("No members found.")}</p>
                   ) : (
                     guildGroups.map((group) => {
                       // Per-guild checked-attendance counter, so staff can
@@ -1023,7 +1031,7 @@ export function ParticipantModal({
                             {!partyLeadersLoading &&
                               (readOnly ? (
                                 <span
-                                  className={`text-xs px-2 py-1 rounded border font-medium ${group.color.text} ${group.color.border} bg-[#18181b]`}
+                                  className={`text-xs px-2 py-1 rounded border font-medium ${group.color.text} ${group.color.border} bg-(--g-18181b)`}
                                 >{trj("Leader: {name}", { name: members.find(
                                     (m) =>
                                       m.id === partyLeaders[group.guildId!],
@@ -1040,7 +1048,7 @@ export function ParticipantModal({
                                     setPartyLeaders(next);
                                     savePartyLeaders(next);
                                   }}
-                                  className={`text-xs px-2 py-1 rounded border font-medium bg-[#18181b] focus:outline-none focus:ring-1 focus:ring-[#27272a] ${group.color.text} ${group.color.border}`}
+                                  className={`text-xs px-2 py-1 rounded border font-medium bg-(--g-18181b) focus:outline-none focus:ring-1 focus:ring-(--g-27272a) ${group.color.text} ${group.color.border}`}
                                 >
                                   <option value="">{tr("No leader")}</option>
                                   {group.members
@@ -1053,7 +1061,7 @@ export function ParticipantModal({
                                 </select>
                               ))}
                             <span
-                              className={`text-[11px] font-semibold px-1.5 py-0.5 rounded tabular-nums ${checkedCount > 0 ? "bg-emerald-500/10 text-emerald-400" : "bg-[#27272a] text-[#71717a]"}`}
+                              className={`text-[11px] font-semibold px-1.5 py-0.5 rounded tabular-nums ${checkedCount > 0 ? "bg-emerald-500/10 text-emerald-400" : "bg-(--g-27272a) text-(--g-71717a)"}`}
                               title={tr("{checkedCount} of {length} members checked", { checkedCount, length: guildMembers.length })}
                             >
                               ✓ {checkedCount}
@@ -1061,8 +1069,8 @@ export function ParticipantModal({
                           </div>
                         )}
                         {!group.guildId && guilds.length > 0 && (
-                          <p className="flex items-center gap-2 text-[11px] font-medium text-[#71717a] uppercase tracking-wider mb-1 px-1">{tr("No Guild")}<span
-                              className={`font-semibold px-1.5 py-0.5 rounded tabular-nums normal-case tracking-normal ${checkedCount > 0 ? "bg-emerald-500/10 text-emerald-400" : "bg-[#27272a] text-[#71717a]"}`}
+                          <p className="flex items-center gap-2 text-[11px] font-medium text-(--g-71717a) uppercase tracking-wider mb-1 px-1">{tr("No Guild")}<span
+                              className={`font-semibold px-1.5 py-0.5 rounded tabular-nums normal-case tracking-normal ${checkedCount > 0 ? "bg-emerald-500/10 text-emerald-400" : "bg-(--g-27272a) text-(--g-71717a)"}`}
                               title={tr("{checkedCount} of {length} members checked", { checkedCount, length: guildMembers.length })}
                             >
                               ✓ {checkedCount}
@@ -1081,7 +1089,7 @@ export function ParticipantModal({
                                     ? tr("Only moderators can update participants")
                                     : undefined
                                 }
-                                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded transition text-sm ${readOnly ? "cursor-default" : "cursor-pointer"} ${isAttending ? "bg-[#27272a] text-emerald-300 border border-[#27272a]" : "text-[#a1a1aa] hover:bg-[#27272a] border border-transparent"}`}
+                                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded transition text-sm ${readOnly ? "cursor-default" : "cursor-pointer"} ${isAttending ? "bg-(--g-27272a) text-emerald-300 border border-(--g-27272a)" : "text-(--g-a1a1aa) hover:bg-(--g-27272a) border border-transparent"}`}
                               >
                                 {pendingIds.has(m.id) ? (
                                   <Loader2 className="w-4 h-4 animate-spin text-emerald-500 shrink-0" />
@@ -1092,7 +1100,7 @@ export function ParticipantModal({
                                     disabled={readOnly}
                                     title={readOnly ? tr("Only moderators can update participants") : undefined}
                                     onChange={() => toggleAttendance(m.id, m.name, isAttending, readOnly)}
-                                    className="w-4 h-4 rounded border-[#3f3f46] bg-[#27272a] text-emerald-500 focus:ring-[#27272a] cursor-pointer"
+                                    className="w-4 h-4 rounded border-(--g-3f3f46) bg-(--g-27272a) text-emerald-500 focus:ring-(--g-27272a) cursor-pointer"
                                   />
                                 )}
                                 <span className="truncate">{m.name}</span>
@@ -1119,7 +1127,7 @@ export function ParticipantModal({
             >
               <button
                 onClick={() => setFullscreenPreviewIndex(null)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-[#fafafa] hover:bg-white/20 transition z-10"
+                className="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition z-10"
               >
                 <X className="w-6 h-6" />
               </button>

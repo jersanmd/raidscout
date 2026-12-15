@@ -69,15 +69,15 @@ export function WaitlistSection({ serverId, game, isStaff }: Props) {
     return data.filter((r) => r.item_name.toLowerCase().includes(q) || r.member_name.toLowerCase().includes(q));
   }, [data, search]);
 
-  const chip = "bg-[#18181b] border border-[#27272a] rounded px-2 py-1 text-[11px] text-[#d4d4d8] outline-none focus:border-[#52525b]";
+  const chip = "bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1 text-[11px] text-(--g-d4d4d8) outline-none focus:border-(--g-52525b)";
 
   return (
-    <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl overflow-hidden">
-      <div className="px-4 py-3 border-b border-[#1e1e2a] flex flex-wrap items-center gap-2">
+    <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl overflow-hidden">
+      <div className="px-4 py-3 border-b border-(--g-1e1e2a) flex flex-wrap items-center gap-2">
         <div className="flex items-center gap-2 shrink-0">
-          <Clock className="w-4 h-4 text-[#52525b]" />
-          <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider">{tr("Waitlist")}</span>
-          <span className="text-[11px] text-[#52525b] tabular-nums">{data.length}</span>
+          <Clock className="w-4 h-4 text-(--g-52525b)" />
+          <span className="text-xs font-semibold text-(--g-71717a) uppercase tracking-wider">{tr("Waitlist")}</span>
+          <span className="text-[11px] text-(--g-52525b) tabular-nums">{data.length}</span>
         </div>
         <div className="flex items-center gap-1 ml-auto">
           {FILTERS.map((f) => (
@@ -85,7 +85,7 @@ export function WaitlistSection({ serverId, game, isStaff }: Props) {
               key={f.key}
               onClick={() => setFilter(f.key)}
               className={`text-[11px] px-2 py-1 rounded border transition ${
-                filter === f.key ? "border-[#52525b] text-[#fafafa] bg-[#18181b]" : "border-[#27272a] text-[#71717a] hover:text-[#d4d4d8]"
+                filter === f.key ? "border-(--g-52525b) text-(--g-fafafa) bg-(--g-18181b)" : "border-(--g-27272a) text-(--g-71717a) hover:text-(--g-d4d4d8)"
               }`}
             >
               {tr(f.label)}
@@ -109,7 +109,7 @@ export function WaitlistSection({ serverId, game, isStaff }: Props) {
       </div>
 
       {adding && (
-        <div className="px-4 py-3 border-b border-[#1e1e2a] space-y-3">
+        <div className="px-4 py-3 border-b border-(--g-1e1e2a) space-y-3">
           {/* список базы показываем всегда: сам пикер скажет, если игра не определена или каталог пуст */}
           <CatalogPicker game={game} onPick={(it) => { setName(it.name); setCatalogId(it.id); }} />
           <div className="flex flex-wrap gap-2">
@@ -150,29 +150,29 @@ export function WaitlistSection({ serverId, game, isStaff }: Props) {
 
       {isLoading ? (
         <div className="flex justify-center py-6">
-          <Loader2 className="w-5 h-5 text-[#52525b] animate-spin" />
+          <Loader2 className="w-5 h-5 text-(--g-52525b) animate-spin" />
         </div>
       ) : rows.length === 0 ? (
-        <p className="px-4 py-6 text-center text-[11px] text-[#52525b]">{tr("The waitlist is empty.")}</p>
+        <p className="px-4 py-6 text-center text-[11px] text-(--g-52525b)">{tr("The waitlist is empty.")}</p>
       ) : (
-        <div className="divide-y divide-[#1e1e2a]">
+        <div className="divide-y divide-(--g-1e1e2a)">
           {rows.map((r) => (
-            <div key={r.id} className="px-4 py-2.5 flex items-start gap-3 hover:bg-[#18181b] transition">
+            <div key={r.id} className="px-4 py-2.5 flex items-start gap-3 hover:bg-(--g-18181b) transition">
               {/* картинка из каталога; для введённого руками — заглушка */}
-              <span className="w-9 h-9 shrink-0 rounded-lg border border-[#1e1e2a] bg-[#0d0d11] flex items-center justify-center overflow-hidden">
+              <span className="w-9 h-9 shrink-0 rounded-lg border border-(--g-1e1e2a) bg-(--g-0d0d11) flex items-center justify-center overflow-hidden">
                 {r.image_url ? (
                   <img src={r.image_url} alt="" className="w-full h-full object-contain" loading="lazy" />
                 ) : (
-                  <Package className="w-4 h-4 text-[#3f3f46]" />
+                  <Package className="w-4 h-4 text-(--g-3f3f46)" />
                 )}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-[#d4d4d8]">
+                <p className="text-xs text-(--g-d4d4d8)">
                   <span className="font-medium">{r.item_name}</span>
                   {r.quantity > 1 && <span className="ml-1.5 text-[11px] text-amber-400 tabular-nums">{trj("x{qty}", { qty: r.quantity })}</span>}
                 </p>
-                {r.note && <p className="text-[11px] text-[#a1a1aa] mt-0.5 break-words">{r.note}</p>}
-                <p className="text-[10px] text-[#52525b] mt-0.5">
+                {r.note && <p className="text-[11px] text-(--g-a1a1aa) mt-0.5 break-words">{r.note}</p>}
+                <p className="text-[10px] text-(--g-52525b) mt-0.5">
                   {r.member_name} · {new Date(r.created_at).toLocaleString(LOCALE, { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                   {r.close_note ? ` · ${r.close_note}` : ""}
                 </p>
@@ -191,7 +191,7 @@ export function WaitlistSection({ serverId, game, isStaff }: Props) {
                   </button>
                   <button
                     onClick={() => close.mutate({ id: r.id, status: "cancelled" })}
-                    className="text-[11px] px-1.5 py-0.5 rounded border border-[#27272a] text-[#71717a] hover:text-red-400 hover:border-red-500/40 transition"
+                    className="text-[11px] px-1.5 py-0.5 rounded border border-(--g-27272a) text-(--g-71717a) hover:text-red-400 hover:border-red-500/40 transition"
                     title={tr("Reject")}
                   >
                     <X className="w-3 h-3" />

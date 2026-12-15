@@ -74,12 +74,12 @@ export function GearPlanner({ memberId }: Props) {
 
   if (!gameSlug || slotDefs.length === 0) {
     return (
-      <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 sm:p-5">
+      <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 sm:p-5">
         <div className="flex items-center gap-2 mb-3">
-          <Package className="w-4 h-4 text-[#a1a1aa]" />
-          <h2 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">{tr("Gear Planner")}</h2>
+          <Package className="w-4 h-4 text-(--g-a1a1aa)" />
+          <h2 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{tr("Gear Planner")}</h2>
         </div>
-        <p className="text-sm text-[#52525b] py-4 text-center">{tr("No gear template configured for this game.")}</p>
+        <p className="text-sm text-(--g-52525b) py-4 text-center">{tr("No gear template configured for this game.")}</p>
       </div>
     );
   }
@@ -109,11 +109,11 @@ export function GearPlanner({ memberId }: Props) {
   const rightCol = slotDefs.filter(s => ["Necklace", "Ring", "Earring", "Bracelet", "Belt", "Cloak", "Gadget"].includes(s.name));
 
   return (
-    <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 sm:p-5">
+    <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 sm:p-5">
       <div className="flex items-center gap-2 mb-4">
         <Package className="w-4 h-4 text-amber-400" />
-        <h2 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider">{tr("Gear Planner")}</h2>
-        <span className="text-[11px] text-[#52525b] ml-auto">{trj("{length}/{totalSlots} equipped", { length: equippedSlots.length, totalSlots })}</span>
+        <h2 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{tr("Gear Planner")}</h2>
+        <span className="text-[11px] text-(--g-52525b) ml-auto">{trj("{length}/{totalSlots} equipped", { length: equippedSlots.length, totalSlots })}</span>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-5">
@@ -165,8 +165,8 @@ export function GearPlanner({ memberId }: Props) {
 
         {/* Right: Stats panel */}
         <div className="lg:w-56 shrink-0">
-          <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-4 space-y-3">
-            <h3 className="text-[11px] text-[#71717a] uppercase tracking-wider font-medium">{tr("Gear Stats")}</h3>
+          <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+            <h3 className="text-[11px] text-(--g-71717a) uppercase tracking-wider font-medium">{tr("Gear Stats")}</h3>
 
             <div className="space-y-2">
               <StatRow label={tr("Equipped")} value={`${equippedSlots.length}/${totalSlots}`} />
@@ -175,8 +175,8 @@ export function GearPlanner({ memberId }: Props) {
             </div>
 
             {/* Rarity breakdown */}
-            <div className="pt-2 border-t border-[#27272a]">
-              <p className="text-[11px] text-[#52525b] uppercase tracking-wider mb-1.5">{tr("Rarity Breakdown")}</p>
+            <div className="pt-2 border-t border-(--g-27272a)">
+              <p className="text-[11px] text-(--g-52525b) uppercase tracking-wider mb-1.5">{tr("Rarity Breakdown")}</p>
               <div className="space-y-1">
                 {["legendary", "epic", "rare", "uncommon", "common"].map(rarity => {
                   const count = equippedSlots.filter(s => {
@@ -188,8 +188,8 @@ export function GearPlanner({ memberId }: Props) {
                   return (
                     <div key={rarity} className="flex items-center gap-1.5">
                       <div className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: RARITY_COLORS[rarity] }} />
-                      <span className="text-[11px] text-[#a1a1aa] capitalize flex-1">{rarity}</span>
-                      <span className="text-[11px] text-[#71717a] font-mono">{count}</span>
+                      <span className="text-[11px] text-(--g-a1a1aa) capitalize flex-1">{rarity}</span>
+                      <span className="text-[11px] text-(--g-71717a) font-mono">{count}</span>
                     </div>
                   );
                 })}
@@ -205,8 +205,8 @@ export function GearPlanner({ memberId }: Props) {
 function StatRow({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div className="flex items-center justify-between">
-      <span className="text-[11px] text-[#71717a]">{label}</span>
-      <span className={`text-[11px] font-mono font-semibold ${highlight ? "text-[#fafafa]" : "text-[#a1a1aa]"}`}>{value}</span>
+      <span className="text-[11px] text-(--g-71717a)">{label}</span>
+      <span className={`text-[11px] font-mono font-semibold ${highlight ? "text-(--g-fafafa)" : "text-(--g-a1a1aa)"}`}>{value}</span>
     </div>
   );
 }
@@ -224,15 +224,15 @@ function GearSlotCard({
       <div
         className={`w-[72px] h-[72px] rounded-xl flex flex-col items-center justify-center transition-all duration-200 ${
           isEmpty
-            ? "bg-[#09090b] border border-dashed border-[#27272a] hover:border-[#3f3f46]"
-            : "bg-[#09090b] border hover:scale-[1.03] hover:shadow-[0_0_12px_rgba(var(--glow-color),0.15)]"
+            ? "bg-(--g-09090b) border border-dashed border-(--g-27272a) hover:border-(--g-3f3f46)"
+            : "bg-(--g-09090b) border hover:scale-[1.03] hover:shadow-[0_0_12px_rgba(var(--glow-color),0.15)]"
         }`}
         style={{
           borderColor: isEmpty ? undefined : `${rarityColor}40`,
           ["--glow-color" as any]: rarityColor,
         }}
       >
-        <p className="text-[8px] text-[#52525b] uppercase tracking-wider mb-0.5">{label}</p>
+        <p className="text-[8px] text-(--g-52525b) uppercase tracking-wider mb-0.5">{label}</p>
         {!isEmpty ? (
           <>
             <div className="w-9 h-9 rounded-lg flex items-center justify-center relative" style={{ backgroundColor: `${rarityColor}18` }}>
@@ -251,10 +251,10 @@ function GearSlotCard({
           </>
         ) : (
           <div className="flex flex-col items-center">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#18181b]">
-              <Shield className="w-4 h-4 text-[#3f3f46]" />
+            <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-(--g-18181b)">
+              <Shield className="w-4 h-4 text-(--g-3f3f46)" />
             </div>
-            <p className="text-[7px] text-[#3f3f46] mt-0.5">{tr("Empty")}</p>
+            <p className="text-[7px] text-(--g-3f3f46) mt-0.5">{tr("Empty")}</p>
           </div>
         )}
       </div>

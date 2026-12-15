@@ -22,19 +22,19 @@ import { ExpiredGate } from "@/features/server/ui/ExpiredGate";
 import { tr, trj, LOCALE } from "@/shared/i18n";
 const rankColors: Record<number, { icon: React.ReactNode; text: string; bg: string }> = {
   1: {
-    icon: <Crown className="w-5 h-5 text-[#fafafa]" />,
-    text: "text-[#fafafa]",
-    bg: "bg-[#18181b] border-[#27272a]",
+    icon: <Crown className="w-5 h-5 text-(--g-fafafa)" />,
+    text: "text-(--g-fafafa)",
+    bg: "bg-(--g-18181b) border-(--g-27272a)",
   },
   2: {
-    icon: <Medal className="w-5 h-5 text-[#d4d4d8]" />,
-    text: "text-[#d4d4d8]",
-    bg: "bg-[#18181b] border-[#27272a]",
+    icon: <Medal className="w-5 h-5 text-(--g-d4d4d8)" />,
+    text: "text-(--g-d4d4d8)",
+    bg: "bg-(--g-18181b) border-(--g-27272a)",
   },
   3: {
-    icon: <Medal className="w-5 h-5 text-[#a1a1aa]" />,
-    text: "text-[#a1a1aa]",
-    bg: "bg-[#18181b] border-[#27272a]",
+    icon: <Medal className="w-5 h-5 text-(--g-a1a1aa)" />,
+    text: "text-(--g-a1a1aa)",
+    bg: "bg-(--g-18181b) border-(--g-27272a)",
   },
 };
 
@@ -361,7 +361,7 @@ function LeaderboardViewContent() {
   if (isLoading || guildsLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 text-[#a1a1aa] animate-spin" />
+        <Loader2 className="w-8 h-8 text-(--g-a1a1aa) animate-spin" />
       </div>
     );
   }
@@ -828,20 +828,20 @@ function LeaderboardViewContent() {
       {/* Header */}
       <div className="flex items-center justify-between mb-2 sm:mb-3">
         <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#18181b] border border-[#27272a]">
-            <Trophy className="w-5 h-5 text-[#fafafa]" />
+          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-(--g-18181b) border border-(--g-27272a)">
+            <Trophy className="w-5 h-5 text-(--g-fafafa)" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-[#fafafa]">{tr("Leaderboard")}</h2>
-            <p className="text-sm text-[#a1a1aa]">{trj("{length} member{v1}{v2} · Points per boss set in Settings", { length: entries.length, v1: entries.length !== 1 ? "s" : "", v2: period === "all" ? "" : tr(" · Since Reset") })}</p>
+            <h2 className="text-xl font-bold text-(--g-fafafa)">{tr("Leaderboard")}</h2>
+            <p className="text-sm text-(--g-a1a1aa)">{trj("{length} member{v1}{v2} · Points per boss set in Settings", { length: entries.length, v1: entries.length !== 1 ? "s" : "", v2: period === "all" ? "" : tr(" · Since Reset") })}</p>
           </div>
         </div>
       </div>
 
       {/* Period tabs */}
-      <div className="flex items-center gap-1 border-b border-[#27272a] pb-2">
+      <div className="flex items-center gap-1 border-b border-(--g-27272a) pb-2">
         {(["weekly", "all"] as LeaderboardPeriod[]).map((p) => (
-          <button key={p} onClick={() => setPeriod(p)} className={`px-3 py-1.5 rounded-t-md text-xs font-medium transition ${period === p ? "bg-[#18181b] text-[#fafafa] border border-[#27272a] border-b-transparent" : "text-[#71717a] hover:text-[#d4d4d8]"}`}>
+          <button key={p} onClick={() => setPeriod(p)} className={`px-3 py-1.5 rounded-t-md text-xs font-medium transition ${period === p ? "bg-(--g-18181b) text-(--g-fafafa) border border-(--g-27272a) border-b-transparent" : "text-(--g-71717a) hover:text-(--g-d4d4d8)"}`}>
             {p === "all" ? tr("All Time") : tr("Since Reset")}
           </button>
         ))}
@@ -849,25 +849,25 @@ function LeaderboardViewContent() {
 
       {entries.length === 0 ? (
         <div className="text-center py-16">
-          <Users className="w-12 h-12 text-[#71717a] mx-auto mb-3" />
-          <p className="text-[#71717a] text-lg">{tr("No members yet")}</p>
-          <p className="text-[#52525b] text-sm mt-1">{tr("Record a boss death with attendees to start the leaderboard.")}</p>
+          <Users className="w-12 h-12 text-(--g-71717a) mx-auto mb-3" />
+          <p className="text-(--g-71717a) text-lg">{tr("No members yet")}</p>
+          <p className="text-(--g-52525b) text-sm mt-1">{tr("Record a boss death with attendees to start the leaderboard.")}</p>
         </div>
       ) : (
         <>
           {/* Search + Guild filter — always visible */}
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#71717a]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-(--g-71717a)" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={tr("Search member...")}
-                className="w-full pl-9 pr-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-[#fafafa] placeholder-[#71717a] text-sm focus:outline-none focus:ring-2 focus:ring-[#fafafa]/30/50 focus:border-[#27272a] transition"
+                className="w-full pl-9 pr-3 py-2 bg-(--g-18181b) border border-(--g-27272a) rounded-lg text-(--g-fafafa) placeholder-(--g-71717a) text-sm focus:outline-none focus:ring-2 focus:ring-(--g-fafafa)/30/50 focus:border-(--g-27272a) transition"
               />
               {searchQuery && (
-                <button onClick={() => setSearchQuery("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-[#a1a1aa] hover:text-[#fafafa]">
+                <button onClick={() => setSearchQuery("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-(--g-a1a1aa) hover:text-(--g-fafafa)">
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
@@ -876,9 +876,9 @@ function LeaderboardViewContent() {
 
           {guildGroups.length === 0 ? (
             <div className="text-center py-16">
-              <Users className="w-12 h-12 text-[#71717a] mx-auto mb-3" />
-              <p className="text-[#71717a] text-lg">{tr("No members found")}</p>
-              <p className="text-[#52525b] text-sm mt-1">
+              <Users className="w-12 h-12 text-(--g-71717a) mx-auto mb-3" />
+              <p className="text-(--g-71717a) text-lg">{tr("No members found")}</p>
+              <p className="text-(--g-52525b) text-sm mt-1">
                 {searchQuery ? tr("Try adjusting your search.") : tr("Record a boss death with attendees to start the leaderboard.")}
               </p>
             </div>
@@ -886,39 +886,39 @@ function LeaderboardViewContent() {
             <>
             {/* Per-guild Export Attendance panel */}
             <div className={`transition-all duration-300 ease-out overflow-hidden ${showExport ? "max-h-48 opacity-100 mb-3" : "max-h-0 opacity-0"}`}>
-              <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-3 space-y-2">
+              <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-3 space-y-2">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-medium text-[#d4d4d8]">{tr("Export")}{" "}<span className="text-amber-400">{showExport}</span>{" "}{tr("Attendance")}</p>
-                  <button onClick={() => setShowExport(null)} className="text-[#71717a] hover:text-[#fafafa]">
+                  <p className="text-xs font-medium text-(--g-d4d4d8)">{tr("Export")}{" "}<span className="text-amber-400">{showExport}</span>{" "}{tr("Attendance")}</p>
+                  <button onClick={() => setShowExport(null)} className="text-(--g-71717a) hover:text-(--g-fafafa)">
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-2 items-end">
                   <div className="flex flex-col gap-0.5">
-                    <label className="text-[11px] text-[#71717a]">{tr("Start")}</label>
-                    <input type="date" value={exportStartDate} onChange={(e) => setExportStartDate(e.target.value)} className="px-2 py-1.5 bg-[#18181b] border border-[#27272a] rounded-lg text-[#fafafa] text-xs outline-none focus:ring-2 focus:ring-[#fafafa]/30/50 transition" />
+                    <label className="text-[11px] text-(--g-71717a)">{tr("Start")}</label>
+                    <input type="date" value={exportStartDate} onChange={(e) => setExportStartDate(e.target.value)} className="px-2 py-1.5 bg-(--g-18181b) border border-(--g-27272a) rounded-lg text-(--g-fafafa) text-xs outline-none focus:ring-2 focus:ring-(--g-fafafa)/30/50 transition" />
                   </div>
                   <div className="flex flex-col gap-0.5">
-                    <label className="text-[11px] text-[#71717a]">{tr("End")}</label>
-                    <input type="date" value={exportEndDate} onChange={(e) => setExportEndDate(e.target.value)} className="px-2 py-1.5 bg-[#18181b] border border-[#27272a] rounded-lg text-[#fafafa] text-xs outline-none focus:ring-2 focus:ring-[#fafafa]/30/50 transition" />
+                    <label className="text-[11px] text-(--g-71717a)">{tr("End")}</label>
+                    <input type="date" value={exportEndDate} onChange={(e) => setExportEndDate(e.target.value)} className="px-2 py-1.5 bg-(--g-18181b) border border-(--g-27272a) rounded-lg text-(--g-fafafa) text-xs outline-none focus:ring-2 focus:ring-(--g-fafafa)/30/50 transition" />
                   </div>
                   <label className="flex items-center gap-1.5 cursor-pointer pb-1.5">
-                    <input type="checkbox" checked={exportRankingsOnly} onChange={(e) => setExportRankingsOnly(e.target.checked)} className="w-3 h-3 rounded border-[#52525b] bg-[#18181b] text-[#a1a1aa] focus:ring-[#fafafa]/30 cursor-pointer" />
-                    <span className="text-[11px] text-[#a1a1aa] whitespace-nowrap">{tr("Rankings only")}</span>
+                    <input type="checkbox" checked={exportRankingsOnly} onChange={(e) => setExportRankingsOnly(e.target.checked)} className="w-3 h-3 rounded border-(--g-52525b) bg-(--g-18181b) text-(--g-a1a1aa) focus:ring-(--g-fafafa)/30 cursor-pointer" />
+                    <span className="text-[11px] text-(--g-a1a1aa) whitespace-nowrap">{tr("Rankings only")}</span>
                   </label>
-                  <button onClick={() => handleExportAttendance()} disabled={exportLoading || !exportStartDate || !exportEndDate} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500 text-[#fafafa] hover:bg-amber-500 transition disabled:opacity-50 flex items-center gap-1.5">
+                  <button onClick={() => handleExportAttendance()} disabled={exportLoading || !exportStartDate || !exportEndDate} className="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500 text-(--g-fafafa) hover:bg-amber-500 transition disabled:opacity-50 flex items-center gap-1.5">
                     {exportLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : null}{tr("Export Excel")}</button>
                 </div>
-                <p className="text-[11px] text-[#52525b]">{exportRankingsOnly ? tr("Exports a simple ranking list: rank, player, total points.") : tr("Exports a pivot table + ranking side by side. Rows = bosses, columns = players.")}</p>
+                <p className="text-[11px] text-(--g-52525b)">{exportRankingsOnly ? tr("Exports a simple ranking list: rank, player, total points.") : tr("Exports a pivot table + ranking side by side. Rows = bosses, columns = players.")}</p>
               </div>
             </div>
             <div className="relative">
               {carouselPages.length > 1 && (<>
-                <button onClick={() => setCarouselPage(p => p === 0 ? carouselPages.length - 1 : p - 1)} className="absolute left-0 top-0 bottom-0 z-10 px-2 flex items-center bg-[#09090b]/40 hover:bg-[#09090b]/60 transition -ml-2 rounded-l-xl">
-                  <ChevronLeft className="w-6 h-6 text-[#d4d4d8]" />
+                <button onClick={() => setCarouselPage(p => p === 0 ? carouselPages.length - 1 : p - 1)} className="absolute left-0 top-0 bottom-0 z-10 px-2 flex items-center bg-(--g-09090b)/40 hover:bg-(--g-09090b)/60 transition -ml-2 rounded-l-xl">
+                  <ChevronLeft className="w-6 h-6 text-(--g-d4d4d8)" />
                 </button>
-                <button onClick={() => setCarouselPage(p => p >= carouselPages.length - 1 ? 0 : p + 1)} className="absolute right-0 top-0 bottom-0 z-10 px-2 flex items-center bg-[#09090b]/40 hover:bg-[#09090b]/60 transition -mr-2 rounded-r-xl">
-                  <ChevronRight className="w-6 h-6 text-[#d4d4d8]" />
+                <button onClick={() => setCarouselPage(p => p >= carouselPages.length - 1 ? 0 : p + 1)} className="absolute right-0 top-0 bottom-0 z-10 px-2 flex items-center bg-(--g-09090b)/40 hover:bg-(--g-09090b)/60 transition -mr-2 rounded-r-xl">
+                  <ChevronRight className="w-6 h-6 text-(--g-d4d4d8)" />
                 </button>
               </>)}
               <div className="overflow-hidden px-10"
@@ -935,25 +935,25 @@ function LeaderboardViewContent() {
                     <div key={pageIdx} className="w-full flex-shrink-0 px-2">
                       <div className="flex flex-col lg:flex-row gap-4">
                         {pageGuilds.map(([guildName, guildEntries]) => {
-                          const gColor = guildName ? guildColor(guildName) : { bg: "bg-[#18181b]", text: "text-[#d4d4d8]", border: "border-[#27272a]" };
+                          const gColor = guildName ? guildColor(guildName) : { bg: "bg-(--g-18181b)", text: "text-(--g-d4d4d8)", border: "border-(--g-27272a)" };
                           const guildSnapCount = guildName ? snapshots.filter(s => (s as any).period?.startsWith("weekly:") && (s as any).period.includes(guildName)).length : 0;
                           return (
                             <div key={guildName ?? "__unguilded__"} className="flex-1 min-w-0">
-                              <div className="rounded-xl border border-[#27272a] bg-[#18181b] overflow-hidden">
+                              <div className="rounded-xl border border-(--g-27272a) bg-(--g-18181b) overflow-hidden">
                                 {/* Guild header — subtle guild color accent */}
-                                <div className={`px-3 py-2.5 border-b border-[#27272a] flex items-center gap-2 flex-wrap bg-[#09090b]/50`}>
+                                <div className={`px-3 py-2.5 border-b border-(--g-27272a) flex items-center gap-2 flex-wrap bg-(--g-09090b)/50`}>
                                   <Shield className={`w-5 h-5 shrink-0 ${gColor.text}`} />
                                   <span className={`text-sm font-semibold ${gColor.text} truncate`}>{guildName ?? tr("Unguilded")}</span>
-                                  <span className="text-xs text-[#71717a] font-medium">{guildEntries.length}</span>
+                                  <span className="text-xs text-(--g-71717a) font-medium">{guildEntries.length}</span>
                                   {guildName && (
-                                    <button onClick={(e) => { e.stopPropagation(); setShowSnapshots(guildName); }} className="text-xs px-2.5 py-1 rounded bg-[#18181b] border border-[#27272a] text-[#a1a1aa] hover:text-amber-400 transition flex items-center gap-1" title={tr("{guildName} history ({guildSnapCount} results)", { guildName, guildSnapCount })}>
+                                    <button onClick={(e) => { e.stopPropagation(); setShowSnapshots(guildName); }} className="text-xs px-2.5 py-1 rounded bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) hover:text-amber-400 transition flex items-center gap-1" title={tr("{guildName} history ({guildSnapCount} results)", { guildName, guildSnapCount })}>
                                       <History className="w-3.5 h-3.5" />{trj("History{v1}", { v1: guildSnapCount > 0 ? ` (${guildSnapCount})` : "" })}</button>
                                   )}
                                   {isStaff && guildName && (
-                                    <button onClick={async (e) => { e.stopPropagation(); setShowAdjustHistory(guildName); if (serverId) { try { setAdjustHistory(await fetchPointAdjustments(serverId)); } catch { setAdjustHistory([]); } } }} className="text-xs px-2.5 py-1 rounded bg-[#18181b] border border-[#27272a] text-purple-400 hover:text-purple-300 transition" title={tr("{guildName} point history", { guildName })}>{tr("Points")}</button>
+                                    <button onClick={async (e) => { e.stopPropagation(); setShowAdjustHistory(guildName); if (serverId) { try { setAdjustHistory(await fetchPointAdjustments(serverId)); } catch { setAdjustHistory([]); } } }} className="text-xs px-2.5 py-1 rounded bg-(--g-18181b) border border-(--g-27272a) text-purple-400 hover:text-purple-300 transition" title={tr("{guildName} point history", { guildName })}>{tr("Points")}</button>
                                   )}
                                   {canExportAttendance && guildName && (
-                                    <button onClick={(e) => { e.stopPropagation(); setShowExport(showExport === guildName ? null : guildName); }} className={`text-xs px-2.5 py-1 rounded border transition flex items-center gap-1 ${showExport === guildName ? "bg-amber-500/20 border-amber-500/40 text-amber-400" : "bg-[#18181b] border-[#27272a] text-[#a1a1aa] hover:text-amber-400"}`} title={tr("Export {guildName} attendance", { guildName })}>
+                                    <button onClick={(e) => { e.stopPropagation(); setShowExport(showExport === guildName ? null : guildName); }} className={`text-xs px-2.5 py-1 rounded border transition flex items-center gap-1 ${showExport === guildName ? "bg-amber-500/20 border-amber-500/40 text-amber-400" : "bg-(--g-18181b) border-(--g-27272a) text-(--g-a1a1aa) hover:text-amber-400"}`} title={tr("Export {guildName} attendance", { guildName })}>
                                       <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>{tr("Export")}</button>
                                   )}
                                   {isStaff && guildName && (
@@ -965,7 +965,7 @@ function LeaderboardViewContent() {
                                   )}
                                 </div>
                                 {/* Member rows */}
-                                <div className="divide-y divide-[#27272a]/50">
+                                <div className="divide-y divide-(--g-27272a)/50">
                                   {guildEntries.map((entry, i) => {
                                     const rank = i + 1;
                                     const style = rankColors[rank];
@@ -1000,18 +1000,18 @@ function LeaderboardViewContent() {
                                           } catch { setMemberKills([]); setMemberActivities([]); setMemberAdjustments([]); }
                                           finally { setKillsLoading(false); }
                                         }}
-                                        className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-white/5 transition"
+                                        className="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-(--g-ink)/5 transition"
                                       >
                                         <div className="flex items-center justify-center w-6 h-6 shrink-0">
-                                          {style ? <span className="scale-75">{style.icon}</span> : <span className="text-xs font-bold text-[#71717a]">{rank}</span>}
+                                          {style ? <span className="scale-75">{style.icon}</span> : <span className="text-xs font-bold text-(--g-71717a)">{rank}</span>}
                                         </div>
-                                        <span className="text-sm text-[#fafafa] flex-1 truncate flex items-center gap-1.5">
+                                        <span className="text-sm text-(--g-fafafa) flex-1 truncate flex items-center gap-1.5">
                                           {(() => { const cls = memberClassMap[entry.name]; if (!cls) return null; const iconName = classIcons[cls]; const IconComp = iconName ? getClassIcon(iconName) : null; const color = classColors[cls]; return IconComp ? <IconComp className="w-3.5 h-3.5 shrink-0" style={{ color }} /> : null; })()}
                                           {entry.name}
                                         </span>
-                                        <span className="text-xs font-mono text-[#a1a1aa]">{trj("{points}pt", { points: entry.points })}</span>
+                                        <span className="text-xs font-mono text-(--g-a1a1aa)">{trj("{points}pt", { points: entry.points })}</span>
                                         {canAdjustPoints && (
-                                          <button onClick={(e) => { e.stopPropagation(); setAdjustMember({ id: entry.id, name: entry.name, points: entry.points }); setAdjustValue(0); setAdjustReason(""); setAdjustError(null); }} className="p-0.5 rounded text-[#52525b] hover:text-amber-400 transition" title={tr("Adjust points")}>
+                                          <button onClick={(e) => { e.stopPropagation(); setAdjustMember({ id: entry.id, name: entry.name, points: entry.points }); setAdjustValue(0); setAdjustReason(""); setAdjustError(null); }} className="p-0.5 rounded text-(--g-52525b) hover:text-amber-400 transition" title={tr("Adjust points")}>
                                             <Edit3 className="w-3 h-3" />
                                           </button>
                                         )}
@@ -1032,7 +1032,7 @@ function LeaderboardViewContent() {
             {carouselPages.length > 1 && (
               <div className="flex justify-center gap-1.5 mt-3">
                 {carouselPages.map((_, i) => (
-                  <button key={i} onClick={() => setCarouselPage(i)} className={`w-2 h-2 rounded-full transition ${i === carouselPage ? "bg-[#fafafa]" : "bg-[#3f3f46] hover:bg-[#52525b]"}`} />
+                  <button key={i} onClick={() => setCarouselPage(i)} className={`w-2 h-2 rounded-full transition ${i === carouselPage ? "bg-(--g-fafafa)" : "bg-(--g-3f3f46) hover:bg-(--g-52525b)"}`} />
                 ))}
               </div>
             )}
@@ -1050,9 +1050,9 @@ function LeaderboardViewContent() {
           return (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
               <div className="absolute inset-0 bg-black/60" onClick={() => setShowSnapshots(null)} />
-              <div className="relative bg-[#09090b] border border-[#27272a] rounded-xl w-full max-w-xs shadow-2xl p-6 text-center">
-                <History className="w-8 h-8 text-[#52525b] mx-auto mb-2" />
-                <p className="text-sm text-[#a1a1aa]">{trj("No finalized history for {showSnapshots} yet.", { showSnapshots })}</p>
+              <div className="relative bg-(--g-09090b) border border-(--g-27272a) rounded-xl w-full max-w-xs shadow-2xl p-6 text-center">
+                <History className="w-8 h-8 text-(--g-52525b) mx-auto mb-2" />
+                <p className="text-sm text-(--g-a1a1aa)">{trj("No finalized history for {showSnapshots} yet.", { showSnapshots })}</p>
                 <button onClick={() => setShowSnapshots(null)} className="mt-3 text-xs text-amber-400 hover:text-amber-300 transition">{tr("Close")}</button>
               </div>
             </div>
@@ -1065,11 +1065,11 @@ function LeaderboardViewContent() {
         return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowSnapshots(null)} />
-          <div className="relative bg-[#09090b] border border-[#27272a] rounded-xl w-full max-w-md shadow-2xl max-h-[80vh] flex flex-col">
-            <div className="flex items-center justify-between p-3 border-b border-[#27272a] shrink-0">
-              <h3 className="text-[#fafafa] font-bold text-xs flex items-center gap-2">
+          <div className="relative bg-(--g-09090b) border border-(--g-27272a) rounded-xl w-full max-w-md shadow-2xl max-h-[80vh] flex flex-col">
+            <div className="flex items-center justify-between p-3 border-b border-(--g-27272a) shrink-0">
+              <h3 className="text-(--g-fafafa) font-bold text-xs flex items-center gap-2">
                 <History className="w-3.5 h-3.5 text-amber-400" />{trj("{v1} History ({length})", { v1: showSnapshots === "__all__" ? tr("All") : showSnapshots, length: guildSnaps.length })}</h3>
-              <button onClick={() => setShowSnapshots(null)} className="text-[#a1a1aa] hover:text-[#fafafa] p-1">
+              <button onClick={() => setShowSnapshots(null)} className="text-(--g-a1a1aa) hover:text-(--g-fafafa) p-1">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -1114,29 +1114,29 @@ function LeaderboardViewContent() {
                   <div key={snap.id} className="flex items-start gap-1">
                     <button
                       onClick={() => { prevShowSnapshots.current = showSnapshots; setShowSnapshots(null); loadSnapshot(snap.id); }}
-                      className="flex-1 flex items-start gap-2 px-2.5 py-2 rounded-lg bg-[#18181b]/50 border border-[#27272a]/50 hover:border-[#52525b] transition text-left"
+                      className="flex-1 flex items-start gap-2 px-2.5 py-2 rounded-lg bg-(--g-18181b)/50 border border-(--g-27272a)/50 hover:border-(--g-52525b) transition text-left"
                     >
-                      <History className="w-3.5 h-3.5 text-[#a1a1aa] shrink-0 mt-0.5" />
+                      <History className="w-3.5 h-3.5 text-(--g-a1a1aa) shrink-0 mt-0.5" />
                       <div className="flex-1 min-w-0 space-y-0.5">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[11px] font-medium text-[#71717a] bg-[#27272a]/50 px-1.5 py-0.5 rounded">
+                          <span className="text-[11px] font-medium text-(--g-71717a) bg-(--g-27272a)/50 px-1.5 py-0.5 rounded">
                             {periodLabel}
                           </span>
-                          <span className="text-[11px] text-[#71717a]">{trj("{ranking_count} ranked", { ranking_count: snap.ranking_count })}</span>
+                          <span className="text-[11px] text-(--g-71717a)">{trj("{ranking_count} ranked", { ranking_count: snap.ranking_count })}</span>
                         </div>
-                        <p className="text-[11px] text-[#d4d4d8]">
+                        <p className="text-[11px] text-(--g-d4d4d8)">
                           {fmt(periodStart)} → {fmt(finalized)}
                         </p>
                         {snap.top_name && (
                           <p className="text-[11px] text-amber-400/80 truncate">{trj("🥇 {top_name} · {top_points} pt{v1}", { top_name: snap.top_name, top_points: snap.top_points, v1: snap.top_points !== 1 ? 's' : '' })}</p>
                         )}
                       </div>
-                      <ChevronRight className="w-3.5 h-3.5 text-[#52525b] mt-0.5" />
+                      <ChevronRight className="w-3.5 h-3.5 text-(--g-52525b) mt-0.5" />
                     </button>
                     {currentServer?.role === "owner" && isLatest && (
                       <button
                         onClick={(e) => { e.stopPropagation(); setShowUnfinalizeConfirm({ id: snap.id, period: snap.period, label: periodLabel }); }}
-                        className="p-1.5 text-[#52525b] hover:text-red-400 hover:bg-red-400/10 rounded-lg transition shrink-0 mt-0.5"
+                        className="p-1.5 text-(--g-52525b) hover:text-red-400 hover:bg-red-400/10 rounded-lg transition shrink-0 mt-0.5"
                         title={tr("Undo finalization")}
                       >
                         <X className="w-3.5 h-3.5" />
@@ -1184,27 +1184,27 @@ function LeaderboardViewContent() {
           return (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
               <div className="absolute inset-0 bg-black/60" onClick={clearViewing} />
-              <div className={`relative bg-[#09090b] border border-[#27272a] rounded-xl w-full shadow-2xl max-h-[85vh] flex flex-col ${cols === 1 ? "max-w-md" : cols === 2 ? "max-w-2xl" : "max-w-4xl"}`}>
-                <div className="flex items-center justify-between p-3 border-b border-[#27272a] shrink-0">
+              <div className={`relative bg-(--g-09090b) border border-(--g-27272a) rounded-xl w-full shadow-2xl max-h-[85vh] flex flex-col ${cols === 1 ? "max-w-md" : cols === 2 ? "max-w-2xl" : "max-w-4xl"}`}>
+                <div className="flex items-center justify-between p-3 border-b border-(--g-27272a) shrink-0">
                   <div className="flex items-center gap-2">
-                    <button onClick={() => { clearViewing(); setShowSnapshots(prevShowSnapshots.current ?? "__all__"); }} className="text-[#a1a1aa] hover:text-[#fafafa] p-1 transition" title={tr("Back to list")}><ChevronLeft className="w-4 h-4" /></button>
+                    <button onClick={() => { clearViewing(); setShowSnapshots(prevShowSnapshots.current ?? "__all__"); }} className="text-(--g-a1a1aa) hover:text-(--g-fafafa) p-1 transition" title={tr("Back to list")}><ChevronLeft className="w-4 h-4" /></button>
                     <div>
-                      <h3 className="text-[#fafafa] font-bold text-xs">{tr("Finalized Results")}</h3>
-                      <p className="text-[11px] text-[#71717a]">{trj("{fmt} → {fmt2} · {count} players", { fmt: fmt(periodStart), fmt2: fmt(finalized), count })}</p>
+                      <h3 className="text-(--g-fafafa) font-bold text-xs">{tr("Finalized Results")}</h3>
+                      <p className="text-[11px] text-(--g-71717a)">{trj("{fmt} → {fmt2} · {count} players", { fmt: fmt(periodStart), fmt2: fmt(finalized), count })}</p>
                     </div>
                   </div>
-                  <button onClick={clearViewing} className="text-[#a1a1aa] hover:text-[#fafafa] p-1"><X className="w-4 h-4" /></button>
+                  <button onClick={clearViewing} className="text-(--g-a1a1aa) hover:text-(--g-fafafa) p-1"><X className="w-4 h-4" /></button>
                 </div>
                 <div className="overflow-y-auto p-2 flex-1">
                   <div className={`grid gap-1 ${cols === 1 ? "grid-cols-1" : cols === 2 ? "grid-cols-2" : "grid-cols-3"}`} style={{ gridAutoFlow: "column", gridTemplateRows: `repeat(${rows}, auto)` }}>
                     {viewingSnapshot.rankings.map((r) => {
                       const style = rankColors[r.rank];
                       return (
-                        <div key={r.memberId} className={`flex items-center gap-1.5 px-2 py-1 rounded border ${style?.bg ?? "bg-[#09090b]/50 border-[#27272a]/50"}`}>
+                        <div key={r.memberId} className={`flex items-center gap-1.5 px-2 py-1 rounded border ${style?.bg ?? "bg-(--g-09090b)/50 border-(--g-27272a)/50"}`}>
                           <div className="flex items-center justify-center w-4 h-4 shrink-0">
-                            {style ? <span className="scale-75">{style.icon}</span> : <span className="text-[11px] font-bold text-[#71717a]">#{r.rank}</span>}
+                            {style ? <span className="scale-75">{style.icon}</span> : <span className="text-[11px] font-bold text-(--g-71717a)">#{r.rank}</span>}
                           </div>
-                          <span className={`flex-1 text-[11px] font-semibold truncate ${style?.text ?? "text-[#fafafa]"}`}>{r.memberName}</span>
+                          <span className={`flex-1 text-[11px] font-semibold truncate ${style?.text ?? "text-(--g-fafafa)"}`}>{r.memberName}</span>
                           <span className="text-[11px] font-bold text-amber-400 tabular-nums shrink-0">{trj("{points}pt", { points: r.points })}</span>
                         </div>
                       );
@@ -1212,10 +1212,10 @@ function LeaderboardViewContent() {
                   </div>
                 </div>
                 {viewingSnapshot.rankings.length > 0 && (
-                  <div className="p-2 border-t border-[#27272a] shrink-0 flex items-center gap-1.5 flex-wrap">
-                    <button onClick={() => { const text = buildSnapshotShareText(viewingSnapshot); navigator.clipboard.writeText(text); setCopiedShare(true); setTimeout(() => setCopiedShare(false), 2000); }} className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-[#18181b] text-[#d4d4d8] hover:bg-[#27272a] transition">{copiedShare ? <CheckCheck className="w-3 h-3 text-emerald-400" /> : <CheckCheck className="w-3 h-3" />}{copiedShare ? tr("Copied!") : tr("Copy")}</button>
+                  <div className="p-2 border-t border-(--g-27272a) shrink-0 flex items-center gap-1.5 flex-wrap">
+                    <button onClick={() => { const text = buildSnapshotShareText(viewingSnapshot); navigator.clipboard.writeText(text); setCopiedShare(true); setTimeout(() => setCopiedShare(false), 2000); }} className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-(--g-18181b) text-(--g-d4d4d8) hover:bg-(--g-27272a) transition">{copiedShare ? <CheckCheck className="w-3 h-3 text-emerald-400" /> : <CheckCheck className="w-3 h-3" />}{copiedShare ? tr("Copied!") : tr("Copy")}</button>
                     <button onClick={() => { const text = buildSnapshotShareText(viewingSnapshot); const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent("https://www.raidscout.com")}&quote=${encodeURIComponent(text)}`; window.open(url, "_blank", "width=600,height=400"); }} className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-[#1877F2]/20 text-[#1877F2] hover:bg-[#1877F2]/30 transition"><svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>{tr("FB")}</button>
-                    <button onClick={() => { const text = buildSnapshotShareText(viewingSnapshot); const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`; window.open(url, "_blank", "width=600,height=400"); }} className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-[#18181b] text-[#d4d4d8] hover:bg-[#27272a] transition"><svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>{tr("X")}</button>
+                    <button onClick={() => { const text = buildSnapshotShareText(viewingSnapshot); const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`; window.open(url, "_blank", "width=600,height=400"); }} className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-(--g-18181b) text-(--g-d4d4d8) hover:bg-(--g-27272a) transition"><svg className="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>{tr("X")}</button>
                   </div>
                 )}
               </div>
@@ -1239,16 +1239,16 @@ function LeaderboardViewContent() {
         return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setSelectedMember(null)} />
-          <div className="relative bg-[#09090b] border border-[#27272a] rounded-xl w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg shadow-2xl max-h-[80vh] flex flex-col">
-            <div className="flex items-center justify-between p-3 border-b border-[#27272a] shrink-0">
+          <div className="relative bg-(--g-09090b) border border-(--g-27272a) rounded-xl w-full max-w-xs sm:max-w-sm md:max-w-md lg:max-w-lg shadow-2xl max-h-[80vh] flex flex-col">
+            <div className="flex items-center justify-between p-3 border-b border-(--g-27272a) shrink-0">
               <div>
-                <h3 className="text-sm font-bold text-[#fafafa]">{selectedMember.name}</h3>
-                <p className="text-[11px] text-[#71717a]">{trj("{length} kill{v1}", { length: memberKills.length, v1: memberKills.length !== 1 ? "s" : "" })}{memberActivities.length > 0 && <>{" "}{trj("· {length} activit{v1}", { length: memberActivities.length, v1: memberActivities.length !== 1 ? "ies" : "y" })}</>}
+                <h3 className="text-sm font-bold text-(--g-fafafa)">{selectedMember.name}</h3>
+                <p className="text-[11px] text-(--g-71717a)">{trj("{length} kill{v1}", { length: memberKills.length, v1: memberKills.length !== 1 ? "s" : "" })}{memberActivities.length > 0 && <>{" "}{trj("· {length} activit{v1}", { length: memberActivities.length, v1: memberActivities.length !== 1 ? "ies" : "y" })}</>}
                   {" · "}
                   <span className="text-amber-400 font-medium">{trj("{combinedTotal}pt", { combinedTotal })}</span>
                 </p>
               </div>
-              <button onClick={() => setSelectedMember(null)} className="text-[#a1a1aa] hover:text-[#fafafa] transition p-1">
+              <button onClick={() => setSelectedMember(null)} className="text-(--g-a1a1aa) hover:text-(--g-fafafa) transition p-1">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -1256,10 +1256,10 @@ function LeaderboardViewContent() {
             <div className="p-4 overflow-y-auto flex-1">
               {killsLoading ? (
                 <div className="flex items-center justify-center py-8">
-                  <Loader2 className="w-5 h-5 text-[#71717a] animate-spin" />
+                  <Loader2 className="w-5 h-5 text-(--g-71717a) animate-spin" />
                 </div>
               ) : combined.length === 0 ? (
-                <p className="text-sm text-[#71717a] text-center py-4">{tr("No activity recorded yet.")}</p>
+                <p className="text-sm text-(--g-71717a) text-center py-4">{tr("No activity recorded yet.")}</p>
               ) : (
                 <div className="space-y-1">
                   {combined.map((item, i) => {
@@ -1279,7 +1279,7 @@ function LeaderboardViewContent() {
                           setParticipantBossName(item.name);
                         }
                       }}
-                      className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-[#18181b]/50 transition text-left ${isAdjustment ? "cursor-default" : "hover:bg-[#27272a]/50 cursor-pointer"}`}
+                      className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-(--g-18181b)/50 transition text-left ${isAdjustment ? "cursor-default" : "hover:bg-(--g-27272a)/50 cursor-pointer"}`}
                     >
                       {isAdjustment ? (
                         <Plus className="w-3.5 h-3.5 text-purple-400 shrink-0" />
@@ -1293,7 +1293,7 @@ function LeaderboardViewContent() {
                           className="w-5 h-5 rounded shrink-0"
                         />
                       )}
-                      <span className="text-sm text-[#fafafa]">{item.name}</span>
+                      <span className="text-sm text-(--g-fafafa)">{item.name}</span>
                       {!isAdjustment && !isActivity && item.guild_name && (
                         <span
                           className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium border ${guildColor(item.guild_name).bg} ${guildColor(item.guild_name).text} ${guildColor(item.guild_name).border}`}
@@ -1305,7 +1305,7 @@ function LeaderboardViewContent() {
                       <span className={`text-[11px] font-medium ml-auto mr-2 ${isAdjustment ? (item.points >= 0 ? "text-emerald-400" : "text-red-400") : "text-amber-400"}`}>
                         {isAdjustment && item.points >= 0 ? "+" : ""}{item.points}
                       </span>
-                      <span className="text-[11px] text-[#52525b]">
+                      <span className="text-[11px] text-(--g-52525b)">
                         {new Date(item.time).toLocaleString(LOCALE, { timeZone: userTz,
                           month: "short",
                           day: "numeric",
@@ -1338,13 +1338,13 @@ function LeaderboardViewContent() {
       {adjustMember && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setAdjustMember(null)} />
-          <div className="relative bg-[#09090b] border border-[#27272a] rounded-xl w-full max-w-sm shadow-2xl">
-            <div className="flex items-center justify-between p-4 border-b border-[#27272a]">
+          <div className="relative bg-(--g-09090b) border border-(--g-27272a) rounded-xl w-full max-w-sm shadow-2xl">
+            <div className="flex items-center justify-between p-4 border-b border-(--g-27272a)">
               <div>
-                <h3 className="text-sm font-bold text-[#fafafa]">{tr("Adjust Points")}</h3>
-                <p className="text-xs text-[#a1a1aa]">{trj("{name} · Current: {points} pt{v1}", { name: adjustMember.name, points: adjustMember.points, v1: adjustMember.points !== 1 ? "s" : "" })}</p>
+                <h3 className="text-sm font-bold text-(--g-fafafa)">{tr("Adjust Points")}</h3>
+                <p className="text-xs text-(--g-a1a1aa)">{trj("{name} · Current: {points} pt{v1}", { name: adjustMember.name, points: adjustMember.points, v1: adjustMember.points !== 1 ? "s" : "" })}</p>
               </div>
-              <button onClick={() => setAdjustMember(null)} className="text-[#a1a1aa] hover:text-[#fafafa] transition p-1">
+              <button onClick={() => setAdjustMember(null)} className="text-(--g-a1a1aa) hover:text-(--g-fafafa) transition p-1">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -1358,7 +1358,7 @@ function LeaderboardViewContent() {
                     className={`flex-1 py-1.5 rounded-md text-xs font-medium transition ${
                       adjustValue === v
                         ? (v > 0 ? "bg-emerald-900/40 border border-emerald-700 text-emerald-400" : "bg-red-900/40 border border-red-700 text-red-400")
-                        : "bg-[#18181b] text-[#a1a1aa] hover:text-[#fafafa] border border-[#27272a]"
+                        : "bg-(--g-18181b) text-(--g-a1a1aa) hover:text-(--g-fafafa) border border-(--g-27272a)"
                     }`}
                   >
                     {v > 0 ? `+${v}` : v}
@@ -1368,42 +1368,42 @@ function LeaderboardViewContent() {
 
               {/* Custom value */}
               <div>
-                <label className="text-xs text-[#a1a1aa] block mb-1">{tr("Custom value")}</label>
+                <label className="text-xs text-(--g-a1a1aa) block mb-1">{tr("Custom value")}</label>
                 <input
                   type="number"
                   value={adjustValue}
                   onChange={(e) => setAdjustValue(parseInt(e.target.value) || 0)}
-                  className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-[#fafafa] text-sm outline-none focus:ring-2 focus:ring-[#fafafa]/30/50 focus:border-[#27272a]"
+                  className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-(--g-fafafa) text-sm outline-none focus:ring-2 focus:ring-(--g-fafafa)/30/50 focus:border-(--g-27272a)"
                   placeholder={tr("e.g. -2 or 5")}
                 />
               </div>
 
               {/* Reason */}
               <div>
-                <label className="text-xs text-[#a1a1aa] block mb-1">{tr("Reason (optional)")}</label>
+                <label className="text-xs text-(--g-a1a1aa) block mb-1">{tr("Reason (optional)")}</label>
                 <input
                   type="text"
                   value={adjustReason}
                   onChange={(e) => setAdjustReason(e.target.value)}
-                  className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-[#fafafa] text-sm outline-none focus:ring-2 focus:ring-[#fafafa]/30/50 focus:border-[#27272a]"
+                  className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-(--g-fafafa) text-sm outline-none focus:ring-2 focus:ring-(--g-fafafa)/30/50 focus:border-(--g-27272a)"
                   placeholder={tr("e.g. Not following instructions")}
                 />
               </div>
 
               {adjustError && (
-                <p className="text-xs text-red-400 bg-[#18181b] rounded-lg px-3 py-2">{adjustError}</p>
+                <p className="text-xs text-red-400 bg-(--g-18181b) rounded-lg px-3 py-2">{adjustError}</p>
               )}
 
               {/* New total preview */}
-              <div className="flex items-center justify-between bg-[#18181b] rounded-lg px-3 py-2">
-                <span className="text-xs text-[#a1a1aa]">{tr("New total")}</span>
-                <span className={`text-sm font-bold tabular-nums ${adjustMember.points + adjustValue > adjustMember.points ? "text-emerald-400" : adjustMember.points + adjustValue < adjustMember.points ? "text-red-400" : "text-[#fafafa]"}`}>{trj("{v1} pt{v2}", { v1: adjustMember.points + adjustValue, v2: (adjustMember.points + adjustValue) !== 1 ? "s" : "" })}</span>
+              <div className="flex items-center justify-between bg-(--g-18181b) rounded-lg px-3 py-2">
+                <span className="text-xs text-(--g-a1a1aa)">{tr("New total")}</span>
+                <span className={`text-sm font-bold tabular-nums ${adjustMember.points + adjustValue > adjustMember.points ? "text-emerald-400" : adjustMember.points + adjustValue < adjustMember.points ? "text-red-400" : "text-(--g-fafafa)"}`}>{trj("{v1} pt{v2}", { v1: adjustMember.points + adjustValue, v2: (adjustMember.points + adjustValue) !== 1 ? "s" : "" })}</span>
               </div>
 
               <div className="flex gap-2">
                 <button
                   onClick={() => setAdjustMember(null)}
-                  className="flex-1 py-2 rounded-lg font-medium bg-[#18181b] text-[#d4d4d8] hover:bg-[#27272a] transition text-sm"
+                  className="flex-1 py-2 rounded-lg font-medium bg-(--g-18181b) text-(--g-d4d4d8) hover:bg-(--g-27272a) transition text-sm"
                 >{tr("Cancel")}</button>
                 <button
                   onClick={async () => {
@@ -1427,7 +1427,7 @@ function LeaderboardViewContent() {
                       ? "bg-emerald-500/10 border border-emerald-800 text-emerald-400 hover:bg-emerald-900/50"
                       : adjustValue < 0
                         ? "bg-red-900/30 border border-red-800 text-red-400 hover:bg-red-900/50"
-                        : "bg-[#18181b] text-[#71717a]"
+                        : "bg-(--g-18181b) text-(--g-71717a)"
                   }`}
                 >
                   {adjustLoading ? (
@@ -1456,20 +1456,20 @@ function LeaderboardViewContent() {
         return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowAdjustHistory(null)} />
-          <div className="relative bg-[#09090b] border border-[#27272a] rounded-xl w-full max-w-md shadow-2xl max-h-[80vh] flex flex-col">
-            <div className="flex items-center justify-between p-3 border-b border-[#27272a] shrink-0">
-              <h3 className="text-[#fafafa] font-bold text-xs flex items-center gap-2">
+          <div className="relative bg-(--g-09090b) border border-(--g-27272a) rounded-xl w-full max-w-md shadow-2xl max-h-[80vh] flex flex-col">
+            <div className="flex items-center justify-between p-3 border-b border-(--g-27272a) shrink-0">
+              <h3 className="text-(--g-fafafa) font-bold text-xs flex items-center gap-2">
                 <Edit3 className="w-3.5 h-3.5 text-purple-400" />{trj("{v1} Point History ({length})", { v1: showAdjustHistory === "__all__" ? tr("All") : showAdjustHistory, length: filteredAdjustments.length })}</h3>
-              <button onClick={() => setShowAdjustHistory(null)} className="text-[#a1a1aa] hover:text-[#fafafa] p-1">
+              <button onClick={() => setShowAdjustHistory(null)} className="text-(--g-a1a1aa) hover:text-(--g-fafafa) p-1">
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="overflow-y-auto p-2 space-y-1 flex-1">
               {filteredAdjustments.length === 0 ? (
-                <p className="text-xs text-[#71717a] text-center py-8">{tr("No adjustments for this guild yet.")}</p>
+                <p className="text-xs text-(--g-71717a) text-center py-8">{tr("No adjustments for this guild yet.")}</p>
               ) : (
                 filteredAdjustments.map((adj) => (
-                  <div key={adj.id} className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-[#18181b]/50 border border-[#27272a]/50">
+                  <div key={adj.id} className="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-(--g-18181b)/50 border border-(--g-27272a)/50">
                     <div className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[11px] font-bold ${
                       adj.points > 0 ? "bg-emerald-500/10 text-emerald-400" : "bg-red-900/30 text-red-400"
                     }`}>
@@ -1477,12 +1477,12 @@ function LeaderboardViewContent() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] text-[#fafafa] font-medium">{adj.member_name}</span>
+                        <span className="text-[11px] text-(--g-fafafa) font-medium">{adj.member_name}</span>
                       </div>
                       {adj.reason && (
-                        <p className="text-[11px] text-[#a1a1aa] mt-0.5">{adj.reason}</p>
+                        <p className="text-[11px] text-(--g-a1a1aa) mt-0.5">{adj.reason}</p>
                       )}
-                      <p className="text-[11px] text-[#52525b] mt-0.5">{trj("by {adjusted_by_name} · {v1}", { adjusted_by_name: adj.adjusted_by_name, v1: new Date(adj.created_at).toLocaleString() })}</p>
+                      <p className="text-[11px] text-(--g-52525b) mt-0.5">{trj("by {adjusted_by_name} · {v1}", { adjusted_by_name: adj.adjusted_by_name, v1: new Date(adj.created_at).toLocaleString() })}</p>
                     </div>
                   </div>
                 ))
@@ -1497,28 +1497,28 @@ function LeaderboardViewContent() {
       {showFinalizeConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowFinalizeConfirm(null)} />
-          <div className="relative bg-[#18181b] border border-[#27272a] rounded-xl w-full max-w-sm shadow-lg p-6 space-y-4">
+          <div className="relative bg-(--g-18181b) border border-(--g-27272a) rounded-xl w-full max-w-sm shadow-lg p-6 space-y-4">
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#27272a] flex items-center justify-center shrink-0 ring-1 ring-[#27272a]">
-                <AlertTriangle className="w-5 h-5 text-[#a1a1aa]" />
+              <div className="w-10 h-10 rounded-full bg-(--g-27272a) flex items-center justify-center shrink-0 ring-1 ring-(--g-27272a)">
+                <AlertTriangle className="w-5 h-5 text-(--g-a1a1aa)" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-[#fafafa]">{trj("Finalize {showFinalizeConfirm}", { showFinalizeConfirm })}</h3>
-                <p className="text-xs text-[#71717a] mt-1">{tr("Save current rankings as a snapshot and reset points.")}</p>
+                <h3 className="text-sm font-semibold text-(--g-fafafa)">{trj("Finalize {showFinalizeConfirm}", { showFinalizeConfirm })}</h3>
+                <p className="text-xs text-(--g-71717a) mt-1">{tr("Save current rankings as a snapshot and reset points.")}</p>
               </div>
             </div>
             <div>
-              <label className="text-xs text-[#71717a] block mb-1">{tr("Finalized at (server timezone)")}</label>
+              <label className="text-xs text-(--g-71717a) block mb-1">{tr("Finalized at (server timezone)")}</label>
               <input
                 type="datetime-local"
                 value={finalizeTime}
                 onChange={(e) => setFinalizeTime(e.target.value)}
-                className="w-full bg-[#27272a] border border-[#3f3f46] rounded-lg px-3 py-2 text-sm text-[#fafafa] outline-none focus:border-[#52525b] [color-scheme:dark]"
+                className="w-full bg-(--g-27272a) border border-(--g-3f3f46) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) outline-none focus:border-(--g-52525b) [color-scheme:dark]"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button onClick={() => setShowFinalizeConfirm(null)} disabled={finalizing}
-                className="px-4 py-2 rounded-md text-sm text-[#71717a] hover:text-[#fafafa] transition disabled:opacity-50">{tr("Cancel")}</button>
+                className="px-4 py-2 rounded-md text-sm text-(--g-71717a) hover:text-(--g-fafafa) transition disabled:opacity-50">{tr("Cancel")}</button>
               <button onClick={async () => {
                 setFinalizing(true);
                 const guildName = showFinalizeConfirm!;
@@ -1576,7 +1576,7 @@ function LeaderboardViewContent() {
                 } catch { toast("error", tr("Failed to finalize")); }
                 finally { setFinalizing(false); }
               }} disabled={finalizing}
-                className="px-4 py-2 rounded-md text-sm font-medium bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] transition disabled:opacity-50 flex items-center gap-2">
+                className="px-4 py-2 rounded-md text-sm font-medium bg-(--g-fafafa) hover:bg-(--g-e4e4e7) text-(--g-09090b) transition disabled:opacity-50 flex items-center gap-2">
                 {finalizing && <Loader2 className="w-3.5 h-3.5 animate-spin" />}{tr("Finalize")}</button>
             </div>
           </div>
@@ -1587,20 +1587,20 @@ function LeaderboardViewContent() {
       {showUnfinalizeConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setShowUnfinalizeConfirm(null)} />
-          <div className="relative bg-[#18181b] border border-[#27272a] rounded-xl w-full max-w-sm shadow-lg p-6 space-y-4">
+          <div className="relative bg-(--g-18181b) border border-(--g-27272a) rounded-xl w-full max-w-sm shadow-lg p-6 space-y-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5 text-red-400" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Undo Finalization")}</h3>
-                <p className="text-xs text-[#71717a] mt-1">{tr("Delete this snapshot and restore the previous reset date. Points will be recalculated from the earlier period.")}</p>
+                <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Undo Finalization")}</h3>
+                <p className="text-xs text-(--g-71717a) mt-1">{tr("Delete this snapshot and restore the previous reset date. Points will be recalculated from the earlier period.")}</p>
               </div>
             </div>
-            <p className="text-xs text-[#a1a1aa] bg-[#0d0d11] rounded p-2">{trj("{label} snapshot — rankings will be lost.", { label: showUnfinalizeConfirm.label })}</p>
+            <p className="text-xs text-(--g-a1a1aa) bg-(--g-0d0d11) rounded p-2">{trj("{label} snapshot — rankings will be lost.", { label: showUnfinalizeConfirm.label })}</p>
             <div className="flex justify-end gap-2">
               <button onClick={() => setShowUnfinalizeConfirm(null)} disabled={unfinalizing}
-                className="px-4 py-2 rounded-md text-sm text-[#71717a] hover:text-[#fafafa] transition disabled:opacity-50">{tr("Cancel")}</button>
+                className="px-4 py-2 rounded-md text-sm text-(--g-71717a) hover:text-(--g-fafafa) transition disabled:opacity-50">{tr("Cancel")}</button>
               <button onClick={async () => {
                 setUnfinalizing(true);
                 try {
@@ -1672,31 +1672,31 @@ function ParticipantModalInline({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-[#09090b] border border-[#27272a] rounded-xl w-full max-w-xs shadow-2xl max-h-[80vh] flex flex-col">
-        <div className="flex items-center justify-between p-4 border-b border-[#27272a] shrink-0">
+      <div className="relative bg-(--g-09090b) border border-(--g-27272a) rounded-xl w-full max-w-xs shadow-2xl max-h-[80vh] flex flex-col">
+        <div className="flex items-center justify-between p-4 border-b border-(--g-27272a) shrink-0">
           <div>
-            <h3 className="text-sm font-bold text-[#fafafa]">{bossName}</h3>
-            <p className="text-[11px] text-[#71717a]">{new Date(deathTime).toLocaleString()}</p>
+            <h3 className="text-sm font-bold text-(--g-fafafa)">{bossName}</h3>
+            <p className="text-[11px] text-(--g-71717a)">{new Date(deathTime).toLocaleString()}</p>
           </div>
-          <button onClick={onClose} className="text-[#a1a1aa] hover:text-[#fafafa] transition p-1">
+          <button onClick={onClose} className="text-(--g-a1a1aa) hover:text-(--g-fafafa) transition p-1">
             <X className="w-4 h-4" />
           </button>
         </div>
         <div className="p-4 overflow-y-auto flex-1">
           {isLoading2 ? (
             <div className="flex items-center justify-center py-8">
-              <Loader2 className="w-5 h-5 text-[#71717a] animate-spin" />
+              <Loader2 className="w-5 h-5 text-(--g-71717a) animate-spin" />
             </div>
           ) : allAttendees.length === 0 ? (
-            <p className="text-sm text-[#71717a] text-center py-4">{tr("No participants recorded.")}</p>
+            <p className="text-sm text-(--g-71717a) text-center py-4">{tr("No participants recorded.")}</p>
           ) : (
             <div>
-              <p className="text-[11px] font-medium text-[#a1a1aa] uppercase tracking-wider mb-2">{trj("Participants ({length})", { length: allAttendees.length })}</p>
+              <p className="text-[11px] font-medium text-(--g-a1a1aa) uppercase tracking-wider mb-2">{trj("Participants ({length})", { length: allAttendees.length })}</p>
               <div className="space-y-1">
                 {allAttendees.map((a) => (
-                  <div key={a.id} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#18181b]/50">
-                    <Users className="w-3.5 h-3.5 text-[#a1a1aa] shrink-0" />
-                    <span className="text-sm text-[#fafafa]">{memberMap.get(a.member_id) ?? tr("Unknown")}</span>
+                  <div key={a.id} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-(--g-18181b)/50">
+                    <Users className="w-3.5 h-3.5 text-(--g-a1a1aa) shrink-0" />
+                    <span className="text-sm text-(--g-fafafa)">{memberMap.get(a.member_id) ?? tr("Unknown")}</span>
                   </div>
                 ))}
               </div>

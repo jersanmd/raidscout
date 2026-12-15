@@ -40,15 +40,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const icons: Record<ToastType, ReactNode> = {
-    success: <CheckCircle className="w-4 h-4 text-[#a1a1aa]" />,
-    error: <XCircle className="w-4 h-4 text-[#a1a1aa]" />,
-    warning: <AlertTriangle className="w-4 h-4 text-[#a1a1aa]" />,
+    success: <CheckCircle className="w-4 h-4 text-(--g-a1a1aa)" />,
+    error: <XCircle className="w-4 h-4 text-(--g-a1a1aa)" />,
+    warning: <AlertTriangle className="w-4 h-4 text-(--g-a1a1aa)" />,
   };
 
   const bgColors: Record<ToastType, string> = {
-    success: "bg-[#18181b] border-[#27272a]",
-    error: "bg-[#18181b] border-[#27272a]",
-    warning: "bg-[#18181b] border-[#27272a]",
+    success: "bg-(--g-18181b) border-(--g-27272a)",
+    error: "bg-(--g-18181b) border-(--g-27272a)",
+    warning: "bg-(--g-18181b) border-(--g-27272a)",
   };
 
   return (
@@ -62,8 +62,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             className={`flex items-center gap-2 px-4 py-3 rounded-lg border text-sm shadow-lg animate-slide-up ${bgColors[t.type]}`}
           >
             {icons[t.type]}
-            <span className="text-[#fafafa] flex-1">{t.message}</span>
-            <button onClick={() => removeToast(t.id)} className="text-[#71717a] hover:text-[#fafafa] shrink-0">
+            <span className="text-(--g-fafafa) flex-1">{t.message}</span>
+            <button onClick={() => removeToast(t.id)} className="text-(--g-71717a) hover:text-(--g-fafafa) shrink-0">
               <X className="w-3.5 h-3.5" />
             </button>
           </div>

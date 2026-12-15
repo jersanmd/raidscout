@@ -638,7 +638,7 @@ export function WeeklyScheduleView() {
   if (isLoading && !weekLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-8 h-8 text-[#a1a1aa] animate-spin" />
+        <Loader2 className="w-8 h-8 text-(--g-a1a1aa) animate-spin" />
       </div>
     );
   }
@@ -654,11 +654,11 @@ export function WeeklyScheduleView() {
       {/* Copy-mode banner */}
       {copySource && (
         <div className="mb-4 p-3 rounded-lg bg-blue-900/20 border border-blue-700/40 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm text-[#d4d4d8]">
+          <div className="flex items-center gap-2 text-sm text-(--g-d4d4d8)">
             <CopyCheck className="w-4 h-4 text-blue-400" />
-            <span>{tr("Copying attendance from")}{" "}<span className="font-semibold text-[#fafafa]">{copySource.bossName}</span>{" "}{trj("({deathDate}). Click a killed boss to paste.", { deathDate: copySource.deathDate })}</span>
+            <span>{tr("Copying attendance from")}{" "}<span className="font-semibold text-(--g-fafafa)">{copySource.bossName}</span>{" "}{trj("({deathDate}). Click a killed boss to paste.", { deathDate: copySource.deathDate })}</span>
           </div>
-          <button onClick={handleCopyCancel} className="shrink-0 p-1 rounded hover:bg-[#27272a] text-[#a1a1aa] hover:text-[#fafafa] transition">
+          <button onClick={handleCopyCancel} className="shrink-0 p-1 rounded hover:bg-(--g-27272a) text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -683,20 +683,20 @@ export function WeeklyScheduleView() {
       {/* Activity copy banner */}
       {activityCopySource && (
         <div className="mb-4 p-2.5 rounded-lg bg-blue-900/20 border border-blue-700/40 text-blue-400 text-xs font-medium flex items-center gap-2">
-          <Copy className="w-3.5 h-3.5" />{tr("Copying attendance from")}{" "}<span className="text-[#fafafa]">{activityCopySource.activityName}</span>{" "}{tr("— click another completed activity to paste.")}<button onClick={() => setActivityCopySource(null)} className="ml-auto p-0.5 rounded hover:bg-blue-800/30 transition"><X className="w-3.5 h-3.5" /></button>
+          <Copy className="w-3.5 h-3.5" />{tr("Copying attendance from")}{" "}<span className="text-(--g-fafafa)">{activityCopySource.activityName}</span>{" "}{tr("— click another completed activity to paste.")}<button onClick={() => setActivityCopySource(null)} className="ml-auto p-0.5 rounded hover:bg-blue-800/30 transition"><X className="w-3.5 h-3.5" /></button>
         </div>
       )}
 
       {/* Copy confirm dialog */}
       {copyConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={() => setCopyConfirm(null)}>
-          <div className="bg-[#18181b] border border-[#3f3f46] rounded-xl p-6 max-w-sm w-full mx-4 shadow-2xl" onClick={e => e.stopPropagation()}>
-            <h3 className="text-[#fafafa] font-semibold mb-2">{tr("Copy Attendance")}</h3>
-            <p className="text-sm text-[#a1a1aa] mb-4">{tr("Copy all attendance from")}{" "}<span className="text-[#fafafa] font-medium">{copySource?.bossName}</span>{" "}{tr("to")}{" "}<span className="text-[#fafafa] font-medium">{copyConfirm.bossName}</span>?
+          <div className="bg-(--g-18181b) border border-(--g-3f3f46) rounded-xl p-6 max-w-sm w-full mx-4 shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="text-(--g-fafafa) font-semibold mb-2">{tr("Copy Attendance")}</h3>
+            <p className="text-sm text-(--g-a1a1aa) mb-4">{tr("Copy all attendance from")}{" "}<span className="text-(--g-fafafa) font-medium">{copySource?.bossName}</span>{" "}{tr("to")}{" "}<span className="text-(--g-fafafa) font-medium">{copyConfirm.bossName}</span>?
             </p>
-            <p className="text-[11px] text-[#71717a] mb-5">{tr("Members already on the target will be skipped.")}</p>
+            <p className="text-[11px] text-(--g-71717a) mb-5">{tr("Members already on the target will be skipped.")}</p>
             <div className="flex gap-3 justify-end">
-              <button onClick={() => setCopyConfirm(null)} disabled={copyAttendance.isPending} className="px-4 py-2 rounded-lg text-sm bg-[#27272a] text-[#d4d4d8] hover:bg-[#3f3f46] transition">{tr("Cancel")}</button>
+              <button onClick={() => setCopyConfirm(null)} disabled={copyAttendance.isPending} className="px-4 py-2 rounded-lg text-sm bg-(--g-27272a) text-(--g-d4d4d8) hover:bg-(--g-3f3f46) transition">{tr("Cancel")}</button>
               <button onClick={handleCopyConfirm} disabled={copyAttendance.isPending} className="px-4 py-2 rounded-lg text-sm bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-60 transition flex items-center gap-2">
                 {copyAttendance.isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}{tr("Copy")}</button>
             </div>
@@ -705,26 +705,26 @@ export function WeeklyScheduleView() {
       )}
 
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-bold text-[#fafafa]">{tr("Weekly Schedule")}</h2>
+        <h2 className="text-xl font-bold text-(--g-fafafa)">{tr("Weekly Schedule")}</h2>
         <div className="flex items-center gap-3">
-          <button onClick={() => { setWeekLoading(true); setWeekOffset(w => w - 1); }} disabled={prevWeekDisabled} className="px-3 py-1.5 rounded-lg text-xs bg-[#18181b] border border-[#27272a] text-[#d4d4d8] hover:bg-[#27272a] disabled:opacity-30 disabled:cursor-not-allowed transition">{tr("← Previous Week")}</button>
-          <span className="text-sm text-[#a1a1aa] font-medium">{weekOffset === 0 ? tr("This Week") : weekOffset === 1 ? tr("Next Week") : weekOffset > 0 ? tr("{weekOffset} weeks ahead", { weekOffset }) : weekOffset === -1 ? tr("Last Week") : tr("{weekOffset} weeks ago", { weekOffset: Math.abs(weekOffset) })}</span>
-          <button onClick={() => { setWeekLoading(true); setWeekOffset(w => w + 1); }} disabled={nextWeekDisabled} className="px-3 py-1.5 rounded-lg text-xs bg-[#18181b] border border-[#27272a] text-[#d4d4d8] hover:bg-[#27272a] disabled:opacity-30 disabled:cursor-not-allowed transition">{tr("Next Week →")}</button>
+          <button onClick={() => { setWeekLoading(true); setWeekOffset(w => w - 1); }} disabled={prevWeekDisabled} className="px-3 py-1.5 rounded-lg text-xs bg-(--g-18181b) border border-(--g-27272a) text-(--g-d4d4d8) hover:bg-(--g-27272a) disabled:opacity-30 disabled:cursor-not-allowed transition">{tr("← Previous Week")}</button>
+          <span className="text-sm text-(--g-a1a1aa) font-medium">{weekOffset === 0 ? tr("This Week") : weekOffset === 1 ? tr("Next Week") : weekOffset > 0 ? tr("{weekOffset} weeks ahead", { weekOffset }) : weekOffset === -1 ? tr("Last Week") : tr("{weekOffset} weeks ago", { weekOffset: Math.abs(weekOffset) })}</span>
+          <button onClick={() => { setWeekLoading(true); setWeekOffset(w => w + 1); }} disabled={nextWeekDisabled} className="px-3 py-1.5 rounded-lg text-xs bg-(--g-18181b) border border-(--g-27272a) text-(--g-d4d4d8) hover:bg-(--g-27272a) disabled:opacity-30 disabled:cursor-not-allowed transition">{tr("Next Week →")}</button>
         </div>
       </div>
 
       {(!pageReady || weekLoading || attendanceLoading) ? (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60">
           <div className="flex flex-col items-center gap-3">
-            <Loader2 className="w-8 h-8 text-[#a1a1aa] animate-spin" />
-            <span className="text-sm text-[#a1a1aa]">{tr("Fetching data...")}</span>
+            <Loader2 className="w-8 h-8 text-(--g-a1a1aa) animate-spin" />
+            <span className="text-sm text-(--g-a1a1aa)">{tr("Fetching data...")}</span>
           </div>
         </div>
       ) : null}
 
       {isLoading ? (
         <div className="flex items-center justify-center py-16">
-          <Loader2 className="w-8 h-8 text-[#a1a1aa] animate-spin" />
+          <Loader2 className="w-8 h-8 text-(--g-a1a1aa) animate-spin" />
         </div>
       ) : (<>
       {/* Mobile: list view */}
@@ -734,14 +734,14 @@ export function WeeklyScheduleView() {
             key={day.day}
             className={`rounded-xl border p-4 transition-all duration-300 ${
               day.isToday
-                ? "border-[#27272a] bg-[#18181b] shadow-sm "
-                : "border-[#27272a] bg-[#18181b] hover:border-[#3f3f46]"
+                ? "border-(--g-27272a) bg-(--g-18181b) shadow-sm "
+                : "border-(--g-27272a) bg-(--g-18181b) hover:border-(--g-3f3f46)"
             }`}
           >
             <div className="flex items-center justify-between mb-3">
               <div>
-                <span className={`font-semibold ${day.isToday ? "text-[#fafafa]" : "text-[#a1a1aa]"}`}>{day.dayName}</span>
-                <span className="text-[#71717a] text-sm ml-2">
+                <span className={`font-semibold ${day.isToday ? "text-(--g-fafafa)" : "text-(--g-a1a1aa)"}`}>{day.dayName}</span>
+                <span className="text-(--g-71717a) text-sm ml-2">
                   {day.date.toLocaleDateString(LOCALE, { timeZone: userTz,
                     month: "short",
                     day: "numeric",
@@ -749,12 +749,12 @@ export function WeeklyScheduleView() {
                 </span>
               </div>
               {day.isToday && (
-                <span className="text-[11px] font-medium text-[#71717a]">{tr("Today")}</span>
+                <span className="text-[11px] font-medium text-(--g-71717a)">{tr("Today")}</span>
               )}
             </div>
 
             {day.spawns.length === 0 && day.activities.length === 0 ? (
-              <p className="text-[#52525b] text-sm">{tr("No events")}</p>
+              <p className="text-(--g-52525b) text-sm">{tr("No events")}</p>
             ) : (
               <div className="space-y-2">
                 {(() => {
@@ -791,14 +791,14 @@ export function WeeklyScheduleView() {
                         }}
                         className={`flex items-center justify-between py-1.5 px-2 rounded-lg transition-all duration-200 ${
                           isCopySource ? "bg-blue-900/20 border border-blue-700/50" :
-                          isCopyTarget ? "bg-[#0d0d10] border border-blue-700/30 cursor-pointer hover:bg-blue-900/20 hover:border-blue-600/50" :
-                          isDeathEvent ? "bg-[#0d0d10] border border-[#27272a] cursor-pointer hover:bg-[#18181b]" :
-                          (isViewer && !viewerCanMarkDied) || (!isViewer && !isStaff) ? "bg-[#18181b] cursor-default opacity-60" :
-                          "bg-[#1c1c20] border border-[#27272a] cursor-pointer hover:bg-[#27272a] hover:border-[#52525b] hover:scale-[1.01]"
+                          isCopyTarget ? "bg-(--g-0d0d10) border border-blue-700/30 cursor-pointer hover:bg-blue-900/20 hover:border-blue-600/50" :
+                          isDeathEvent ? "bg-(--g-0d0d10) border border-(--g-27272a) cursor-pointer hover:bg-(--g-18181b)" :
+                          (isViewer && !viewerCanMarkDied) || (!isViewer && !isStaff) ? "bg-(--g-18181b) cursor-default opacity-60" :
+                          "bg-(--g-1c1c20) border border-(--g-27272a) cursor-pointer hover:bg-(--g-27272a) hover:border-(--g-52525b) hover:scale-[1.01]"
                         }`}>
                         <div className="flex items-center gap-2">
-                          <span className={`w-2 h-2 rounded-full ${isDeathEvent ? "bg-[#a1a1aa]" : "bg-[#a1a1aa]"}`} />
-                          <span className="text-[#fafafa] text-sm">{s.boss.name}</span>
+                          <span className={`w-2 h-2 rounded-full ${isDeathEvent ? "bg-(--g-a1a1aa)" : "bg-(--g-a1a1aa)"}`} />
+                          <span className="text-(--g-fafafa) text-sm">{s.boss.name}</span>
                           {isDeathEvent && (
                             <span className="text-[11px] text-red-400 inline-flex items-center gap-1">{tr("Killed")}{" "}<Users className="w-3 h-3" />
                               {attCount > 0 && (
@@ -811,7 +811,7 @@ export function WeeklyScheduleView() {
                         </div>
                         <div className="flex items-center gap-2">
                           <div className="text-right">
-                            <span className="text-[#a1a1aa] text-sm">{s.nextSpawn?.toLocaleTimeString(LOCALE, { timeZone: userTz, hour: "2-digit", minute: "2-digit" })}</span>
+                            <span className="text-(--g-a1a1aa) text-sm">{s.nextSpawn?.toLocaleTimeString(LOCALE, { timeZone: userTz, hour: "2-digit", minute: "2-digit" })}</span>
                             {(() => {
                               let gName: string | null | undefined;
                               if (isDeathEvent && s.deathRecord) {
@@ -827,7 +827,7 @@ export function WeeklyScheduleView() {
                           {isDeathEvent && s.deathRecord && !isCopyTarget && attCount > 0 && !isViewer && isStaff && (
                             <button
                               onClick={(e) => { e.stopPropagation(); handleCopyStart(s.deathRecord!.id, s.boss.name, new Date(s.deathRecord!.death_time).toLocaleDateString(LOCALE, { month: "short", day: "numeric" })); }}
-                              className="p-1 rounded hover:bg-[#27272a] text-[#52525b] hover:text-[#a1a1aa] transition"
+                              className="p-1 rounded hover:bg-(--g-27272a) text-(--g-52525b) hover:text-(--g-a1a1aa) transition"
                               title={tr("Copy attendance to another boss")}
                             >
                               <Copy className="w-3 h-3" />
@@ -854,15 +854,15 @@ export function WeeklyScheduleView() {
                           }
                         }}
                         className={`flex items-center justify-between py-1.5 px-2 rounded-lg transition-all duration-200 ${
-                          isFinished ? "bg-[#0d0d10] border border-[#27272a] cursor-pointer hover:bg-[#18181b]" :
+                          isFinished ? "bg-(--g-0d0d10) border border-(--g-27272a) cursor-pointer hover:bg-(--g-18181b)" :
                           isActive ? "bg-emerald-900/20 border border-emerald-800/50 cursor-pointer hover:bg-emerald-900/30 hover:border-emerald-700/50 hover:scale-[1.01]" :
-                          !canFinish ? "bg-[#18181b] cursor-default opacity-60" :
-                          "bg-[#1c1c20] border border-[#27272a] cursor-pointer hover:bg-[#27272a] hover:border-[#52525b] hover:scale-[1.01]"
+                          !canFinish ? "bg-(--g-18181b) cursor-default opacity-60" :
+                          "bg-(--g-1c1c20) border border-(--g-27272a) cursor-pointer hover:bg-(--g-27272a) hover:border-(--g-52525b) hover:scale-[1.01]"
                         }`}
                       >
                         <div className="flex items-center gap-2">
-                          <span className={`w-2 h-2 rounded-full ${isActive ? "bg-emerald-400" : isFinished ? "bg-[#a1a1aa]" : "bg-blue-400"}`} />
-                          <span className="text-[#fafafa] text-sm">{info.activity.name}</span>
+                          <span className={`w-2 h-2 rounded-full ${isActive ? "bg-emerald-400" : isFinished ? "bg-(--g-a1a1aa)" : "bg-blue-400"}`} />
+                          <span className="text-(--g-fafafa) text-sm">{info.activity.name}</span>
                           {isFinished && (
                             <span className="text-[11px] text-red-400 inline-flex items-center gap-1">{tr("Finished")}{" "}<CheckCheck className="w-3 h-3" />
                             </span>
@@ -879,18 +879,18 @@ export function WeeklyScheduleView() {
                             activityCopySource?.activityInstanceId === info.activityInstance.id ? (
                               <span className="text-[11px] text-blue-400 font-medium">{tr("Source")}</span>
                             ) : activityCopySource ? (
-                              <button onClick={(e) => handleActivityCopyTarget(e, info.activityInstance!.id, info.activity.name)} className="p-0.5 rounded hover:bg-[#27272a] text-blue-400 hover:text-blue-300 transition" title={tr("Paste attendance here")}>
+                              <button onClick={(e) => handleActivityCopyTarget(e, info.activityInstance!.id, info.activity.name)} className="p-0.5 rounded hover:bg-(--g-27272a) text-blue-400 hover:text-blue-300 transition" title={tr("Paste attendance here")}>
                                 <CopyCheck className="w-3 h-3" />
                               </button>
                             ) : (
-                              <button onClick={(e) => handleActivityCopyStart(e, info.activityInstance!.id, info.activity.name)} className="p-0.5 rounded hover:bg-[#27272a] text-[#52525b] hover:text-[#a1a1aa] transition" title={tr("Copy attendance to another activity")}>
+                              <button onClick={(e) => handleActivityCopyStart(e, info.activityInstance!.id, info.activity.name)} className="p-0.5 rounded hover:bg-(--g-27272a) text-(--g-52525b) hover:text-(--g-a1a1aa) transition" title={tr("Copy attendance to another activity")}>
                                 <Copy className="w-3 h-3" />
                               </button>
                             )
                           )}
                         </div>
                         <div className="text-right">
-                          <span className="text-[#a1a1aa] text-sm">
+                          <span className="text-(--g-a1a1aa) text-sm">
                             {info.startTime.toLocaleTimeString(LOCALE, { timeZone: userTz, hour: "2-digit", minute: "2-digit" })}
                           </span>
                         </div>
@@ -911,18 +911,18 @@ export function WeeklyScheduleView() {
             key={day.day}
             className={`rounded-xl border overflow-hidden transition-all duration-300 ${
               day.isToday
-                ? "border-[#27272a] bg-[#18181b] shadow-sm"
-                : "border-[#27272a] bg-[#18181b] hover:border-[#3f3f46]"
+                ? "border-(--g-27272a) bg-(--g-18181b) shadow-sm"
+                : "border-(--g-27272a) bg-(--g-18181b) hover:border-(--g-3f3f46)"
             }`}
           >
             {/* Day header */}
             <div
               className={`text-center py-2.5 border-b ${
-                day.isToday ? "border-[#27272a] bg-[#18181b]" : "border-[#27272a]"
+                day.isToday ? "border-(--g-27272a) bg-(--g-18181b)" : "border-(--g-27272a)"
               }`}
             >
-              <div className={`font-semibold text-sm ${day.isToday ? "text-[#fafafa]" : "text-[#a1a1aa]"}`}>{day.dayName}</div>
-              <div className="text-[#71717a] text-xs">
+              <div className={`font-semibold text-sm ${day.isToday ? "text-(--g-fafafa)" : "text-(--g-a1a1aa)"}`}>{day.dayName}</div>
+              <div className="text-(--g-71717a) text-xs">
                 {day.date.toLocaleDateString(LOCALE, { timeZone: userTz,
                   month: "short",
                   day: "numeric",
@@ -933,7 +933,7 @@ export function WeeklyScheduleView() {
             {/* Spawns & Activities — merged and sorted by time */}
             <div className="p-2 space-y-1.5 min-h-[120px]">
               {(day.spawns.length === 0 && day.activities.length === 0) ? (
-                <p className="text-[#3f3f46] text-xs text-center py-4 italic">{tr("No events")}</p>
+                <p className="text-(--g-3f3f46) text-xs text-center py-4 italic">{tr("No events")}</p>
               ) : (
                 (() => {
                   // Merge spawns and activities into a single time-sorted list
@@ -979,21 +979,21 @@ export function WeeklyScheduleView() {
                         }}
                         className={`text-xs rounded px-1.5 py-1 transition-all duration-200 ${
                           isCopySource ? "bg-blue-900/20 border border-blue-700/50" :
-                          isCopyTarget ? "bg-[#0d0d10] border border-blue-700/30 cursor-pointer hover:bg-blue-900/20 hover:border-blue-600/50" :
+                          isCopyTarget ? "bg-(--g-0d0d10) border border-blue-700/30 cursor-pointer hover:bg-blue-900/20 hover:border-blue-600/50" :
                           isDeathEvent
-                            ? "bg-[#0d0d10] border border-[#27272a] cursor-pointer hover:bg-[#18181b]"
+                            ? "bg-(--g-0d0d10) border border-(--g-27272a) cursor-pointer hover:bg-(--g-18181b)"
                             : (isViewer && !viewerCanMarkDied) || (!isViewer && !isStaff)
-                            ? "bg-[#18181b] cursor-default opacity-60"
-                            : "bg-[#1c1c20] border border-[#27272a] cursor-pointer hover:bg-[#27272a] hover:border-[#52525b] hover:scale-[1.02]"
+                            ? "bg-(--g-18181b) cursor-default opacity-60"
+                            : "bg-(--g-1c1c20) border border-(--g-27272a) cursor-pointer hover:bg-(--g-27272a) hover:border-(--g-52525b) hover:scale-[1.02]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[#fafafa] font-medium truncate">{s.boss.name}</span>
+                          <span className="text-(--g-fafafa) font-medium truncate">{s.boss.name}</span>
                           <div className="flex items-center gap-1.5 shrink-0 ml-1">
                             {isDeathEvent && s.deathRecord && !isCopyTarget && attCount > 0 && !isViewer && isStaff && (
                               <button
                                 onClick={(e) => { e.stopPropagation(); handleCopyStart(s.deathRecord!.id, s.boss.name, new Date(s.deathRecord!.death_time).toLocaleDateString(LOCALE, { month: "short", day: "numeric" })); }}
-                                className="p-0.5 rounded hover:bg-[#3f3f46] text-[#52525b] hover:text-[#a1a1aa] transition"
+                                className="p-0.5 rounded hover:bg-(--g-3f3f46) text-(--g-52525b) hover:text-(--g-a1a1aa) transition"
                                 title={tr("Copy attendance to another boss")}
                               >
                                 <Copy className="w-3 h-3" />
@@ -1003,7 +1003,7 @@ export function WeeklyScheduleView() {
                               <span className="text-[11px] text-blue-400 font-medium">{tr("Paste")}</span>
                             )}
                             <div className="text-right">
-                              <div className="text-[#a1a1aa]">
+                              <div className="text-(--g-a1a1aa)">
                                 {s.nextSpawn?.toLocaleTimeString(LOCALE, { timeZone: userTz, hour: "2-digit", minute: "2-digit" })}
                               </div>
                               {(() => {
@@ -1047,20 +1047,20 @@ export function WeeklyScheduleView() {
                           }
                         }}
                         className={`text-xs rounded px-1.5 py-1 transition-all duration-200 ${
-                          isFinished ? "bg-[#0d0d10] border border-[#27272a] cursor-pointer hover:bg-[#18181b]" :
+                          isFinished ? "bg-(--g-0d0d10) border border-(--g-27272a) cursor-pointer hover:bg-(--g-18181b)" :
                           isActive ? "bg-emerald-900/20 border border-emerald-800/50 cursor-pointer hover:scale-[1.02]" :
-                          !canFinish ? "bg-[#18181b] cursor-default opacity-60" :
-                          "bg-[#1c1c20] border border-[#27272a] cursor-pointer hover:bg-[#27272a] hover:border-[#52525b] hover:scale-[1.02]"
+                          !canFinish ? "bg-(--g-18181b) cursor-default opacity-60" :
+                          "bg-(--g-1c1c20) border border-(--g-27272a) cursor-pointer hover:bg-(--g-27272a) hover:border-(--g-52525b) hover:scale-[1.02]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[#fafafa] font-medium truncate">{info.activity.name}</span>
-                          <span className="text-[#a1a1aa] shrink-0 ml-1">
+                          <span className="text-(--g-fafafa) font-medium truncate">{info.activity.name}</span>
+                          <span className="text-(--g-a1a1aa) shrink-0 ml-1">
                             {info.startTime.toLocaleTimeString(LOCALE, { timeZone: userTz, hour: "2-digit", minute: "2-digit" })}
                           </span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-emerald-400" : isFinished ? "bg-[#a1a1aa]" : "bg-blue-400"}`} />
+                          <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-emerald-400" : isFinished ? "bg-(--g-a1a1aa)" : "bg-blue-400"}`} />
                           {isFinished ? (
                             <span className="text-[11px] text-red-400">{tr("Finished")}</span>
                           ) : isActive ? (
@@ -1077,11 +1077,11 @@ export function WeeklyScheduleView() {
                             activityCopySource?.activityInstanceId === info.activityInstance.id ? (
                               <span className="text-[11px] text-blue-400 font-medium">{tr("Source")}</span>
                             ) : activityCopySource ? (
-                              <button onClick={(e) => handleActivityCopyTarget(e, info.activityInstance!.id, info.activity.name)} className="p-0.5 rounded hover:bg-[#27272a] text-blue-400 hover:text-blue-300 transition" title={tr("Paste attendance here")}>
+                              <button onClick={(e) => handleActivityCopyTarget(e, info.activityInstance!.id, info.activity.name)} className="p-0.5 rounded hover:bg-(--g-27272a) text-blue-400 hover:text-blue-300 transition" title={tr("Paste attendance here")}>
                                 <CopyCheck className="w-3 h-3" />
                               </button>
                             ) : (
-                              <button onClick={(e) => handleActivityCopyStart(e, info.activityInstance!.id, info.activity.name)} className="p-0.5 rounded hover:bg-[#27272a] text-[#52525b] hover:text-[#a1a1aa] transition" title={tr("Copy attendance to another activity")}>
+                              <button onClick={(e) => handleActivityCopyStart(e, info.activityInstance!.id, info.activity.name)} className="p-0.5 rounded hover:bg-(--g-27272a) text-(--g-52525b) hover:text-(--g-a1a1aa) transition" title={tr("Copy attendance to another activity")}>
                                 <Copy className="w-3 h-3" />
                               </button>
                             )
@@ -1171,32 +1171,32 @@ export function WeeklyScheduleView() {
       {editDeath && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setEditDeath(null)} />
-          <div className="relative bg-[#18181b] border border-[#27272a] rounded-xl p-6 w-full max-w-sm shadow-2xl">
+          <div className="relative bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-6 w-full max-w-sm shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-[#fafafa]">{tr("Edit Death Time")}</h3>
-              <button onClick={() => setEditDeath(null)} className="p-1 rounded-md text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#27272a] transition">
+              <h3 className="text-lg font-bold text-(--g-fafafa)">{tr("Edit Death Time")}</h3>
+              <button onClick={() => setEditDeath(null)} className="p-1 rounded-md text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-sm text-[#a1a1aa] mb-3">{tr("Change the recorded death time for")}{" "}<span className="text-[#fafafa] font-medium">{editDeath.bossName}</span>
+            <p className="text-sm text-(--g-a1a1aa) mb-3">{tr("Change the recorded death time for")}{" "}<span className="text-(--g-fafafa) font-medium">{editDeath.bossName}</span>
             </p>
             <input
               type="datetime-local"
               value={editDeathDate}
               onChange={(e) => setEditDeathDate(e.target.value)}
-              className="w-full bg-[#27272a] border border-[#3f3f46] rounded-lg px-3 py-2 text-sm text-[#fafafa] outline-none focus:border-[#52525b] mb-4"
+              className="w-full bg-(--g-27272a) border border-(--g-3f3f46) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) outline-none focus:border-(--g-52525b) mb-4"
               autoFocus
             />
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => setEditDeath(null)}
-                className="px-4 py-2 rounded-md text-sm text-[#d4d4d8] hover:bg-[#27272a] transition"
+                className="px-4 py-2 rounded-md text-sm text-(--g-d4d4d8) hover:bg-(--g-27272a) transition"
                 disabled={editDeathSaving}
               >{tr("Cancel")}</button>
               <button
                 onClick={handleEditDeathTime}
                 disabled={editDeathSaving}
-                className="px-4 py-2 rounded-md text-sm font-medium bg-blue-600 text-[#fafafa] hover:bg-blue-700 transition disabled:opacity-50"
+                className="px-4 py-2 rounded-md text-sm font-medium bg-blue-600 text-(--g-fafafa) hover:bg-blue-700 transition disabled:opacity-50"
               >
                 {editDeathSaving ? tr("Saving...") : tr("Save")}
               </button>
@@ -1226,21 +1226,21 @@ export function WeeklyScheduleView() {
       {editGuildDeath && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60" onClick={() => setEditGuildDeath(null)} />
-          <div className="relative bg-[#18181b] border border-[#27272a] rounded-xl p-6 w-full max-w-xs shadow-2xl">
+          <div className="relative bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-6 w-full max-w-xs shadow-2xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-[#fafafa]">{tr("Change Guild")}</h3>
-              <button onClick={() => setEditGuildDeath(null)} className="p-1 rounded-md text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#27272a] transition">
+              <h3 className="text-lg font-bold text-(--g-fafafa)">{tr("Change Guild")}</h3>
+              <button onClick={() => setEditGuildDeath(null)} className="p-1 rounded-md text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <p className="text-sm text-[#a1a1aa] mb-3">{tr("Select who killed")}{" "}<span className="text-[#fafafa] font-medium">{editGuildDeath.bossName}</span>
+            <p className="text-sm text-(--g-a1a1aa) mb-3">{tr("Select who killed")}{" "}<span className="text-(--g-fafafa) font-medium">{editGuildDeath.bossName}</span>
             </p>
-            <p className="text-[11px] text-[#71717a] mb-3">{tr("This does not affect the guild rotation sequence.")}</p>
+            <p className="text-[11px] text-(--g-71717a) mb-3">{tr("This does not affect the guild rotation sequence.")}</p>
             <div className="space-y-1 max-h-48 overflow-y-auto">
               <button
                 onClick={() => handleSetDisplayGuild(null)}
                 disabled={editGuildSaving}
-                className={`w-full text-left px-3 py-2 rounded-md text-sm transition flex items-center gap-2 ${editGuildDeath.currentGuildId === null ? "bg-violet-500/10 text-violet-300 font-medium" : "text-[#a1a1aa] hover:bg-[#27272a]"}`}
+                className={`w-full text-left px-3 py-2 rounded-md text-sm transition flex items-center gap-2 ${editGuildDeath.currentGuildId === null ? "bg-violet-500/10 text-violet-300 font-medium" : "text-(--g-a1a1aa) hover:bg-(--g-27272a)"}`}
               >
                 {editGuildDeath.currentGuildId === null && <Check className="w-3.5 h-3.5 shrink-0" />}{tr("None (use rotation)")}</button>
               {guilds.map((g) => {
@@ -1250,7 +1250,7 @@ export function WeeklyScheduleView() {
                     key={g.id}
                     onClick={() => handleSetDisplayGuild(g.id)}
                     disabled={editGuildSaving}
-                    className={`w-full text-left px-3 py-2 rounded-md text-sm transition flex items-center gap-2 ${isSelected ? "bg-violet-500/10 text-violet-300 font-medium" : "text-[#d4d4d8] hover:bg-[#27272a]"}`}
+                    className={`w-full text-left px-3 py-2 rounded-md text-sm transition flex items-center gap-2 ${isSelected ? "bg-violet-500/10 text-violet-300 font-medium" : "text-(--g-d4d4d8) hover:bg-(--g-27272a)"}`}
                   >
                     {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
                     {g.name}

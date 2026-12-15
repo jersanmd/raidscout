@@ -507,7 +507,7 @@ export function ServerSettingsView() {
   if (serversLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <Loader2 className="w-6 h-6 text-[#71717a] animate-spin" />
+        <Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" />
       </div>
     );
   }
@@ -516,8 +516,8 @@ export function ServerSettingsView() {
     const isAdmin = userRole === "admin";
     return (
       <div className="max-w-lg mx-auto px-4 py-20 text-center space-y-3">
-        <Server className="w-12 h-12 text-[#3f3f46] mx-auto" />
-        <p className="text-[#a1a1aa]">
+        <Server className="w-12 h-12 text-(--g-3f3f46) mx-auto" />
+        <p className="text-(--g-a1a1aa)">
           {isAdmin
             ? tr("As an admin, use the Admin Panel to select a server first.")
             : tr("No server selected. Create one first.")}
@@ -525,7 +525,7 @@ export function ServerSettingsView() {
         {isAdmin && (
           <button
             onClick={() => navigate("/admin")}
-            className="text-sm text-[#a1a1aa] hover:text-[#d4d4d8] transition"
+            className="text-sm text-(--g-a1a1aa) hover:text-(--g-d4d4d8) transition"
           >{tr("Go to Admin Panel →")}</button>
         )}
       </div>
@@ -1082,11 +1082,11 @@ export function ServerSettingsView() {
   return (
     <div className="max-w-[100%] 2xl:max-w-[1600px] mx-auto px-3 sm:px-4 py-4 sm:py-6 overflow-x-hidden">
       <div className="flex items-center gap-3 mb-3 sm:mb-0">
-        <button onClick={() => navigate(-1)} className="text-[#a1a1aa] hover:text-[#fafafa] p-1">
+        <button onClick={() => navigate(-1)} className="text-(--g-a1a1aa) hover:text-(--g-fafafa) p-1">
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h2 className="text-lg sm:text-xl font-bold text-[#fafafa]">{tr("Server Settings")}</h2>
-        {isOwner && <span className="text-xs bg-[#18181b] text-[#a1a1aa] px-2 py-0.5 rounded-full">{tr("Owner")}</span>}
+        <h2 className="text-lg sm:text-xl font-bold text-(--g-fafafa)">{tr("Server Settings")}</h2>
+        {isOwner && <span className="text-xs bg-(--g-18181b) text-(--g-a1a1aa) px-2 py-0.5 rounded-full">{tr("Owner")}</span>}
       </div>
 
       {/* Mobile tab bar */}
@@ -1097,8 +1097,8 @@ export function ServerSettingsView() {
           return <button key={key} onClick={() => { if (!locked) setTabAndUrl(key); }}
             disabled={locked}
             className={`shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium transition whitespace-nowrap ${
-              locked ? "text-[#3f3f46] cursor-not-allowed" :
-              tab===key ? "bg-[#27272a] text-[#fafafa]" : "text-[#71717a] hover:text-[#d4d4d8]"
+              locked ? "text-(--g-3f3f46) cursor-not-allowed" :
+              tab===key ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-71717a) hover:text-(--g-d4d4d8)"
             }`}>
             {locked && <Lock className="w-3 h-3 inline mr-1" />}
             {labels[key]}
@@ -1110,19 +1110,19 @@ export function ServerSettingsView() {
         {/* Sidebar — hidden on mobile */}
         <div className="hidden sm:block w-[220px] lg:w-[260px] shrink-0 space-y-3 sm:space-y-4 sticky top-6">
           <div className="space-y-2">
-            {canCreateServer && <button onClick={() => setShowCreateModal(true)} className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[#18181b] border border-[#27272a] text-[#fafafa] hover:bg-[#27272a] transition">
+            {canCreateServer && <button onClick={() => setShowCreateModal(true)} className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-(--g-18181b) border border-(--g-27272a) text-(--g-fafafa) hover:bg-(--g-27272a) transition">
               <Plus className="w-3.5 h-3.5" />{" "}{tr("Create New")}</button>}
             <div className="flex gap-1">
               <input type="text" value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder={tr("Invite code...")}
-                className="flex-1 bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-2 text-xs text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition" />
+                className="flex-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-2 text-xs text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition" />
               <button onClick={handleJoin} disabled={joining || !inviteCode.trim()}
-                className="px-3 py-2 rounded-lg text-xs font-medium bg-[#18181b] border border-[#27272a] text-[#fafafa] hover:bg-[#27272a] transition disabled:opacity-40">
+                className="px-3 py-2 rounded-lg text-xs font-medium bg-(--g-18181b) border border-(--g-27272a) text-(--g-fafafa) hover:bg-(--g-27272a) transition disabled:opacity-40">
                 {joining ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <LogIn className="w-3.5 h-3.5" />}
               </button>
             </div>
           </div>
           {showCreateModal && <CreateServerModal onClose={() => setShowCreateModal(false)} />}
-          <nav className="bg-[#18181b] border border-[#27272a] rounded-xl p-1 space-y-0.5">
+          <nav className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-1 space-y-0.5">
             {(["general","guilds","dkp","bosses","boss-points","boss-guilds","activities","activity-points","activity-guilds","members",...(SELF_HOSTED?[]:["integrations"]),"account",...(isOwner?["danger"]:[])] as string[]).map((key) => {
               const icons: Record<string,React.ComponentType<{className?:string}>> = {general:Settings,guilds:Shield,dkp:Coins,bosses:Skull,"boss-points":Trophy,"boss-guilds":Swords,activities:Calendar,"activity-points":Trophy,"activity-guilds":Calendar,members:Users,integrations:Bell,account:Key,danger:AlertTriangle};
               const labels: Record<string,string> = {general:tr("General"),guilds:tr("Guilds"),dkp:tr("DKP"),bosses:tr("Bosses"),"boss-points":tr("Boss Points"),"boss-guilds":tr("Boss Guild Assignments"),activities:tr("Activities"),"activity-points":tr("Activity Points"),"activity-guilds":tr("Activity Guild Assignments"),members:tr("Moderator/Permissions"),integrations:tr("Integrations"),account:tr("Account"),danger:tr("Danger")};
@@ -1131,8 +1131,8 @@ export function ServerSettingsView() {
               return <button key={key} onClick={() => { if (!locked) setTabAndUrl(key); }}
                 disabled={locked}
                 className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition ${
-                  locked ? "text-[#3f3f46] cursor-not-allowed" :
-                  tab===key ? "bg-[#27272a] text-[#fafafa]" : "text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#27272a]/50"
+                  locked ? "text-(--g-3f3f46) cursor-not-allowed" :
+                  tab===key ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-27272a)/50"
                 }`}>
                 {locked ? <Lock className="w-3.5 h-3.5 shrink-0" /> : <Icon className="w-3.5 h-3.5 shrink-0" />}
                 {labels[key]}
@@ -1142,12 +1142,12 @@ export function ServerSettingsView() {
           {/* Billing link */}
           {!SELF_HOSTED && <RouterLink
             to="/billing"
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b]"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b)"
           >
             <CreditCard className="w-3.5 h-3.5 shrink-0" />{tr("Billing")}</RouterLink>}
           {servers.length > 0 && (
             <div className="space-y-1">
-              <h3 className="text-[11px] font-semibold text-[#71717a] uppercase tracking-wider px-1">{tr("Servers")}</h3>
+              <h3 className="text-[11px] font-semibold text-(--g-71717a) uppercase tracking-wider px-1">{tr("Servers")}</h3>
               {servers.map((s) => {
                 const subEnd = s.subscription_ends_at ? new Date(s.subscription_ends_at) : null;
                 const daysLeft = !SELF_HOSTED && subEnd && subEnd > new Date() ? Math.ceil((subEnd.getTime() - Date.now()) / 86400000) : 0;
@@ -1156,14 +1156,14 @@ export function ServerSettingsView() {
                 return (
                 <button key={s.id} onClick={() => setCurrentServer(s)}
                   className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm transition text-left ${
-                    isActive ? "bg-[#18181b] border border-[#27272a] text-[#fafafa]" : "text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b]/50 border border-transparent"
+                    isActive ? "bg-(--g-18181b) border border-(--g-27272a) text-(--g-fafafa)" : "text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b)/50 border border-transparent"
                   }`}>
                   <Server className={`shrink-0 ${isActive ? "w-3.5 h-3.5" : "w-3 h-3"}`} />
                   <span className="text-xs truncate font-medium">{s.name}</span>
                   <span className={`text-[11px] shrink-0 ${s.role === "owner" ? "text-amber-500/60" : "text-blue-400/60"}`}>{s.role === "owner" ? tr("Owner") : "Mod"}</span>
                   {daysLeft > 0 && <span className="ml-auto shrink-0 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20"><Crown className="w-2.5 h-2.5"/>{trj("Pro · {daysLeft}d", { daysLeft })}</span>}
                   {isExpired && <span className="ml-auto shrink-0 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/10 text-red-300 border border-red-500/20">{tr("Expired")}</span>}
-                  {isActive && !daysLeft && !isExpired && <Check className="w-3 h-3 text-[#a1a1aa] ml-auto" />}
+                  {isActive && !daysLeft && !isExpired && <Check className="w-3 h-3 text-(--g-a1a1aa) ml-auto" />}
                 </button>
                 );
               })}
@@ -1180,10 +1180,10 @@ export function ServerSettingsView() {
       {/* General Tab */}
       {tab === "general" && (
         <div className="space-y-4">
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-            <h3 className="text-sm font-semibold text-[#fafafa] mb-2">{tr("Server Name")}</h3>
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+            <h3 className="text-sm font-semibold text-(--g-fafafa) mb-2">{tr("Server Name")}</h3>
             <div className="flex gap-2">
-              <input type="text" value={name} onChange={(e) => setName(e.target.value)} disabled={!isOwner} className="flex-1 bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition disabled:opacity-50" />
+              <input type="text" value={name} onChange={(e) => setName(e.target.value)} disabled={!isOwner} className="flex-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition disabled:opacity-50" />
               {isOwner && (
                 <button onClick={async () => {
                   const trimmed = name.trim();
@@ -1202,14 +1202,14 @@ export function ServerSettingsView() {
                   setCurrentServer({ ...currentServer, name: trimmed });
                   queryClient.invalidateQueries({ queryKey: ["servers"] });
                   toast("success", tr("Server name updated!"));
-                }} className="px-3 py-2 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition">{tr("Save")}</button>
+                }} className="px-3 py-2 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition">{tr("Save")}</button>
               )}
             </div>
           </section>
 
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-            <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Server Timezone")}</h3>
-            {SELF_HOSTED ? <p className="text-xs text-[#71717a] leading-relaxed">{tr("Boss schedules and day boundaries use this timezone. Changing it shifts all displayed spawn times.")}</p> : <p className="text-xs text-[#71717a] leading-relaxed">{tr("This timezone is used by the")}{" "}<strong className="text-[#a1a1aa]">{tr("Discord bot")}</strong>{" "}{tr("when processing")}{" "}<code className="text-[11px] bg-[#18181b] px-1 py-0.5 rounded">!kill</code>{" "}{tr("and")}{" "}<code className="text-[11px] bg-[#18181b] px-1 py-0.5 rounded">!nextspawn</code>{" "}{tr("commands. Schedule boss times and date boundaries depend on this setting. Changing it may shift all displayed spawn times.")}</p>}
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+            <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Server Timezone")}</h3>
+            {SELF_HOSTED ? <p className="text-xs text-(--g-71717a) leading-relaxed">{tr("Boss schedules and day boundaries use this timezone. Changing it shifts all displayed spawn times.")}</p> : <p className="text-xs text-(--g-71717a) leading-relaxed">{tr("This timezone is used by the")}{" "}<strong className="text-(--g-a1a1aa)">{tr("Discord bot")}</strong>{" "}{tr("when processing")}{" "}<code className="text-[11px] bg-(--g-18181b) px-1 py-0.5 rounded">!kill</code>{" "}{tr("and")}{" "}<code className="text-[11px] bg-(--g-18181b) px-1 py-0.5 rounded">!nextspawn</code>{" "}{tr("commands. Schedule boss times and date boundaries depend on this setting. Changing it may shift all displayed spawn times.")}</p>}
             {pendingTimezone ? (
               <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-3 space-y-2">
                 <p className="text-xs text-amber-300 flex items-center gap-1.5">
@@ -1232,14 +1232,14 @@ export function ServerSettingsView() {
                     }}
                     className="px-3 py-1.5 rounded text-xs font-medium bg-amber-500 text-black hover:bg-amber-400 transition"
                   >{trj("Yes, change to {pendingTimezone}", { pendingTimezone })}</button>
-                  <button onClick={() => setPendingTimezone(null)} className="px-3 py-1.5 rounded text-xs text-[#a1a1aa] hover:text-[#fafafa] transition">{tr("Cancel")}</button>
+                  <button onClick={() => setPendingTimezone(null)} className="px-3 py-1.5 rounded text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">{tr("Cancel")}</button>
                 </div>
               </div>
             ) : (
               <select
                 value={currentServer.timezone || "Asia/Manila"}
                 onChange={(e) => setPendingTimezone(e.target.value)}
-                className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] outline-none focus:border-[#52525b] transition"
+                className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) outline-none focus:border-(--g-52525b) transition"
               >
               <option value="Asia/Manila">{tr("GMT+8 — Asia/Manila")}</option>
               <option value="Asia/Singapore">{tr("GMT+8 — Asia/Singapore")}</option>
@@ -1264,24 +1264,24 @@ export function ServerSettingsView() {
           </section>
 
           {isOwner && (
-            <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-              <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+            <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+              <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
                 <Key className="w-3 h-3" />{" "}{tr("Invite Code")}</h3>
-              <p className="text-sm text-[#a1a1aa]">{tr("Share this code with others so they can join as moderators.")}</p>
+              <p className="text-sm text-(--g-a1a1aa)">{tr("Share this code with others so they can join as moderators.")}</p>
               <div className="flex items-center gap-2">
-                <code className={`flex-1 bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-base font-mono tracking-wider text-center select-all transition ${showInviteCode ? "text-[#a1a1aa]" : "text-[#71717a]"}`}>
+                <code className={`flex-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-base font-mono tracking-wider text-center select-all transition ${showInviteCode ? "text-(--g-a1a1aa)" : "text-(--g-71717a)"}`}>
                   {showInviteCode ? ownInviteCode : "••••••••"}
                 </code>
                 <button
                   onClick={() => setShowInviteCode(!showInviteCode)}
-                  className="p-2 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition"
+                  className="p-2 rounded-lg text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition"
                   title={showInviteCode ? tr("Hide") : tr("Show")}
                 >
                   {showInviteCode ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
                 <button
                   onClick={() => { navigator.clipboard.writeText(ownInviteCode); toast("success", tr("Invite code copied!")); }}
-                  className="p-2 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition"
+                  className="p-2 rounded-lg text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition"
                   title={tr("Copy invite code")}
                 >
                   <Copy className="w-4 h-4" />
@@ -1289,45 +1289,45 @@ export function ServerSettingsView() {
               </div>
               <button
                 onClick={handleRegenerateInvite}
-                className="flex items-center gap-1.5 text-xs text-[#a1a1aa] hover:text-[#a1a1aa] transition"
+                className="flex items-center gap-1.5 text-xs text-(--g-a1a1aa) hover:text-(--g-a1a1aa) transition"
               >
                 <RefreshCw className="w-3 h-3" />{tr("Regenerate code")}</button>
             </section>
           )}
 
           {isOwnerOrModerator && (
-            <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-              <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+            <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+              <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
                 <Eye className="w-3 h-3" />{" "}{tr("Viewer Key")}</h3>
-              <p className="text-sm text-[#a1a1aa]">{tr("Share this key to let others monitor your server without an account. Viewers cannot make changes.")}</p>
+              <p className="text-sm text-(--g-a1a1aa)">{tr("Share this key to let others monitor your server without an account. Viewers cannot make changes.")}</p>
               {viewerKey ? (
                 <>
                   <div className="flex items-center gap-2">
-                    <code className={`flex-1 bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-base font-mono tracking-wider text-center select-all transition ${showViewerKey ? "text-[#a1a1aa]" : "text-[#71717a]"}`}>
+                    <code className={`flex-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-base font-mono tracking-wider text-center select-all transition ${showViewerKey ? "text-(--g-a1a1aa)" : "text-(--g-71717a)"}`}>
                       {showViewerKey ? viewerKey : "••••••••"}
                     </code>
                     <button
                       onClick={() => setShowViewerKey(!showViewerKey)}
-                      className="p-2 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition"
+                      className="p-2 rounded-lg text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition"
                       title={showViewerKey ? tr("Hide") : tr("Show")}
                     >
                       {showViewerKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                     <button
                       onClick={() => { navigator.clipboard.writeText(viewerKey); toast("success", tr("Viewer key copied!")); }}
-                      className="p-2 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition"
+                      className="p-2 rounded-lg text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition"
                       title={tr("Copy viewer key")}
                     >
                       <Copy className="w-4 h-4" />
                     </button>
                   </div>
                   <div className="flex items-center gap-2">
-                    <code className="flex-1 bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-xs text-[#a1a1aa] truncate select-all">
+                    <code className="flex-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-xs text-(--g-a1a1aa) truncate select-all">
                       {window.location.origin}/view/{viewerKey}
                     </code>
                     <button
                       onClick={() => { navigator.clipboard.writeText(`${window.location.origin}/view/${viewerKey}`); toast("success", tr("Viewer link copied!")); }}
-                      className="p-2 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition shrink-0"
+                      className="p-2 rounded-lg text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition shrink-0"
                       title={tr("Copy viewer link")}
                     >
                       <LinkIcon className="w-4 h-4" />
@@ -1335,12 +1335,12 @@ export function ServerSettingsView() {
                   </div>
                 </>
               ) : (
-                <p className="text-xs text-[#71717a]">{tr("Loading...")}</p>
+                <p className="text-xs text-(--g-71717a)">{tr("Loading...")}</p>
               )}
               {isOwner && (
               <button
                 onClick={handleRegenerateViewerKey}
-                className="flex items-center gap-1.5 text-xs text-[#a1a1aa] hover:text-[#a1a1aa] transition"
+                className="flex items-center gap-1.5 text-xs text-(--g-a1a1aa) hover:text-(--g-a1a1aa) transition"
               >
                 <RefreshCw className="w-3 h-3" />{tr("Regenerate key")}</button>
               )}
@@ -1352,8 +1352,8 @@ export function ServerSettingsView() {
       {/* Guilds Tab */}
       {tab === "guilds" && (
         <div className="space-y-4">
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-            <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+            <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
               <Shield className="w-3 h-3" />{" "}{trj("Guilds ({length})", { length: guilds.length })}</h3>
 
             {/* Add guild */}
@@ -1364,12 +1364,12 @@ export function ServerSettingsView() {
                 onChange={(e) => setNewGuildName(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleAddGuild()}
                 placeholder={tr("New guild name...")}
-                className="flex-1 bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition"
+                className="flex-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition"
               />
               <button
                 onClick={handleAddGuild}
                 disabled={addingGuild || !newGuildName.trim()}
-                className="px-3 py-2 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50 flex items-center gap-1"
+                className="px-3 py-2 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50 flex items-center gap-1"
               >
                 {addingGuild ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}{tr("Add")}</button>
             </div>
@@ -1377,16 +1377,16 @@ export function ServerSettingsView() {
             {/* Guild list */}
             {guildsLoading ? (
               <div className="flex items-center justify-center py-3">
-                <Loader2 className="w-4 h-4 text-[#71717a] animate-spin" />
+                <Loader2 className="w-4 h-4 text-(--g-71717a) animate-spin" />
               </div>
             ) : guilds.length === 0 ? (
-              <p className="text-xs text-[#71717a] text-center py-2">{tr("No guilds yet. Create one above.")}</p>
+              <p className="text-xs text-(--g-71717a) text-center py-2">{tr("No guilds yet. Create one above.")}</p>
             ) : (
               <div className="space-y-1">
                 {guilds.map((g) => (
                   <div
                     key={g.id}
-                    className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#18181b]/30 text-sm"
+                    className="flex items-center justify-between px-3 py-2 rounded-lg bg-(--g-18181b)/30 text-sm"
                   >
                     {editingGuildId === g.id ? (
                       <div className="flex items-center gap-2 flex-1">
@@ -1395,25 +1395,25 @@ export function ServerSettingsView() {
                           value={editGuildName}
                           onChange={(e) => setEditGuildName(e.target.value)}
                           onKeyDown={(e) => { if (e.key === "Enter") handleEditGuild(g.id); if (e.key === "Escape") setEditingGuildId(null); }}
-                          className="flex-1 bg-[#27272a] border border-[#3f3f46] rounded px-2 py-1 text-xs text-[#fafafa] outline-none focus:border-[#52525b]"
+                          className="flex-1 bg-(--g-27272a) border border-(--g-3f3f46) rounded px-2 py-1 text-xs text-(--g-fafafa) outline-none focus:border-(--g-52525b)"
                           autoFocus
                         />
-                        <button onClick={() => handleEditGuild(g.id)} className="p-1 text-[#a1a1aa] hover:text-[#d4d4d8]"><Check className="w-3.5 h-3.5" /></button>
-                        <button onClick={() => setEditingGuildId(null)} className="p-1 text-[#a1a1aa] hover:text-[#fafafa]"><X className="w-3.5 h-3.5" /></button>
+                        <button onClick={() => handleEditGuild(g.id)} className="p-1 text-(--g-a1a1aa) hover:text-(--g-d4d4d8)"><Check className="w-3.5 h-3.5" /></button>
+                        <button onClick={() => setEditingGuildId(null)} className="p-1 text-(--g-a1a1aa) hover:text-(--g-fafafa)"><X className="w-3.5 h-3.5" /></button>
                       </div>
                     ) : (
                       <>
-                        <span className="text-[#d4d4d8] text-xs">{g.name}</span>
+                        <span className="text-(--g-d4d4d8) text-xs">{g.name}</span>
                         <div className="flex items-center gap-1">
                           <button
                             onClick={() => { setEditingGuildId(g.id); setEditGuildName(g.name); }}
-                            className="p-1 rounded text-[#71717a] hover:text-[#fafafa] hover:bg-[#27272a] transition"
+                            className="p-1 rounded text-(--g-71717a) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition"
                           >
                             <Pencil className="w-3 h-3" />
                           </button>
                           <button
                             onClick={() => handleDeleteGuild(g.id, g.name)}
-                            className="p-1 rounded text-[#71717a] hover:text-[#f87171] hover:bg-red-900/20 transition"
+                            className="p-1 rounded text-(--g-71717a) hover:text-[#f87171] hover:bg-red-900/20 transition"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -1431,15 +1431,15 @@ export function ServerSettingsView() {
       {/* Boss Guilds Tab */}
       {tab === "boss-guilds" && (
         <div className="space-y-4">
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+              <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
                 <Swords className="w-3 h-3" />{" "}{tr("Boss Guild Assignments")}</h3>
               {guilds.length > 0 && sortedBosses.length > 0 && (
                 <button
                   onClick={() => { if (bossMultiMode) clearBossSelection(); setBossMultiMode(!bossMultiMode); setBulkMode(null); }}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium transition ${
-                    bossMultiMode ? "bg-[#18181b] border border-[#27272a] text-[#a1a1aa]" : "bg-[#18181b] border border-[#27272a] text-[#a1a1aa] hover:text-[#e4e4e7]"
+                    bossMultiMode ? "bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa)" : "bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) hover:text-(--g-e4e4e7)"
                   }`}
                 >
                   <CheckSquare className="w-3 h-3" />
@@ -1447,35 +1447,35 @@ export function ServerSettingsView() {
                 </button>
               )}
             </div>
-            <p className="text-xs text-[#71717a]">{tr("Assign guilds to bosses. Rotation mode alternates guilds each spawn. Schedule mode assigns a guild per day of the week.")}</p>
+            <p className="text-xs text-(--g-71717a)">{tr("Assign guilds to bosses. Rotation mode alternates guilds each spawn. Schedule mode assigns a guild per day of the week.")}</p>
             <div className="flex items-center gap-3 text-xs flex-wrap">
-              <div className="flex items-center gap-3 text-[#71717a]">
+              <div className="flex items-center gap-3 text-(--g-71717a)">
                 <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />{" "}{tr("Fixed Hours")}</span>
                 <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-violet-400" />{" "}{tr("Fixed Schedule")}</span>
                 <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-amber-400" />{" "}{tr("One-time")}</span>
               </div>
             </div>
             <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#52525b]" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-(--g-52525b)" />
               <input
                 type="text"
                 placeholder={tr("Search bosses...")}
                 value={bossSearch}
                 onChange={(e) => setBossSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-xs text-[#fafafa] placeholder-[#52525b] focus:outline-none focus:border-[#52525b]"
+                className="w-full pl-8 pr-3 py-2 bg-(--g-18181b) border border-(--g-27272a) rounded-lg text-xs text-(--g-fafafa) placeholder-(--g-52525b) focus:outline-none focus:border-(--g-52525b)"
               />
             </div>
 
             {bossGuildsLoading ? (
-              <div className="flex items-center justify-center py-6"><Loader2 className="w-5 h-5 text-[#71717a] animate-spin" /></div>
+              <div className="flex items-center justify-center py-6"><Loader2 className="w-5 h-5 text-(--g-71717a) animate-spin" /></div>
             ) : sortedBosses.length === 0 ? (
-              <p className="text-xs text-[#71717a] text-center py-4">{tr("No bosses in this server.")}</p>
+              <p className="text-xs text-(--g-71717a) text-center py-4">{tr("No bosses in this server.")}</p>
             ) : guilds.length === 0 ? (
-              <p className="text-xs text-[#a1a1aa] text-center py-4">{tr("Create guilds first (in the Guilds tab) before assigning them to bosses.")}</p>
+              <p className="text-xs text-(--g-a1a1aa) text-center py-4">{tr("Create guilds first (in the Guilds tab) before assigning them to bosses.")}</p>
             ) : (() => {
               const filtered = sortedBosses.filter(boss => !bossSearch || boss.name.toLowerCase().includes(bossSearch.toLowerCase()));
               if (filtered.length === 0) {
-                return <p className="text-xs text-[#71717a] text-center py-4">{bossSearch ? tr("No bosses match your search.") : tr("No bosses in this server.")}</p>;
+                return <p className="text-xs text-(--g-71717a) text-center py-4">{bossSearch ? tr("No bosses match your search.") : tr("No bosses in this server.")}</p>;
               }
               return (
               <div className={`space-y-2 ${bossMultiMode && selectedBossIds.size > 0 ? "pb-32" : ""}`}>
@@ -1486,17 +1486,17 @@ export function ServerSettingsView() {
                   const isSelected = selectedBossIds.has(boss.id);
 
                   return (
-                    <div key={boss.id} className={`bg-[#18181b]/30 rounded-lg overflow-hidden ${isSelected ? "ring-2 ring-[#52525b] ring-inset" : ""}`}>
+                    <div key={boss.id} className={`bg-(--g-18181b)/30 rounded-lg overflow-hidden ${isSelected ? "ring-2 ring-(--g-52525b) ring-inset" : ""}`}>
                       {/* Boss header row */}
                       <button
                         onClick={() => {
                           if (bossMultiMode) { toggleBossSelect(boss.id); return; }
                           setExpandedBoss(isExpanded ? null : boss.id);
                         }}
-                        className="w-full flex items-center gap-2 px-4 py-3 hover:bg-[#27272a]/30 transition text-left"
+                        className="w-full flex items-center gap-2 px-4 py-3 hover:bg-(--g-27272a)/30 transition text-left"
                       >
                         {bossMultiMode && (
-                          isSelected ? <CheckSquare className="w-4 h-4 text-[#a1a1aa] shrink-0" /> : <Square className="w-4 h-4 text-[#52525b] shrink-0" />
+                          isSelected ? <CheckSquare className="w-4 h-4 text-(--g-a1a1aa) shrink-0" /> : <Square className="w-4 h-4 text-(--g-52525b) shrink-0" />
                         )}
                         <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                           boss.spawn_type === "fixed_schedule" ? "bg-violet-400" :
@@ -1504,35 +1504,35 @@ export function ServerSettingsView() {
                           "bg-emerald-400"
                         }`} title={boss.spawn_type === "fixed_schedule" ? tr("Fixed Schedule") : boss.spawn_type === "one_time" ? "One-time" : tr("Fixed Hours")} />
                         {boss.image_url ? (
-                          <img src={boss.image_url} alt={boss.name} className="w-5 h-5 rounded object-cover border border-[#27272a] shrink-0" />
+                          <img src={boss.image_url} alt={boss.name} className="w-5 h-5 rounded object-cover border border-(--g-27272a) shrink-0" />
                         ) : null}
-                        <span className="text-xs text-[#fafafa] font-medium flex-1 truncate">{boss.name}</span>
+                        <span className="text-xs text-(--g-fafafa) font-medium flex-1 truncate">{boss.name}</span>
                         <span className={`text-xs px-1.5 py-0.5 rounded ${
-                          mode === "rotation" ? "text-[#a1a1aa] bg-[#18181b]" :
-                          mode === "daily" ? "text-[#a1a1aa] bg-cyan-900/30" :
-                          mode === "schedule" ? "text-[#a1a1aa] bg-purple-900/30" :
-                          "text-[#71717a] bg-[#18181b]"
+                          mode === "rotation" ? "text-(--g-a1a1aa) bg-(--g-18181b)" :
+                          mode === "daily" ? "text-(--g-a1a1aa) bg-cyan-900/30" :
+                          mode === "schedule" ? "text-(--g-a1a1aa) bg-purple-900/30" :
+                          "text-(--g-71717a) bg-(--g-18181b)"
                         }`}>
                           {mode === "rotation" ? tr("Rotation ({length})", { length: bossAssignments.length }) :
                            mode === "daily" ? tr("Daily ({length})", { length: bossAssignments.length }) :
                            mode === "schedule" ? tr("Schedule") : tr("None")}
                         </span>
-                        {!bossMultiMode && (isExpanded ? <ChevronUp className="w-4 h-4 text-[#71717a]" /> : <ChevronDown className="w-4 h-4 text-[#71717a]" />)}
+                        {!bossMultiMode && (isExpanded ? <ChevronUp className="w-4 h-4 text-(--g-71717a)" /> : <ChevronDown className="w-4 h-4 text-(--g-71717a)" />)}
                       </button>
 
                       {/* Expanded config (hidden in multi-mode) */}
                       {!bossMultiMode && isExpanded && (
-                        <div className="border-t border-[#27272a]/50 px-4 py-3 space-y-3">
+                        <div className="border-t border-(--g-27272a)/50 px-4 py-3 space-y-3">
                           {/* Mode selector */}
                           <div className="flex items-center gap-2">
-                            <span className="text-xs text-[#71717a] w-12">{tr("Mode:")}</span>
+                            <span className="text-xs text-(--g-71717a) w-12">{tr("Mode:")}</span>
                             <select
                               value={mode}
                               onChange={(e) => {
                                 const newMode = e.target.value as "none" | "rotation" | "schedule" | "daily";
                                 handleSetBossMode(boss.id, newMode);
                               }}
-                              className="bg-[#27272a] border border-[#3f3f46] rounded px-2 py-1 text-xs text-[#fafafa] outline-none focus:border-[#52525b]"
+                              className="bg-(--g-27272a) border border-(--g-3f3f46) rounded px-2 py-1 text-xs text-(--g-fafafa) outline-none focus:border-(--g-52525b)"
                             >
                               <option value="none">{tr("None")}</option>
                               <option value="rotation">{tr("Rotation (per kill)")}</option>
@@ -1544,30 +1544,30 @@ export function ServerSettingsView() {
                           {/* Daily mode */}
                           {mode === "daily" && (
                             <div className="space-y-1.5">
-                              <p className="text-xs text-[#71717a]">{tr("Guild rotation order (first → last):")}</p>
+                              <p className="text-xs text-(--g-71717a)">{tr("Guild rotation order (first → last):")}</p>
                               {bossAssignments
                                 .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
                                 .map((bg, idx) => {
                                   const guild = guilds.find(g => g.id === bg.guild_id);
                                   return (
-                                    <div key={bg.id} className="flex items-center gap-1 bg-[#18181b]/50 rounded px-2 py-1.5">
-                                      <span className="text-xs text-[#71717a] w-4">{idx + 1}.</span>
-                                      <span className="text-sm text-[#e4e4e7] flex-1">{guild?.name ?? tr("Unknown")}</span>
-                                      <button onClick={() => handleMoveDailyGuild(boss.id, bg.id, "up")} disabled={idx === 0} className="p-0.5 text-[#71717a] hover:text-[#a1a1aa] disabled:opacity-30"><Plus className="w-3 h-3" /></button>
-                                      <button onClick={() => handleMoveDailyGuild(boss.id, bg.id, "down")} disabled={idx === bossAssignments.length - 1} className="p-0.5 text-[#71717a] hover:text-[#f87171] disabled:opacity-30"><Minus className="w-3 h-3" /></button>
-                                      <button onClick={() => handleRemoveDailyGuild(boss.id, bg.id)} className="p-0.5 text-[#71717a] hover:text-[#f87171]"><X className="w-3 h-3" /></button>
+                                    <div key={bg.id} className="flex items-center gap-1 bg-(--g-18181b)/50 rounded px-2 py-1.5">
+                                      <span className="text-xs text-(--g-71717a) w-4">{idx + 1}.</span>
+                                      <span className="text-sm text-(--g-e4e4e7) flex-1">{guild?.name ?? tr("Unknown")}</span>
+                                      <button onClick={() => handleMoveDailyGuild(boss.id, bg.id, "up")} disabled={idx === 0} className="p-0.5 text-(--g-71717a) hover:text-(--g-a1a1aa) disabled:opacity-30"><Plus className="w-3 h-3" /></button>
+                                      <button onClick={() => handleMoveDailyGuild(boss.id, bg.id, "down")} disabled={idx === bossAssignments.length - 1} className="p-0.5 text-(--g-71717a) hover:text-[#f87171] disabled:opacity-30"><Minus className="w-3 h-3" /></button>
+                                      <button onClick={() => handleRemoveDailyGuild(boss.id, bg.id)} className="p-0.5 text-(--g-71717a) hover:text-[#f87171]"><X className="w-3 h-3" /></button>
                                     </div>
                                   );
                                 })}
                               {savingBossId === boss.id ? (
-                                <div className="flex items-center gap-2 text-xs text-[#a1a1aa] py-1">
+                                <div className="flex items-center gap-2 text-xs text-(--g-a1a1aa) py-1">
                                   <Loader2 className="w-3 h-3 animate-spin" />{" "}{tr("Adding...")}</div>
                               ) : (
                                 <select
                                   key={`add-daily-${boss.id}-${bossAssignments.length}`}
                                   value=""
                                   onChange={(e) => { if (e.target.value) handleAddDailyGuild(boss.id, e.target.value); }}
-                                  className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:border-[#52525b]"
+                                  className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:border-(--g-52525b)"
                                 >
                                   <option value="">{tr("+ Add guild to daily rotation...")}</option>
                                   {guilds.map(g => (
@@ -1581,30 +1581,30 @@ export function ServerSettingsView() {
                           {/* Rotation mode */}
                           {mode === "rotation" && (
                             <div className="space-y-1.5">
-                              <p className="text-xs text-[#71717a]">{tr("Guild rotation order (first → last):")}</p>
+                              <p className="text-xs text-(--g-71717a)">{tr("Guild rotation order (first → last):")}</p>
                               {bossAssignments
                                 .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
                                 .map((bg, idx) => {
                                   const guild = guilds.find(g => g.id === bg.guild_id);
                                   return (
-                                    <div key={bg.id} className="flex items-center gap-1 bg-[#18181b]/50 rounded px-2 py-1.5">
-                                      <span className="text-xs text-[#71717a] w-4">{idx + 1}.</span>
-                                      <span className="text-sm text-[#e4e4e7] flex-1">{guild?.name ?? tr("Unknown")}</span>
-                                      <button onClick={() => handleMoveRotationGuild(boss.id, bg.id, "up")} disabled={idx === 0} className="p-0.5 text-[#71717a] hover:text-[#a1a1aa] disabled:opacity-30"><Plus className="w-3 h-3" /></button>
-                                      <button onClick={() => handleMoveRotationGuild(boss.id, bg.id, "down")} disabled={idx === bossAssignments.length - 1} className="p-0.5 text-[#71717a] hover:text-[#f87171] disabled:opacity-30"><Minus className="w-3 h-3" /></button>
-                                      <button onClick={() => handleRemoveRotationGuild(boss.id, bg.id)} className="p-0.5 text-[#71717a] hover:text-[#f87171]"><X className="w-3 h-3" /></button>
+                                    <div key={bg.id} className="flex items-center gap-1 bg-(--g-18181b)/50 rounded px-2 py-1.5">
+                                      <span className="text-xs text-(--g-71717a) w-4">{idx + 1}.</span>
+                                      <span className="text-sm text-(--g-e4e4e7) flex-1">{guild?.name ?? tr("Unknown")}</span>
+                                      <button onClick={() => handleMoveRotationGuild(boss.id, bg.id, "up")} disabled={idx === 0} className="p-0.5 text-(--g-71717a) hover:text-(--g-a1a1aa) disabled:opacity-30"><Plus className="w-3 h-3" /></button>
+                                      <button onClick={() => handleMoveRotationGuild(boss.id, bg.id, "down")} disabled={idx === bossAssignments.length - 1} className="p-0.5 text-(--g-71717a) hover:text-[#f87171] disabled:opacity-30"><Minus className="w-3 h-3" /></button>
+                                      <button onClick={() => handleRemoveRotationGuild(boss.id, bg.id)} className="p-0.5 text-(--g-71717a) hover:text-[#f87171]"><X className="w-3 h-3" /></button>
                                     </div>
                                   );
                                 })}
                               {savingBossId === boss.id ? (
-                                <div className="flex items-center gap-2 text-xs text-[#a1a1aa] py-1">
+                                <div className="flex items-center gap-2 text-xs text-(--g-a1a1aa) py-1">
                                   <Loader2 className="w-3 h-3 animate-spin" />{" "}{tr("Adding...")}</div>
                               ) : (
                                 <select
                                   key={`add-${boss.id}-${bossAssignments.length}`}
                                   value=""
                                   onChange={(e) => { if (e.target.value) handleAddRotationGuild(boss.id, e.target.value); }}
-                                  className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:border-[#52525b]"
+                                  className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:border-(--g-52525b)"
                                 >
                                   <option value="">{tr("+ Add guild to rotation...")}</option>
                                   {guilds.map(g => (
@@ -1618,22 +1618,22 @@ export function ServerSettingsView() {
                           {/* Schedule mode */}
                           {mode === "schedule" && (
                             <div className="space-y-1.5">
-                              <p className="text-xs text-[#71717a]">{tr("Assign guild per day:")}</p>
+                              <p className="text-xs text-(--g-71717a)">{tr("Assign guild per day:")}</p>
                               <div className="grid grid-cols-7 gap-1">
                                 {DAY_LABELS.map((label, dow) => {
                                   const bg = bossAssignments.find(a => a.day_of_week === dow);
                                   const guild = bg ? guilds.find(g => g.id === bg.guild_id) : null;
                                   return (
                                     <div key={dow} className="text-center space-y-1">
-                                      <span className="text-xs text-[#71717a] block">{label}</span>
+                                      <span className="text-xs text-(--g-71717a) block">{label}</span>
                                       <select
                                         value={guild?.id ?? ""}
                                         onChange={(e) => handleSetScheduleGuild(boss.id, dow, e.target.value || null)}
                                         className={`w-full rounded-lg px-1.5 py-1.5 text-xs outline-none disabled:opacity-50 border ${
                                           guild
-                                            ? "bg-[#18181b] border-[#27272a] text-[#d4d4d8]"
-                                            : "bg-[#18181b] border-[#27272a] text-[#fafafa]"
-                                        } focus:border-[#52525b]`}
+                                            ? "bg-(--g-18181b) border-(--g-27272a) text-(--g-d4d4d8)"
+                                            : "bg-(--g-18181b) border-(--g-27272a) text-(--g-fafafa)"
+                                        } focus:border-(--g-52525b)`}
                                       >
                                         <option value="">—</option>
                                         {guilds.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -1656,38 +1656,38 @@ export function ServerSettingsView() {
 
           {/* Floating multi-select action bar */}
           {bossMultiMode && selectedBossIds.size > 0 && (
-            <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-[#09090b] border border-[#27272a] rounded-xl px-5 py-4 shadow-2xl space-y-4 w-[95vw] max-w-2xl">
+            <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-(--g-09090b) border border-(--g-27272a) rounded-xl px-5 py-4 shadow-2xl space-y-4 w-[95vw] max-w-2xl">
               {/* Close button */}
               <button
                 onClick={() => { clearBossSelection(); setBossMultiMode(false); }}
                 disabled={bulkProcessing}
-                className="absolute top-3 right-3 p-1 text-[#71717a] hover:text-[#fafafa] transition disabled:opacity-50"
+                className="absolute top-3 right-3 p-1 text-(--g-71717a) hover:text-(--g-fafafa) transition disabled:opacity-50"
               >
                 <X className="w-4 h-4" />
               </button>
 
               {/* Spinner overlay */}
               {bulkProcessing && (
-                <div className="absolute inset-0 bg-[#09090b]/80 rounded-xl flex items-center justify-center gap-2 z-10">
-                  <Loader2 className="w-5 h-5 text-[#a1a1aa] animate-spin" />
-                  <span className="text-sm text-[#d4d4d8]">{tr("Applying...")}</span>
+                <div className="absolute inset-0 bg-(--g-09090b)/80 rounded-xl flex items-center justify-center gap-2 z-10">
+                  <Loader2 className="w-5 h-5 text-(--g-a1a1aa) animate-spin" />
+                  <span className="text-sm text-(--g-d4d4d8)">{tr("Applying...")}</span>
                 </div>
               )}
 
               {/* Header */}
               <div className="flex items-center gap-3">
-                <span className="text-sm text-[#fafafa] font-medium">{trj("{size} boss{v1} selected", { size: selectedBossIds.size, v1: selectedBossIds.size !== 1 ? "es" : "" })}</span>
+                <span className="text-sm text-(--g-fafafa) font-medium">{trj("{size} boss{v1} selected", { size: selectedBossIds.size, v1: selectedBossIds.size !== 1 ? "es" : "" })}</span>
               </div>
 
               {/* Step 1: Choose mode */}
               {!bulkMode && (
                 <div className="space-y-2">
-                  <span className="text-xs text-[#a1a1aa] font-medium">{tr("Choose assignment mode:")}</span>
+                  <span className="text-xs text-(--g-a1a1aa) font-medium">{tr("Choose assignment mode:")}</span>
                   <div className="flex gap-2">
-                    <button onClick={() => handleBulkSetMode("rotation")} disabled={bulkProcessing} className="flex-1 py-2.5 rounded-lg text-sm font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50">{tr("🔄 Rotation")}</button>
-                    <button onClick={() => handleBulkSetMode("daily")} disabled={bulkProcessing} className="flex-1 py-2.5 rounded-lg text-sm font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50">{tr("📆 Daily")}</button>
-                    <button onClick={() => handleBulkSetMode("schedule")} disabled={bulkProcessing} className="flex-1 py-2.5 rounded-lg text-sm font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50">{tr("📅 Schedule")}</button>
-                    <button onClick={() => handleBulkSetMode("none")} disabled={bulkProcessing} className="py-2.5 px-4 rounded-lg text-sm font-medium bg-[#27272a] text-[#d4d4d8] hover:bg-[#3f3f46] transition disabled:opacity-50">{tr("Clear")}</button>
+                    <button onClick={() => handleBulkSetMode("rotation")} disabled={bulkProcessing} className="flex-1 py-2.5 rounded-lg text-sm font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50">{tr("🔄 Rotation")}</button>
+                    <button onClick={() => handleBulkSetMode("daily")} disabled={bulkProcessing} className="flex-1 py-2.5 rounded-lg text-sm font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50">{tr("📆 Daily")}</button>
+                    <button onClick={() => handleBulkSetMode("schedule")} disabled={bulkProcessing} className="flex-1 py-2.5 rounded-lg text-sm font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50">{tr("📅 Schedule")}</button>
+                    <button onClick={() => handleBulkSetMode("none")} disabled={bulkProcessing} className="py-2.5 px-4 rounded-lg text-sm font-medium bg-(--g-27272a) text-(--g-d4d4d8) hover:bg-(--g-3f3f46) transition disabled:opacity-50">{tr("Clear")}</button>
                   </div>
                 </div>
               )}
@@ -1696,43 +1696,43 @@ export function ServerSettingsView() {
               {bulkMode === "daily" && guilds.length > 0 && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-[#a1a1aa] font-medium">{tr("Daily — guilds alternate by day across all selected bosses")}</span>
-                    <button onClick={() => setBulkMode(null)} disabled={bulkProcessing} className="text-xs text-[#a1a1aa] hover:text-[#fafafa] transition disabled:opacity-50">{tr("← Change mode")}</button>
+                    <span className="text-xs text-(--g-a1a1aa) font-medium">{tr("Daily — guilds alternate by day across all selected bosses")}</span>
+                    <button onClick={() => setBulkMode(null)} disabled={bulkProcessing} className="text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition disabled:opacity-50">{tr("← Change mode")}</button>
                   </div>
-                  <p className="text-xs text-[#71717a]">{tr("Guild alternation order (first → last):")}</p>
+                  <p className="text-xs text-(--g-71717a)">{tr("Guild alternation order (first → last):")}</p>
                   {bulkDailyAdded.map((gid, idx) => {
                     const guild = guilds.find(g => g.id === gid);
                     return (
-                      <div key={`daily-${gid}-${idx}`} className="flex items-center gap-1 bg-[#18181b]/50 rounded px-2 py-1.5">
-                        <span className="text-xs text-[#71717a] w-4">{idx + 1}.</span>
-                        <span className="text-sm text-[#e4e4e7] flex-1">{guild?.name ?? tr("Unknown")}</span>
+                      <div key={`daily-${gid}-${idx}`} className="flex items-center gap-1 bg-(--g-18181b)/50 rounded px-2 py-1.5">
+                        <span className="text-xs text-(--g-71717a) w-4">{idx + 1}.</span>
+                        <span className="text-sm text-(--g-e4e4e7) flex-1">{guild?.name ?? tr("Unknown")}</span>
                         <button
                           onClick={() => setBulkDailyAdded(prev => { if (idx === 0) return prev; const n = [...prev]; [n[idx], n[idx-1]] = [n[idx-1], n[idx]]; return n; })}
                           disabled={idx === 0 || bulkProcessing}
-                          className="p-0.5 text-[#71717a] hover:text-[#fafafa] disabled:opacity-30"
+                          className="p-0.5 text-(--g-71717a) hover:text-(--g-fafafa) disabled:opacity-30"
                         ><ChevronUp className="w-3 h-3" /></button>
                         <button
                           onClick={() => setBulkDailyAdded(prev => { if (idx === prev.length-1) return prev; const n = [...prev]; [n[idx], n[idx+1]] = [n[idx+1], n[idx]]; return n; })}
                           disabled={idx === bulkDailyAdded.length - 1 || bulkProcessing}
-                          className="p-0.5 text-[#71717a] hover:text-[#fafafa] disabled:opacity-30"
+                          className="p-0.5 text-(--g-71717a) hover:text-(--g-fafafa) disabled:opacity-30"
                         ><ChevronDown className="w-3 h-3" /></button>
                         <button
                           onClick={() => setBulkDailyAdded(prev => prev.filter((_, i) => i !== idx))}
                           disabled={bulkProcessing}
-                          className="p-0.5 text-[#71717a] hover:text-[#f87171] disabled:opacity-50"
+                          className="p-0.5 text-(--g-71717a) hover:text-[#f87171] disabled:opacity-50"
                         ><X className="w-3 h-3" /></button>
                       </div>
                     );
                   })}
                   {bulkProcessing ? (
-                    <div className="flex items-center gap-2 text-xs text-[#a1a1aa] py-1">
+                    <div className="flex items-center gap-2 text-xs text-(--g-a1a1aa) py-1">
                       <Loader2 className="w-3 h-3 animate-spin" />{" "}{tr("Adding...")}</div>
                   ) : (
                     <select
                       key={`bulk-add-daily-${bulkDailyAdded.length}`}
                       value=""
                       onChange={(e) => { if (e.target.value) handleBulkAddDailyGuild(e.target.value); }}
-                      className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:border-[#52525b]"
+                      className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:border-(--g-52525b)"
                     >
                       <option value="">{tr("+ Add guild to daily rotation...")}</option>
                       {guilds.map(g => (
@@ -1747,43 +1747,43 @@ export function ServerSettingsView() {
               {bulkMode === "rotation" && guilds.length > 0 && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-[#a1a1aa] font-medium">{tr("Rotation — guilds to add to all selected bosses")}</span>
-                    <button onClick={() => setBulkMode(null)} disabled={bulkProcessing} className="text-xs text-[#a1a1aa] hover:text-[#fafafa] transition disabled:opacity-50">{tr("← Change mode")}</button>
+                    <span className="text-xs text-(--g-a1a1aa) font-medium">{tr("Rotation — guilds to add to all selected bosses")}</span>
+                    <button onClick={() => setBulkMode(null)} disabled={bulkProcessing} className="text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition disabled:opacity-50">{tr("← Change mode")}</button>
                   </div>
-                  <p className="text-xs text-[#71717a]">{tr("Guild rotation order (first → last):")}</p>
+                  <p className="text-xs text-(--g-71717a)">{tr("Guild rotation order (first → last):")}</p>
                   {bulkRotationAdded.map((gid, idx) => {
                     const guild = guilds.find(g => g.id === gid);
                     return (
-                      <div key={`${gid}-${idx}`} className="flex items-center gap-1 bg-[#18181b]/50 rounded px-2 py-1.5">
-                        <span className="text-xs text-[#71717a] w-4">{idx + 1}.</span>
-                        <span className="text-sm text-[#e4e4e7] flex-1">{guild?.name ?? tr("Unknown")}</span>
+                      <div key={`${gid}-${idx}`} className="flex items-center gap-1 bg-(--g-18181b)/50 rounded px-2 py-1.5">
+                        <span className="text-xs text-(--g-71717a) w-4">{idx + 1}.</span>
+                        <span className="text-sm text-(--g-e4e4e7) flex-1">{guild?.name ?? tr("Unknown")}</span>
                         <button
                           onClick={() => setBulkRotationAdded(prev => { if (idx === 0) return prev; const n = [...prev]; [n[idx], n[idx-1]] = [n[idx-1], n[idx]]; return n; })}
                           disabled={idx === 0 || bulkProcessing}
-                          className="p-0.5 text-[#71717a] hover:text-[#fafafa] disabled:opacity-30"
+                          className="p-0.5 text-(--g-71717a) hover:text-(--g-fafafa) disabled:opacity-30"
                         ><ChevronUp className="w-3 h-3" /></button>
                         <button
                           onClick={() => setBulkRotationAdded(prev => { if (idx === prev.length-1) return prev; const n = [...prev]; [n[idx], n[idx+1]] = [n[idx+1], n[idx]]; return n; })}
                           disabled={idx === bulkRotationAdded.length - 1 || bulkProcessing}
-                          className="p-0.5 text-[#71717a] hover:text-[#fafafa] disabled:opacity-30"
+                          className="p-0.5 text-(--g-71717a) hover:text-(--g-fafafa) disabled:opacity-30"
                         ><ChevronDown className="w-3 h-3" /></button>
                         <button
                           onClick={() => setBulkRotationAdded(prev => prev.filter((_, i) => i !== idx))}
                           disabled={bulkProcessing}
-                          className="p-0.5 text-[#71717a] hover:text-[#f87171] disabled:opacity-50"
+                          className="p-0.5 text-(--g-71717a) hover:text-[#f87171] disabled:opacity-50"
                         ><X className="w-3 h-3" /></button>
                       </div>
                     );
                   })}
                   {bulkProcessing ? (
-                    <div className="flex items-center gap-2 text-xs text-[#a1a1aa] py-1">
+                    <div className="flex items-center gap-2 text-xs text-(--g-a1a1aa) py-1">
                       <Loader2 className="w-3 h-3 animate-spin" />{" "}{tr("Adding...")}</div>
                   ) : (
                     <select
                       key={`bulk-add-${bulkRotationAdded.length}`}
                       value=""
                       onChange={(e) => { if (e.target.value) handleBulkAddRotationGuild(e.target.value); }}
-                      className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-xs text-[#a1a1aa] outline-none focus:border-[#52525b]"
+                      className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-xs text-(--g-a1a1aa) outline-none focus:border-(--g-52525b)"
                     >
                       <option value="">{tr("+ Add guild to rotation...")}</option>
                       {guilds.map(g => (
@@ -1798,8 +1798,8 @@ export function ServerSettingsView() {
               {bulkMode === "schedule" && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-[#a1a1aa] font-medium">{tr("Schedule — assign guild per day to all selected bosses")}</span>
-                    <button onClick={() => setBulkMode(null)} disabled={bulkProcessing} className="text-xs text-[#a1a1aa] hover:text-[#fafafa] transition disabled:opacity-50">{tr("← Change mode")}</button>
+                    <span className="text-xs text-(--g-a1a1aa) font-medium">{tr("Schedule — assign guild per day to all selected bosses")}</span>
+                    <button onClick={() => setBulkMode(null)} disabled={bulkProcessing} className="text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition disabled:opacity-50">{tr("← Change mode")}</button>
                   </div>
                   <div className="grid grid-cols-7 gap-2">
                     {DAY_LABELS.map((label, dow) => {
@@ -1807,7 +1807,7 @@ export function ServerSettingsView() {
                       const selectedGuild = selectedGuildId ? guilds.find(g => g.id === selectedGuildId) : null;
                       return (
                         <div key={dow} className="space-y-1">
-                          <span className="text-xs text-[#71717a] text-center block">{label}</span>
+                          <span className="text-xs text-(--g-71717a) text-center block">{label}</span>
                           <select
                             value={selectedGuildId ?? ""}
                             disabled={bulkProcessing}
@@ -1817,9 +1817,9 @@ export function ServerSettingsView() {
                             }}
                             className={`w-full rounded-lg px-1.5 py-1.5 text-xs outline-none disabled:opacity-50 border ${
                               selectedGuild
-                                ? "bg-[#18181b] border-[#27272a] text-[#d4d4d8]"
-                                : "bg-[#18181b] border-[#27272a] text-[#fafafa]"
-                            } focus:border-[#52525b]`}
+                                ? "bg-(--g-18181b) border-(--g-27272a) text-(--g-d4d4d8)"
+                                : "bg-(--g-18181b) border-(--g-27272a) text-(--g-fafafa)"
+                            } focus:border-(--g-52525b)`}
                           >
                             <option value="">—</option>
                             {guilds.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -1842,28 +1842,28 @@ export function ServerSettingsView() {
       {tab === "boss-points" && (
         <>
           {/* Point Rules — at the top */}
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-4 mb-4">
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-4 mb-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+              <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
                 <Zap className="w-3 h-3" />{" "}{tr("Point Rules")}</h3>
               <button
                 onClick={() => setShowAddRule(!showAddRule)}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition"
               >
                 <Plus className="w-3 h-3" />{tr("Add Rule")}</button>
             </div>
-            <p className="text-xs text-[#71717a]">{tr("Create time-based multipliers that boost guild points during specific hours (server timezone).")}</p>
+            <p className="text-xs text-(--g-71717a)">{tr("Create time-based multipliers that boost guild points during specific hours (server timezone).")}</p>
 
             {/* Add Rule Form */}
             {showAddRule && (
-              <div className="bg-[#18181b]/50 border border-[#27272a] rounded-lg p-3 space-y-3">
+              <div className="bg-(--g-18181b)/50 border border-(--g-27272a) rounded-lg p-3 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                   <div>
-                    <label className="text-[11px] text-[#71717a] block mb-1">{tr("Guild")}</label>
+                    <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Guild")}</label>
                     <select
                       value={newRuleGuildId}
                       onChange={e => setNewRuleGuildId(e.target.value)}
-                      className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-[#fafafa]"
+                      className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-xs text-(--g-fafafa)"
                     >
                       <option value="">{tr("Select guild...")}</option>
                       {guilds.map(g => (
@@ -1872,11 +1872,11 @@ export function ServerSettingsView() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-[#71717a] block mb-1">{tr("Start Hour")}</label>
+                    <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Start Hour")}</label>
                     <select
                       value={newRuleStartHour}
                       onChange={e => setNewRuleStartHour(Number(e.target.value))}
-                      className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-[#fafafa]"
+                      className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-xs text-(--g-fafafa)"
                     >
                       {Array.from({ length: 24 }, (_, i) => (
                         <option key={i} value={i}>{i.toString().padStart(2, "0")}:00</option>
@@ -1884,11 +1884,11 @@ export function ServerSettingsView() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-[#71717a] block mb-1">{tr("End Hour")}</label>
+                    <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("End Hour")}</label>
                     <select
                       value={newRuleEndHour}
                       onChange={e => setNewRuleEndHour(Number(e.target.value))}
-                      className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-[#fafafa]"
+                      className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-xs text-(--g-fafafa)"
                     >
                       {Array.from({ length: 24 }, (_, i) => (
                         <option key={i} value={i}>{i.toString().padStart(2, "0")}:00</option>
@@ -1896,11 +1896,11 @@ export function ServerSettingsView() {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-[#71717a] block mb-1">{tr("Multiplier")}</label>
+                    <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Multiplier")}</label>
                     <select
                       value={newRuleMultiplier}
                       onChange={e => setNewRuleMultiplier(Number(e.target.value))}
-                      className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-[#fafafa]"
+                      className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-xs text-(--g-fafafa)"
                     >
                       {[1.5, 2, 2.5, 3, 4, 5].map(m => (
                         <option key={m} value={m}>{trj("{m}x", { m })}</option>
@@ -1912,13 +1912,13 @@ export function ServerSettingsView() {
                   <button
                     onClick={handleAddPointRule}
                     disabled={!newRuleGuildId || savingRule}
-                    className="flex-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] disabled:opacity-50 transition"
+                    className="flex-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) disabled:opacity-50 transition"
                   >
                     {savingRule ? tr("Saving...") : tr("Save Rule")}
                   </button>
                   <button
                     onClick={() => setShowAddRule(false)}
-                    className="px-3 py-1.5 rounded-lg text-xs text-[#a1a1aa] hover:text-[#fafafa] transition"
+                    className="px-3 py-1.5 rounded-lg text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition"
                   >{tr("Cancel")}</button>
                 </div>
               </div>
@@ -1927,10 +1927,10 @@ export function ServerSettingsView() {
             {/* Existing Rules */}
             {rulesLoading ? (
               <div className="flex items-center justify-center py-3">
-                <Loader2 className="w-4 h-4 text-[#71717a] animate-spin" />
+                <Loader2 className="w-4 h-4 text-(--g-71717a) animate-spin" />
               </div>
             ) : pointRules.length === 0 ? (
-              <p className="text-xs text-[#52525b]">{tr("No point rules yet. Add one above to boost guild points during specific hours.")}</p>
+              <p className="text-xs text-(--g-52525b)">{tr("No point rules yet. Add one above to boost guild points during specific hours.")}</p>
             ) : (
               <div className="space-y-2">
                 {pointRules.map(rule => {
@@ -1939,26 +1939,26 @@ export function ServerSettingsView() {
                   const startLabel = `${String(cfg.start_hour).padStart(2, "0")}:00`;
                   const endLabel = `${String(cfg.end_hour).padStart(2, "0")}:00`;
                   return (
-                    <div key={rule.id} className={`flex items-center justify-between bg-[#18181b]/30 rounded-lg px-3 py-2.5 gap-3 ${!rule.enabled ? "opacity-50" : ""}`}>
+                    <div key={rule.id} className={`flex items-center justify-between bg-(--g-18181b)/30 rounded-lg px-3 py-2.5 gap-3 ${!rule.enabled ? "opacity-50" : ""}`}>
                       <div className="flex items-center gap-3 min-w-0">
                         <label className="flex items-center gap-2 cursor-pointer shrink-0">
                           <input
                             type="checkbox"
                             checked={rule.enabled}
                             onChange={() => handleToggleRule(rule.id, !rule.enabled)}
-                            className="w-3.5 h-3.5 rounded border-[#3f3f46] bg-[#18181b] text-[#a1a1aa] focus:ring-[#52525b]/50 cursor-pointer"
+                            className="w-3.5 h-3.5 rounded border-(--g-3f3f46) bg-(--g-18181b) text-(--g-a1a1aa) focus:ring-(--g-52525b)/50 cursor-pointer"
                           />
                         </label>
-                        <span className="text-xs font-medium text-[#fafafa] truncate">{guild?.name || tr("Unknown")}</span>
-                        <span className="text-[11px] text-[#71717a] shrink-0">
+                        <span className="text-xs font-medium text-(--g-fafafa) truncate">{guild?.name || tr("Unknown")}</span>
+                        <span className="text-[11px] text-(--g-71717a) shrink-0">
                           {startLabel} – {endLabel}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-xs font-mono text-[#a1a1aa] font-bold">{trj("{multiplier}x", { multiplier: cfg.multiplier })}</span>
+                        <span className="text-xs font-mono text-(--g-a1a1aa) font-bold">{trj("{multiplier}x", { multiplier: cfg.multiplier })}</span>
                         <button
                           onClick={() => handleDeleteRule(rule.id)}
-                          className="p-1 rounded text-[#71717a] hover:text-[#f87171] hover:bg-red-900/20 transition"
+                          className="p-1 rounded text-(--g-71717a) hover:text-[#f87171] hover:bg-red-900/20 transition"
                           title={tr("Delete rule")}
                         >
                           <Trash2 className="w-3 h-3" />
@@ -2045,79 +2045,79 @@ export function ServerSettingsView() {
       {tab === "activity-points" && (
         <>
           {/* Point Rules — shared with Boss Points */}
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-4 mb-4">
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-4 mb-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+              <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
                 <Zap className="w-3 h-3" />{" "}{tr("Point Rules")}</h3>
               <button
                 onClick={() => setShowAddRule(!showAddRule)}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition"
               >
                 <Plus className="w-3 h-3" />{tr("Add Rule")}</button>
             </div>
-            <p className="text-xs text-[#71717a]">{tr("Time-based multipliers that boost guild points during specific hours (server timezone). Applies to both bosses and activities.")}</p>
+            <p className="text-xs text-(--g-71717a)">{tr("Time-based multipliers that boost guild points during specific hours (server timezone). Applies to both bosses and activities.")}</p>
 
             {/* Add Rule Form */}
             {showAddRule && (
-              <div className="bg-[#18181b]/50 border border-[#27272a] rounded-lg p-3 space-y-3">
+              <div className="bg-(--g-18181b)/50 border border-(--g-27272a) rounded-lg p-3 space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                   <div>
-                    <label className="text-[11px] text-[#71717a] block mb-1">{tr("Guild")}</label>
-                    <select value={newRuleGuildId} onChange={e => setNewRuleGuildId(e.target.value)} className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-[#fafafa]">
+                    <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Guild")}</label>
+                    <select value={newRuleGuildId} onChange={e => setNewRuleGuildId(e.target.value)} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-xs text-(--g-fafafa)">
                       <option value="">{tr("Select guild...")}</option>
                       {guilds.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-[#71717a] block mb-1">{tr("Start Hour")}</label>
-                    <select value={newRuleStartHour} onChange={e => setNewRuleStartHour(Number(e.target.value))} className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-[#fafafa]">
+                    <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Start Hour")}</label>
+                    <select value={newRuleStartHour} onChange={e => setNewRuleStartHour(Number(e.target.value))} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-xs text-(--g-fafafa)">
                       {Array.from({ length: 24 }, (_, i) => <option key={i} value={i}>{i.toString().padStart(2, "0")}:00</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-[#71717a] block mb-1">{tr("End Hour")}</label>
-                    <select value={newRuleEndHour} onChange={e => setNewRuleEndHour(Number(e.target.value))} className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-[#fafafa]">
+                    <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("End Hour")}</label>
+                    <select value={newRuleEndHour} onChange={e => setNewRuleEndHour(Number(e.target.value))} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-xs text-(--g-fafafa)">
                       {Array.from({ length: 24 }, (_, i) => <option key={i} value={i}>{i.toString().padStart(2, "0")}:00</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-[#71717a] block mb-1">{tr("Multiplier")}</label>
-                    <select value={newRuleMultiplier} onChange={e => setNewRuleMultiplier(Number(e.target.value))} className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-xs text-[#fafafa]">
+                    <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Multiplier")}</label>
+                    <select value={newRuleMultiplier} onChange={e => setNewRuleMultiplier(Number(e.target.value))} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-xs text-(--g-fafafa)">
                       {[1.5, 2, 2.5, 3, 4, 5].map(m => <option key={m} value={m}>{trj("{m}x", { m })}</option>)}
                     </select>
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <button onClick={handleAddPointRule} disabled={!newRuleGuildId || savingRule} className="flex-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] disabled:opacity-50 transition">
+                  <button onClick={handleAddPointRule} disabled={!newRuleGuildId || savingRule} className="flex-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) disabled:opacity-50 transition">
                     {savingRule ? tr("Saving...") : tr("Save Rule")}
                   </button>
-                  <button onClick={() => setShowAddRule(false)} className="px-3 py-1.5 rounded-lg text-xs text-[#a1a1aa] hover:text-[#fafafa] transition">{tr("Cancel")}</button>
+                  <button onClick={() => setShowAddRule(false)} className="px-3 py-1.5 rounded-lg text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">{tr("Cancel")}</button>
                 </div>
               </div>
             )}
 
             {/* Existing Rules */}
             {rulesLoading ? (
-              <div className="flex items-center justify-center py-3"><Loader2 className="w-4 h-4 text-[#71717a] animate-spin" /></div>
+              <div className="flex items-center justify-center py-3"><Loader2 className="w-4 h-4 text-(--g-71717a) animate-spin" /></div>
             ) : pointRules.length === 0 ? (
-              <p className="text-xs text-[#52525b]">{tr("No point rules yet. Add one above to boost guild points during specific hours.")}</p>
+              <p className="text-xs text-(--g-52525b)">{tr("No point rules yet. Add one above to boost guild points during specific hours.")}</p>
             ) : (
               <div className="space-y-2">
                 {pointRules.map(rule => {
                   const guild = guilds.find(g => g.id === rule.guild_id);
                   const cfg = rule.config;
                   return (
-                    <div key={rule.id} className={`flex items-center justify-between bg-[#18181b]/30 rounded-lg px-3 py-2.5 gap-3 ${!rule.enabled ? "opacity-50" : ""}`}>
+                    <div key={rule.id} className={`flex items-center justify-between bg-(--g-18181b)/30 rounded-lg px-3 py-2.5 gap-3 ${!rule.enabled ? "opacity-50" : ""}`}>
                       <div className="flex items-center gap-3 min-w-0">
                         <label className="flex items-center gap-2 cursor-pointer shrink-0">
-                          <input type="checkbox" checked={rule.enabled} onChange={() => handleToggleRule(rule.id, !rule.enabled)} className="w-3.5 h-3.5 rounded border-[#3f3f46] bg-[#18181b] text-[#a1a1aa] focus:ring-[#52525b]/50 cursor-pointer" />
+                          <input type="checkbox" checked={rule.enabled} onChange={() => handleToggleRule(rule.id, !rule.enabled)} className="w-3.5 h-3.5 rounded border-(--g-3f3f46) bg-(--g-18181b) text-(--g-a1a1aa) focus:ring-(--g-52525b)/50 cursor-pointer" />
                         </label>
-                        <span className="text-xs font-medium text-[#fafafa] truncate">{guild?.name || tr("Unknown")}</span>
-                        <span className="text-[11px] text-[#71717a] shrink-0">{String(cfg.start_hour).padStart(2, "0")}:00 – {String(cfg.end_hour).padStart(2, "0")}:00</span>
+                        <span className="text-xs font-medium text-(--g-fafafa) truncate">{guild?.name || tr("Unknown")}</span>
+                        <span className="text-[11px] text-(--g-71717a) shrink-0">{String(cfg.start_hour).padStart(2, "0")}:00 – {String(cfg.end_hour).padStart(2, "0")}:00</span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-xs font-mono text-[#a1a1aa] font-bold">{trj("{multiplier}x", { multiplier: cfg.multiplier })}</span>
-                        <button onClick={() => handleDeleteRule(rule.id)} className="p-1 rounded text-[#71717a] hover:text-[#f87171] hover:bg-red-900/20 transition" title={tr("Delete rule")}>
+                        <span className="text-xs font-mono text-(--g-a1a1aa) font-bold">{trj("{multiplier}x", { multiplier: cfg.multiplier })}</span>
+                        <button onClick={() => handleDeleteRule(rule.id)} className="p-1 rounded text-(--g-71717a) hover:text-[#f87171] hover:bg-red-900/20 transition" title={tr("Delete rule")}>
                           <Trash2 className="w-3 h-3" />
                         </button>
                       </div>
@@ -2128,11 +2128,11 @@ export function ServerSettingsView() {
             )}
           </section>
         <div className="space-y-4">
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-3 sm:p-4 space-y-3">
-            <h3 className="text-xs font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-3 sm:p-4 space-y-3">
+            <h3 className="text-xs font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
               <Calendar className="w-3 h-3" />{" "}{trj("Activities ({length})", { length: activities.length })}</h3>
             {activitiesLoading ? (
-              <div className="flex justify-center py-3"><Loader2 className="w-4 h-4 text-[#71717a] animate-spin" /></div>
+              <div className="flex justify-center py-3"><Loader2 className="w-4 h-4 text-(--g-71717a) animate-spin" /></div>
             ) : (
               <ActivityPointsMatrix
                 activities={activities}
@@ -2205,11 +2205,11 @@ export function ServerSettingsView() {
           return (
           <div key={m.user_id}>
             <div
-              className={`flex items-center justify-between px-3 py-2 rounded-lg bg-[#18181b]/30 text-sm group ${m.role === "moderator" && isOwner ? "cursor-pointer hover:bg-[#18181b]/50 transition" : ""}`}
+              className={`flex items-center justify-between px-3 py-2 rounded-lg bg-(--g-18181b)/30 text-sm group ${m.role === "moderator" && isOwner ? "cursor-pointer hover:bg-(--g-18181b)/50 transition" : ""}`}
               onClick={() => m.role === "moderator" && isOwner && handleToggleModPerms(m.user_id)}
               title={m.role === "moderator" && isOwner ? tr("Click to manage permissions") : undefined}
             >
-            <span className="text-[#d4d4d8] text-xs min-w-0 flex items-center gap-1.5">
+            <span className="text-(--g-d4d4d8) text-xs min-w-0 flex items-center gap-1.5">
               <span className="truncate">{m.email ?? m.user_id}</span>
               {verificationStatus[m.user_id] !== undefined && (
                 verificationStatus[m.user_id] ? (
@@ -2229,7 +2229,7 @@ export function ServerSettingsView() {
               {SELF_HOSTED && isOwner && m.role !== "owner" && m.user_id !== user?.id && (
                 <button
                   onClick={(e) => { e.stopPropagation(); setResetPasswordTarget(m); }}
-                  className="text-[11px] px-2 py-0.5 rounded transition flex items-center gap-1 whitespace-nowrap bg-[#18181b] text-[#71717a] hover:text-[#d4d4d8] hover:bg-[#27272a]"
+                  className="text-[11px] px-2 py-0.5 rounded transition flex items-center gap-1 whitespace-nowrap bg-(--g-18181b) text-(--g-71717a) hover:text-(--g-d4d4d8) hover:bg-(--g-27272a)"
                   title={tr("Reset password")}
                   aria-label={tr("Reset password")}
                 >
@@ -2238,7 +2238,7 @@ export function ServerSettingsView() {
                 </button>
               )}
               {isOwner && m.role === "moderator" && (
-                <span className={`text-[11px] px-2 py-0.5 rounded transition flex items-center gap-1 whitespace-nowrap ${isExpanded ? "bg-[#27272a] text-[#d4d4d8]" : "bg-[#18181b] text-[#52525b] group-hover:text-[#a1a1aa] group-hover:bg-[#27272a]"}`}>
+                <span className={`text-[11px] px-2 py-0.5 rounded transition flex items-center gap-1 whitespace-nowrap ${isExpanded ? "bg-(--g-27272a) text-(--g-d4d4d8)" : "bg-(--g-18181b) text-(--g-52525b) group-hover:text-(--g-a1a1aa) group-hover:bg-(--g-27272a)"}`}>
                   {isExpanded ? <ChevronUp className="w-3 h-3 shrink-0" /> : <Settings className="w-3 h-3 shrink-0" />}
                   <span className="hidden sm:inline">{isExpanded ? tr("Hide") : tr("Permissions")}</span>
                 </span>
@@ -2246,7 +2246,7 @@ export function ServerSettingsView() {
               {isOwner && m.role === "moderator" && (
                 <button
                   onClick={(e) => { e.stopPropagation(); handleRemoveMod(m.user_id); }}
-                  className="p-1 rounded text-[#71717a] hover:text-[#f87171] hover:bg-red-900/20 transition"
+                  className="p-1 rounded text-(--g-71717a) hover:text-[#f87171] hover:bg-red-900/20 transition"
                   title={tr("Remove moderator")}
                 >
                   <X className="w-3 h-3" />
@@ -2256,24 +2256,24 @@ export function ServerSettingsView() {
           </div>
           {isOwner && m.role === "moderator" && (
             <div className={`transition-all duration-300 ease-in-out overflow-hidden ${isExpanded ? "max-h-[800px] opacity-100" : "max-h-0 opacity-0"}`}>
-              <div className="border-t border-[#27272a]/50 px-3 py-3 bg-[#18181b]/30 space-y-3">
+              <div className="border-t border-(--g-27272a)/50 px-3 py-3 bg-(--g-18181b)/30 space-y-3">
                 <div className="space-y-1">
-                  <span className="text-xs font-medium text-[#fafafa]">{trj("Permissions for {email}", { email: m.email ?? tr("moderator") })}</span>
-                  <p className="text-[11px] text-[#52525b] leading-relaxed">{tr("Toggle what this moderator can access. Changes apply immediately after saving.")}</p>
+                  <span className="text-xs font-medium text-(--g-fafafa)">{trj("Permissions for {email}", { email: m.email ?? tr("moderator") })}</span>
+                  <p className="text-[11px] text-(--g-52525b) leading-relaxed">{tr("Toggle what this moderator can access. Changes apply immediately after saving.")}</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {PERMISSION_SECTIONS.map(section => (
                     <div key={section.section} className="space-y-1.5">
-                      <span className="text-[11px] font-semibold text-[#71717a] uppercase tracking-wider">{section.section}</span>
+                      <span className="text-[11px] font-semibold text-(--g-71717a) uppercase tracking-wider">{section.section}</span>
                       {section.items.map(({ key, label }) => (
                         <label key={key} className="flex items-center gap-2 cursor-pointer group">
                           <input
                             type="checkbox"
                             checked={perms[key] === true}
                             onChange={() => handleTogglePermission(m.user_id, key)}
-                            className="rounded border-[#3f3f46] bg-[#18181b] focus:ring-[#52525b]/50 cursor-pointer w-3.5 h-3.5 text-[#a1a1aa]"
+                            className="rounded border-(--g-3f3f46) bg-(--g-18181b) focus:ring-(--g-52525b)/50 cursor-pointer w-3.5 h-3.5 text-(--g-a1a1aa)"
                           />
-                          <span className="group-hover:text-[#d4d4d8] transition text-xs text-[#a1a1aa]">{label}</span>
+                          <span className="group-hover:text-(--g-d4d4d8) transition text-xs text-(--g-a1a1aa)">{label}</span>
                         </label>
                       ))}
                     </div>
@@ -2282,7 +2282,7 @@ export function ServerSettingsView() {
                 <button
                   onClick={() => handleSavePermissions(m.user_id)}
                   disabled={savingPerms === m.user_id}
-                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] transition disabled:opacity-50"
+                  className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded bg-(--g-fafafa) hover:bg-(--g-e4e4e7) text-(--g-09090b) transition disabled:opacity-50"
                 >
                   {savingPerms === m.user_id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}{tr("Save Permissions")}</button>
               </div>
@@ -2306,31 +2306,31 @@ export function ServerSettingsView() {
           />
           <TempPasswordDialog email={tempPassword?.email ?? null} password={tempPassword?.password ?? ""} onClose={() => setTempPassword(null)} />
           {membersLoading ? (
-            <div className="flex items-center justify-center py-8"><Loader2 className="w-5 h-5 text-[#71717a] animate-spin" /></div>
+            <div className="flex items-center justify-center py-8"><Loader2 className="w-5 h-5 text-(--g-71717a) animate-spin" /></div>
           ) : (
           <>
           {/* Server Owner */}
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-            <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+            <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
               <Crown className="w-3 h-3" />{" "}{tr("Server Owner")}</h3>
-            <p className="text-[11px] text-[#52525b] leading-relaxed">{tr("The server owner has full access to all settings, data, and management features. Only the owner can transfer ownership or delete the server.")}</p>
+            <p className="text-[11px] text-(--g-52525b) leading-relaxed">{tr("The server owner has full access to all settings, data, and management features. Only the owner can transfer ownership or delete the server.")}</p>
             <div className="space-y-1">
-              {owners.length === 0 ? <p className="text-xs text-[#71717a] italic">{tr("No owner assigned.")}</p> : owners.map(renderMemberRow)}
+              {owners.length === 0 ? <p className="text-xs text-(--g-71717a) italic">{tr("No owner assigned.")}</p> : owners.map(renderMemberRow)}
             </div>
             {isOwner && (() => {
               const transferMods = members.filter((m: any) => m.role === "moderator" && !adminUserIds.has(m.user_id));
               return (
-              <div className="pt-3 border-t border-[#27272a] space-y-3">
-                <h4 className="text-xs font-semibold text-[#a1a1aa] flex items-center gap-1.5"><Crown className="w-3 h-3" />{" "}{tr("Transfer Ownership")}</h4>
-                <p className="text-[11px] text-[#52525b] leading-relaxed">{tr("Transfer ownership to a verified moderator. You'll become a moderator.")}</p>
+              <div className="pt-3 border-t border-(--g-27272a) space-y-3">
+                <h4 className="text-xs font-semibold text-(--g-a1a1aa) flex items-center gap-1.5"><Crown className="w-3 h-3" />{" "}{tr("Transfer Ownership")}</h4>
+                <p className="text-[11px] text-(--g-52525b) leading-relaxed">{tr("Transfer ownership to a verified moderator. You'll become a moderator.")}</p>
                 {transferMods.filter((m: any) => verificationStatus[m.user_id]).length === 0 ? (
-                  <p className="text-xs text-[#71717a] italic">{tr("No verified moderators to transfer to.")}</p>
+                  <p className="text-xs text-(--g-71717a) italic">{tr("No verified moderators to transfer to.")}</p>
                 ) : (
                 <div className="flex gap-2">
                   <select
                     value={transferId}
                     onChange={(e) => setTransferId(e.target.value)}
-                    className="flex-1 bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] outline-none focus:border-[#52525b] transition"
+                    className="flex-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) outline-none focus:border-(--g-52525b) transition"
                   >
                     <option value="">{tr("Select a moderator...")}</option>
                     {transferMods.filter((m: any) => verificationStatus[m.user_id]).map((m: any) => (
@@ -2340,7 +2340,7 @@ export function ServerSettingsView() {
                   <button
                     onClick={handleTransfer}
                     disabled={transferring || !transferId}
-                    className="flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50"
+                    className="flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50"
                   >
                     {transferring ? <Loader2 className="w-3 h-3 animate-spin" /> : tr("Transfer")}
                   </button>
@@ -2352,16 +2352,16 @@ export function ServerSettingsView() {
           </section>
 
           {/* Moderators */}
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-            <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+            <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
               <Shield className="w-3 h-3" />{" "}{trj("Moderators ({length})", { length: moderators.length })}</h3>
-            <p className="text-[11px] text-[#52525b] leading-relaxed">{tr("Moderators can be granted fine-grained permissions. Click a moderator to manage what they can access. The owner can add or remove moderators at any time.")}</p>
+            <p className="text-[11px] text-(--g-52525b) leading-relaxed">{tr("Moderators can be granted fine-grained permissions. Click a moderator to manage what they can access. The owner can add or remove moderators at any time.")}</p>
             <div className="space-y-1">
-              {moderators.length === 0 ? <p className="text-xs text-[#71717a] italic">{tr("No moderators yet.")}</p> : moderators.map(renderMemberRow)}
+              {moderators.length === 0 ? <p className="text-xs text-(--g-71717a) italic">{tr("No moderators yet.")}</p> : moderators.map(renderMemberRow)}
             </div>
             {isOwner && (
-            <div className="pt-3 border-t border-[#27272a] space-y-3">
-              <h4 className="text-xs font-semibold text-[#a1a1aa] flex items-center gap-1.5"><UserPlus className="w-3 h-3" />{" "}{tr("Add Moderator")}</h4>
+            <div className="pt-3 border-t border-(--g-27272a) space-y-3">
+              <h4 className="text-xs font-semibold text-(--g-a1a1aa) flex items-center gap-1.5"><UserPlus className="w-3 h-3" />{" "}{tr("Add Moderator")}</h4>
               <div className="flex gap-2">
                 <input
                   type="email"
@@ -2369,12 +2369,12 @@ export function ServerSettingsView() {
                   onChange={(e) => setModEmail(e.target.value)}
                   placeholder={tr("user@email.com")}
                   onKeyDown={(e) => e.key === "Enter" && handleAddMod()}
-                  className="flex-1 bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition"
+                  className="flex-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition"
                 />
                 <button
                   onClick={handleAddMod}
                   disabled={addingMod || !modEmail.trim()}
-                  className="flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50"
+                  className="flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50"
                 >
                   {addingMod ? <Loader2 className="w-3 h-3 animate-spin" /> : <UserPlus className="w-3 h-3" />}{tr("Add")}</button>
               </div>
@@ -2383,12 +2383,12 @@ export function ServerSettingsView() {
           </section>
 
           {/* Regular Members */}
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-            <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-1.5">
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+            <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
               <Users className="w-3 h-3" />{" "}{trj("Members ({length})", { length: regulars.length })}</h3>
-            <p className="text-[11px] text-[#52525b] leading-relaxed">{tr("Regular members can view server data and participate in activities. They cannot access server settings or management features.")}</p>
+            <p className="text-[11px] text-(--g-52525b) leading-relaxed">{tr("Regular members can view server data and participate in activities. They cannot access server settings or management features.")}</p>
             <div className="space-y-1">
-              {regulars.length === 0 ? <p className="text-xs text-[#71717a] italic">{tr("No members yet.")}</p> : regulars.map(renderMemberRow)}
+              {regulars.length === 0 ? <p className="text-xs text-(--g-71717a) italic">{tr("No members yet.")}</p> : regulars.map(renderMemberRow)}
             </div>
           </section>
           </>)}
@@ -2400,28 +2400,28 @@ export function ServerSettingsView() {
       {tab === "integrations" && !SELF_HOSTED && (
         <div className="space-y-6">
           {/* Connected Servers */}
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-4">
-            <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider flex items-center gap-2">
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-4">
+            <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-2">
               <Swords className="w-4 h-4" />{" "}{tr("Linked Discord Servers")}</h3>
 
             {discordLinks.length === 0 ? (
-              <p className="text-xs text-[#71717a] italic">{tr("No Discord servers linked yet.")}</p>
+              <p className="text-xs text-(--g-71717a) italic">{tr("No Discord servers linked yet.")}</p>
             ) : (
               <div className="space-y-3">
                 {discordLinks.map(link => {
                   const isEditingChannels = !!channelValues[link.id];
                   const isEditingThreads = !!threadValues[link.id];
                   return (
-                    <div key={link.id} className="bg-[#18181b]/40 border border-[#27272a]/50 rounded-lg">
+                    <div key={link.id} className="bg-(--g-18181b)/40 border border-(--g-27272a)/50 rounded-lg">
                       {/* Header */}
-                      <div className="flex items-center gap-3 px-4 py-3 bg-[#18181b]/60 rounded-t-lg">
+                      <div className="flex items-center gap-3 px-4 py-3 bg-(--g-18181b)/60 rounded-t-lg">
                         {editingLinkId === link.id ? (
                           <>
                             {/* Edit mode: prefix dropdown */}
                             <select
                               value={editLinkValues.command_prefix}
                               onChange={(e) => setEditLinkValues(prev => ({ ...prev, command_prefix: e.target.value }))}
-                              className="text-xs font-bold font-mono text-[#fafafa] bg-[#27272a] px-2 py-1 rounded border-none outline-none cursor-pointer"
+                              className="text-xs font-bold font-mono text-(--g-fafafa) bg-(--g-27272a) px-2 py-1 rounded border-none outline-none cursor-pointer"
                             >
                               {(() => {
                                 const allPrefixes = ["!",";","$",".","~","?","%","&","-","+","=",":","/","//","!!","!?","..","|",">","rs!","rs;","rs.","rb!","rb;","boss!","boss;"];
@@ -2446,14 +2446,14 @@ export function ServerSettingsView() {
                                 value={editLinkValues.discord_guild_id}
                                 onChange={(e) => setEditLinkValues(prev => ({ ...prev, discord_guild_id: e.target.value }))}
                                 placeholder={tr("Discord Server ID")}
-                                className="w-full bg-[#27272a] rounded px-2.5 py-1 text-sm text-[#e4e4e7] font-mono outline-none focus:ring-1 focus:ring-[#52525b]"
+                                className="w-full bg-(--g-27272a) rounded px-2.5 py-1 text-sm text-(--g-e4e4e7) font-mono outline-none focus:ring-1 focus:ring-(--g-52525b)"
                               />
                               <input
                                 type="text"
                                 value={editLinkValues.label}
                                 onChange={(e) => setEditLinkValues(prev => ({ ...prev, label: e.target.value }))}
                                 placeholder={tr("Label (optional)")}
-                                className="w-full bg-[#27272a] rounded px-2.5 py-1 text-[11px] text-[#e4e4e7] outline-none focus:ring-1 focus:ring-[#52525b]"
+                                className="w-full bg-(--g-27272a) rounded px-2.5 py-1 text-[11px] text-(--g-e4e4e7) outline-none focus:ring-1 focus:ring-(--g-52525b)"
                               />
                             </div>
                             <div className="flex gap-1 shrink-0">
@@ -2469,30 +2469,30 @@ export function ServerSettingsView() {
                                   notifyDiscordUpdated();
                                   setEditingLinkId(null);
                                 }}
-                                className="text-xs px-2 py-1 rounded bg-green-600 text-[#fafafa] hover:bg-green-500 transition font-medium flex items-center gap-1"
+                                className="text-xs px-2 py-1 rounded bg-green-600 text-(--g-fafafa) hover:bg-green-500 transition font-medium flex items-center gap-1"
                               >
                                 <Check className="w-3 h-3" />{tr("Save")}</button>
-                              <button onClick={() => setEditingLinkId(null)} className="text-xs px-2 py-1 rounded bg-[#27272a] text-[#a1a1aa] hover:text-[#fafafa] transition">{tr("Cancel")}</button>
+                              <button onClick={() => setEditingLinkId(null)} className="text-xs px-2 py-1 rounded bg-(--g-27272a) text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">{tr("Cancel")}</button>
                             </div>
                           </>
                         ) : (
                           <>
-                            <span className="text-xs font-bold font-mono text-[#a1a1aa] bg-[#27272a] px-2 py-1 rounded">{link.command_prefix || "!"}</span>
+                            <span className="text-xs font-bold font-mono text-(--g-a1a1aa) bg-(--g-27272a) px-2 py-1 rounded">{link.command_prefix || "!"}</span>
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm text-[#fafafa] font-mono truncate">{link.discord_guild_id}</p>
-                              {link.label && <p className="text-[11px] text-[#71717a] truncate">{link.label}</p>}
+                              <p className="text-sm text-(--g-fafafa) font-mono truncate">{link.discord_guild_id}</p>
+                              {link.label && <p className="text-[11px] text-(--g-71717a) truncate">{link.label}</p>}
                             </div>
                             <button
                               onClick={() => {
                                 setEditingLinkId(link.id);
                                 setEditLinkValues({ discord_guild_id: link.discord_guild_id, label: link.label || "", command_prefix: link.command_prefix || "!" });
                               }}
-                              className="p-1.5 rounded hover:bg-[#18181b] text-[#a1a1aa] hover:text-[#fafafa] transition"
+                              className="p-1.5 rounded hover:bg-(--g-18181b) text-(--g-a1a1aa) hover:text-(--g-fafafa) transition"
                               title={tr("Edit link")}
                             >
                               <Pencil className="w-3.5 h-3.5" />
                             </button>
-                            <button onClick={() => { setDiscordToRemove({ id: link.id, label: link.label || link.discord_guild_id }); setDiscordRemoveConfirmLabel(""); }} className="p-1.5 rounded hover:bg-[#18181b] text-[#a1a1aa] hover:text-[#f87171] transition" title={tr("Remove link")}>
+                            <button onClick={() => { setDiscordToRemove({ id: link.id, label: link.label || link.discord_guild_id }); setDiscordRemoveConfirmLabel(""); }} className="p-1.5 rounded hover:bg-(--g-18181b) text-(--g-a1a1aa) hover:text-[#f87171] transition" title={tr("Remove link")}>
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </>
@@ -2504,11 +2504,11 @@ export function ServerSettingsView() {
                         {/* Channels */}
                         <div>
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className="text-xs font-semibold text-[#a1a1aa] flex items-center gap-1.5">
+                            <h4 className="text-xs font-semibold text-(--g-a1a1aa) flex items-center gap-1.5">
                               <Bell className="w-3.5 h-3.5" />{" "}{tr("Notification & Command Channels")}</h4>
                             {!isEditingChannels ? (
                               <button onClick={() => setChannelValues(prev => ({ ...prev, [link.id]: { notif: link.notification_channel_id || "", cmd: link.command_channel_id || "", progress: link.progress_channel_id || "" } }))}
-                                className="text-xs px-2.5 py-1 rounded bg-[#27272a] text-[#d4d4d8] hover:text-[#fafafa] hover:bg-[#3f3f46] transition font-medium">
+                                className="text-xs px-2.5 py-1 rounded bg-(--g-27272a) text-(--g-d4d4d8) hover:text-(--g-fafafa) hover:bg-(--g-3f3f46) transition font-medium">
                                 <Pencil className="w-3 h-3 inline mr-1" />{tr("Edit")}</button>
                             ) : (
                               <div className="flex gap-1">
@@ -2518,39 +2518,39 @@ export function ServerSettingsView() {
                                   setDiscordLinks(prev => prev.map(d => d.id === link.id ? { ...d, notification_channel_id: vals.notif.trim() || undefined, command_channel_id: vals.cmd.trim() || undefined, progress_channel_id: vals.progress?.trim() || undefined } : d));
                                   writeAuditEntry({ action: AuditAction.DISCORD_CHANNELS_SET, server_id: currentServer!.id, target_id: link.id, details: { alert: vals.notif.trim() || null, command: vals.cmd.trim() || null, progress: vals.progress?.trim() || null } });
                                   setChannelValues(prev => { const n = { ...prev }; delete n[link.id]; return n; });
-                                }} className="text-xs px-2 py-1 rounded bg-green-600 text-[#fafafa] hover:bg-green-500 transition font-medium flex items-center gap-1">
+                                }} className="text-xs px-2 py-1 rounded bg-green-600 text-(--g-fafafa) hover:bg-green-500 transition font-medium flex items-center gap-1">
                                   <Check className="w-3 h-3" />{tr("Save")}</button>
                                 <button onClick={() => setChannelValues(prev => { const n = { ...prev }; delete n[link.id]; return n; })}
-                                  className="text-xs px-2 py-1 rounded bg-[#27272a] text-[#a1a1aa] hover:text-[#fafafa] transition">{tr("Cancel")}</button>
+                                  className="text-xs px-2 py-1 rounded bg-(--g-27272a) text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">{tr("Cancel")}</button>
                               </div>
                             )}
                           </div>
                           {isEditingChannels ? (
                             <div className="grid grid-cols-3 gap-2">
                               <div>
-                                <label className="text-[11px] text-[#71717a] block mb-1">{tr("Alert Channel ID")}</label>
+                                <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Alert Channel ID")}</label>
                                 <input type="text" value={channelValues[link.id].notif} onChange={(e) => setChannelValues(prev => ({ ...prev, [link.id]: { ...prev[link.id], notif: e.target.value }}))}
                                   placeholder={tr("e.g. 1510221200259940442")}
-                                  className="w-full bg-[#27272a] rounded px-2.5 py-1.5 text-xs text-[#e4e4e7] font-mono outline-none focus:ring-1 focus:ring-[#52525b]" />
+                                  className="w-full bg-(--g-27272a) rounded px-2.5 py-1.5 text-xs text-(--g-e4e4e7) font-mono outline-none focus:ring-1 focus:ring-(--g-52525b)" />
                               </div>
                               <div>
-                                <label className="text-[11px] text-[#71717a] block mb-1">{tr("Command Channel ID")}</label>
+                                <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Command Channel ID")}</label>
                                 <input type="text" value={channelValues[link.id].cmd} onChange={(e) => setChannelValues(prev => ({ ...prev, [link.id]: { ...prev[link.id], cmd: e.target.value }}))}
                                   placeholder={tr("e.g. 1507015001091608729")}
-                                  className="w-full bg-[#27272a] rounded px-2.5 py-1.5 text-xs text-[#e4e4e7] font-mono outline-none focus:ring-1 focus:ring-[#52525b]" />
+                                  className="w-full bg-(--g-27272a) rounded px-2.5 py-1.5 text-xs text-(--g-e4e4e7) font-mono outline-none focus:ring-1 focus:ring-(--g-52525b)" />
                               </div>
                               <div>
-                                <label className="text-[11px] text-[#71717a] block mb-1">{tr("Progress Channel ID")}</label>
+                                <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Progress Channel ID")}</label>
                                 <input type="text" value={channelValues[link.id].progress ?? ""} onChange={(e) => setChannelValues(prev => ({ ...prev, [link.id]: { ...prev[link.id], progress: e.target.value }}))}
                                   placeholder={tr("e.g. 1510221200259940442")}
-                                  className="w-full bg-[#27272a] rounded px-2.5 py-1.5 text-xs text-[#e4e4e7] font-mono outline-none focus:ring-1 focus:ring-[#52525b]" />
+                                  className="w-full bg-(--g-27272a) rounded px-2.5 py-1.5 text-xs text-(--g-e4e4e7) font-mono outline-none focus:ring-1 focus:ring-(--g-52525b)" />
                               </div>
                             </div>
                           ) : (
                             <div className="flex gap-4 text-xs flex-wrap items-center">
-                              <span className="text-[#71717a]">{tr("Alerts:")}{" "}{link.notification_channel_id ? <><code className="text-[#d4d4d8] font-mono">{link.notification_channel_id}</code> <button onClick={async () => { await supabase.from("discord_configs").update({ notification_channel_id: null }).eq("id", link.id); setDiscordLinks(prev => prev.map(d => d.id === link.id ? { ...d, notification_channel_id: undefined } : d)); writeAuditEntry({ action: AuditAction.DISCORD_CHANNEL_CLEAR, server_id: currentServer!.id, target_id: link.id, details: { field: "alert", value: link.notification_channel_id } }); }} className="inline-flex items-center text-[#a1a1aa] hover:text-[#f87171] transition" title={tr("Clear alert channel")}><X className="w-3 h-3"/></button></> : <span className="italic text-[#52525b]">{tr("not set")}</span>}</span>
-                              <span className="text-[#71717a]">{tr("Commands:")}{" "}{link.command_channel_id ? <><code className="text-[#d4d4d8] font-mono">{link.command_channel_id}</code> <button onClick={async () => { await supabase.from("discord_configs").update({ command_channel_id: null }).eq("id", link.id); setDiscordLinks(prev => prev.map(d => d.id === link.id ? { ...d, command_channel_id: undefined } : d)); writeAuditEntry({ action: AuditAction.DISCORD_CHANNEL_CLEAR, server_id: currentServer!.id, target_id: link.id, details: { field: "command", value: link.command_channel_id } }); }} className="inline-flex items-center text-[#a1a1aa] hover:text-[#f87171] transition" title={tr("Clear command channel")}><X className="w-3 h-3"/></button></> : <span className="italic text-[#52525b]">{tr("not set")}</span>}</span>
-                              <span className="text-[#71717a]">{tr("Progress:")}{" "}{link.progress_channel_id ? <><code className="text-[#d4d4d8] font-mono">{link.progress_channel_id}</code> <button onClick={async () => { await supabase.from("discord_configs").update({ progress_channel_id: null }).eq("id", link.id); setDiscordLinks(prev => prev.map(d => d.id === link.id ? { ...d, progress_channel_id: undefined } : d)); writeAuditEntry({ action: AuditAction.DISCORD_CHANNEL_CLEAR, server_id: currentServer!.id, target_id: link.id, details: { field: "progress", value: link.progress_channel_id } }); }} className="inline-flex items-center text-[#a1a1aa] hover:text-[#f87171] transition" title={tr("Clear progress channel")}><X className="w-3 h-3"/></button></> : <span className="italic text-[#52525b]">{tr("not set")}</span>}</span>
+                              <span className="text-(--g-71717a)">{tr("Alerts:")}{" "}{link.notification_channel_id ? <><code className="text-(--g-d4d4d8) font-mono">{link.notification_channel_id}</code> <button onClick={async () => { await supabase.from("discord_configs").update({ notification_channel_id: null }).eq("id", link.id); setDiscordLinks(prev => prev.map(d => d.id === link.id ? { ...d, notification_channel_id: undefined } : d)); writeAuditEntry({ action: AuditAction.DISCORD_CHANNEL_CLEAR, server_id: currentServer!.id, target_id: link.id, details: { field: "alert", value: link.notification_channel_id } }); }} className="inline-flex items-center text-(--g-a1a1aa) hover:text-[#f87171] transition" title={tr("Clear alert channel")}><X className="w-3 h-3"/></button></> : <span className="italic text-(--g-52525b)">{tr("not set")}</span>}</span>
+                              <span className="text-(--g-71717a)">{tr("Commands:")}{" "}{link.command_channel_id ? <><code className="text-(--g-d4d4d8) font-mono">{link.command_channel_id}</code> <button onClick={async () => { await supabase.from("discord_configs").update({ command_channel_id: null }).eq("id", link.id); setDiscordLinks(prev => prev.map(d => d.id === link.id ? { ...d, command_channel_id: undefined } : d)); writeAuditEntry({ action: AuditAction.DISCORD_CHANNEL_CLEAR, server_id: currentServer!.id, target_id: link.id, details: { field: "command", value: link.command_channel_id } }); }} className="inline-flex items-center text-(--g-a1a1aa) hover:text-[#f87171] transition" title={tr("Clear command channel")}><X className="w-3 h-3"/></button></> : <span className="italic text-(--g-52525b)">{tr("not set")}</span>}</span>
+                              <span className="text-(--g-71717a)">{tr("Progress:")}{" "}{link.progress_channel_id ? <><code className="text-(--g-d4d4d8) font-mono">{link.progress_channel_id}</code> <button onClick={async () => { await supabase.from("discord_configs").update({ progress_channel_id: null }).eq("id", link.id); setDiscordLinks(prev => prev.map(d => d.id === link.id ? { ...d, progress_channel_id: undefined } : d)); writeAuditEntry({ action: AuditAction.DISCORD_CHANNEL_CLEAR, server_id: currentServer!.id, target_id: link.id, details: { field: "progress", value: link.progress_channel_id } }); }} className="inline-flex items-center text-(--g-a1a1aa) hover:text-[#f87171] transition" title={tr("Clear progress channel")}><X className="w-3 h-3"/></button></> : <span className="italic text-(--g-52525b)">{tr("not set")}</span>}</span>
                             </div>
                           )}
                         </div>
@@ -2558,12 +2558,12 @@ export function ServerSettingsView() {
                         {/* Auto-Threads */}
                         <div>
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className="text-xs font-semibold text-[#a1a1aa] flex items-center gap-1.5">
+                            <h4 className="text-xs font-semibold text-(--g-a1a1aa) flex items-center gap-1.5">
                               <MessageCircle className="w-3.5 h-3.5" /> Auto-Threads
                             </h4>
                             {!isEditingThreads ? (
                               <button onClick={() => setThreadValues(prev => ({ ...prev, [link.id]: { channelId: link.thread_channel_id || "", guilds: link.thread_guilds || [] } }))}
-                                className="text-xs px-2.5 py-1 rounded bg-[#27272a] text-[#d4d4d8] hover:text-[#fafafa] hover:bg-[#3f3f46] transition font-medium">
+                                className="text-xs px-2.5 py-1 rounded bg-(--g-27272a) text-(--g-d4d4d8) hover:text-(--g-fafafa) hover:bg-(--g-3f3f46) transition font-medium">
                                 <Pencil className="w-3 h-3 inline mr-1" />{tr("Edit")}</button>
                             ) : (
                               <div className="flex gap-1">
@@ -2574,10 +2574,10 @@ export function ServerSettingsView() {
                                   writeAuditEntry({ action: AuditAction.DISCORD_THREADS_SET, server_id: currentServer!.id, target_id: link.id, details: { channel: vals.channelId.trim() || null, guild_count: vals.guilds.length } });
                                   setThreadValues(prev => { const n = { ...prev }; delete n[link.id]; return n; });
                                   toast("success", tr("Auto-thread settings saved"));
-                                }} className="text-xs px-2 py-1 rounded bg-green-600 text-[#fafafa] hover:bg-green-500 transition font-medium flex items-center gap-1">
+                                }} className="text-xs px-2 py-1 rounded bg-green-600 text-(--g-fafafa) hover:bg-green-500 transition font-medium flex items-center gap-1">
                                   <Check className="w-3 h-3" />{tr("Save")}</button>
                                 <button onClick={() => setThreadValues(prev => { const n = { ...prev }; delete n[link.id]; return n; })}
-                                  className="text-xs px-2 py-1 rounded bg-[#27272a] text-[#a1a1aa] hover:text-[#fafafa] transition">{tr("Cancel")}</button>
+                                  className="text-xs px-2 py-1 rounded bg-(--g-27272a) text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">{tr("Cancel")}</button>
                               </div>
                             )}
                           </div>
@@ -2585,13 +2585,13 @@ export function ServerSettingsView() {
                             <div className="space-y-3">
                               {guilds.length > 0 && (
                                 <div>
-                                  <label className="text-[11px] text-[#71717a] block mb-1.5">{tr("Guilds that trigger threads")}</label>
+                                  <label className="text-[11px] text-(--g-71717a) block mb-1.5">{tr("Guilds that trigger threads")}</label>
                                   <div className="flex flex-wrap gap-2">
                                     {guilds.map(g => {
                                       const checked = threadValues[link.id].guilds.includes(g.id);
                                       return (
                                         <label key={g.id} className={`flex items-center gap-1.5 px-2.5 py-1 rounded cursor-pointer border text-xs font-medium transition ${
-                                          checked ? "bg-purple-900/30 border-[#27272a] text-[#d4d4d8]" : "bg-[#18181b] border-[#27272a] text-[#71717a] hover:text-[#d4d4d8]"
+                                          checked ? "bg-purple-900/30 border-(--g-27272a) text-(--g-d4d4d8)" : "bg-(--g-18181b) border-(--g-27272a) text-(--g-71717a) hover:text-(--g-d4d4d8)"
                                         }`}>
                                           <input type="checkbox" checked={checked} onChange={() => {
                                             setThreadValues(prev => ({ ...prev, [link.id]: { ...prev[link.id], guilds: checked ? prev[link.id].guilds.filter(id => id !== g.id) : [...prev[link.id].guilds, g.id] } }));
@@ -2604,40 +2604,40 @@ export function ServerSettingsView() {
                                 </div>
                               )}
                               <div>
-                                <label className="text-[11px] text-[#71717a] block mb-1">{tr("Thread Channel ID")}</label>
+                                <label className="text-[11px] text-(--g-71717a) block mb-1">{tr("Thread Channel ID")}</label>
                                 <input type="text" value={threadValues[link.id].channelId} onChange={(e) => setThreadValues(prev => ({ ...prev, [link.id]: { ...prev[link.id], channelId: e.target.value } }))}
                                   placeholder={tr("Paste forum or text channel ID")}
-                                  className="w-full bg-[#27272a] rounded px-2.5 py-1.5 text-xs text-[#e4e4e7] font-mono outline-none focus:ring-1 focus:ring-[#52525b]" />
+                                  className="w-full bg-(--g-27272a) rounded px-2.5 py-1.5 text-xs text-(--g-e4e4e7) font-mono outline-none focus:ring-1 focus:ring-(--g-52525b)" />
                               </div>
                             </div>
                           ) : (
-                            <div className="text-xs text-[#71717a]">{tr("Threads:")}{" "}{link.thread_channel_id ? (
-                                <><code className="text-[#d4d4d8] font-mono">{link.thread_channel_id}</code> <span className="text-[#a1a1aa]">({((link.thread_guilds || []).map(gid => guilds.find(g => g.id === gid)?.name).filter(Boolean).join(", ")) || tr("no guilds")})</span> <button onClick={async () => { await supabase.from("discord_configs").update({ thread_channel_id: null }).eq("id", link.id); setDiscordLinks(prev => prev.map(d => d.id === link.id ? { ...d, thread_channel_id: undefined } : d)); writeAuditEntry({ action: AuditAction.DISCORD_CHANNEL_CLEAR, server_id: currentServer!.id, target_id: link.id, details: { field: "thread", value: link.thread_channel_id } }); }} className="inline-flex items-center text-[#a1a1aa] hover:text-[#f87171] transition" title={tr("Clear thread channel")}><X className="w-3 h-3"/></button></>
+                            <div className="text-xs text-(--g-71717a)">{tr("Threads:")}{" "}{link.thread_channel_id ? (
+                                <><code className="text-(--g-d4d4d8) font-mono">{link.thread_channel_id}</code> <span className="text-(--g-a1a1aa)">({((link.thread_guilds || []).map(gid => guilds.find(g => g.id === gid)?.name).filter(Boolean).join(", ")) || tr("no guilds")})</span> <button onClick={async () => { await supabase.from("discord_configs").update({ thread_channel_id: null }).eq("id", link.id); setDiscordLinks(prev => prev.map(d => d.id === link.id ? { ...d, thread_channel_id: undefined } : d)); writeAuditEntry({ action: AuditAction.DISCORD_CHANNEL_CLEAR, server_id: currentServer!.id, target_id: link.id, details: { field: "thread", value: link.thread_channel_id } }); }} className="inline-flex items-center text-(--g-a1a1aa) hover:text-[#f87171] transition" title={tr("Clear thread channel")}><X className="w-3 h-3"/></button></>
                               ) : (
-                                <span className="italic text-[#52525b]">{tr("not set")}</span>
+                                <span className="italic text-(--g-52525b)">{tr("not set")}</span>
                               )}
                             </div>
                           )}
                         </div>
 
                         {/* Actions */}
-                        <div className="flex items-center gap-2 pt-1 border-t border-[#27272a]/50 flex-wrap">
+                        <div className="flex items-center gap-2 pt-1 border-t border-(--g-27272a)/50 flex-wrap">
                           <button onClick={() => {
                             if (editAliasLinkId === link.id) { setEditAliasLinkId(null); return; }
                             setEditAliasLinkId(link.id); setEditAliases((link as any).command_aliases || {});
                           }}
                             className={`text-xs px-2.5 py-1 rounded font-medium flex items-center gap-1.5 transition shrink-0 ${
-                              editAliasLinkId === link.id ? "bg-[#fafafa] text-[#09090b]" : "bg-[#18181b] text-[#a1a1aa] hover:bg-[#18181b]"
+                              editAliasLinkId === link.id ? "bg-(--g-fafafa) text-(--g-09090b)" : "bg-(--g-18181b) text-(--g-a1a1aa) hover:bg-(--g-18181b)"
                             }`}>
                             <Pencil className="w-3 h-3" />{editAliasLinkId === link.id ? tr("Close Aliases") : tr("Command Aliases")}
                           </button>
                           <div className="flex items-center gap-1.5">
-                            <label className="text-[11px] text-[#71717a] shrink-0">{tr("Ping:")}</label>
+                            <label className="text-[11px] text-(--g-71717a) shrink-0">{tr("Ping:")}</label>
                             <input type="text"
                               value={pingValues[link.id] ?? ((link as any).notification_prefix || "")}
                               onChange={(e) => setPingValues(prev => ({ ...prev, [link.id]: e.target.value }))}
                               placeholder="@everyone"
-                              className={`bg-[#27272a] border border-[#3f3f46] px-2 py-1 text-xs text-[#e4e4e7] font-mono outline-none focus:ring-1 focus:ring-[#52525b] transition ${
+                              className={`bg-(--g-27272a) border border-(--g-3f3f46) px-2 py-1 text-xs text-(--g-e4e4e7) font-mono outline-none focus:ring-1 focus:ring-(--g-52525b) transition ${
                                 (pingValues[link.id] ?? "") !== ((link as any).notification_prefix || "")
                                   ? "rounded-l w-32 sm:w-44" : "rounded w-32 sm:w-44"
                               }`} />
@@ -2651,22 +2651,22 @@ export function ServerSettingsView() {
                                   writeAuditEntry({ action: AuditAction.DISCORD_PING_SET, server_id: currentServer!.id, target_id: link.id, details: { ping: val || "(default)" } });
                                   toast("success", val ? tr("Ping set to \"{val}\"", { val }) : tr("Ping reset to default"));
                                 }}
-                                className="text-xs px-2 py-1 rounded-r bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition font-medium">{tr("Save")}</button>
+                                className="text-xs px-2 py-1 rounded-r bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition font-medium">{tr("Save")}</button>
                             )}
                           </div>
                         </div>
 
                         {/* Inline Command Aliases Editor */}
                         {editAliasLinkId === link.id && (
-                          <div ref={(el) => { if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }} className="pt-3 border-t border-[#27272a]/50 animate-slideDown overflow-x-auto pb-2">
+                          <div ref={(el) => { if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }} className="pt-3 border-t border-(--g-27272a)/50 animate-slideDown overflow-x-auto pb-2">
                             <div className="space-y-2 min-w-0">
                               {["list","nextspawn","killed","editkilltime","forcespawn","forcespawnall","commands","notifhere","threadhere","cmdhere"].map(cmd => (
                                 <div key={cmd} className="flex items-center gap-2 min-w-0">
-                                  <span className="text-xs text-[#a1a1aa] w-20 sm:w-24 font-mono shrink-0 truncate">{cmd}</span>
-                                  <span className="text-xs text-[#52525b] shrink-0">→</span>
+                                  <span className="text-xs text-(--g-a1a1aa) w-20 sm:w-24 font-mono shrink-0 truncate">{cmd}</span>
+                                  <span className="text-xs text-(--g-52525b) shrink-0">→</span>
                                   <input type="text" value={editAliases[cmd] || ""} onChange={e => setEditAliases(prev => ({ ...prev, [cmd]: e.target.value }))}
                                     placeholder={cmd}
-                                    className="min-w-0 flex-1 bg-[#27272a] border border-[#3f3f46] rounded px-2.5 py-1.5 text-xs text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition font-mono" />
+                                    className="min-w-0 flex-1 bg-(--g-27272a) border border-(--g-3f3f46) rounded px-2.5 py-1.5 text-xs text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition font-mono" />
                                 </div>
                               ))}
                               <button onClick={async () => {
@@ -2684,7 +2684,7 @@ export function ServerSettingsView() {
                                 writeAuditEntry({ action: AuditAction.DISCORD_ALIASES_SET, server_id: currentServer!.id, target_id: editAliasLinkId, details: { count: changeCount, changes: changed } });
                                 setEditAliasLinkId(null);
                                 toast("success", changeCount > 0 ? tr("{changeCount} alias{v1} updated", { changeCount, v1: changeCount !== 1 ? "es" : "" }) : tr("No changes detected"));
-                              }} className="px-4 py-2 rounded-lg text-xs font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition flex items-center gap-1.5 scroll-mb-24">
+                              }} className="px-4 py-2 rounded-lg text-xs font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition flex items-center gap-1.5 scroll-mb-24">
                                 <Check className="w-3.5 h-3.5" />{" "}{tr("Save Aliases")}</button>
                             </div>
                           </div>
@@ -2697,63 +2697,63 @@ export function ServerSettingsView() {
             )}
 
             {/* Add new link */}
-            <div className="pt-2 border-t border-[#27272a]">
-              <h4 className="text-xs font-semibold text-[#a1a1aa] mb-3 flex items-center gap-1.5">
+            <div className="pt-2 border-t border-(--g-27272a)">
+              <h4 className="text-xs font-semibold text-(--g-a1a1aa) mb-3 flex items-center gap-1.5">
                 <Plus className="w-3.5 h-3.5" />{" "}{tr("Link New Discord Server")}</h4>
               <div className="flex flex-col sm:flex-row gap-2">
                 <div className="flex gap-2 flex-1 min-w-0">
                 <input type="text" value={newDiscordId} onChange={(e) => setNewDiscordId(e.target.value)}
                   placeholder={tr("Discord Server ID")} ref={discordIdInputRef}
-                  className="flex-1 bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition font-mono min-w-0" />
+                  className="flex-1 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition font-mono min-w-0" />
                 <input type="text" value={newDiscordLabel} onChange={(e) => setNewDiscordLabel(e.target.value)}
                   placeholder={tr("Label (optional)")}
-                  className="w-24 sm:w-36 bg-[#18181b] border border-[#27272a] rounded-lg px-2 sm:px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition" />
+                  className="w-24 sm:w-36 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2 sm:px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition" />
                 </div>
                 <button onClick={handleAddDiscordLink} disabled={savingDiscord || !newDiscordId.trim()}
-                  className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50">
+                  className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50">
                   {savingDiscord ? <Loader2 className="w-4 h-4 animate-spin" /> : <LinkIcon className="w-4 h-4" />}{tr("Link")}</button>
               </div>
             </div>
           </section>
 
           {/* Getting Started Guide */}
-          <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-4">
-            <h3 className="text-sm font-semibold text-[#a1a1aa] uppercase tracking-wider">{tr("Getting Started")}</h3>
+          <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-4">
+            <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider">{tr("Getting Started")}</h3>
             <div className="grid sm:grid-cols-3 gap-4">
               <div className="space-y-1.5">
-                <span className="text-xs font-bold text-[#a1a1aa] bg-[#18181b] px-2 py-0.5 rounded">{tr("Step 1")}</span>
-                <p className="text-xs text-[#d4d4d8] font-medium">{tr("Link your Discord server")}</p>
-                <p className="text-[11px] text-[#71717a] leading-relaxed">{tr("Enable")}{" "}<strong>{tr("Developer Mode")}</strong>{" "}{tr("in Discord (Settings → Advanced). Right-click your server icon →")}{" "}<strong>{tr("Copy Server ID")}</strong>{tr(". Paste above and click")}{" "}<strong>{tr("Link")}</strong>.
+                <span className="text-xs font-bold text-(--g-a1a1aa) bg-(--g-18181b) px-2 py-0.5 rounded">{tr("Step 1")}</span>
+                <p className="text-xs text-(--g-d4d4d8) font-medium">{tr("Link your Discord server")}</p>
+                <p className="text-[11px] text-(--g-71717a) leading-relaxed">{tr("Enable")}{" "}<strong>{tr("Developer Mode")}</strong>{" "}{tr("in Discord (Settings → Advanced). Right-click your server icon →")}{" "}<strong>{tr("Copy Server ID")}</strong>{tr(". Paste above and click")}{" "}<strong>{tr("Link")}</strong>.
                 </p>
               </div>
               <div className="space-y-1.5">
-                <span className="text-xs font-bold text-[#a1a1aa] bg-[#18181b] px-2 py-0.5 rounded">{tr("Step 2")}</span>
-                <p className="text-xs text-[#d4d4d8] font-medium">{tr("Invite the bot")}</p>
-                <p className="text-[11px] text-[#71717a] leading-relaxed">
+                <span className="text-xs font-bold text-(--g-a1a1aa) bg-(--g-18181b) px-2 py-0.5 rounded">{tr("Step 2")}</span>
+                <p className="text-xs text-(--g-d4d4d8) font-medium">{tr("Invite the bot")}</p>
+                <p className="text-[11px] text-(--g-71717a) leading-relaxed">
                   <a href={`https://discord.com/api/oauth2/authorize?client_id=${import.meta.env.VITE_DISCORD_CLIENT_ID || '1508368991272566975'}&permissions=2147485696&scope=bot%20applications.commands`} target="_blank" rel="noopener noreferrer"
-                    className="text-[#a1a1aa] hover:text-[#d4d4d8] underline font-medium">{tr("Click here to invite RaidScout Bot")}</a>{" "}{tr("to your Discord server.")}</p>
+                    className="text-(--g-a1a1aa) hover:text-(--g-d4d4d8) underline font-medium">{tr("Click here to invite RaidScout Bot")}</a>{" "}{tr("to your Discord server.")}</p>
               </div>
               <div className="space-y-1.5">
-                <span className="text-xs font-bold text-[#a1a1aa] bg-[#18181b] px-2 py-0.5 rounded">{tr("Step 3")}</span>
-                <p className="text-xs text-[#d4d4d8] font-medium">{tr("Configure channels")}</p>
-                <p className="text-[11px] text-[#71717a] leading-relaxed">{tr("In Discord, type")}{" "}<code className="bg-[#18181b] px-1 rounded text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;notifhere</code>{" "}{tr("for alerts,")}{" "}<code className="bg-[#18181b] px-1 rounded text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;threadhere</code>{" "}{tr("for auto-threads, and")}{" "}<code className="bg-[#18181b] px-1 rounded text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;cmdhere</code>{" "}{tr("to restrict commands.")}</p>
+                <span className="text-xs font-bold text-(--g-a1a1aa) bg-(--g-18181b) px-2 py-0.5 rounded">{tr("Step 3")}</span>
+                <p className="text-xs text-(--g-d4d4d8) font-medium">{tr("Configure channels")}</p>
+                <p className="text-[11px] text-(--g-71717a) leading-relaxed">{tr("In Discord, type")}{" "}<code className="bg-(--g-18181b) px-1 rounded text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;notifhere</code>{" "}{tr("for alerts,")}{" "}<code className="bg-(--g-18181b) px-1 rounded text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;threadhere</code>{" "}{tr("for auto-threads, and")}{" "}<code className="bg-(--g-18181b) px-1 rounded text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;cmdhere</code>{" "}{tr("to restrict commands.")}</p>
               </div>
             </div>
-            <div className="pt-2 border-t border-[#27272a]">
-              <h4 className="text-xs font-semibold text-[#a1a1aa] mb-2">{tr("Available Commands")}</h4>
+            <div className="pt-2 border-t border-(--g-27272a)">
+              <h4 className="text-xs font-semibold text-(--g-a1a1aa) mb-2">{tr("Available Commands")}</h4>
               <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1">
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;nextspawn</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Boss spawns in 24h")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;nextspawn &lt;boss&gt;</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Check a specific boss")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;nextspawn &lt;guild&gt;</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Spawns for a guild")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;killed &lt;boss&gt;</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Record a kill now")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;killed &lt;boss&gt; HH:MM</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Kill at custom time")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;forcespawn &lt;boss&gt;</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Force a boss to spawn")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;forcespawnall</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Spawn all fixed-timer bosses")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;list</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Show all boss names")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;notifhere</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Set notification channel")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;threadhere</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Set auto-thread channel")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;cmdhere</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Restrict commands to channel")}</span></p>
-                <p className="text-xs"><code className="text-[#a1a1aa] font-mono text-xs">&lt;prefix&gt;commands</code> <span className="text-[#71717a]">—</span> <span className="text-[#a1a1aa]">{tr("Show all commands")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;nextspawn</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Boss spawns in 24h")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;nextspawn &lt;boss&gt;</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Check a specific boss")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;nextspawn &lt;guild&gt;</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Spawns for a guild")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;killed &lt;boss&gt;</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Record a kill now")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;killed &lt;boss&gt; HH:MM</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Kill at custom time")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;forcespawn &lt;boss&gt;</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Force a boss to spawn")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;forcespawnall</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Spawn all fixed-timer bosses")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;list</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Show all boss names")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;notifhere</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Set notification channel")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;threadhere</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Set auto-thread channel")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;cmdhere</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Restrict commands to channel")}</span></p>
+                <p className="text-xs"><code className="text-(--g-a1a1aa) font-mono text-xs">&lt;prefix&gt;commands</code> <span className="text-(--g-71717a)">—</span> <span className="text-(--g-a1a1aa)">{tr("Show all commands")}</span></p>
               </div>
             </div>
           </section>
@@ -2776,35 +2776,35 @@ export function ServerSettingsView() {
 
       {/* Danger Tab */}
       {tab === "danger" && isOwner && (
-        <section className="bg-[#18181b] border border-red-900/30 rounded-xl p-4 space-y-3">
+        <section className="bg-(--g-18181b) border border-red-900/30 rounded-xl p-4 space-y-3">
           <h3 className="text-sm font-semibold text-red-400">{tr("Danger Zone")}</h3>
-          <p className="text-sm text-[#a1a1aa]">{tr("Archive this server. Your data is preserved and can be restored by an admin. You won't see this server anymore.")}</p>
+          <p className="text-sm text-(--g-a1a1aa)">{tr("Archive this server. Your data is preserved and can be restored by an admin. You won't see this server anymore.")}</p>
 
           {!showDeleteConfirm ? (
             <button
               onClick={() => setShowDeleteConfirm(true)}
-              className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium bg-[#18181b] text-red-400 hover:bg-red-900/50 transition border border-[#27272a]"
+              className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium bg-(--g-18181b) text-red-400 hover:bg-red-900/50 transition border border-(--g-27272a)"
             >
               <Trash2 className="w-3.5 h-3.5" />{tr("Archive Server")}</button>
           ) : (
             <div className="space-y-3 p-3 rounded-lg bg-red-900/10 border border-red-900/30">
-              <p className="text-xs text-red-300 font-medium">{tr("Type")}{" "}<code className="bg-[#18181b] px-1 rounded text-red-200">{currentServer.name}</code>{" "}{tr("to confirm:")}</p>
+              <p className="text-xs text-red-300 font-medium">{tr("Type")}{" "}<code className="bg-(--g-18181b) px-1 rounded text-red-200">{currentServer.name}</code>{" "}{tr("to confirm:")}</p>
               <input
                 type="text"
                 value={deleteConfirmName}
                 onChange={(e) => setDeleteConfirmName(e.target.value)}
                 placeholder={currentServer.name}
-                className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-red-500 transition"
+                className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-red-500 transition"
               />
               <div className="flex gap-2">
                 <button
                   onClick={() => { setShowDeleteConfirm(false); setDeleteConfirmName(""); }}
-                  className="flex-1 py-2 rounded-lg text-sm font-medium bg-[#18181b] text-[#d4d4d8] hover:bg-[#27272a] transition"
+                  className="flex-1 py-2 rounded-lg text-sm font-medium bg-(--g-18181b) text-(--g-d4d4d8) hover:bg-(--g-27272a) transition"
                 >{tr("Cancel")}</button>
                 <button
                   onClick={handleDelete}
                   disabled={deleting || deleteConfirmName.trim().replace(/\s+/g, " ").toLowerCase() !== currentServer.name.trim().replace(/\s+/g, " ").toLowerCase()}
-                  className="flex-1 py-2 rounded-lg text-sm font-medium bg-red-600 text-[#fafafa] hover:bg-red-500 transition disabled:opacity-50 flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2 rounded-lg text-sm font-medium bg-red-600 text-(--g-fafafa) hover:bg-red-500 transition disabled:opacity-50 flex items-center justify-center gap-1.5"
                 >
                   {deleting ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2818,28 +2818,28 @@ export function ServerSettingsView() {
       )}
       {/* DKP Tab */}
       {tab === "dkp" && (
-        <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4">
+        <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4">
           <DkpSettingsTab />
         </section>
       )}
       {/* Channel clear confirmation */}
       {channelToClear && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-6 w-full max-w-md mx-4 shadow-2xl space-y-4">
-            <h3 className="text-sm font-semibold text-[#fafafa]">{trj("Clear {label}", { label: channelToClear.label })}</h3>
-            <p className="text-xs text-[#a1a1aa]">{trj("This will remove the {toLowerCase} configuration. The bot will stop using this channel. Type", { toLowerCase: channelToClear.label.toLowerCase() })}{" "}<code className="bg-[#09090b] px-1.5 py-0.5 rounded text-red-300 text-[11px]">{channelToClear.value}</code>{" "}{tr("to confirm:")}</p>
+          <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-6 w-full max-w-md mx-4 shadow-2xl space-y-4">
+            <h3 className="text-sm font-semibold text-(--g-fafafa)">{trj("Clear {label}", { label: channelToClear.label })}</h3>
+            <p className="text-xs text-(--g-a1a1aa)">{trj("This will remove the {toLowerCase} configuration. The bot will stop using this channel. Type", { toLowerCase: channelToClear.label.toLowerCase() })}{" "}<code className="bg-(--g-09090b) px-1.5 py-0.5 rounded text-red-300 text-[11px]">{channelToClear.value}</code>{" "}{tr("to confirm:")}</p>
             <input
               type="text"
               value={channelClearConfirm}
               onChange={(e) => setChannelClearConfirm(e.target.value)}
               placeholder={channelToClear.value}
               autoFocus
-              className="w-full bg-[#09090b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-red-500 transition"
+              className="w-full bg-(--g-09090b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-red-500 transition"
             />
             <div className="flex gap-2">
               <button
                 onClick={() => { setChannelToClear(null); setChannelClearConfirm(""); }}
-                className="flex-1 py-2 rounded-lg text-sm font-medium bg-[#09090b] text-[#d4d4d8] hover:bg-[#27272a] transition"
+                className="flex-1 py-2 rounded-lg text-sm font-medium bg-(--g-09090b) text-(--g-d4d4d8) hover:bg-(--g-27272a) transition"
               >{tr("Cancel")}</button>
               <button
                 onClick={async () => {
@@ -2851,7 +2851,7 @@ export function ServerSettingsView() {
                   toast("success", tr("{label} cleared", { label: channelToClear.label }));
                 }}
                 disabled={channelClearConfirm.trim() !== channelToClear.value}
-                className="flex-1 py-2 rounded-lg text-sm font-medium bg-red-600 text-[#fafafa] hover:bg-red-500 transition disabled:opacity-50"
+                className="flex-1 py-2 rounded-lg text-sm font-medium bg-red-600 text-(--g-fafafa) hover:bg-red-500 transition disabled:opacity-50"
               >{tr("Clear Channel")}</button>
             </div>
           </div>
@@ -2860,26 +2860,26 @@ export function ServerSettingsView() {
       {/* Discord link removal confirmation */}
       {discordToRemove && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-6 w-full max-w-md mx-4 shadow-2xl space-y-4">
-            <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Remove Discord Link")}</h3>
-            <p className="text-xs text-[#a1a1aa]">{tr("This will disconnect the Discord server and disable all bot commands. Type")}{" "}<code className="bg-[#09090b] px-1.5 py-0.5 rounded text-red-300 text-[11px]">{discordToRemove.label}</code>{" "}{tr("to confirm:")}</p>
+          <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-6 w-full max-w-md mx-4 shadow-2xl space-y-4">
+            <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Remove Discord Link")}</h3>
+            <p className="text-xs text-(--g-a1a1aa)">{tr("This will disconnect the Discord server and disable all bot commands. Type")}{" "}<code className="bg-(--g-09090b) px-1.5 py-0.5 rounded text-red-300 text-[11px]">{discordToRemove.label}</code>{" "}{tr("to confirm:")}</p>
             <input
               type="text"
               value={discordRemoveConfirmLabel}
               onChange={(e) => setDiscordRemoveConfirmLabel(e.target.value)}
               placeholder={discordToRemove.label}
               autoFocus
-              className="w-full bg-[#09090b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-red-500 transition"
+              className="w-full bg-(--g-09090b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-red-500 transition"
             />
             <div className="flex gap-2">
               <button
                 onClick={() => { setDiscordToRemove(null); setDiscordRemoveConfirmLabel(""); }}
-                className="flex-1 py-2 rounded-lg text-sm font-medium bg-[#09090b] text-[#d4d4d8] hover:bg-[#27272a] transition"
+                className="flex-1 py-2 rounded-lg text-sm font-medium bg-(--g-09090b) text-(--g-d4d4d8) hover:bg-(--g-27272a) transition"
               >{tr("Cancel")}</button>
               <button
                 onClick={() => { handleRemoveDiscordLink(discordToRemove.id); setDiscordToRemove(null); setDiscordRemoveConfirmLabel(""); }}
                 disabled={discordRemoveConfirmLabel.trim() !== discordToRemove.label}
-                className="flex-1 py-2 rounded-lg text-sm font-medium bg-red-600 text-[#fafafa] hover:bg-red-500 transition disabled:opacity-50"
+                className="flex-1 py-2 rounded-lg text-sm font-medium bg-red-600 text-(--g-fafafa) hover:bg-red-500 transition disabled:opacity-50"
               >{tr("Remove Link")}</button>
             </div>
           </div>
@@ -2961,8 +2961,8 @@ function ConfirmEmailSection() {
   };
 
   return (
-    <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-      <h3 className="text-sm font-semibold text-[#fafafa] flex items-center gap-2">{tr("Email Confirmation")}{isActuallyConfirmed ? (
+    <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+      <h3 className="text-sm font-semibold text-(--g-fafafa) flex items-center gap-2">{tr("Email Confirmation")}{isActuallyConfirmed ? (
           <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">
             <MailCheck className="w-3 h-3" />{" "}{tr("Confirmed")}</span>
         ) : (
@@ -2971,13 +2971,13 @@ function ConfirmEmailSection() {
         )}
       </h3>
 
-      <div className="flex items-center gap-2 text-sm text-[#a1a1aa]">
-        <Mail className="w-4 h-4 shrink-0 text-[#52525b]" />
+      <div className="flex items-center gap-2 text-sm text-(--g-a1a1aa)">
+        <Mail className="w-4 h-4 shrink-0 text-(--g-52525b)" />
         <span className="truncate">{user?.email || tr("No email")}</span>
       </div>
 
       {isActuallyConfirmed ? (
-        <p className="text-xs text-[#71717a]">{tr("Your email is verified. You'll receive password reset links and security notifications here.")}</p>
+        <p className="text-xs text-(--g-71717a)">{tr("Your email is verified. You'll receive password reset links and security notifications here.")}</p>
       ) : (
         <>
           <p className="text-xs text-amber-300/80">{tr("Your email is not yet confirmed. Some features may be limited until you verify your email address.")}</p>
@@ -2991,7 +2991,7 @@ function ConfirmEmailSection() {
           <button
             onClick={handleResend}
             disabled={sending || cooldown > 0}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-40"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-40"
           >
             {sending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : cooldown > 0 ? <Loader2 className="w-3.5 h-3.5" /> : <Mail className="w-3.5 h-3.5" />}
             {sending ? tr("Confirming...") : cooldown > 0 ? tr("Resend in {cooldown}s", { cooldown }) : tr("Confirm Email")}
@@ -3035,9 +3035,9 @@ function ChangePasswordSection() {
 
   return (
     <div className="space-y-4">
-      <section className="bg-[#18181b] border border-[#27272a] rounded-xl p-4 space-y-3">
-        <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Change Password")}</h3>
-        <p className="text-xs text-[#71717a]">{tr("Update your account password. You'll stay logged in after changing it.")}</p>
+      <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
+        <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Change Password")}</h3>
+        <p className="text-xs text-(--g-71717a)">{tr("Update your account password. You'll stay logged in after changing it.")}</p>
 
         {message && (
           <div className={`text-xs px-3 py-2 rounded-lg ${message.type === "success" ? "bg-emerald-900/20 border border-emerald-800/30 text-emerald-300" : "bg-red-900/20 border border-red-800/30 text-red-300"}`}>
@@ -3047,33 +3047,33 @@ function ChangePasswordSection() {
 
         <div className="space-y-2.5">
           <div>
-            <label className="text-[11px] font-medium text-[#a1a1aa] block mb-1">{tr("Current Password")}</label>
+            <label className="text-[11px] font-medium text-(--g-a1a1aa) block mb-1">{tr("Current Password")}</label>
             <input
               type="password"
               value={oldPassword}
               onChange={(e) => setOldPassword(e.target.value)}
               placeholder={tr("Enter current password")}
-              className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition"
+              className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition"
             />
           </div>
           <div>
-            <label className="text-[11px] font-medium text-[#a1a1aa] block mb-1">{tr("New Password")}</label>
+            <label className="text-[11px] font-medium text-(--g-a1a1aa) block mb-1">{tr("New Password")}</label>
             <input
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder={tr("At least 6 characters")}
-              className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition"
+              className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition"
             />
           </div>
           <div>
-            <label className="text-[11px] font-medium text-[#a1a1aa] block mb-1">{tr("Confirm New Password")}</label>
+            <label className="text-[11px] font-medium text-(--g-a1a1aa) block mb-1">{tr("Confirm New Password")}</label>
             <input
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder={tr("Re-enter new password")}
-              className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-3 py-2 text-sm text-[#fafafa] placeholder-[#71717a] outline-none focus:border-[#52525b] transition"
+              className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-3 py-2 text-sm text-(--g-fafafa) placeholder-(--g-71717a) outline-none focus:border-(--g-52525b) transition"
             />
           </div>
         </div>
@@ -3081,7 +3081,7 @@ function ChangePasswordSection() {
         <button
           onClick={handleChangePassword}
           disabled={saving || !oldPassword || !newPassword || !confirmPassword}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-40"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-40"
         >
           {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Key className="w-3.5 h-3.5" />}
           {saving ? tr("Changing...") : tr("Change Password")}
@@ -3206,31 +3206,31 @@ function BossPointsMatrix({
   if (guilds.length === 0) {
     return (
       <div className="text-center py-16">
-        <Shield className="w-10 h-10 text-[#3f3f46] mx-auto mb-3" />
-        <p className="text-[#71717a]">{tr("No guilds created yet.")}</p>
-        <p className="text-[#52525b] text-sm mt-1">{tr("Create guilds in the Guilds tab first.")}</p>
+        <Shield className="w-10 h-10 text-(--g-3f3f46) mx-auto mb-3" />
+        <p className="text-(--g-71717a)">{tr("No guilds created yet.")}</p>
+        <p className="text-(--g-52525b) text-sm mt-1">{tr("Create guilds in the Guilds tab first.")}</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-3 sm:p-4 max-w-full">
+    <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-3 sm:p-4 max-w-full">
       {/* Search + Legend */}
       <div className="flex items-center gap-2 sm:gap-3 mb-3 flex-wrap">
-        <div className="flex items-center gap-2 sm:gap-3 text-[11px] sm:text-[11px] text-[#71717a] flex-wrap">
+        <div className="flex items-center gap-2 sm:gap-3 text-[11px] sm:text-[11px] text-(--g-71717a) flex-wrap">
           <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />{" "}{tr("Fixed Hours")}</span>
           <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-violet-400" />{" "}{tr("Schedule")}</span>
           <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-amber-400" />{" "}{tr("One-time")}</span>
         </div>
         <div className="flex-1 hidden sm:block" />
         <div className="relative">
-          <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-[#52525b]" />
+          <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-(--g-52525b)" />
           <input
             type="text"
             placeholder={tr("Search bosses...")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-32 sm:w-40 bg-[#18181b] border border-[#27272a] rounded pl-7 pr-2 py-1 text-[11px] sm:text-xs text-[#fafafa] placeholder-[#52525b] outline-none focus:border-[#52525b] transition"
+            className="w-32 sm:w-40 bg-(--g-18181b) border border-(--g-27272a) rounded pl-7 pr-2 py-1 text-[11px] sm:text-xs text-(--g-fafafa) placeholder-(--g-52525b) outline-none focus:border-(--g-52525b) transition"
           />
         </div>
       </div>
@@ -3238,38 +3238,38 @@ function BossPointsMatrix({
       <table className="w-full text-[11px] sm:text-xs">
         <thead>
           <tr>
-            <th className="sticky left-0 bg-[#18181b] px-2 sm:px-3 py-1.5 sm:py-2 text-left text-[#a1a1aa] font-medium border-b border-r border-[#27272a]/50 z-10 min-w-[120px] sm:min-w-[160px]">{tr("Boss")}</th>
+            <th className="sticky left-0 bg-(--g-18181b) px-2 sm:px-3 py-1.5 sm:py-2 text-left text-(--g-a1a1aa) font-medium border-b border-r border-(--g-27272a)/50 z-10 min-w-[120px] sm:min-w-[160px]">{tr("Boss")}</th>
             {guilds.map(g => (
-              <th key={g.id} colSpan={3} className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center text-[#a1a1aa] font-medium border-b border-[#27272a]/50 border-l border-[#27272a]/30">
+              <th key={g.id} colSpan={3} className="px-1.5 sm:px-3 py-1.5 sm:py-2 text-center text-(--g-a1a1aa) font-medium border-b border-(--g-27272a)/50 border-l border-(--g-27272a)/30">
                 <span className="text-[11px] sm:text-xs">{g.name}</span>
               </th>
             ))}
           </tr>
           <tr>
-            <th className="sticky left-0 bg-[#18181b] px-3 py-1 border-r border-[#27272a]/50 z-10" />
+            <th className="sticky left-0 bg-(--g-18181b) px-3 py-1 border-r border-(--g-27272a)/50 z-10" />
             {guilds.map(g => (
               <Fragment key={g.id}>
-                <th className="px-2 py-1 text-center text-[11px] text-[#71717a] font-normal border-l border-[#27272a]/30">{tr("Pts")}</th>
+                <th className="px-2 py-1 text-center text-[11px] text-(--g-71717a) font-normal border-l border-(--g-27272a)/30">{tr("Pts")}</th>
                 <th className="px-2 py-1 text-center border-l-0">
                   <label className="flex items-center justify-center gap-1 cursor-pointer" title={tr("Check/uncheck all salaries for this guild")}>
                     <input
                       type="checkbox"
                       checked={guildAllChecked.get(g.id) ?? false}
                       onChange={() => handleCheckAllSalary(g.id)}
-                      className="w-3 h-3 rounded border-[#3f3f46] bg-[#18181b] text-[#a1a1aa] focus:ring-[#52525b]/50 cursor-pointer"
+                      className="w-3 h-3 rounded border-(--g-3f3f46) bg-(--g-18181b) text-(--g-a1a1aa) focus:ring-(--g-52525b)/50 cursor-pointer"
                     />
-                    <span className="text-[11px] text-[#71717a] font-normal">{tr("Salary")}</span>
+                    <span className="text-[11px] text-(--g-71717a) font-normal">{tr("Salary")}</span>
                   </label>
                 </th>
-                <th className="px-2 py-1 text-center text-[11px] text-[#71717a] font-normal border-l border-[#27272a]/30">{tr("Ast")}</th>
+                <th className="px-2 py-1 text-center text-[11px] text-(--g-71717a) font-normal border-l border-(--g-27272a)/30">{tr("Ast")}</th>
               </Fragment>
             ))}
           </tr>
         </thead>
         <tbody>
           {sortedBosses.filter(boss => !search || boss.name.toLowerCase().includes(search.toLowerCase())).map(boss => (
-            <tr key={boss.id} className="group border-b border-[#27272a]/50 hover:bg-[#18181b]/20 transition">
-              <td className="sticky left-0 bg-[#18181b] group-hover:bg-[#18181b]/20 px-2 sm:px-3 py-1.5 sm:py-2 text-[#fafafa] font-medium border-r border-[#27272a]/30 z-10 transition">
+            <tr key={boss.id} className="group border-b border-(--g-27272a)/50 hover:bg-(--g-18181b)/20 transition">
+              <td className="sticky left-0 bg-(--g-18181b) group-hover:bg-(--g-18181b)/20 px-2 sm:px-3 py-1.5 sm:py-2 text-(--g-fafafa) font-medium border-r border-(--g-27272a)/30 z-10 transition">
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                     boss.spawn_type === "fixed_schedule" ? "bg-violet-400" :
@@ -3289,22 +3289,22 @@ function BossPointsMatrix({
                 return (
                   <Fragment key={guild.id}>
                     {/* Points cell */}
-                    <td className="px-1 py-1 text-center border-l border-[#27272a]/30">
+                    <td className="px-1 py-1 text-center border-l border-(--g-27272a)/30">
                       <div className="flex items-center justify-center gap-0.5">
                         <button
                           onClick={() => onPointsChange(boss.id, guild.id, Math.max(0, (points ?? 1) - 1))}
                           disabled={isSaving || (points ?? 1) <= 0}
-                          className={`p-0.5 rounded transition ${(points ?? 1) <= 0 ? "text-[#3f3f46] cursor-default" : "text-[#71717a] hover:text-[#f87171]"}`}
+                          className={`p-0.5 rounded transition ${(points ?? 1) <= 0 ? "text-(--g-3f3f46) cursor-default" : "text-(--g-71717a) hover:text-[#f87171]"}`}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
-                        <span className={`font-mono tabular-nums min-w-[1.5em] text-center ${points != null ? "text-[#a1a1aa]" : "text-[#71717a]"}`}>
+                        <span className={`font-mono tabular-nums min-w-[1.5em] text-center ${points != null ? "text-(--g-a1a1aa)" : "text-(--g-71717a)"}`}>
                           {isSaving ? <Loader2 className="w-3 h-3 animate-spin inline" /> : (points ?? boss.boss_points ?? 1)}
                         </span>
                         <button
                           onClick={() => onPointsChange(boss.id, guild.id, Math.min(99, (points ?? 1) + 1))}
                           disabled={isSaving || (points ?? 1) >= 99}
-                          className={`p-0.5 rounded transition ${(points ?? 1) >= 99 ? "text-[#3f3f46] cursor-default" : "text-[#71717a] hover:text-[#a1a1aa]"}`}
+                          className={`p-0.5 rounded transition ${(points ?? 1) >= 99 ? "text-(--g-3f3f46) cursor-default" : "text-(--g-71717a) hover:text-(--g-a1a1aa)"}`}
                         >
                           <Plus className="w-3 h-3" />
                         </button>
@@ -3317,11 +3317,11 @@ function BossPointsMatrix({
                         checked={hasSalary}
                         disabled={isSaving}
                         onChange={() => onSalaryChange(boss.id, guild.id, !hasSalary)}
-                        className="w-3 h-3 rounded border-[#3f3f46] bg-[#18181b] text-[#a1a1aa] focus:ring-[#52525b]/50 cursor-pointer disabled:opacity-50"
+                        className="w-3 h-3 rounded border-(--g-3f3f46) bg-(--g-18181b) text-(--g-a1a1aa) focus:ring-(--g-52525b)/50 cursor-pointer disabled:opacity-50"
                       />
                     </td>
                     {/* Assist cell */}
-                    <td className="px-1 py-1 text-center border-l border-[#27272a]/30">
+                    <td className="px-1 py-1 text-center border-l border-(--g-27272a)/30">
                       {(() => {
                         // Find assists where this guild is the assistant on this boss
                         const myAssists = bossAssists.filter(a => a.boss_id === boss.id && a.assistant_guild_id === guild.id);
@@ -3332,11 +3332,11 @@ function BossPointsMatrix({
                             {ownerIds.map(oid => {
                               const ownerGuild = guilds.find(g => g.id === oid);
                               return (
-                                <span key={oid} className="inline-flex items-center gap-0.5 bg-purple-900/30 border border-[#27272a]/50 rounded px-1 py-0.5 text-[11px] text-[#d4d4d8] leading-none">
+                                <span key={oid} className="inline-flex items-center gap-0.5 bg-purple-900/30 border border-(--g-27272a)/50 rounded px-1 py-0.5 text-[11px] text-(--g-d4d4d8) leading-none">
                                   {ownerGuild?.name?.slice(0, 6) || "?"}
                                   <button
                                     onClick={(e) => { e.stopPropagation(); onAssistToggle(boss.id, oid, guild.id); }}
-                                    className="text-[#a1a1aa] hover:text-[#f87171] leading-none"
+                                    className="text-(--g-a1a1aa) hover:text-[#f87171] leading-none"
                                   >×</button>
                                 </span>
                               );
@@ -3349,7 +3349,7 @@ function BossPointsMatrix({
                                 <select
                                   value=""
                                   onChange={(e) => { if (e.target.value) { onAssistToggle(boss.id, e.target.value, guild.id); e.target.value = ""; }}}
-                                  className="bg-transparent text-[11px] text-[#71717a] hover:text-[#a1a1aa] cursor-pointer outline-none"
+                                  className="bg-transparent text-[11px] text-(--g-71717a) hover:text-(--g-a1a1aa) cursor-pointer outline-none"
                                 >
                                   <option value="">+</option>
                                   {availGuilds.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}
@@ -3368,7 +3368,7 @@ function BossPointsMatrix({
         </tbody>
       </table>
       </div>
-      <p className="text-[11px] text-[#52525b] mt-2 text-center">{tr("Points default to server-wide value if not overridden. Salary is per-guild.")}</p>
+      <p className="text-[11px] text-(--g-52525b) mt-2 text-center">{tr("Points default to server-wide value if not overridden. Salary is per-guild.")}</p>
     </div>
   );
 }
@@ -3392,7 +3392,7 @@ function SentinelAudit({ onVisible, loading }: { onVisible: () => void; loading:
 
   return (
     <div ref={ref} className="flex justify-center py-3">
-      {loading && <Loader2 className="w-4 h-4 text-[#a1a1aa] animate-spin" />}
+      {loading && <Loader2 className="w-4 h-4 text-(--g-a1a1aa) animate-spin" />}
     </div>
   );
 }
@@ -3523,7 +3523,7 @@ export function ServerActivityLogTab({ serverId, timezone = "UTC" }: { serverId:
     if (action.includes("kill")) return { dot: "bg-rose-400", text: "text-rose-300" };
     if (action.includes("finalize")) return { dot: "bg-sky-400", text: "text-sky-300" };
     if (action.includes("extend") || action.includes("subscription")) return { dot: "bg-cyan-400", text: "text-cyan-300" };
-    return { dot: "bg-[#71717a]", text: "text-[#a1a1aa]" };
+    return { dot: "bg-(--g-71717a)", text: "text-(--g-a1a1aa)" };
   };
 
   // Delegates to the shared formatter (src/lib/auditFormat.ts) so this view and
@@ -3585,30 +3585,30 @@ export function ServerActivityLogTab({ serverId, timezone = "UTC" }: { serverId:
     <div className="space-y-3">
       {/* Search + date filter toolbar */}
       <div className="flex items-center gap-2 flex-wrap">
-        <div className="flex items-center gap-1.5 bg-[#0d0d11] border border-[#1e1e2a] rounded-lg px-2.5 py-1.5 flex-1 min-w-[200px]">
-          <Search className="w-3.5 h-3.5 text-[#52525b] shrink-0" />
+        <div className="flex items-center gap-1.5 bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-lg px-2.5 py-1.5 flex-1 min-w-[200px]">
+          <Search className="w-3.5 h-3.5 text-(--g-52525b) shrink-0" />
           <input
             type="text"
             placeholder={tr("Search events...")}
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="bg-transparent text-xs text-[#fafafa] outline-none flex-1 placeholder:text-[#52525b]"
+            className="bg-transparent text-xs text-(--g-fafafa) outline-none flex-1 placeholder:text-(--g-52525b)"
           />
           {searchQuery && (
-            <button onClick={() => setSearchQuery("")} className="text-[#52525b] hover:text-[#fafafa]"><X className="w-3 h-3" /></button>
+            <button onClick={() => setSearchQuery("")} className="text-(--g-52525b) hover:text-(--g-fafafa)"><X className="w-3 h-3" /></button>
           )}
         </div>
-        <div className="flex items-center gap-1 text-xs text-[#52525b]">
+        <div className="flex items-center gap-1 text-xs text-(--g-52525b)">
           <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)}
-            className="bg-[#0d0d11] border border-[#1e1e2a] rounded px-2 py-1 text-[#fafafa] outline-none focus:border-[#52525b] w-28" />
+            className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded px-2 py-1 text-(--g-fafafa) outline-none focus:border-(--g-52525b) w-28" />
           <span>—</span>
           <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)}
-            className="bg-[#0d0d11] border border-[#1e1e2a] rounded px-2 py-1 text-[#fafafa] outline-none focus:border-[#52525b] w-28" />
+            className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded px-2 py-1 text-(--g-fafafa) outline-none focus:border-(--g-52525b) w-28" />
           {(dateFrom || dateTo) && (
-            <button onClick={() => { setDateFrom(""); setDateTo(""); }} className="text-[#52525b] hover:text-[#fafafa]"><X className="w-3 h-3" /></button>
+            <button onClick={() => { setDateFrom(""); setDateTo(""); }} className="text-(--g-52525b) hover:text-(--g-fafafa)"><X className="w-3 h-3" /></button>
           )}
         </div>
-        <span className="text-xs text-[#52525b] shrink-0">{trj("{length} event{v1}", { length: filteredLog.length, v1: filteredLog.length !== 1 ? "s" : "" })}</span>
+        <span className="text-xs text-(--g-52525b) shrink-0">{trj("{length} event{v1}", { length: filteredLog.length, v1: filteredLog.length !== 1 ? "s" : "" })}</span>
       </div>
 
       {/* Action filter — collapsible checkboxes */}
@@ -3616,26 +3616,26 @@ export function ServerActivityLogTab({ serverId, timezone = "UTC" }: { serverId:
         <div className="flex items-center justify-between gap-2 mb-1">
           <div className="flex items-center gap-2">
             {filtersExpanded && (
-              <label className="flex items-center gap-2 px-2 py-1 rounded border border-[#1e1e2a] cursor-pointer hover:border-[#3f3f46] transition">
-                <span className="text-[11px] text-[#a1a1aa]">{tr("Simple")}</span>
+              <label className="flex items-center gap-2 px-2 py-1 rounded border border-(--g-1e1e2a) cursor-pointer hover:border-(--g-3f3f46) transition">
+                <span className="text-[11px] text-(--g-a1a1aa)">{tr("Simple")}</span>
                 <div className="relative">
                   <input type="checkbox" checked={filterMode === "advanced"} onChange={() => { const next = filterMode === "simple" ? "advanced" : "simple"; setFilterMode(next); localStorage.setItem("rs_audit_filter_mode", next); }} className="sr-only peer" />
-                  <div className="w-7 h-3.5 bg-[#27272a] rounded-full peer-checked:bg-violet-500/50 transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-2.5 after:h-2.5 after:bg-[#a1a1aa] after:rounded-full after:transition peer-checked:after:translate-x-3.5 peer-checked:after:bg-violet-300" />
+                  <div className="w-7 h-3.5 bg-(--g-27272a) rounded-full peer-checked:bg-violet-500/50 transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-2.5 after:h-2.5 after:bg-(--g-a1a1aa) after:rounded-full after:transition peer-checked:after:translate-x-3.5 peer-checked:after:bg-violet-300" />
                 </div>
-                <span className="text-[11px] text-[#a1a1aa]">{tr("Advanced")}</span>
+                <span className="text-[11px] text-(--g-a1a1aa)">{tr("Advanced")}</span>
               </label>
             )}
             {clearingFilters ? (
-              <span className="flex items-center gap-1 px-2 py-1 rounded border border-[#3f3f46] text-[11px] text-[#71717a]">
+              <span className="flex items-center gap-1 px-2 py-1 rounded border border-(--g-3f3f46) text-[11px] text-(--g-71717a)">
                 <Loader2 className="w-3 h-3 animate-spin" />{" "}{tr("Clearing…")}</span>
             ) : actionFilters.size < allActions.length ? (
               <button onClick={checkAll} className="px-2 py-1 rounded border border-violet-500/30 text-[11px] text-violet-400 hover:text-violet-300 hover:bg-violet-500/10 transition">{trj("Check All ({v1})", { v1: allActions.length - actionFilters.size })}</button>
             ) : (
-              <button onClick={clearFilters} className="px-2 py-1 rounded border border-[#3f3f46] text-[11px] text-[#71717a] hover:text-[#fafafa] hover:border-[#52525b] transition">{tr("Clear Filters")}</button>
+              <button onClick={clearFilters} className="px-2 py-1 rounded border border-(--g-3f3f46) text-[11px] text-(--g-71717a) hover:text-(--g-fafafa) hover:border-(--g-52525b) transition">{tr("Clear Filters")}</button>
             )}
           </div>
           <button onClick={() => setFiltersExpanded(prev => { const next = !prev; localStorage.setItem("rs_audit_filters_expanded", String(next)); return next; })}
-            className="flex items-center gap-1.5 px-2 py-1 rounded border border-[#1e1e2a] text-[#a1a1aa] hover:text-[#fafafa] hover:border-[#3f3f46] transition">
+            className="flex items-center gap-1.5 px-2 py-1 rounded border border-(--g-1e1e2a) text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:border-(--g-3f3f46) transition">
             <Eye className="w-3 h-3" />
             <span className="text-xs font-medium">{filtersExpanded ? tr("Hide Filters") : tr("Show Filters")}</span>
             <ChevronDown className={`w-3 h-3 transition ${filtersExpanded ? "rotate-180" : ""}`} />
@@ -3657,19 +3657,19 @@ export function ServerActivityLogTab({ serverId, timezone = "UTC" }: { serverId:
                 else { actions.forEach(a => next.add(a)); }
                 saveFilters(next);
               }}
-                className={`flex items-center gap-1 px-1.5 py-0.5 rounded border transition font-medium ${allChecked ? "border-violet-500/50 text-violet-300 bg-violet-500/10" : someChecked ? "border-violet-500/30 text-violet-400/70 bg-violet-500/5" : "border-[#1e1e2a] text-[#71717a] hover:border-[#3f3f46] hover:text-[#a1a1aa]"}`}>
-                <span className={`shrink-0 w-3 h-3 rounded border flex items-center justify-center ${allChecked ? "bg-violet-500 border-violet-500" : someChecked ? "border-violet-500/50" : "border-[#3f3f46]"}`}>
+                className={`flex items-center gap-1 px-1.5 py-0.5 rounded border transition font-medium ${allChecked ? "border-violet-500/50 text-violet-300 bg-violet-500/10" : someChecked ? "border-violet-500/30 text-violet-400/70 bg-violet-500/5" : "border-(--g-1e1e2a) text-(--g-71717a) hover:border-(--g-3f3f46) hover:text-(--g-a1a1aa)"}`}>
+                <span className={`shrink-0 w-3 h-3 rounded border flex items-center justify-center ${allChecked ? "bg-violet-500 border-violet-500" : someChecked ? "border-violet-500/50" : "border-(--g-3f3f46)"}`}>
                   {allChecked ? <Check className="w-2 h-2 text-white" /> : someChecked ? <Minus className="w-2 h-2 text-violet-400" /> : null}
                 </span>
                 <span className="whitespace-nowrap text-[11px]">{g.label}</span>
               </button>
             ) : (
               <>
-                <span className="text-[#52525b] font-semibold shrink-0">{g.label}</span>
+                <span className="text-(--g-52525b) font-semibold shrink-0">{g.label}</span>
                 {actions.map(a => (
                   <button key={a} onClick={() => toggleAction(a)}
-                    className={`flex items-center gap-1 px-1.5 py-0.5 rounded border transition ${actionFilters.has(a) ? "border-violet-500/50 text-violet-300 bg-violet-500/10" : "border-[#1e1e2a] text-[#71717a] hover:border-[#3f3f46] hover:text-[#a1a1aa]"}`}>
-                    <span className={`shrink-0 w-3 h-3 rounded border flex items-center justify-center ${actionFilters.has(a) ? "bg-violet-500 border-violet-500" : "border-[#3f3f46]"}`}>
+                    className={`flex items-center gap-1 px-1.5 py-0.5 rounded border transition ${actionFilters.has(a) ? "border-violet-500/50 text-violet-300 bg-violet-500/10" : "border-(--g-1e1e2a) text-(--g-71717a) hover:border-(--g-3f3f46) hover:text-(--g-a1a1aa)"}`}>
+                    <span className={`shrink-0 w-3 h-3 rounded border flex items-center justify-center ${actionFilters.has(a) ? "bg-violet-500 border-violet-500" : "border-(--g-3f3f46)"}`}>
                       {actionFilters.has(a) && <Check className="w-2 h-2 text-white" />}
                     </span>
                     <span className="whitespace-nowrap">{formatActionLabel(a)}</span>
@@ -3686,15 +3686,15 @@ export function ServerActivityLogTab({ serverId, timezone = "UTC" }: { serverId:
 
       <div className="min-h-[400px]">
       {loading && log.length === 0 ? (
-        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-[#71717a] animate-spin" /></div>
+        <div className="flex justify-center py-12"><Loader2 className="w-6 h-6 text-(--g-71717a) animate-spin" /></div>
       ) : fetchError ? (
         <p className="text-red-400 text-sm text-center py-12">{fetchError}</p>
       ) : filteredLog.length === 0 ? (
-        <p className="text-[#71717a] text-sm text-center py-12">{log.length > 0 ? tr("No events match the selected filters.") : tr("No activity recorded yet.")}</p>
+        <p className="text-(--g-71717a) text-sm text-center py-12">{log.length > 0 ? tr("No events match the selected filters.") : tr("No activity recorded yet.")}</p>
       ) : (
-        <div className="border border-[#1e1e2a] rounded-xl overflow-hidden" key={filterVersion}>
+        <div className="border border-(--g-1e1e2a) rounded-xl overflow-hidden" key={filterVersion}>
           {/* Desktop header */}
-          <div className="hidden sm:grid grid-cols-12 gap-3 px-4 py-2 border-b border-[#1e1e2a] bg-[#0d0d11]/50 text-[11px] font-semibold text-[#71717a] uppercase tracking-wider">
+          <div className="hidden sm:grid grid-cols-12 gap-3 px-4 py-2 border-b border-(--g-1e1e2a) bg-(--g-0d0d11)/50 text-[11px] font-semibold text-(--g-71717a) uppercase tracking-wider">
             <div className="col-span-3">{tr("Event")}</div>
             <div className="col-span-4">{tr("Details")}</div>
             <div className="col-span-2">{tr("Actor")}</div>
@@ -3705,20 +3705,20 @@ export function ServerActivityLogTab({ serverId, timezone = "UTC" }: { serverId:
             const isViewer = !!entry.viewer_key;
             const actor = isViewer ? `Viewer` : (entry.actor_email || entry.details?.discord_user || "—");
             return (
-              <div key={entry.id} className="border-b border-[#1e1e2a]/50 last:border-b-0 hover:bg-[#0d0d11]/20 transition">
+              <div key={entry.id} className="border-b border-(--g-1e1e2a)/50 last:border-b-0 hover:bg-(--g-0d0d11)/20 transition">
                 <div className="hidden sm:grid grid-cols-12 gap-3 px-4 py-2.5 items-start">
                   <div className="col-span-3 flex items-center gap-2 min-w-0">
                     <span className={`shrink-0 w-1.5 h-1.5 rounded-full ${dot}`} />
                     <span className={`text-xs font-medium truncate ${txt}`}>{formatActionLabel(entry.action)}</span>
                   </div>
                   <div className="col-span-5 min-w-0">
-                    <span className="text-[11px] text-[#d4d4d8] whitespace-normal break-words leading-relaxed">{formatDetails(entry)}</span>
+                    <span className="text-[11px] text-(--g-d4d4d8) whitespace-normal break-words leading-relaxed">{formatDetails(entry)}</span>
                   </div>
                   <div className="col-span-1 min-w-0">
-                    <span className="text-[11px] text-[#71717a] truncate block">{actor}</span>
+                    <span className="text-[11px] text-(--g-71717a) truncate block">{actor}</span>
                   </div>
                   <div className="col-span-3 min-w-0">
-                    <span className="text-[11px] text-[#71717a] font-mono">{formatTime(entry.created_at)}</span>
+                    <span className="text-[11px] text-(--g-71717a) font-mono">{formatTime(entry.created_at)}</span>
                   </div>
                 </div>
                 {/* Mobile card */}
@@ -3726,12 +3726,12 @@ export function ServerActivityLogTab({ serverId, timezone = "UTC" }: { serverId:
                   <div className="flex items-center gap-2">
                     <span className={`shrink-0 w-1.5 h-1.5 rounded-full ${dot}`} />
                     <span className={`text-xs font-medium ${txt}`}>{formatActionLabel(entry.action)}</span>
-                    {isViewer && <span className="text-[11px] text-[#52525b] ml-auto">{tr("viewer")}</span>}
+                    {isViewer && <span className="text-[11px] text-(--g-52525b) ml-auto">{tr("viewer")}</span>}
                   </div>
-                  <div className="text-[11px] text-[#d4d4d8]">{formatDetails(entry)}</div>
+                  <div className="text-[11px] text-(--g-d4d4d8)">{formatDetails(entry)}</div>
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-[#52525b]">{actor}</span>
-                    <span className="text-[#71717a] font-mono">{formatTime(entry.created_at)}</span>
+                    <span className="text-(--g-52525b)">{actor}</span>
+                    <span className="text-(--g-71717a) font-mono">{formatTime(entry.created_at)}</span>
                   </div>
                 </div>
               </div>

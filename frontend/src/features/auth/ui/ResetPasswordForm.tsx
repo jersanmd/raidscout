@@ -32,9 +32,9 @@ export function ResetPasswordForm() {
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 mb-4">
-            <Lock className="w-6 h-6 text-[#fafafa]" />
+            <Lock className="w-6 h-6 text-(--g-fafafa)" />
           </div>
-          <h1 className="text-2xl font-bold text-[#fafafa]">{tr("Set New Password")}</h1>
+          <h1 className="text-2xl font-bold text-(--g-fafafa)">{tr("Set New Password")}</h1>
           <p className="text-slate-400 text-sm mt-1">{tr("Choose a new password for your account.")}</p>
         </div>
 
@@ -49,7 +49,7 @@ export function ResetPasswordForm() {
             </div>
             <button
               onClick={() => window.location.href = "/"}
-              className="w-full py-2.5 rounded-lg font-medium bg-gradient-to-r from-red-600 to-orange-500 text-[#fafafa] hover:from-red-500 hover:to-orange-400 transition"
+              className="w-full py-2.5 rounded-lg font-medium bg-gradient-to-r from-red-600 to-orange-500 text-(--g-fafafa) hover:from-red-500 hover:to-orange-400 transition"
             >{tr("Go to Sign In")}</button>
           </div>
         ) : (
@@ -64,7 +64,7 @@ export function ResetPasswordForm() {
                 minLength={6}
                 placeholder="••••••••"
                 autoFocus
-                className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-[#fafafa] placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
+                className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-(--g-fafafa) placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition"
               />
             </div>
 
@@ -78,10 +78,10 @@ export function ResetPasswordForm() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium bg-gradient-to-r from-red-600 to-orange-500 text-[#fafafa] hover:from-red-500 hover:to-orange-400 disabled:opacity-50 transition shadow-lg shadow-red-900/20"
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg font-medium bg-gradient-to-r from-red-600 to-orange-500 text-(--g-fafafa) hover:from-red-500 hover:to-orange-400 disabled:opacity-50 transition shadow-lg shadow-red-900/20"
             >
               {loading ? (
-                <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span className="w-5 h-5 border-2 border-(--g-ink)/30 border-t-white rounded-full animate-spin" />
               ) : (
                 <Lock className="w-4 h-4" />
               )}{tr("Update Password")}</button>

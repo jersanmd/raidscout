@@ -160,7 +160,7 @@ export function ClaimNotificationBadge() {
     <div className="relative" data-claim-badge>
       <button
         onClick={handleToggle}
-        className="relative flex items-center gap-1 px-2 py-1.5 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#27272a] transition"
+        className="relative flex items-center gap-1 px-2 py-1.5 rounded-lg text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition"
         title={tr("Member claims")}
       >
         <UserCheck className="w-4 h-4" />
@@ -176,35 +176,35 @@ export function ClaimNotificationBadge() {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 sm:right-0 left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 top-full mt-1 w-80 max-w-[calc(100vw-2rem)] bg-[#0d0d11] border border-[#1e1e2a] rounded-xl shadow-2xl z-50 overflow-hidden">
+        <div className="absolute right-0 sm:right-0 left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 top-full mt-1 w-80 max-w-[calc(100vw-2rem)] bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl shadow-2xl z-50 overflow-hidden">
           {/* Header */}
-          <div className="px-4 py-3 border-b border-[#1e1e2a] flex items-center justify-between">
+          <div className="px-4 py-3 border-b border-(--g-1e1e2a) flex items-center justify-between">
             <div>
-              <span className="text-xs font-semibold text-[#fafafa]">{tr("Member Claims")}</span>
-              <span className="text-[11px] text-[#52525b] ml-1.5">{trj("{count} pending", { count })}</span>
+              <span className="text-xs font-semibold text-(--g-fafafa)">{tr("Member Claims")}</span>
+              <span className="text-[11px] text-(--g-52525b) ml-1.5">{trj("{count} pending", { count })}</span>
             </div>
-            <button onClick={() => setOpen(false)} className="text-[#52525b] hover:text-[#fafafa]"><X className="w-3.5 h-3.5" /></button>
+            <button onClick={() => setOpen(false)} className="text-(--g-52525b) hover:text-(--g-fafafa)"><X className="w-3.5 h-3.5" /></button>
           </div>
 
           {isLoading ? (
-            <div className="flex justify-center py-6"><Loader2 className="w-4 h-4 text-[#52525b] animate-spin" /></div>
+            <div className="flex justify-center py-6"><Loader2 className="w-4 h-4 text-(--g-52525b) animate-spin" /></div>
           ) : count === 0 ? (
             <div className="px-4 py-8 text-center">
-              <UserCheck className="w-6 h-6 text-[#3f3f46] mx-auto mb-2" />
-              <p className="text-xs text-[#71717a]">{tr("No pending claims")}</p>
+              <UserCheck className="w-6 h-6 text-(--g-3f3f46) mx-auto mb-2" />
+              <p className="text-xs text-(--g-71717a)">{tr("No pending claims")}</p>
               {hasUnread && <p className="text-[11px] text-emerald-400 mt-1">{tr("You have resolved claims")}</p>}
             </div>
           ) : (
-            <div className="overflow-y-auto divide-y divide-[#1e1e2a]/50">
+            <div className="overflow-y-auto divide-y divide-(--g-1e1e2a)/50">
               {pendingClaims.slice(0, visibleCount).map(claim => (
-                <div key={claim.id} className="px-4 py-3 hover:bg-[#18181b]/50 transition">
+                <div key={claim.id} className="px-4 py-3 hover:bg-(--g-18181b)/50 transition">
                   {/* Name + email */}
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="min-w-0">
-                      <p className="text-[13px] text-[#fafafa] font-medium truncate">{claim.requested_name}</p>
-                      <p className="text-[11px] text-[#52525b] truncate">{claim.user_email}</p>
+                      <p className="text-[13px] text-(--g-fafafa) font-medium truncate">{claim.requested_name}</p>
+                      <p className="text-[11px] text-(--g-52525b) truncate">{claim.user_email}</p>
                     </div>
-                    <span className="text-[11px] text-[#52525b] shrink-0 mt-0.5">
+                    <span className="text-[11px] text-(--g-52525b) shrink-0 mt-0.5">
                       {new Date(claim.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                     </span>
                   </div>
@@ -214,10 +214,10 @@ export function ClaimNotificationBadge() {
                     <div className="space-y-1.5">
                       <input type="text" placeholder={tr("Reason for decline...")} value={declineReason}
                         onChange={e => setDeclineReason(e.target.value)} onKeyDown={e => e.key === "Enter" && handleDecline(claim.id, claim.requested_name, claim.user_email)}
-                        className="w-full bg-[#18181b] border border-[#27272a] rounded-lg px-2.5 py-1.5 text-[11px] text-[#fafafa] outline-none focus:border-red-500/50 placeholder:text-[#52525b]" autoFocus />
+                        className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-[11px] text-(--g-fafafa) outline-none focus:border-red-500/50 placeholder:text-(--g-52525b)" autoFocus />
                       <div className="flex gap-1.5">
                         <button onClick={() => { setDecliningId(null); setDeclineReason(""); }}
-                          className="flex-1 py-1.5 rounded-lg text-[11px] bg-[#27272a] text-[#a1a1aa] hover:text-[#fafafa] transition">{tr("Cancel")}</button>
+                          className="flex-1 py-1.5 rounded-lg text-[11px] bg-(--g-27272a) text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">{tr("Cancel")}</button>
                         <button onClick={() => handleDecline(claim.id, claim.requested_name, claim.user_email)} disabled={!declineReason.trim() || acting === claim.id}
                           className="flex-1 py-1.5 rounded-lg text-[11px] font-medium bg-red-500/20 text-red-400 hover:bg-red-500/30 disabled:opacity-30 transition">
                           {acting === claim.id ? <Loader2 className="w-3 h-3 animate-spin mx-auto" /> : tr("Confirm Decline")}
@@ -230,7 +230,7 @@ export function ClaimNotificationBadge() {
                         className="flex-1 py-1.5 rounded-lg text-[11px] font-medium bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition disabled:opacity-40 flex items-center justify-center gap-1">
                         {acting === claim.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}{tr("Accept")}</button>
                       <button onClick={() => { setDecliningId(claim.id); setDeclineReason(""); }} disabled={acting === claim.id}
-                        className="py-1.5 px-3 rounded-lg text-[11px] bg-[#27272a] text-[#a1a1aa] hover:text-red-400 hover:bg-red-500/10 transition disabled:opacity-40">
+                        className="py-1.5 px-3 rounded-lg text-[11px] bg-(--g-27272a) text-(--g-a1a1aa) hover:text-red-400 hover:bg-red-500/10 transition disabled:opacity-40">
                         <X className="w-3 h-3" />
                       </button>
                     </div>
@@ -240,7 +240,7 @@ export function ClaimNotificationBadge() {
               {visibleCount < pendingClaims.length && (
                 <button
                   onClick={() => setVisibleCount(v => v + PAGE_SIZE)}
-                  className="w-full px-4 py-2.5 text-[11px] text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b]/50 transition font-medium"
+                  className="w-full px-4 py-2.5 text-[11px] text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b)/50 transition font-medium"
                 >{trj("Load More ({v1} remaining)", { v1: pendingClaims.length - visibleCount })}</button>
               )}
             </div>

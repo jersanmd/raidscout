@@ -85,16 +85,16 @@ export function CheckinForm({ initialCode = "", target, onResult, autoFocus = tr
           autoFocus={autoFocus}
           autoComplete="off"
           inputMode="text"
-          className="w-full bg-[#18181b] border border-[#27272a] rounded-xl px-4 py-4 text-center font-mono text-3xl tracking-[0.3em] text-[#fafafa] placeholder:text-[#3f3f46] outline-none focus:border-[#52525b] focus:ring-1 focus:ring-[#27272a]"
+          className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded-xl px-4 py-4 text-center font-mono text-3xl tracking-[0.3em] text-(--g-fafafa) placeholder:text-(--g-3f3f46) outline-none focus:border-(--g-52525b) focus:ring-1 focus:ring-(--g-27272a)"
         />
 
         <input ref={fileRef} type="file" accept="image/*" className="hidden" aria-label={tr("Screenshot")}
           onChange={e => pickFile(e.target.files)} />
         {preview ? (
-          <div className="relative rounded-xl border border-[#27272a] bg-[#18181b] p-2">
+          <div className="relative rounded-xl border border-(--g-27272a) bg-(--g-18181b) p-2">
             <img src={preview} alt={tr("Screenshot")} className="w-full max-h-56 object-contain rounded-lg" />
             <button type="button" onClick={() => setShot(null)} title={tr("Remove screenshot")}
-              className="absolute top-3 right-3 p-1 rounded-md bg-black/60 text-[#d4d4d8] hover:text-white">
+              className="absolute top-3 right-3 p-1 rounded-md bg-black/60 text-(--g-d4d4d8) hover:text-white">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -102,17 +102,17 @@ export function CheckinForm({ initialCode = "", target, onResult, autoFocus = tr
           <button type="button" onClick={() => fileRef.current?.click()}
             onDragOver={e => e.preventDefault()}
             onDrop={e => { e.preventDefault(); pickFile(e.dataTransfer.files); }}
-            className={`w-full flex flex-col items-center gap-1 rounded-xl border border-dashed px-4 py-4 text-sm transition ${needShot ? "border-amber-600 bg-amber-950/20 text-amber-200" : "border-[#3f3f46] text-[#a1a1aa] hover:border-[#52525b] hover:text-[#d4d4d8]"}`}>
+            className={`w-full flex flex-col items-center gap-1 rounded-xl border border-dashed px-4 py-4 text-sm transition ${needShot ? "border-amber-600 bg-amber-950/20 text-amber-200" : "border-(--g-3f3f46) text-(--g-a1a1aa) hover:border-(--g-52525b) hover:text-(--g-d4d4d8)"}`}>
             <ImagePlus className="w-5 h-5" />
             <span>{tr("Attach a screenshot if the raid leader asks for one")}</span>
-            <span className="text-xs text-[#71717a]">{tr("Click to choose a file or paste it with Ctrl+V")}</span>
+            <span className="text-xs text-(--g-71717a)">{tr("Click to choose a file or paste it with Ctrl+V")}</span>
           </button>
         )}
 
         <button
           type="submit"
           disabled={busy || code.length < 4}
-          className="w-full py-3 rounded-xl font-semibold bg-[#F8FAFC] text-[#040816] hover:bg-white disabled:opacity-40 transition text-sm"
+          className="w-full py-3 rounded-xl font-semibold bg-(--g-f8fafc) text-(--g-040816) hover:bg-white disabled:opacity-40 transition text-sm"
         >
           {busy ? tr("Checking…") : tr("Check in")}
         </button>
@@ -145,7 +145,7 @@ export function CheckinForm({ initialCode = "", target, onResult, autoFocus = tr
           <Notice tone="warn" icon={<AlertTriangle className="w-5 h-5" />}>{tr("This code is for another check-in: {name}. Press «Check in» on its card.", { name: result.boss ?? "" })}</Notice>
         )}
         {result?.status === "not_linked" && (
-          <Notice tone="warn" icon={<AlertTriangle className="w-5 h-5" />}>{tr("Your account is not linked to a character on this server yet.")}{" "}<Link to="/join" className="underline text-[#fafafa]">{tr("Claim your character")}</Link>{tr(", wait for an officer to approve it, then check in again.")}</Notice>
+          <Notice tone="warn" icon={<AlertTriangle className="w-5 h-5" />}>{tr("Your account is not linked to a character on this server yet.")}{" "}<Link to="/join" className="underline text-(--g-fafafa)">{tr("Claim your character")}</Link>{tr(", wait for an officer to approve it, then check in again.")}</Notice>
         )}
         {result?.status === "too_many_tries" && (
           <Notice tone="warn" icon={<AlertTriangle className="w-5 h-5" />}>{tr("Too many wrong codes. Wait a few minutes and try again.")}</Notice>
@@ -159,7 +159,7 @@ export function CheckinForm({ initialCode = "", target, onResult, autoFocus = tr
 function Notice({ tone, icon, children }: { tone: "ok" | "info" | "warn"; icon: React.ReactNode; children: React.ReactNode }) {
   const cls = {
     ok: "border-emerald-800/50 bg-emerald-950/30 text-emerald-300",
-    info: "border-[#27272a] bg-[#18181b] text-[#d4d4d8]",
+    info: "border-(--g-27272a) bg-(--g-18181b) text-(--g-d4d4d8)",
     warn: "border-amber-800/50 bg-amber-950/30 text-amber-200",
   }[tone];
   return <div role="status" className={`flex gap-3 items-start rounded-xl border px-4 py-3 text-sm ${cls}`}>{icon}<div>{children}</div></div>;

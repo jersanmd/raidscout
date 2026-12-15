@@ -54,7 +54,7 @@ export function CheckinSettingsFields({ value, onChange, idPrefix = "checkin" }:
   return (
     <div className="space-y-3">
       <div>
-        <label htmlFor={`${idPrefix}-code`} className="block text-sm text-[#a1a1aa] mb-1">{tr("Code")}</label>
+        <label htmlFor={`${idPrefix}-code`} className="block text-sm text-(--g-a1a1aa) mb-1">{tr("Code")}</label>
         <input
           id={`${idPrefix}-code`}
           value={value.code}
@@ -62,24 +62,24 @@ export function CheckinSettingsFields({ value, onChange, idPrefix = "checkin" }:
           placeholder={tr("Random")}
           autoComplete="off"
           spellCheck={false}
-          className="w-full px-3 py-2 bg-[#11161e] border border-[#27272a] rounded-lg font-mono tracking-[0.2em] text-[#fafafa] placeholder:font-sans placeholder:tracking-normal placeholder:text-[#52525b] outline-none focus:border-[#3f3f46] transition"
+          className="w-full px-3 py-2 bg-(--g-11161e) border border-(--g-27272a) rounded-lg font-mono tracking-[0.2em] text-(--g-fafafa) placeholder:font-sans placeholder:tracking-normal placeholder:text-(--g-52525b) outline-none focus:border-(--g-3f3f46) transition"
         />
-        <p className="mt-1 text-xs text-[#71717a]">{tr("Leave it empty for a random code, or type your own: 4 to 12 Latin letters or digits.")}</p>
+        <p className="mt-1 text-xs text-(--g-71717a)">{tr("Leave it empty for a random code, or type your own: 4 to 12 Latin letters or digits.")}</p>
       </div>
       <div className="flex items-center gap-2">
-        <label htmlFor={`${idPrefix}-minutes`} className="text-sm text-[#a1a1aa]">{tr("Time to enter the code")}</label>
+        <label htmlFor={`${idPrefix}-minutes`} className="text-sm text-(--g-a1a1aa)">{tr("Time to enter the code")}</label>
         <select
           id={`${idPrefix}-minutes`}
           value={value.minutes}
           onChange={e => set({ minutes: Number(e.target.value) })}
-          className="bg-[#11161e] border border-[#27272a] rounded-lg px-2 py-1.5 text-sm text-[#fafafa] outline-none"
+          className="bg-(--g-11161e) border border-(--g-27272a) rounded-lg px-2 py-1.5 text-sm text-(--g-fafafa) outline-none"
         >
           {CHECKIN_DURATIONS.map(d => <option key={d} value={d}>{trj("{d} min", { d })}</option>)}
         </select>
       </div>
-      <label className="flex items-center gap-2 text-sm text-[#d4d4d8] cursor-pointer">
+      <label className="flex items-center gap-2 text-sm text-(--g-d4d4d8) cursor-pointer">
         <input type="checkbox" checked={value.requireShot} onChange={e => set({ requireShot: e.target.checked })} className="accent-emerald-500" />
-        <Camera className="w-3.5 h-3.5 text-[#a1a1aa]" />
+        <Camera className="w-3.5 h-3.5 text-(--g-a1a1aa)" />
         {tr("Require a screenshot")}
       </label>
     </div>

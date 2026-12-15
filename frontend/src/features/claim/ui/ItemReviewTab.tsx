@@ -75,14 +75,14 @@ export function ItemReviewTab({ gameSlug, onCountChange }: { gameSlug: string; o
   };
 
   if (loading) {
-    return <div className="flex justify-center py-8"><Loader2 className="w-5 h-5 animate-spin text-[#a1a1aa]" /></div>;
+    return <div className="flex justify-center py-8"><Loader2 className="w-5 h-5 animate-spin text-(--g-a1a1aa)" /></div>;
   }
 
   if (items.length === 0) {
     return (
       <div className="text-center py-8">
-        <Package className="w-8 h-8 text-[#27272a] mx-auto mb-2" />
-        <p className="text-xs text-[#52525b]">{tr("No pending items to review.")}</p>
+        <Package className="w-8 h-8 text-(--g-27272a) mx-auto mb-2" />
+        <p className="text-xs text-(--g-52525b)">{tr("No pending items to review.")}</p>
       </div>
     );
   }
@@ -90,11 +90,11 @@ export function ItemReviewTab({ gameSlug, onCountChange }: { gameSlug: string; o
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <h4 className="text-xs font-semibold text-[#d4d4d8]">{trj("Pending Items ({length})", { length: items.length })}</h4>
+        <h4 className="text-xs font-semibold text-(--g-d4d4d8)">{trj("Pending Items ({length})", { length: items.length })}</h4>
         <button
           onClick={handleApproveAll}
           disabled={processing.size > 0}
-          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded bg-emerald-600 hover:bg-emerald-500 text-[#fafafa] transition disabled:opacity-50"
+          className="flex items-center gap-1 px-2 py-1 text-xs font-medium rounded bg-emerald-600 hover:bg-emerald-500 text-(--g-fafafa) transition disabled:opacity-50"
         >
           <Check className="w-3 h-3" />{" "}{tr("Approve All")}</button>
       </div>
@@ -106,7 +106,7 @@ export function ItemReviewTab({ gameSlug, onCountChange }: { gameSlug: string; o
           })();
           const busy = processing.has(item.id);
           return (
-            <div key={item.id} className="flex items-center gap-3 px-3 py-2 bg-[#18181b]/30 rounded text-sm">
+            <div key={item.id} className="flex items-center gap-3 px-3 py-2 bg-(--g-18181b)/30 rounded text-sm">
               <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${rarityColor}18` }}>
                 {item.image_url ? (
                   <img src={item.image_url} alt="" className="w-6 h-6 rounded object-cover" />
@@ -115,11 +115,11 @@ export function ItemReviewTab({ gameSlug, onCountChange }: { gameSlug: string; o
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[#fafafa] truncate text-[13px]">{item.name}</p>
+                <p className="text-(--g-fafafa) truncate text-[13px]">{item.name}</p>
                 <div className="flex items-center gap-2 text-[11px]">
                   <span style={{ color: rarityColor }} className="uppercase font-semibold">{item.rarity}</span>
-                  {item.created_by_username && <span className="text-[#52525b]">{trj("by {created_by_username}", { created_by_username: item.created_by_username })}</span>}
-                  <span className="text-[#3f3f46]">{new Date(item.created_at).toLocaleDateString()}</span>
+                  {item.created_by_username && <span className="text-(--g-52525b)">{trj("by {created_by_username}", { created_by_username: item.created_by_username })}</span>}
+                  <span className="text-(--g-3f3f46)">{new Date(item.created_at).toLocaleDateString()}</span>
                 </div>
               </div>
               <div className="flex items-center gap-1 shrink-0">
@@ -134,7 +134,7 @@ export function ItemReviewTab({ gameSlug, onCountChange }: { gameSlug: string; o
                 <button
                   onClick={() => handleReject(item.id)}
                   disabled={busy}
-                  className="p-1.5 rounded text-[#71717a] hover:text-[#f87171] hover:bg-red-400/10 transition disabled:opacity-50"
+                  className="p-1.5 rounded text-(--g-71717a) hover:text-[#f87171] hover:bg-red-400/10 transition disabled:opacity-50"
                   title={tr("Reject")}
                 >
                   <X className="w-3.5 h-3.5" />

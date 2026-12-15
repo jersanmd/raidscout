@@ -13,15 +13,15 @@ export function PrivacyPolicyView() {
         noindex
       />
       <div className="max-w-2xl mx-auto px-4 py-8 space-y-6 text-slate-300 text-sm leading-relaxed">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-slate-500 hover:text-[#fafafa] transition text-xs mb-2">
+        <button onClick={() => navigate(-1)} className="flex items-center gap-1 text-slate-500 hover:text-(--g-fafafa) transition text-xs mb-2">
           <ArrowLeft className="w-3.5 h-3.5" />
           Back
         </button>
-      <h1 className="text-2xl font-bold text-[#fafafa]">Privacy Policy</h1>
+      <h1 className="text-2xl font-bold text-(--g-fafafa)">Privacy Policy</h1>
       <p className="text-slate-500 text-xs">Last updated: July 15, 2026</p>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">1. Information We Collect</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">1. Information We Collect</h2>
         <p>
           RaidScout (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects only the information
           necessary to provide and improve the Service. We are committed to data minimization and do not collect
@@ -80,7 +80,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">2. How We Use Your Information</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">2. How We Use Your Information</h2>
         <p>All information we collect is used exclusively to provide, maintain, protect, and improve the Service. Specifically:</p>
         <ul className="list-disc pl-5 space-y-1">
           <li><strong>Service Delivery:</strong> To operate core features — real-time boss timers, spawn tracking, guild rotation management, leaderboard calculations, activity scheduling, and server administration tools</li>
@@ -99,7 +99,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">3. Legal Basis for Processing (GDPR)</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">3. Legal Basis for Processing (GDPR)</h2>
         <p>
           If you are located in the European Economic Area (EEA), United Kingdom, or another jurisdiction with
           similar data protection laws, we process your personal data based on the following lawful grounds:
@@ -112,7 +112,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">4. Data Storage &amp; Security</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">4. Data Storage &amp; Security</h2>
         <p>
           All application data is stored on Supabase, a SOC 2 Type II compliant cloud platform built on Amazon Web
           Services (AWS) infrastructure using PostgreSQL databases. Our security measures are designed to protect
@@ -135,7 +135,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">5. Data Sharing &amp; Third-Party Processors</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">5. Data Sharing &amp; Third-Party Processors</h2>
         <p>
           <strong>We do not sell, trade, rent, license, or otherwise disclose your personal data to third
           parties for their own marketing or advertising purposes.</strong> Your data is shared only with the
@@ -194,7 +194,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">6. Cookies &amp; Local Storage</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">6. Cookies &amp; Local Storage</h2>
         <p>
           RaidScout uses only the minimum necessary client-side storage to provide the Service:
         </p>
@@ -214,7 +214,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">7. Data Retention</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">7. Data Retention</h2>
         <p>We retain your data only for as long as necessary to fulfill the purposes for which it was collected:</p>
         <ul className="list-disc pl-5 space-y-1">
           <li><strong>Account Data &amp; Credentials:</strong> Retained until you delete your account. Upon account deletion, your email address, hashed password, and all authentication records are permanently removed from Supabase Auth</li>
@@ -231,7 +231,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">8. Your Data Rights</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">8. Your Data Rights</h2>
         <p>
           Depending on your jurisdiction, you may have the following rights regarding your personal data.
           We extend these rights to all users regardless of location, where feasible:
@@ -258,7 +258,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">9. Children's Privacy</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">9. Children's Privacy</h2>
         <p>
           The Service is not directed at or intended for children under the age of 13. We do not knowingly
           collect, use, or disclose personal information from children under 13. If we become aware that a
@@ -277,7 +277,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">10. International Data Transfers</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">10. International Data Transfers</h2>
         <p>
           Your data is stored on Supabase servers located in the Asia-Pacific (APAC) region. By using the
           Service, you acknowledge that your data will be transferred to and processed in this jurisdiction,
@@ -293,7 +293,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">11. Changes to This Privacy Policy</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">11. Changes to This Privacy Policy</h2>
         <p>
           We may update this Privacy Policy from time to time to reflect changes in our practices, the Service,
           or applicable law. When we make material changes, we will make reasonable efforts to notify you —
@@ -309,7 +309,7 @@ export function PrivacyPolicyView() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-semibold text-[#fafafa]">12. Contact Us</h2>
+        <h2 className="text-lg font-semibold text-(--g-fafafa)">12. Contact Us</h2>
         <p>
           If you have questions, concerns, or requests regarding this Privacy Policy or our data practices —
           including exercising your data rights, reporting a privacy concern, or inquiring about a data breach —

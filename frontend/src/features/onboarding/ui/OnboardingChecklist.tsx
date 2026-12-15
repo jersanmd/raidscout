@@ -43,7 +43,7 @@ function ChecklistItem({
       className={`flex items-center gap-3 px-3 py-2.5 rounded-lg border transition-all duration-500 ${
         item.done
           ? "border-emerald-500/30 bg-emerald-500/5"
-          : "border-[#27272a] bg-[#09090b] hover:border-[#3f3f46]"
+          : "border-(--g-27272a) bg-(--g-09090b) hover:border-(--g-3f3f46)"
       }`}
     >
       {/* Check circle */}
@@ -51,18 +51,18 @@ function ChecklistItem({
         className={`shrink-0 w-6 h-6 rounded-full flex items-center justify-center border-2 transition-all duration-500 ${
           item.done
             ? "border-emerald-400 bg-emerald-400 scale-100"
-            : "border-[#3f3f46] bg-transparent scale-100"
+            : "border-(--g-3f3f46) bg-transparent scale-100"
         } ${animating ? "animate-bounce" : ""}`}
       >
         {item.done ? (
           <Check
-            className={`w-3.5 h-3.5 text-[#09090b] transition-all duration-300 ${
+            className={`w-3.5 h-3.5 text-(--g-09090b) transition-all duration-300 ${
               animating ? "scale-125" : "scale-100"
             }`}
             strokeWidth={3}
           />
         ) : (
-          <span className="text-[11px] font-bold text-[#52525b]">{index + 1}</span>
+          <span className="text-[11px] font-bold text-(--g-52525b)">{index + 1}</span>
         )}
       </div>
 
@@ -70,12 +70,12 @@ function ChecklistItem({
       <div className="flex-1 min-w-0">
         <p
           className={`text-[13px] font-semibold truncate transition-colors duration-500 ${
-            item.done ? "text-emerald-400" : "text-[#fafafa]"
+            item.done ? "text-emerald-400" : "text-(--g-fafafa)"
           }`}
         >
           {item.label}
         </p>
-        <p className="text-[11px] text-[#71717a] truncate">{item.description}</p>
+        <p className="text-[11px] text-(--g-71717a) truncate">{item.description}</p>
       </div>
 
       {/* CTA button */}
@@ -83,7 +83,7 @@ function ChecklistItem({
         <div className="shrink-0 flex flex-col items-end gap-1">
           <button
             onClick={handleCta}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#18181b] text-[#fafafa] hover:bg-[#27272a] active:scale-95 transition-all"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-medium bg-(--g-18181b) text-(--g-fafafa) hover:bg-(--g-27272a) active:scale-95 transition-all"
           >
             {copied ? (
               <>
@@ -163,8 +163,8 @@ export default function OnboardingChecklist() {
           celebrating
             ? "from-emerald-500/10 to-emerald-500/5 border-emerald-500/40 shadow-lg shadow-emerald-500/10"
             : allDone
-            ? "from-[#18181b] to-[#09090b] border-[#27272a]"
-            : "from-[#18181b] to-[#09090b] border-[#27272a]"
+            ? "from-(--g-18181b) to-(--g-09090b) border-(--g-27272a)"
+            : "from-(--g-18181b) to-(--g-09090b) border-(--g-27272a)"
         }`}
       >
         {/* Background glow on celebration */}
@@ -183,14 +183,14 @@ export default function OnboardingChecklist() {
               )}
             </div>
             <div>
-              <h3 className="text-[13px] font-bold text-[#fafafa] leading-tight">
+              <h3 className="text-[13px] font-bold text-(--g-fafafa) leading-tight">
                 {celebrating
                   ? tr("All set!")
                   : allDone
                   ? tr("{site} Ready", { site: SITE_NAME })
                   : tr("Welcome to {site}", { site: SITE_NAME })}
               </h3>
-              <p className="text-[11px] text-[#71717a]">
+              <p className="text-[11px] text-(--g-71717a)">
                 {celebrating
                   ? tr("Your server is fully configured! 🎉")
                   : allDone
@@ -201,7 +201,7 @@ export default function OnboardingChecklist() {
           </div>
           <button
             onClick={dismissAfterDelay}
-            className="p-1 rounded-md text-[#52525b] hover:text-[#a1a1aa] hover:bg-[#27272a] transition-colors"
+            className="p-1 rounded-md text-(--g-52525b) hover:text-(--g-a1a1aa) hover:bg-(--g-27272a) transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -209,7 +209,7 @@ export default function OnboardingChecklist() {
 
         {/* Progress bar */}
         <div className="px-4 pb-0.5">
-          <div className="h-1.5 rounded-full bg-[#27272a] overflow-hidden">
+          <div className="h-1.5 rounded-full bg-(--g-27272a) overflow-hidden">
             <div
               className="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-700 ease-out"
               style={{ width: `${pct}%` }}
@@ -227,7 +227,7 @@ export default function OnboardingChecklist() {
         {/* Footer quote */}
         {!allDone && !celebrating && (
           <div className="px-4 pb-3 pt-0.5">
-            <p className="text-[11px] text-[#52525b] italic text-center">{tr("Tip: You can always access these features from the sidebar.")}</p>
+            <p className="text-[11px] text-(--g-52525b) italic text-center">{tr("Tip: You can always access these features from the sidebar.")}</p>
           </div>
         )}
       </div>

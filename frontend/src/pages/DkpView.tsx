@@ -40,7 +40,7 @@ export function DkpView() {
 }
 
 function Empty({ icon: Icon, text }: { icon: any; text: string }) {
-  return <div className="max-w-4xl mx-auto px-4 py-20 text-center"><Icon className="w-10 h-10 text-[#3f3f46] mx-auto mb-2" /><p className="text-sm text-[#71717a]">{text}</p></div>;
+  return <div className="max-w-4xl mx-auto px-4 py-20 text-center"><Icon className="w-10 h-10 text-(--g-3f3f46) mx-auto mb-2" /><p className="text-sm text-(--g-71717a)">{text}</p></div>;
 }
 
 function DkpContent({ serverId }: { serverId: string }) {
@@ -145,16 +145,16 @@ function DkpContent({ serverId }: { serverId: string }) {
   const { data: dkpConfig } = useQuery({ queryKey: ["dkp_config", serverId], queryFn: () => getDkpConfig(serverId), enabled: !!serverId });
   if (!dkpConfig?.enabled) return (
     <div className="max-w-4xl mx-auto px-4 py-20 text-center">
-      <Coins className="w-10 h-10 text-[#3f3f46] mx-auto mb-3" />
-      <p className="text-sm text-[#fafafa] font-medium mb-1">{tr("DKP is not enabled")}</p>
+      <Coins className="w-10 h-10 text-(--g-3f3f46) mx-auto mb-3" />
+      <p className="text-sm text-(--g-fafafa) font-medium mb-1">{tr("DKP is not enabled")}</p>
       {isStaff ? (
         <>
-          <p className="text-xs text-[#71717a] mb-3">{tr("Enable it in Server Settings to start running auctions.")}</p>
-          <Link to="/server-settings?tab=dkp" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-[#18181b] border border-[#27272a] text-[#d4d4d8] hover:bg-[#27272a] hover:text-[#fafafa] transition">
+          <p className="text-xs text-(--g-71717a) mb-3">{tr("Enable it in Server Settings to start running auctions.")}</p>
+          <Link to="/server-settings?tab=dkp" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-(--g-18181b) border border-(--g-27272a) text-(--g-d4d4d8) hover:bg-(--g-27272a) hover:text-(--g-fafafa) transition">
             <Settings className="w-3.5 h-3.5" />{tr("Go to DKP Settings")}</Link>
         </>
       ) : (
-        <p className="text-xs text-[#71717a]">{tr("Contact your server owner or moderator to enable it.")}</p>
+        <p className="text-xs text-(--g-71717a)">{tr("Contact your server owner or moderator to enable it.")}</p>
       )}
     </div>
   );
@@ -164,10 +164,10 @@ function DkpContent({ serverId }: { serverId: string }) {
   return (
     <div className="max-w-[100%] 2xl:max-w-[1600px] mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-6">
       <div className="flex items-center gap-3 mb-2">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#18181b] border border-[#27272a]">
-          <Coins className="w-5 h-5 text-[#fafafa]" />
+        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-(--g-18181b) border border-(--g-27272a)">
+          <Coins className="w-5 h-5 text-(--g-fafafa)" />
         </div>
-        <h2 className="text-xl font-bold text-[#fafafa]">{tr("DKP")}</h2>
+        <h2 className="text-xl font-bold text-(--g-fafafa)">{tr("DKP")}</h2>
         {/* Realtime status indicator — remove after verifying */}
         <span className={`inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded ${
           rtStatus === "connected" ? "bg-emerald-500/10 text-emerald-400" :
@@ -185,9 +185,9 @@ function DkpContent({ serverId }: { serverId: string }) {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left column */}
         <div className="lg:col-span-1 space-y-4 sm:space-y-6">
-          {memberLoading ? <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-[#52525b] animate-spin" /></div>
-          : memberId ? <Ledger memberId={memberId} serverId={serverId} /> : <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-5 text-center space-y-3"><Shield className="w-6 h-6 text-[#52525b] mx-auto" /><p className="text-xs text-[#71717a]">{tr("Claim your profile to view DKP")}</p><p className="text-[11px] text-[#52525b] leading-relaxed">{tr("Don't have access yet? Go to")}{" "}<a href="/join" className="text-blue-400 hover:text-blue-300 underline">{tr("Join a Server")}</a>{" "}{tr("to claim your in-game character.")}</p></div>}
-          {!hideLeaderboard ? <Leaderboard serverId={serverId} isStaff={isStaff} toast={toast} queryClient={queryClient} /> : <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-5 text-center space-y-3"><Shield className="w-6 h-6 text-[#52525b] mx-auto" /><p className="text-xs text-[#71717a]">{tr("Leaderboard hidden")}</p><p className="text-[11px] text-[#52525b] leading-relaxed">{tr("The guild officers have disabled the public leaderboard. Your points are still tracked normally.")}</p></div>}
+          {memberLoading ? <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-(--g-52525b) animate-spin" /></div>
+          : memberId ? <Ledger memberId={memberId} serverId={serverId} /> : <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-5 text-center space-y-3"><Shield className="w-6 h-6 text-(--g-52525b) mx-auto" /><p className="text-xs text-(--g-71717a)">{tr("Claim your profile to view DKP")}</p><p className="text-[11px] text-(--g-52525b) leading-relaxed">{tr("Don't have access yet? Go to")}{" "}<a href="/join" className="text-blue-400 hover:text-blue-300 underline">{tr("Join a Server")}</a>{" "}{tr("to claim your in-game character.")}</p></div>}
+          {!hideLeaderboard ? <Leaderboard serverId={serverId} isStaff={isStaff} toast={toast} queryClient={queryClient} /> : <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-5 text-center space-y-3"><Shield className="w-6 h-6 text-(--g-52525b) mx-auto" /><p className="text-xs text-(--g-71717a)">{tr("Leaderboard hidden")}</p><p className="text-[11px] text-(--g-52525b) leading-relaxed">{tr("The guild officers have disabled the public leaderboard. Your points are still tracked normally.")}</p></div>}
         </div>
         {/* Right column */}
         <div className="lg:col-span-2 space-y-4">
@@ -237,14 +237,14 @@ function AnimatedNumber({ value }: { value: number }) {
 
 function Ledger({ memberId, serverId }: { memberId: string; serverId: string }) {
   const { data: balance, isLoading } = useQuery({ queryKey: ["dkp_balance", memberId, serverId], queryFn: () => getMemberDkp(memberId, serverId), staleTime: 5_000 });
-  if (isLoading) return <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-[#52525b] animate-spin" /></div>;
+  if (isLoading) return <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-(--g-52525b) animate-spin" /></div>;
   return (
-    <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl p-4 space-y-3">
-      <h3 className="text-xs font-semibold text-[#71717a] uppercase tracking-wider">{tr("DKP Ledger")}</h3>
-      <div className="text-center"><p className="text-4xl font-extrabold text-amber-400 tabular-nums"><AnimatedNumber value={balance?.balance ?? 0} /></p><p className="text-[11px] text-[#71717a] mt-1">{tr("Available DKP")}</p></div>
+    <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl p-4 space-y-3">
+      <h3 className="text-xs font-semibold text-(--g-71717a) uppercase tracking-wider">{tr("DKP Ledger")}</h3>
+      <div className="text-center"><p className="text-4xl font-extrabold text-amber-400 tabular-nums"><AnimatedNumber value={balance?.balance ?? 0} /></p><p className="text-[11px] text-(--g-71717a) mt-1">{tr("Available DKP")}</p></div>
       <div className="grid grid-cols-2 gap-2 text-center">
-        <div className="bg-[#18181b] rounded-lg p-2"><TrendingUp className="w-3 h-3 text-emerald-400 mx-auto mb-0.5" /><p className="text-sm font-bold text-emerald-400">+<AnimatedNumber value={balance?.earned_total ?? 0} /></p><p className="text-[11px] text-[#52525b]">{tr("Earned (All Time)")}</p></div>
-        <div className="bg-[#18181b] rounded-lg p-2"><TrendingDown className="w-3 h-3 text-red-400 mx-auto mb-0.5" /><p className="text-sm font-bold text-red-400">-<AnimatedNumber value={balance?.spent_total ?? 0} /></p><p className="text-[11px] text-[#52525b]">{tr("Spent (All Time)")}</p></div>
+        <div className="bg-(--g-18181b) rounded-lg p-2"><TrendingUp className="w-3 h-3 text-emerald-400 mx-auto mb-0.5" /><p className="text-sm font-bold text-emerald-400">+<AnimatedNumber value={balance?.earned_total ?? 0} /></p><p className="text-[11px] text-(--g-52525b)">{tr("Earned (All Time)")}</p></div>
+        <div className="bg-(--g-18181b) rounded-lg p-2"><TrendingDown className="w-3 h-3 text-red-400 mx-auto mb-0.5" /><p className="text-sm font-bold text-red-400">-<AnimatedNumber value={balance?.spent_total ?? 0} /></p><p className="text-[11px] text-(--g-52525b)">{tr("Spent (All Time)")}</p></div>
       </div>
     </div>
   );
@@ -361,9 +361,9 @@ function Leaderboard({ serverId, isStaff, toast, queryClient }: { serverId: stri
   };
 
   return (
-    <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl overflow-hidden">
-      <div className="px-4 py-3 border-b border-[#1e1e2a] space-y-2">
-        <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider">{tr("Leaderboard")}</span>
+    <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl overflow-hidden">
+      <div className="px-4 py-3 border-b border-(--g-1e1e2a) space-y-2">
+        <span className="text-xs font-semibold text-(--g-71717a) uppercase tracking-wider">{tr("Leaderboard")}</span>
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-2 flex-1 min-w-0">
             {searchOpen ? (
@@ -375,13 +375,13 @@ function Leaderboard({ serverId, isStaff, toast, queryClient }: { serverId: stri
                 onChange={e => { setSearch(e.target.value); setShowCount(15); }}
                 onBlur={() => { if (!search) setSearchOpen(false); }}
                 onKeyDown={e => { if (e.key === "Escape") { setSearch(""); setSearchOpen(false); } }}
-                className="bg-[#18181b] border border-[#27272a] rounded px-2 py-1 text-[11px] text-[#d4d4d8] outline-none flex-1 min-w-0 max-w-48 focus:border-[#3f3f46] animate-slide-up"
+                className="bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1 text-[11px] text-(--g-d4d4d8) outline-none flex-1 min-w-0 max-w-48 focus:border-(--g-3f3f46) animate-slide-up"
                 autoFocus
               />
             ) : (
               <button
                 onClick={() => setSearchOpen(true)}
-                className="p-1 rounded text-[#71717a] hover:text-[#fafafa] hover:bg-[#27272a] transition shrink-0"
+                className="p-1 rounded text-(--g-71717a) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition shrink-0"
                 title={tr("Search")}
               >
                 <Search className="w-3.5 h-3.5" />
@@ -392,7 +392,7 @@ function Leaderboard({ serverId, isStaff, toast, queryClient }: { serverId: stri
             <select
               value={guildFilter}
               onChange={e => handleGuildChange(e.target.value)}
-              className="bg-[#18181b] border border-[#27272a] rounded px-2 py-1 text-[11px] text-[#d4d4d8] outline-none focus:border-[#3f3f46] shrink-0"
+              className="bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1 text-[11px] text-(--g-d4d4d8) outline-none focus:border-(--g-3f3f46) shrink-0"
             >
               <option value="">{tr("All Guilds")}</option>
               {guilds.map(g => <option key={g} value={g}>{g}</option>)}
@@ -408,14 +408,14 @@ function Leaderboard({ serverId, isStaff, toast, queryClient }: { serverId: stri
               <button
                 ref={helpBtnRef}
                 onClick={() => setShowHelp(!showHelp)}
-                className="w-5 h-5 rounded-full border border-[#27272a] text-[11px] font-bold text-[#71717a] hover:text-[#fafafa] hover:border-[#52525b] transition flex items-center justify-center"
+                className="w-5 h-5 rounded-full border border-(--g-27272a) text-[11px] font-bold text-(--g-71717a) hover:text-(--g-fafafa) hover:border-(--g-52525b) transition flex items-center justify-center"
                 title={tr("How DKP works")}
               >?</button>
             {showHelp && helpBtnRef.current && createPortal(
-              <div className="fixed z-[9999] w-72 bg-[#18181b] border border-[#27272a] rounded-xl p-4 shadow-2xl" data-help-popover
+              <div className="fixed z-[9999] w-72 bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 shadow-2xl" data-help-popover
                 style={{ top: helpBtnRef.current.getBoundingClientRect().bottom + 8, right: window.innerWidth - helpBtnRef.current.getBoundingClientRect().right }}>
-                <p className="text-xs text-[#d4d4d8] leading-relaxed">{tr("DKP points are earned from")}{" "}<span className="text-emerald-400 font-medium">{tr("boss kills")}</span>{" "}{tr("based on configured point rules.")}{" "}<span className="text-amber-400 font-medium">{tr("Adjustments")}</span>{" "}{tr("can be made by staff.")}{" "}<span className="text-red-400 font-medium">{tr("Bid spends")}</span>{" "}{tr("are deducted from your balance at auction resolution.")}</p>
-                <button onClick={() => setShowHelp(false)} className="mt-2 text-[11px] text-[#71717a] hover:text-[#fafafa] underline">{tr("Got it")}</button>
+                <p className="text-xs text-(--g-d4d4d8) leading-relaxed">{tr("DKP points are earned from")}{" "}<span className="text-emerald-400 font-medium">{tr("boss kills")}</span>{" "}{tr("based on configured point rules.")}{" "}<span className="text-amber-400 font-medium">{tr("Adjustments")}</span>{" "}{tr("can be made by staff.")}{" "}<span className="text-red-400 font-medium">{tr("Bid spends")}</span>{" "}{tr("are deducted from your balance at auction resolution.")}</p>
+                <button onClick={() => setShowHelp(false)} className="mt-2 text-[11px] text-(--g-71717a) hover:text-(--g-fafafa) underline">{tr("Got it")}</button>
               </div>,
               document.body
             )}
@@ -423,24 +423,24 @@ function Leaderboard({ serverId, isStaff, toast, queryClient }: { serverId: stri
           </div>
         </div>
       </div>
-      {isLoading ? <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 text-[#52525b] animate-spin" /></div>
-      : filtered.length === 0 ? <div className="px-4 py-6 text-center"><p className="text-xs text-[#71717a]">{search ? tr("No members match") : tr("No DKP earned yet.")}</p></div>
-      : <div className="divide-y divide-[#1e1e2a]/50">{visible.map((r, i) => {
+      {isLoading ? <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 text-(--g-52525b) animate-spin" /></div>
+      : filtered.length === 0 ? <div className="px-4 py-6 text-center"><p className="text-xs text-(--g-71717a)">{search ? tr("No members match") : tr("No DKP earned yet.")}</p></div>
+      : <div className="divide-y divide-(--g-1e1e2a)/50">{visible.map((r, i) => {
           const gc = r.guild_name ? guildColor(r.guild_name) : null;
           const displayRank = guildFilter || search ? i + 1 : r.rank;
           return (
           <div key={r.member_id}>
-            <div onClick={() => setSelectedMember({ id: r.member_id, name: r.member_name, balance: r.balance })} className="flex items-center gap-3 px-4 py-2 cursor-pointer hover:bg-[#18181b] transition card-lift"><span className={`text-[11px] font-bold w-5 text-right ${displayRank === 1 ? "text-amber-400" : displayRank === 2 ? "text-[#94a3b8]" : displayRank === 3 ? "text-amber-700" : "text-[#52525b]"}`}>{displayRank === 1 ? "🥇" : displayRank === 2 ? "🥈" : displayRank === 3 ? "🥉" : displayRank}</span><span className="text-xs text-[#d4d4d8] flex-1 truncate">{r.member_name}</span>{gc && <span className={`flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded border shrink-0 ${gc.bg} ${gc.text} ${gc.border}`}><Shield className="w-2.5 h-2.5" />{r.guild_name}</span>}<span className="text-xs font-bold text-amber-400 tabular-nums">{r.balance}</span>{isStaff && <button onClick={(e) => { e.stopPropagation(); setAdjustId(r.member_id); setAdjAmount(0); setAdjReason(""); }} className="text-[11px] px-1.5 py-0.5 rounded border border-[#27272a] text-[#71717a] hover:text-[#fafafa] hover:border-[#52525b] transition shrink-0" title={tr("Adjust DKP")}>±</button>}</div>
+            <div onClick={() => setSelectedMember({ id: r.member_id, name: r.member_name, balance: r.balance })} className="flex items-center gap-3 px-4 py-2 cursor-pointer hover:bg-(--g-18181b) transition card-lift"><span className={`text-[11px] font-bold w-5 text-right ${displayRank === 1 ? "text-amber-400" : displayRank === 2 ? "text-(--g-94a3b8)" : displayRank === 3 ? "text-amber-700" : "text-(--g-52525b)"}`}>{displayRank === 1 ? "🥇" : displayRank === 2 ? "🥈" : displayRank === 3 ? "🥉" : displayRank}</span><span className="text-xs text-(--g-d4d4d8) flex-1 truncate">{r.member_name}</span>{gc && <span className={`flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded border shrink-0 ${gc.bg} ${gc.text} ${gc.border}`}><Shield className="w-2.5 h-2.5" />{r.guild_name}</span>}<span className="text-xs font-bold text-amber-400 tabular-nums">{r.balance}</span>{isStaff && <button onClick={(e) => { e.stopPropagation(); setAdjustId(r.member_id); setAdjAmount(0); setAdjReason(""); }} className="text-[11px] px-1.5 py-0.5 rounded border border-(--g-27272a) text-(--g-71717a) hover:text-(--g-fafafa) hover:border-(--g-52525b) transition shrink-0" title={tr("Adjust DKP")}>±</button>}</div>
       {isStaff && adjustId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={() => { setAdjustId(null); setAdjAmount(0); setAdjReason(""); }}>
-          <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-5 w-80 shadow-xl" onClick={e => e.stopPropagation()}>
-            <h3 className="text-sm font-semibold text-[#fafafa] mb-1">{rankings.find(r => r.member_id === adjustId)?.member_name}</h3>
-            <p className="text-[11px] text-[#71717a] mb-4">{tr("Balance:")}{" "}<span className="text-amber-400 font-bold">{trj("{balance} DKP", { balance: rankings.find(r => r.member_id === adjustId)?.balance ?? 0 })}</span></p>
+          <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-5 w-80 shadow-xl" onClick={e => e.stopPropagation()}>
+            <h3 className="text-sm font-semibold text-(--g-fafafa) mb-1">{rankings.find(r => r.member_id === adjustId)?.member_name}</h3>
+            <p className="text-[11px] text-(--g-71717a) mb-4">{tr("Balance:")}{" "}<span className="text-amber-400 font-bold">{trj("{balance} DKP", { balance: rankings.find(r => r.member_id === adjustId)?.balance ?? 0 })}</span></p>
             <div className="space-y-3">
-              <input type="text" inputMode="numeric" placeholder={tr("Amount (use - to deduct)")} value={adjAmount || ""} onChange={e => { const v = parseInt(e.target.value); setAdjAmount(isNaN(v) ? 0 : v); }} onKeyDown={e => { if (e.key === "Enter") handleAdjust(adjustId, rankings.find(r => r.member_id === adjustId)?.member_name ?? ""); }} className="w-full bg-[#0d0d11] border border-[#27272a] rounded px-2 py-2 text-lg font-bold text-[#fafafa] outline-none text-center" autoFocus />
-              <input type="text" placeholder={tr("Reason (optional)")} value={adjReason} onChange={e => setAdjReason(e.target.value)} onKeyDown={e => { if (e.key === "Enter") handleAdjust(adjustId, rankings.find(r => r.member_id === adjustId)?.member_name ?? ""); }} className="w-full bg-[#0d0d11] border border-[#27272a] rounded px-2 py-1.5 text-xs text-[#d4d4d8] outline-none" />
+              <input type="text" inputMode="numeric" placeholder={tr("Amount (use - to deduct)")} value={adjAmount || ""} onChange={e => { const v = parseInt(e.target.value); setAdjAmount(isNaN(v) ? 0 : v); }} onKeyDown={e => { if (e.key === "Enter") handleAdjust(adjustId, rankings.find(r => r.member_id === adjustId)?.member_name ?? ""); }} className="w-full bg-(--g-0d0d11) border border-(--g-27272a) rounded px-2 py-2 text-lg font-bold text-(--g-fafafa) outline-none text-center" autoFocus />
+              <input type="text" placeholder={tr("Reason (optional)")} value={adjReason} onChange={e => setAdjReason(e.target.value)} onKeyDown={e => { if (e.key === "Enter") handleAdjust(adjustId, rankings.find(r => r.member_id === adjustId)?.member_name ?? ""); }} className="w-full bg-(--g-0d0d11) border border-(--g-27272a) rounded px-2 py-1.5 text-xs text-(--g-d4d4d8) outline-none" />
               <div className="flex gap-2">
-                <button onClick={() => { setAdjustId(null); setAdjAmount(0); setAdjReason(""); }} className="flex-1 py-2 rounded text-sm bg-[#27272a] text-[#d4d4d8]">{tr("Cancel")}</button>
+                <button onClick={() => { setAdjustId(null); setAdjAmount(0); setAdjReason(""); }} className="flex-1 py-2 rounded text-sm bg-(--g-27272a) text-(--g-d4d4d8)">{tr("Cancel")}</button>
                 <button onClick={() => handleAdjust(adjustId, rankings.find(r => r.member_id === adjustId)?.member_name ?? "")} disabled={adjActing || adjAmount === 0} className="flex-1 py-2 rounded text-sm bg-amber-500/20 text-amber-400 font-medium disabled:opacity-40">{adjActing ? "..." : adjAmount > 0 ? tr("Add {adjAmount} DKP", { adjAmount }) : adjAmount < 0 ? tr("Deduct {adjAmount} DKP", { adjAmount: Math.abs(adjAmount) }) : tr("Enter amount")}</button>
               </div>
             </div>
@@ -449,44 +449,44 @@ function Leaderboard({ serverId, isStaff, toast, queryClient }: { serverId: stri
       )}
           </div>
         )})}
-        {hasMore && <button onClick={() => setShowCount(c => c + 15)} className="w-full px-4 py-2 text-xs text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition">{tr("Show more...")}</button>}
+        {hasMore && <button onClick={() => setShowCount(c => c + 15)} className="w-full px-4 py-2 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition">{tr("Show more...")}</button>}
       </div>}
       {showResetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={() => { setShowResetModal(false); setResetConfirm(""); setResetGuilds([]); }}>
-          <div className="bg-[#18181b] border border-[#27272a] rounded-xl p-5 w-96 shadow-xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+          <div className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-5 w-96 shadow-xl max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <h3 className="text-sm font-semibold text-red-400 mb-1">{tr("Reset DKP")}</h3>
-            <p className="text-xs text-[#a1a1aa] mb-3">{tr("This will permanently delete DKP transactions, cancel active auctions, and clear bid history for the selected guilds.")}{" "}<span className="font-bold text-[#fafafa]">{tr("This cannot be undone.")}</span></p>
+            <p className="text-xs text-(--g-a1a1aa) mb-3">{tr("This will permanently delete DKP transactions, cancel active auctions, and clear bid history for the selected guilds.")}{" "}<span className="font-bold text-(--g-fafafa)">{tr("This cannot be undone.")}</span></p>
             {guilds.length > 0 && (
               <div className="mb-3">
-                <p className="text-[11px] text-[#71717a] mb-2">{tr("Select guilds to reset:")}</p>
+                <p className="text-[11px] text-(--g-71717a) mb-2">{tr("Select guilds to reset:")}</p>
                 <div className="space-y-1.5 max-h-40 overflow-y-auto">
                   {guilds.map(g => {
                     const checked = resetGuilds.includes(g);
                     return (
-                      <label key={g} className="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-[#27272a]/50 cursor-pointer">
+                      <label key={g} className="flex items-center gap-2 px-2 py-1.5 rounded hover:bg-(--g-27272a)/50 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => setResetGuilds(prev => prev.includes(g) ? prev.filter(x => x !== g) : [...prev, g])}
-                          className="rounded border-[#3f3f46] bg-[#0d0d11] accent-red-500"
+                          className="rounded border-(--g-3f3f46) bg-(--g-0d0d11) accent-red-500"
                         />
-                        <span className="text-xs text-[#d4d4d8]">{g}</span>
-                        <span className="text-[11px] text-[#52525b] ml-auto">{trj("{length} members", { length: rankings.filter(r => r.guild_name === g).length })}</span>
+                        <span className="text-xs text-(--g-d4d4d8)">{g}</span>
+                        <span className="text-[11px] text-(--g-52525b) ml-auto">{trj("{length} members", { length: rankings.filter(r => r.guild_name === g).length })}</span>
                       </label>
                     );
                   })}
                 </div>
                 <div className="flex gap-2 mt-2">
-                  <button onClick={() => setResetGuilds([...guilds])} className="text-[11px] text-[#a1a1aa] hover:text-[#fafafa] underline">{tr("Select all")}</button>
-                  <button onClick={() => setResetGuilds([])} className="text-[11px] text-[#a1a1aa] hover:text-[#fafafa] underline">{tr("Clear all")}</button>
+                  <button onClick={() => setResetGuilds([...guilds])} className="text-[11px] text-(--g-a1a1aa) hover:text-(--g-fafafa) underline">{tr("Select all")}</button>
+                  <button onClick={() => setResetGuilds([])} className="text-[11px] text-(--g-a1a1aa) hover:text-(--g-fafafa) underline">{tr("Clear all")}</button>
                 </div>
               </div>
             )}
             {resetGuilds.length === 0 && guilds.length > 0 && <p className="text-[11px] text-amber-400 mb-3">{tr("No guilds selected — no DKP will be reset.")}</p>}
-            <p className="text-[11px] text-[#71717a] mb-2">{tr("Type")}{" "}<span className="font-bold text-[#fafafa]">confirm</span>{" "}{tr("to reset:")}</p>
-            <input type="text" value={resetConfirm} onChange={e => setResetConfirm(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && resetConfirm.toLowerCase() === "confirm" && resetGuilds.length > 0) handleResetDkp(); }} className="w-full bg-[#0d0d11] border border-[#27272a] rounded px-3 py-2 text-xs text-[#fafafa] outline-none mb-4" placeholder={tr("confirm")} autoFocus />
+            <p className="text-[11px] text-(--g-71717a) mb-2">{tr("Type")}{" "}<span className="font-bold text-(--g-fafafa)">confirm</span>{" "}{tr("to reset:")}</p>
+            <input type="text" value={resetConfirm} onChange={e => setResetConfirm(e.target.value)} onKeyDown={e => { if (e.key === "Enter" && resetConfirm.toLowerCase() === "confirm" && resetGuilds.length > 0) handleResetDkp(); }} className="w-full bg-(--g-0d0d11) border border-(--g-27272a) rounded px-3 py-2 text-xs text-(--g-fafafa) outline-none mb-4" placeholder={tr("confirm")} autoFocus />
             <div className="flex gap-2">
-              <button onClick={() => { setShowResetModal(false); setResetConfirm(""); setResetGuilds([]); }} className="flex-1 py-2 rounded text-sm bg-[#27272a] text-[#d4d4d8]">{tr("Cancel")}</button>
+              <button onClick={() => { setShowResetModal(false); setResetConfirm(""); setResetGuilds([]); }} className="flex-1 py-2 rounded text-sm bg-(--g-27272a) text-(--g-d4d4d8)">{tr("Cancel")}</button>
               <button onClick={handleResetDkp} disabled={resetConfirm.toLowerCase() !== "confirm" || resetGuilds.length === 0 || resetActing} className="flex-1 py-2 rounded text-sm bg-red-500/20 text-red-400 font-medium disabled:opacity-40">{resetActing ? tr("Resetting...") : resetGuilds.length === guilds.length ? tr("Reset All DKP") : tr("Reset {length} Guild{v1}", { length: resetGuilds.length, v1: resetGuilds.length > 1 ? "s" : "" })}</button>
             </div>
           </div>
@@ -532,30 +532,30 @@ function MemberHistoryModal({ memberId, memberName, balance, serverId, onClose }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
-      <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-96 max-h-[70vh] overflow-y-auto shadow-xl" onClick={e => e.stopPropagation()}>
+      <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-5 w-96 max-h-[70vh] overflow-y-auto shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-3">
           <div>
-            <h3 className="text-sm font-semibold text-[#fafafa]">{memberName}</h3>
-            <p className="text-[11px] text-[#71717a]">{tr("Balance:")}{" "}<span className="text-amber-400 font-bold">{trj("{balance} DKP", { balance })}</span></p>
+            <h3 className="text-sm font-semibold text-(--g-fafafa)">{memberName}</h3>
+            <p className="text-[11px] text-(--g-71717a)">{tr("Balance:")}{" "}<span className="text-amber-400 font-bold">{trj("{balance} DKP", { balance })}</span></p>
           </div>
-          <button onClick={onClose} className="text-[#52525b] hover:text-[#a1a1aa] transition p-1 -mr-1" title={tr("Close")}><X className="w-4 h-4" /></button>
+          <button onClick={onClose} className="text-(--g-52525b) hover:text-(--g-a1a1aa) transition p-1 -mr-1" title={tr("Close")}><X className="w-4 h-4" /></button>
         </div>
-        {isLoading && display.length === 0 ? <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 text-[#52525b] animate-spin" /></div>
-        : display.length === 0 ? <p className="text-xs text-[#52525b] text-center py-4">{tr("No transactions yet.")}</p>
+        {isLoading && display.length === 0 ? <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 text-(--g-52525b) animate-spin" /></div>
+        : display.length === 0 ? <p className="text-xs text-(--g-52525b) text-center py-4">{tr("No transactions yet.")}</p>
         : <>
-          <div className="divide-y divide-[#1e1e2a]/50">
+          <div className="divide-y divide-(--g-1e1e2a)/50">
             {display.map(txn => (
               <div key={txn.id} className="flex items-center justify-between py-2">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-[#d4d4d8] truncate">{txn.reason || txnTypeLabel(txn.type)}{txn.bidder_name && <>{" "}{tr("by")}{" "}<span className="text-[#a1a1aa]">{txn.bidder_name}</span></>}{txn.item_name && <> — <span style={{ color: rc(txn.item_rarity ?? undefined) }}>{txn.item_name}</span></>}{txn.boss_name && <> — {txn.boss_name}</>}</p>
-                  <p className="text-[11px] text-[#52525b]">{new Date(txn.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
+                  <p className="text-xs text-(--g-d4d4d8) truncate">{txn.reason || txnTypeLabel(txn.type)}{txn.bidder_name && <>{" "}{tr("by")}{" "}<span className="text-(--g-a1a1aa)">{txn.bidder_name}</span></>}{txn.item_name && <> — <span style={{ color: rc(txn.item_rarity ?? undefined) }}>{txn.item_name}</span></>}{txn.boss_name && <> — {txn.boss_name}</>}</p>
+                  <p className="text-[11px] text-(--g-52525b)">{new Date(txn.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
                 </div>
                 <span className={`text-sm font-bold tabular-nums shrink-0 ml-2 ${txn.amount > 0 ? "text-emerald-400" : "text-red-400"}`}>{txn.amount > 0 ? "+" : ""}{txn.amount}</span>
               </div>
             ))}
           </div>
           {hasMore && (
-            <button onClick={loadMore} disabled={loadingMore} className="w-full mt-2 py-2 text-xs text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] rounded transition">
+            <button onClick={loadMore} disabled={loadingMore} className="w-full mt-2 py-2 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) rounded transition">
               {loadingMore ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Load more...")}
             </button>
           )}
@@ -706,7 +706,7 @@ function LiveAuction({ serverId, isStaff, memberId, tz, toast, queryClient, high
   }, [tz]);
 
   return (
-    <div className="bg-[#0d0d11] rounded-xl overflow-hidden shadow-lg shadow-amber-500/5 gradient-border">
+    <div className="bg-(--g-0d0d11) rounded-xl overflow-hidden shadow-lg shadow-amber-500/5 gradient-border">
       <div className="px-4 py-3 border-b border-amber-500/10 flex items-center justify-between bg-gradient-to-r from-amber-500/[0.06] via-amber-500/[0.03] to-transparent">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
@@ -717,9 +717,9 @@ function LiveAuction({ serverId, isStaff, memberId, tz, toast, queryClient, high
         </div>
         {isStaff && <button onClick={() => { setShowMark(true); setMarkItem(null); setMarkName(""); setMarkCost(10); setMarkGuild(null); setMarkQty(1); setError(null); const now = new Date(); const local = new Date(now.toLocaleString("en-US" /* фиксированная локаль: строку парсит new Date */, { timeZone: tz })); local.setHours(23, 59, 0, 0); const pad = (n: number) => String(n).padStart(2, "0"); setMarkEnd(`${local.getFullYear()}-${pad(local.getMonth()+1)}-${pad(local.getDate())}T23:59`); }} className="px-4 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30 hover:bg-amber-500/25 transition"><Plus className="w-3.5 h-3.5 inline mr-1.5" />{tr("Mark Item for Bid")}</button>}
       </div>
-      {isLoading ? <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-[#52525b] animate-spin" /></div>
-      : visibleAuctions.length === 0 ? <div className="px-4 py-8 text-center"><Gavel className="w-8 h-8 text-[#3f3f46] mx-auto mb-2" /><p className="text-xs text-[#71717a]">{tr("No active auctions")}</p></div>
-      : <div className="divide-y divide-[#1e1e2a]/50">{visibleAuctions.map((it: ActiveAuction) => <AuctionRow key={it.auction_id} item={it} isStaff={isStaff} memberId={memberId} tz={tz} onBid={handleBid} onResolve={handleResolve} onViewBids={handleViewBids} onTheater={handleTheater} onDuplicate={doDuplicate} isHighlighted={activeHighlight === it.auction_id} />)}</div>}
+      {isLoading ? <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-(--g-52525b) animate-spin" /></div>
+      : visibleAuctions.length === 0 ? <div className="px-4 py-8 text-center"><Gavel className="w-8 h-8 text-(--g-3f3f46) mx-auto mb-2" /><p className="text-xs text-(--g-71717a)">{tr("No active auctions")}</p></div>
+      : <div className="divide-y divide-(--g-1e1e2a)/50">{visibleAuctions.map((it: ActiveAuction) => <AuctionRow key={it.auction_id} item={it} isStaff={isStaff} memberId={memberId} tz={tz} onBid={handleBid} onResolve={handleResolve} onViewBids={handleViewBids} onTheater={handleTheater} onDuplicate={doDuplicate} isHighlighted={activeHighlight === it.auction_id} />)}</div>}
 
       {showMark && <MarkModal name={markName} setName={setMarkName} cost={markCost} setCost={setMarkCost} end={markEnd} setEnd={setMarkEnd} acting={acting} error={error} onClose={() => setShowMark(false)} onMark={doMark} serverId={serverId} guildId={markGuild} setGuildId={setMarkGuild} qty={markQty} setQty={setMarkQty} item={markItem} setItem={setMarkItem} />}
       {showBid && <BidModalUI auctionId={showBid} bidAmt={bidAmt} setBidAmt={setBidAmt} acting={acting} error={error} onClose={() => setShowBid(null)} onBid={() => doBid(showBid)} memberId={memberId} serverId={serverId} highestBid={auctions.find((a: ActiveAuction) => a.auction_id === showBid)?.highest_bid ?? 0} />}
@@ -765,7 +765,7 @@ function RowCountdown({ endTime, ended }: { endTime: string; ended: boolean }) {
     minutes = Math.floor((totalSec % 3600) / 60), seconds = totalSec % 60;
   const endingSoon = totalMs < 3600000;
   return (
-    <span className={`flex items-center gap-0.5 tabular-nums ${endingSoon ? "text-red-400 animate-pulse" : "text-[#a1a1aa]"}`}>
+    <span className={`flex items-center gap-0.5 tabular-nums ${endingSoon ? "text-red-400 animate-pulse" : "text-(--g-a1a1aa)"}`}>
       <Clock className="w-3 h-3" />{days > 0 ? `${days}d ` : ""}{fmt(hours)}:{fmt(minutes)}:{fmt(seconds)}
     </span>
   );
@@ -794,14 +794,14 @@ const AuctionRow = memo(function AuctionRow({ item, isStaff, memberId, tz, onBid
   const isWinning = memberId && item.top_bidder_member_id === memberId;
   const endLocal = item.bid_end_time ? new Date(item.bid_end_time).toLocaleString(LOCALE, { timeZone: tz, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
   return (
-    <div id={`auction-${item.auction_id}`} className={`relative flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 hover:bg-[#18181b]/50 transition cursor-pointer card-lift group ${isHighlighted ? "bg-amber-500/10 ring-1 ring-amber-500/40 animate-pulse" : ""}`} onClick={() => onViewBids(item)}>
+    <div id={`auction-${item.auction_id}`} className={`relative flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 hover:bg-(--g-18181b)/50 transition cursor-pointer card-lift group ${isHighlighted ? "bg-amber-500/10 ring-1 ring-amber-500/40 animate-pulse" : ""}`} onClick={() => onViewBids(item)}>
       <RowProgressBar endTime={item.bid_end_time} createdAt={item.created_at} ended={ended} />
       <ItemStatsPopup itemId={item.item_id} className="shrink-0">
-        {item.image_url ? <img src={item.image_url} className="w-10 h-10 rounded-lg object-cover border border-[#1e1e2a]" style={{ backgroundColor: rarityColor + "20" }} /> : <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: rarityColor + "18" }}><Image className="w-4 h-4" style={{ color: rarityColor }} /></div>}
+        {item.image_url ? <img src={item.image_url} className="w-10 h-10 rounded-lg object-cover border border-(--g-1e1e2a)" style={{ backgroundColor: rarityColor + "20" }} /> : <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: rarityColor + "18" }}><Image className="w-4 h-4" style={{ color: rarityColor }} /></div>}
       </ItemStatsPopup>
       <div className="flex-1 min-w-[9rem]">
         <div className="flex items-center gap-1.5">
-          <p className="text-sm font-medium truncate" style={{ color: rarityColor }}>{item.item_name}{item.quantity > 1 && <span className="text-[#71717a] ml-1">{trj("x{quantity}", { quantity: item.quantity })}</span>}</p>
+          <p className="text-sm font-medium truncate" style={{ color: rarityColor }}>{item.item_name}{item.quantity > 1 && <span className="text-(--g-71717a) ml-1">{trj("x{quantity}", { quantity: item.quantity })}</span>}</p>
           {item.guild_name && (
             <span className={`flex items-center gap-0.5 text-[8px] px-1 py-0.5 rounded border shrink-0 ${guildColor(item.guild_name).bg} ${guildColor(item.guild_name).text} ${guildColor(item.guild_name).border}`}>
               <Shield className="w-2 h-2" />{item.guild_name}
@@ -810,14 +810,14 @@ const AuctionRow = memo(function AuctionRow({ item, isStaff, memberId, tz, onBid
         </div>
         <div className="flex items-center gap-2 text-[11px] flex-wrap">
           <span className="text-amber-400 font-bold">{trj("{highest_bid} DKP", { highest_bid: item.highest_bid || item.dkp_cost })}</span>
-          <button onClick={(e) => { e.stopPropagation(); onViewBids(item); }} className="text-[#52525b] hover:text-[#d4d4d8] transition">{trj("{bid_count} bid{v1}", { bid_count: item.bid_count, v1: item.bid_count !== 1 ? "s" : "" })}</button>
+          <button onClick={(e) => { e.stopPropagation(); onViewBids(item); }} className="text-(--g-52525b) hover:text-(--g-d4d4d8) transition">{trj("{bid_count} bid{v1}", { bid_count: item.bid_count, v1: item.bid_count !== 1 ? "s" : "" })}</button>
           <RowCountdown endTime={item.bid_end_time} ended={ended} />
-          <span className="text-[#52525b]">· {endLocal}</span>
+          <span className="text-(--g-52525b)">· {endLocal}</span>
         </div>
       </div>
       {/* на узких экранах кнопки уходят второй строкой: в карточке overflow-hidden, иначе они недоступны */}
       <div className="flex items-center gap-1 flex-wrap max-sm:w-full max-sm:justify-end">
-        <button onClick={(e) => { e.stopPropagation(); onTheater(item); }} className="px-1.5 py-1 rounded text-[11px] bg-[#18181b] border border-[#27272a] text-[#a1a1aa] hover:text-[#fafafa] hover:border-[#3f3f46] transition-colors" title={tr("Auction Theater")}>🎭</button>
+        <button onClick={(e) => { e.stopPropagation(); onTheater(item); }} className="px-1.5 py-1 rounded text-[11px] bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:border-(--g-3f3f46) transition-colors" title={tr("Auction Theater")}>🎭</button>
         {memberId && !ended && !isWinning && <button onClick={(e) => { e.stopPropagation(); onBid(item); }} className="px-5 py-1.5 rounded text-xs font-medium bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition"><Coins className="w-3.5 h-3.5 inline mr-1" />{tr("Bid")}</button>}
         {memberId && !ended && isWinning && <span className="px-2 py-1 rounded text-[11px] bg-emerald-500/10 text-emerald-400 font-medium" title={tr("You're the highest bidder. Wait to be outbid before bidding again.")}><Check className="w-3 h-3 inline mr-0.5" />{tr("You're Winning")}</span>}
         {memberId && ended && <span className="px-2 py-1 rounded text-[11px] bg-amber-500/10 text-amber-400 font-medium animate-pulse"><Loader2 className="w-3 h-3 inline mr-1 animate-spin" />{tr("Finalizing...")}</span>}
@@ -855,35 +855,35 @@ function MarkModal({ name, setName, cost, setCost, end, setEnd, acting, error, o
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
-      <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-full max-w-2xl mx-4 max-h-[90dvh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+      <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-5 w-full max-w-2xl mx-4 max-h-[90dvh] overflow-y-auto" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Mark Item for Bid")}</h3>
-          <button onClick={onClose} className="text-[#52525b] hover:text-[#a1a1aa] transition p-1 -mr-1" title={tr("Close")}><X className="w-4 h-4" /></button>
+          <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Mark Item for Bid")}</h3>
+          <button onClick={onClose} className="text-(--g-52525b) hover:text-(--g-a1a1aa) transition p-1 -mr-1" title={tr("Close")}><X className="w-4 h-4" /></button>
         </div>
         {error && <p className="text-xs text-red-400 mb-2"><AlertTriangle className="w-3 h-3 inline mr-1" />{error}</p>}
         <div className="space-y-3">
           <div>
-            <label className="text-[11px] text-[#71717a]">{tr("Clan warehouse")}</label>
+            <label className="text-[11px] text-(--g-71717a)">{tr("Clan warehouse")}</label>
             <div className="mt-1"><WarehouseBidPicker serverId={serverId} selectedId={item?.id ?? null} onPick={pick} /></div>
           </div>
-          <div><label className="text-[11px] text-[#71717a]">{tr("Item")}</label><input type="text" value={name} onChange={e => setName(e.target.value)} placeholder={tr("Pick an item from the warehouse list")} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1 placeholder:text-[#52525b]" /></div>
-          <div><label className="text-[11px] text-[#71717a]">{tr("DKP Cost")}</label><input type="text" inputMode="numeric" value={cost || ""} onChange={e => { const v = parseInt(e.target.value); setCost(isNaN(v) ? 0 : v); }} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1" /></div>
+          <div><label className="text-[11px] text-(--g-71717a)">{tr("Item")}</label><input type="text" value={name} onChange={e => setName(e.target.value)} placeholder={tr("Pick an item from the warehouse list")} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-sm text-(--g-fafafa) outline-none mt-1 placeholder:text-(--g-52525b)" /></div>
+          <div><label className="text-[11px] text-(--g-71717a)">{tr("DKP Cost")}</label><input type="text" inputMode="numeric" value={cost || ""} onChange={e => { const v = parseInt(e.target.value); setCost(isNaN(v) ? 0 : v); }} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-sm text-(--g-fafafa) outline-none mt-1" /></div>
           <div className="flex gap-3">
             <div className="flex-1">
-              <label className="text-[11px] text-[#71717a]">{tr("Quantity")}</label>
-              <input type="text" inputMode="numeric" value={qty || ""} disabled={noStack} onChange={e => { const raw = e.target.value; if (raw === "") { setQty(0); return; } const v = parseInt(raw); setQty(isNaN(v) ? 0 : Math.min(v, maxQty)); }} onBlur={() => { if (!qty || qty < 1) setQty(1); else if (qty > maxQty) setQty(maxQty); }} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1 disabled:opacity-50" />
-              {noStack && <p className="text-[10px] text-[#52525b] mt-1">{tr("Armor and weapons do not stack")}</p>}
+              <label className="text-[11px] text-(--g-71717a)">{tr("Quantity")}</label>
+              <input type="text" inputMode="numeric" value={qty || ""} disabled={noStack} onChange={e => { const raw = e.target.value; if (raw === "") { setQty(0); return; } const v = parseInt(raw); setQty(isNaN(v) ? 0 : Math.min(v, maxQty)); }} onBlur={() => { if (!qty || qty < 1) setQty(1); else if (qty > maxQty) setQty(maxQty); }} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-sm text-(--g-fafafa) outline-none mt-1 disabled:opacity-50" />
+              {noStack && <p className="text-[10px] text-(--g-52525b) mt-1">{tr("Armor and weapons do not stack")}</p>}
             </div>
-            <div className="flex-1"><label className="text-[11px] text-[#71717a]">{tr("End Date & Time")}</label><input type="datetime-local" value={end} onChange={e => setEnd(e.target.value)} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1 [color-scheme:dark]" /></div>
+            <div className="flex-1"><label className="text-[11px] text-(--g-71717a)">{tr("End Date & Time")}</label><input type="datetime-local" value={end} onChange={e => setEnd(e.target.value)} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-sm text-(--g-fafafa) outline-none mt-1 [color-scheme:dark]" /></div>
           </div>
           <div>
-            <label className="text-[11px] text-[#71717a]">{tr("Restrict to Guild")}{" "}<span className="text-[#52525b]">{tr("(optional)")}</span></label>
-            <select value={guildId || ""} onChange={e => setGuildId(e.target.value || null)} className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#d4d4d8] outline-none mt-1">
+            <label className="text-[11px] text-(--g-71717a)">{tr("Restrict to Guild")}{" "}<span className="text-(--g-52525b)">{tr("(optional)")}</span></label>
+            <select value={guildId || ""} onChange={e => setGuildId(e.target.value || null)} className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-sm text-(--g-d4d4d8) outline-none mt-1">
               <option value="">{tr("All Guilds")}</option>
               {guilds.map((g: any) => <option key={g.id} value={g.id}>{g.name}</option>)}
             </select>
           </div>
-          <button onClick={onMark} disabled={acting || !item || !name.trim()} className="w-full py-2 rounded text-sm bg-[#27272a] text-[#fafafa] font-medium disabled:opacity-40 hover:bg-[#3f3f46] transition">{acting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Mark for Bid")}</button>
+          <button onClick={onMark} disabled={acting || !item || !name.trim()} className="w-full py-2 rounded text-sm bg-(--g-27272a) text-(--g-fafafa) font-medium disabled:opacity-40 hover:bg-(--g-3f3f46) transition">{acting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Mark for Bid")}</button>
         </div>
       </div>
     </div>
@@ -911,22 +911,22 @@ function BidModalUI({ auctionId, bidAmt, setBidAmt, acting, error, onClose, onBi
   const overBudget = balance != null && bidAmt > balance.balance;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
-      <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-80 shadow-xl" onClick={e => e.stopPropagation()}>
+      <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-5 w-80 shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="flex items-start justify-between mb-3">
-          {item?.image_url ? <img src={item.image_url} className="w-12 h-12 rounded-lg object-cover shrink-0 border border-[#27272a]" style={{ backgroundColor: rarityColor + "20" }} /> : <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: rarityColor + "18" }}><Image className="w-5 h-5" style={{ color: rarityColor }} /></div>}
-          <button onClick={onClose} className="text-[#52525b] hover:text-[#a1a1aa] transition p-1 -mr-1 -mt-1" title={tr("Close")}><X className="w-4 h-4" /></button>
+          {item?.image_url ? <img src={item.image_url} className="w-12 h-12 rounded-lg object-cover shrink-0 border border-(--g-27272a)" style={{ backgroundColor: rarityColor + "20" }} /> : <div className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: rarityColor + "18" }}><Image className="w-5 h-5" style={{ color: rarityColor }} /></div>}
+          <button onClick={onClose} className="text-(--g-52525b) hover:text-(--g-a1a1aa) transition p-1 -mr-1 -mt-1" title={tr("Close")}><X className="w-4 h-4" /></button>
         </div>
         <h3 className="text-sm font-semibold" style={{ color: rarityColor }}>{item?.name || tr("Item")}</h3>
         <div className="flex items-center gap-2 mt-0.5">
-          <p className="text-[11px] text-[#71717a] flex items-center gap-1">{trj("Min bid: {effectiveMin} DKP ·", { effectiveMin })}{" "}{item?.bid_end_time ? <RowCountdown endTime={item.bid_end_time} ended={hasEnded} /> : "…"}</p>
-          {balance != null && <span className={`text-[11px] ml-auto ${overBudget ? "text-red-400" : "text-[#a1a1aa]"}`}>{trj("{balance} DKP available", { balance: balance.balance })}</span>}
+          <p className="text-[11px] text-(--g-71717a) flex items-center gap-1">{trj("Min bid: {effectiveMin} DKP ·", { effectiveMin })}{" "}{item?.bid_end_time ? <RowCountdown endTime={item.bid_end_time} ended={hasEnded} /> : "…"}</p>
+          {balance != null && <span className={`text-[11px] ml-auto ${overBudget ? "text-red-400" : "text-(--g-a1a1aa)"}`}>{trj("{balance} DKP available", { balance: balance.balance })}</span>}
         </div>
-        {hasEnded && <p className="text-xs text-[#a1a1aa] mt-2 flex items-center gap-1"><Hourglass className="w-3 h-3" />{tr("Bidding has ended — awaiting finalization.")}</p>}
+        {hasEnded && <p className="text-xs text-(--g-a1a1aa) mt-2 flex items-center gap-1"><Hourglass className="w-3 h-3" />{tr("Bidding has ended — awaiting finalization.")}</p>}
         {error && <p className="text-xs text-red-400 mt-2"><AlertTriangle className="w-3 h-3 inline mr-1" />{error}</p>}
         <div className="mt-3 space-y-3">
-          <div className="flex gap-1.5 flex-wrap">{presets.map(p => <button key={p} onClick={() => setBidAmt(p)} className={`px-2.5 py-1 rounded text-[11px] font-medium transition ${bidAmt === p ? "bg-[#3f3f46] text-[#fafafa] border border-[#52525b]" : "bg-[#18181b] border border-[#27272a] text-[#a1a1aa] hover:text-[#fafafa]"}`}>+{p}</button>)}</div>
-          <input type="text" inputMode="numeric" value={bidAmt || ""} onChange={e => { const v = parseInt(e.target.value); setBidAmt(isNaN(v) ? 0 : v); }} className={`w-full bg-[#18181b] border rounded px-2 py-2 text-lg font-bold outline-none text-center ${overBudget ? "border-red-500/50 text-red-400" : "border-[#27272a] text-[#fafafa]"}`} min={effectiveMin} autoFocus disabled={hasEnded} />
-          <button onClick={onBid} disabled={acting || bidAmt < effectiveMin || overBudget || hasEnded} className="w-full py-2 rounded text-sm bg-[#27272a] text-[#fafafa] font-medium disabled:opacity-40 hover:bg-[#3f3f46] transition">{acting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : hasEnded ? tr("Finalizing...") : tr("Place Bid")}</button>
+          <div className="flex gap-1.5 flex-wrap">{presets.map(p => <button key={p} onClick={() => setBidAmt(p)} className={`px-2.5 py-1 rounded text-[11px] font-medium transition ${bidAmt === p ? "bg-(--g-3f3f46) text-(--g-fafafa) border border-(--g-52525b)" : "bg-(--g-18181b) border border-(--g-27272a) text-(--g-a1a1aa) hover:text-(--g-fafafa)"}`}>+{p}</button>)}</div>
+          <input type="text" inputMode="numeric" value={bidAmt || ""} onChange={e => { const v = parseInt(e.target.value); setBidAmt(isNaN(v) ? 0 : v); }} className={`w-full bg-(--g-18181b) border rounded px-2 py-2 text-lg font-bold outline-none text-center ${overBudget ? "border-red-500/50 text-red-400" : "border-(--g-27272a) text-(--g-fafafa)"}`} min={effectiveMin} autoFocus disabled={hasEnded} />
+          <button onClick={onBid} disabled={acting || bidAmt < effectiveMin || overBudget || hasEnded} className="w-full py-2 rounded text-sm bg-(--g-27272a) text-(--g-fafafa) font-medium disabled:opacity-40 hover:bg-(--g-3f3f46) transition">{acting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : hasEnded ? tr("Finalizing...") : tr("Place Bid")}</button>
         </div>
       </div>
     </div>
@@ -949,28 +949,28 @@ function ResolveModalUI({ auctionId, onClose, onResolve }: { auctionId: string; 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
-      <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-80 shadow-xl" onClick={e => e.stopPropagation()}>
+      <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-5 w-80 shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Cancel Auction")}</h3>
-          <button onClick={onClose} className="text-[#52525b] hover:text-[#a1a1aa] transition p-1 -mr-1"><X className="w-4 h-4" /></button>
+          <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Cancel Auction")}</h3>
+          <button onClick={onClose} className="text-(--g-52525b) hover:text-(--g-a1a1aa) transition p-1 -mr-1"><X className="w-4 h-4" /></button>
         </div>
-        <p className="text-[11px] text-[#71717a] mb-3">{trj("{length} active bid{v1}{v2}", { length: active.length, v1: active.length !== 1 ? "s" : "", v2: auctionItem?.name ? ` · ${auctionItem.name}` : "" })}</p>
+        <p className="text-[11px] text-(--g-71717a) mb-3">{trj("{length} active bid{v1}{v2}", { length: active.length, v1: active.length !== 1 ? "s" : "", v2: auctionItem?.name ? ` · ${auctionItem.name}` : "" })}</p>
 
         {active.length > 0 && (
           <div className="space-y-1 mb-3">{active.map(bid => (
-            <div key={bid.id} className="flex items-center justify-between p-2 rounded bg-[#18181b] border border-[#27272a]">
-              <div><p className="text-xs text-[#fafafa]">{bid.member_name}</p><p className="text-[11px] text-[#52525b]">{new Date(bid.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p></div>
+            <div key={bid.id} className="flex items-center justify-between p-2 rounded bg-(--g-18181b) border border-(--g-27272a)">
+              <div><p className="text-xs text-(--g-fafafa)">{bid.member_name}</p><p className="text-[11px] text-(--g-52525b)">{new Date(bid.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p></div>
               <div className="flex items-center gap-2"><span className="text-sm font-bold text-amber-400">{bid.bid_amount}</span></div>
             </div>
           ))}</div>
         )}
 
-        <div className="space-y-3 border-t border-[#27272a] pt-3">
-          <p className="text-xs text-[#fafafa]">{tr("Type")}{" "}<span className="text-red-400 font-bold">{itemName}</span>{" "}{tr("to confirm cancellation:")}</p>
+        <div className="space-y-3 border-t border-(--g-27272a) pt-3">
+          <p className="text-xs text-(--g-fafafa)">{tr("Type")}{" "}<span className="text-red-400 font-bold">{itemName}</span>{" "}{tr("to confirm cancellation:")}</p>
           <input type="text" value={cancelInput} onChange={e => setCancelInput(e.target.value)} placeholder={itemName} autoFocus
-            className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none placeholder:text-[#52525b]" />
+            className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-sm text-(--g-fafafa) outline-none placeholder:text-(--g-52525b)" />
           <div className="flex gap-2">
-            <button onClick={onClose} className="flex-1 py-2 rounded text-sm bg-[#27272a] text-[#d4d4d8]">{tr("Back")}</button>
+            <button onClick={onClose} className="flex-1 py-2 rounded text-sm bg-(--g-27272a) text-(--g-d4d4d8)">{tr("Back")}</button>
             <button onClick={() => { if (cancelInput.trim() === itemName) { onResolve(null); onClose(); } }} disabled={cancelInput.trim() !== itemName}
               className="flex-1 py-2 rounded text-sm font-medium bg-red-500/20 text-red-400 disabled:opacity-30 hover:bg-red-500/30 transition">{tr("Cancel Auction")}</button>
           </div>
@@ -997,27 +997,27 @@ function BidsModal({ itemId, auctionId, onClose, startedAfter, resolvedBefore }:
     .sort((a: ItemBid, b: ItemBid) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
-      <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-96 max-h-[70vh] overflow-y-auto shadow-xl" onClick={e => e.stopPropagation()}>
+      <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-5 w-96 max-h-[70vh] overflow-y-auto shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-3">
           <div>
-            <h3 className="text-sm font-semibold text-[#fafafa]">{tr("All Bids")}</h3>
-            <p className="text-[11px] text-[#71717a]">{trj("{length} bid{v1} total", { length: all.length, v1: all.length !== 1 ? "s" : "" })}</p>
+            <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("All Bids")}</h3>
+            <p className="text-[11px] text-(--g-71717a)">{trj("{length} bid{v1} total", { length: all.length, v1: all.length !== 1 ? "s" : "" })}</p>
           </div>
-          <button onClick={onClose} className="text-[#52525b] hover:text-[#a1a1aa] transition p-1 -mr-1" title={tr("Close")}>
+          <button onClick={onClose} className="text-(--g-52525b) hover:text-(--g-a1a1aa) transition p-1 -mr-1" title={tr("Close")}>
             <X className="w-4 h-4" />
           </button>
         </div>
-        {isLoading ? <div className="flex justify-center py-4"><Loader2 className="w-5 h-5 text-[#52525b] animate-spin" /></div>
-        : all.length === 0 ? <p className="text-xs text-[#52525b] text-center py-4">{tr("No bids yet.")}</p>
+        {isLoading ? <div className="flex justify-center py-4"><Loader2 className="w-5 h-5 text-(--g-52525b) animate-spin" /></div>
+        : all.length === 0 ? <p className="text-xs text-(--g-52525b) text-center py-4">{tr("No bids yet.")}</p>
         : <div className="space-y-1">
           {all.map((bid: ItemBid) => (
-            <div key={bid.id} className="flex items-center justify-between p-2 rounded bg-[#18181b] border border-[#27272a]">
-              <div><p className="text-xs text-[#fafafa]">{bid.member_name}</p><p className="text-[11px] text-[#52525b]">{new Date(bid.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p></div>
+            <div key={bid.id} className="flex items-center justify-between p-2 rounded bg-(--g-18181b) border border-(--g-27272a)">
+              <div><p className="text-xs text-(--g-fafafa)">{bid.member_name}</p><p className="text-[11px] text-(--g-52525b)">{new Date(bid.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p></div>
               <div className="flex items-center gap-2">
-                <span className={`text-sm font-bold tabular-nums ${bid.status === "active" ? "text-amber-400" : bid.status === "won" ? "text-emerald-400" : "text-[#52525b]"}`}>{trj("{bid_amount} DKP", { bid_amount: bid.bid_amount })}</span>
+                <span className={`text-sm font-bold tabular-nums ${bid.status === "active" ? "text-amber-400" : bid.status === "won" ? "text-emerald-400" : "text-(--g-52525b)"}`}>{trj("{bid_amount} DKP", { bid_amount: bid.bid_amount })}</span>
                 {bid.status === "active" && <span className="text-[11px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400">{tr("Active")}</span>}
                 {bid.status === "won" && <span className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400">{tr("Won")}</span>}
-                {bid.status === "cancelled" && <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#27272a] text-[#52525b]">{tr("Refunded")}</span>}
+                {bid.status === "cancelled" && <span className="text-[11px] px-1.5 py-0.5 rounded bg-(--g-27272a) text-(--g-52525b)">{tr("Refunded")}</span>}
               </div>
             </div>
           ))}
@@ -1074,11 +1074,11 @@ function AuctionHistory({ serverId, memberId, isStaff, queryClient, toast, userI
   };
 
   return (
-    <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl overflow-hidden">
-      <div className="px-4 py-3 border-b border-[#1e1e2a] flex items-center justify-between gap-2">
+    <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl overflow-hidden">
+      <div className="px-4 py-3 border-b border-(--g-1e1e2a) flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 shrink-0">
-          <Gavel className="w-4 h-4 text-[#52525b]" />
-          <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider">{tr("Auction History")}</span>
+          <Gavel className="w-4 h-4 text-(--g-52525b)" />
+          <span className="text-xs font-semibold text-(--g-71717a) uppercase tracking-wider">{tr("Auction History")}</span>
         </div>
         {historySearchOpen ? (
           <input
@@ -1089,13 +1089,13 @@ function AuctionHistory({ serverId, memberId, isStaff, queryClient, toast, userI
             onChange={e => setAuctionSearch(e.target.value)}
             onBlur={() => { if (!auctionSearch) setHistorySearchOpen(false); }}
             onKeyDown={e => { if (e.key === "Escape") { setAuctionSearch(""); setHistorySearchOpen(false); } }}
-            className="bg-[#18181b] border border-[#27272a] rounded px-2 py-1 text-[11px] text-[#d4d4d8] outline-none w-full max-w-40 focus:border-[#3f3f46] animate-slide-up"
+            className="bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1 text-[11px] text-(--g-d4d4d8) outline-none w-full max-w-40 focus:border-(--g-3f3f46) animate-slide-up"
             autoFocus
           />
         ) : (
           <button
             onClick={() => setHistorySearchOpen(true)}
-            className="p-1 rounded text-[#71717a] hover:text-[#fafafa] hover:bg-[#27272a] transition shrink-0"
+            className="p-1 rounded text-(--g-71717a) hover:text-(--g-fafafa) hover:bg-(--g-27272a) transition shrink-0"
             title={tr("Search")}
           >
             <Search className="w-3.5 h-3.5" />
@@ -1103,11 +1103,11 @@ function AuctionHistory({ serverId, memberId, isStaff, queryClient, toast, userI
         )}
       </div>
       {isLoading ? (
-        <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-[#52525b] animate-spin" /></div>
+        <div className="flex justify-center py-8"><Loader2 className="w-6 h-6 text-(--g-52525b) animate-spin" /></div>
       ) : auctions.length === 0 ? (
         <div className="px-4 py-8 text-center">
-          <Gavel className="w-8 h-8 text-[#3f3f46] mx-auto mb-2" />
-          <p className="text-xs text-[#71717a]">{tr("No past auctions")}</p>
+          <Gavel className="w-8 h-8 text-(--g-3f3f46) mx-auto mb-2" />
+          <p className="text-xs text-(--g-71717a)">{tr("No past auctions")}</p>
         </div>
       ) : (
         <AuctionList auctions={auctions} auctionSearch={auctionSearch} myName={myName} isStaff={isStaff} handleDelete={handleDelete} setSelectedItem={setSelectedItem} queryClient={queryClient} serverId={serverId} toast={toast} userId={userId} />
@@ -1117,16 +1117,16 @@ function AuctionHistory({ serverId, memberId, isStaff, queryClient, toast, userI
       {/* ── Delete Auction Confirmation Modal ── */}
       {deleteAuction && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setDeleteAuction(null)}>
-          <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-96 max-w-[95vw] shadow-xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-5 w-96 max-w-[95vw] shadow-xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Delete Auction")}</h3>
-                <p className="text-[11px] text-[#71717a] mt-0.5">{tr("This action cannot be undone.")}</p>
+                <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Delete Auction")}</h3>
+                <p className="text-[11px] text-(--g-71717a) mt-0.5">{tr("This action cannot be undone.")}</p>
               </div>
-              <button onClick={() => setDeleteAuction(null)} className="text-[#52525b] hover:text-[#fafafa]"><X className="w-4 h-4" /></button>
+              <button onClick={() => setDeleteAuction(null)} className="text-(--g-52525b) hover:text-(--g-fafafa)"><X className="w-4 h-4" /></button>
             </div>
             <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-3 mb-4">
-              <p className="text-xs text-red-400">{tr("Deleting")}{" "}<span className="text-[#fafafa] font-medium">"{deleteAuction.item_name}"</span>{" "}{trj("(round {auction_round}) will permanently remove:", { auction_round: deleteAuction.auction_round })}</p>
+              <p className="text-xs text-red-400">{tr("Deleting")}{" "}<span className="text-(--g-fafafa) font-medium">"{deleteAuction.item_name}"</span>{" "}{trj("(round {auction_round}) will permanently remove:", { auction_round: deleteAuction.auction_round })}</p>
               <ul className="text-[11px] text-red-400/80 mt-1.5 space-y-0.5 list-disc list-inside">
                 <li>{tr("All bids for this auction round")}</li>
                 <li>{tr("All DKP transactions for these bids")}</li>
@@ -1134,13 +1134,13 @@ function AuctionHistory({ serverId, memberId, isStaff, queryClient, toast, userI
                 <li>{tr("The auction itself from history")}</li>
               </ul>
             </div>
-            <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Type the item name to confirm")}</label>
+            <label className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Type the item name to confirm")}</label>
             <input
               type="text"
               value={deleteConfirmName}
               onChange={e => setDeleteConfirmName(e.target.value)}
               placeholder={deleteAuction.item_name}
-              className="w-full bg-[#18181b] border border-[#27272a] rounded px-2 py-1.5 text-sm text-[#fafafa] outline-none mt-1 focus:border-red-500/50 focus:ring-1 focus:ring-red-500/20"
+              className="w-full bg-(--g-18181b) border border-(--g-27272a) rounded px-2 py-1.5 text-sm text-(--g-fafafa) outline-none mt-1 focus:border-red-500/50 focus:ring-1 focus:ring-red-500/20"
               autoFocus
               onKeyDown={e => { if (e.key === "Escape") setDeleteAuction(null); if (e.key === "Enter" && deleteConfirmName.toLowerCase().trim() === deleteAuction.item_name.toLowerCase().trim()) confirmDelete(); }}
             />
@@ -1267,7 +1267,7 @@ function AuctionList({ auctions, auctionSearch, myName, isStaff, handleDelete, s
         (a.winner_name || "").toLowerCase().includes(auctionSearch.toLowerCase())
       )
     : auctions;
-  if (filtered.length === 0) return <div className="px-4 py-6 text-center"><p className="text-xs text-[#71717a]">{tr("No items match")}</p></div>;
+  if (filtered.length === 0) return <div className="px-4 py-6 text-center"><p className="text-xs text-(--g-71717a)">{tr("No items match")}</p></div>;
 
   const visible = filtered.slice(0, showCount);
   const hasMore = showCount < filtered.length;
@@ -1300,10 +1300,10 @@ function AuctionList({ auctions, auctionSearch, myName, isStaff, handleDelete, s
     <div className="max-h-[600px] overflow-y-auto">
       {groups.map(group => (
         <div key={group.label}>
-          <div className="px-4 py-1.5 bg-[#0d0d11] border-b border-[#1e1e2a]/30 sticky top-0 z-10">
-            <span className="text-[11px] font-semibold text-[#52525b] uppercase tracking-wider">{group.label}</span>
+          <div className="px-4 py-1.5 bg-(--g-0d0d11) border-b border-(--g-1e1e2a)/30 sticky top-0 z-10">
+            <span className="text-[11px] font-semibold text-(--g-52525b) uppercase tracking-wider">{group.label}</span>
           </div>
-          <div className="divide-y divide-[#1e1e2a]/50">
+          <div className="divide-y divide-(--g-1e1e2a)/50">
             {group.items.map((a: PastAuction) => {
         const isMyWin = myName && a.winner_name === myName;
         const startDate = a.started_at ? new Date(a.started_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
@@ -1313,12 +1313,12 @@ function AuctionList({ auctions, auctionSearch, myName, isStaff, handleDelete, s
         <div
           key={a.auction_id}
           onClick={() => setSelectedItem({ itemId: a.item_id, auctionId: a.auction_id, startedAt: a.started_at, resolvedAt: a.resolved_at })}
-          className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 cursor-pointer hover:bg-[#18181b] transition"
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 cursor-pointer hover:bg-(--g-18181b) transition"
         >
           {a.image_url ? (
-            <img src={a.image_url} alt={a.item_name} className="w-8 h-8 rounded object-cover border border-[#27272a] shrink-0" style={{ backgroundColor: rColor + "20" }} />
+            <img src={a.image_url} alt={a.item_name} className="w-8 h-8 rounded object-cover border border-(--g-27272a) shrink-0" style={{ backgroundColor: rColor + "20" }} />
           ) : (
-            <div className="w-8 h-8 rounded border border-[#27272a] flex items-center justify-center shrink-0" style={{ backgroundColor: rColor + "18" }}>
+            <div className="w-8 h-8 rounded border border-(--g-27272a) flex items-center justify-center shrink-0" style={{ backgroundColor: rColor + "18" }}>
               <Image className="w-4 h-4" style={{ color: rColor }} />
             </div>
           )}
@@ -1334,37 +1334,37 @@ function AuctionList({ auctions, auctionSearch, myName, isStaff, handleDelete, s
                 <span className="text-[8px] px-1 py-0.5 rounded font-medium bg-emerald-500/10 text-emerald-400 shrink-0">{tr("You Won!")}</span>
               )}
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-[#52525b] mt-0.5">
+            <div className="flex items-center gap-2 text-[11px] text-(--g-52525b) mt-0.5">
               <span>{trj("{bid_count} bid{v1}", { bid_count: a.bid_count, v1: a.bid_count !== 1 ? "s" : "" })}</span>
               <span>·</span>
               <span className="text-amber-400 font-medium">{trj("{winning_bid} DKP", { winning_bid: a.winning_bid })}</span>
               {a.winner_name ? (
                 <>
                   <span>·</span>
-                  <span className="text-[#a1a1aa]">{a.winner_name}</span>
+                  <span className="text-(--g-a1a1aa)">{a.winner_name}</span>
                 </>
               ) : a.bid_count > 0 ? (
                 <>
                   <span>·</span>
-                  <span className="text-[#52525b] italic">{tr("Cancelled")}</span>
+                  <span className="text-(--g-52525b) italic">{tr("Cancelled")}</span>
                 </>
               ) : (
                 <>
                   <span>·</span>
-                  <span className="text-[#52525b] italic">{tr("No bids")}</span>
+                  <span className="text-(--g-52525b) italic">{tr("No bids")}</span>
                 </>
               )}
-              {endDate && <><span>·</span><span className="text-[#52525b]">{startDate} → {endDate}</span></>}
+              {endDate && <><span>·</span><span className="text-(--g-52525b)">{startDate} → {endDate}</span></>}
               {a.distributed && <><span>·</span><span className="flex items-center gap-0.5 text-emerald-400"><CheckCircle className="w-2.5 h-2.5" />{tr("Distributed")}</span></>}
             </div>
           </div>
           <div className="flex items-center gap-1 flex-wrap max-sm:w-full max-sm:justify-end">
             {isStaff && !a.distributed && (
-              <button onClick={(e) => openDistributeModal(e, a)} disabled={distMutation.isPending} className="text-[11px] px-1.5 py-0.5 rounded border transition border-[#27272a] text-[#52525b] hover:text-[#a1a1aa] hover:border-[#3f3f46]">{tr("Distribute")}</button>
+              <button onClick={(e) => openDistributeModal(e, a)} disabled={distMutation.isPending} className="text-[11px] px-1.5 py-0.5 rounded border transition border-(--g-27272a) text-(--g-52525b) hover:text-(--g-a1a1aa) hover:border-(--g-3f3f46)">{tr("Distribute")}</button>
             )}
-            <Eye className="w-3 h-3 text-[#52525b]" />
+            <Eye className="w-3 h-3 text-(--g-52525b)" />
             {isStaff && (
-              <button onClick={(e) => handleDelete(e, a)} className="text-[#52525b] hover:text-red-400 transition" title={tr("Delete auction")}>
+              <button onClick={(e) => handleDelete(e, a)} className="text-(--g-52525b) hover:text-red-400 transition" title={tr("Delete auction")}>
                 <Trash2 className="w-3 h-3" />
               </button>
             )}
@@ -1375,59 +1375,59 @@ function AuctionList({ auctions, auctionSearch, myName, isStaff, handleDelete, s
         </div>
       ))}
       {hasMore && (
-        <button onClick={() => setShowCount(c => c + 30)} className="w-full px-4 py-2 text-xs text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition border-t border-[#1e1e2a]/50">{trj("Load more... ({v1} remaining)", { v1: filtered.length - visible.length })}</button>
+        <button onClick={() => setShowCount(c => c + 30)} className="w-full px-4 py-2 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition border-t border-(--g-1e1e2a)/50">{trj("Load more... ({v1} remaining)", { v1: filtered.length - visible.length })}</button>
       )}
 
       {/* ── Distribute Modal ── */}
       {showDistModal && distAuction && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm" onClick={() => setShowDistModal(false)}>
-          <div className="bg-[#09090b] border border-[#27272a] rounded-t-xl sm:rounded-xl p-5 w-full max-w-md mx-0 sm:mx-4 animate-slide-up" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-t-xl sm:rounded-xl p-5 w-full max-w-md mx-0 sm:mx-4 animate-slide-up" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Distribute Item")}</h3>
+                <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Distribute Item")}</h3>
                 {(() => {
                   const rColor = rc(distAuction.rarity ?? undefined);
                   return (
-                    <p className="text-[11px] text-[#a1a1aa] mt-0.5">
+                    <p className="text-[11px] text-(--g-a1a1aa) mt-0.5">
                       {distAuction.image_url && <img src={distAuction.image_url} alt="" className="w-6 h-6 rounded inline-block mr-1.5 object-cover border align-middle" style={{ borderColor: rColor, backgroundColor: rColor + "20" }} />}
                       <span className="font-medium" style={{ color: rColor }}>{distAuction.item_name}</span>
                       {" · "}<span className="text-amber-400 font-medium">{trj("{winning_bid} DKP", { winning_bid: distAuction.winning_bid })}</span>
-                      {distAuction.winner_name && <span>{" "}{tr("· won by")}{" "}<span className="text-[#d4d4d8]">{distAuction.winner_name}</span></span>}
+                      {distAuction.winner_name && <span>{" "}{tr("· won by")}{" "}<span className="text-(--g-d4d4d8)">{distAuction.winner_name}</span></span>}
                     </p>
                   );
                 })()}
               </div>
-              <button onClick={() => setShowDistModal(false)} className="text-[#52525b] hover:text-[#fafafa]"><X className="w-4 h-4" /></button>
+              <button onClick={() => setShowDistModal(false)} className="text-(--g-52525b) hover:text-(--g-fafafa)"><X className="w-4 h-4" /></button>
             </div>
 
             <div className="space-y-3">
               {/* Recipient — read-only */}
               <div>
-                <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Recipient")}</label>
-                <div className="mt-1 px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-sm text-[#fafafa]">
+                <label className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Recipient")}</label>
+                <div className="mt-1 px-3 py-2 bg-(--g-18181b) border border-(--g-27272a) rounded-lg text-sm text-(--g-fafafa)">
                   {distMemberSearch || distAuction.winner_name || "—"}
                 </div>
               </div>
 
               {/* Quantity — read-only */}
               <div>
-                <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Quantity")}</label>
-                <div className="mt-1 px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-sm text-[#fafafa]">
+                <label className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Quantity")}</label>
+                <div className="mt-1 px-3 py-2 bg-(--g-18181b) border border-(--g-27272a) rounded-lg text-sm text-(--g-fafafa)">
                   {distQuantity}
                 </div>
               </div>
 
               {/* Reason — read-only, full text visible */}
               <div>
-                <label className="text-[11px] text-[#71717a] uppercase tracking-wider">{tr("Reason")}</label>
-                <div className="mt-1 px-3 py-2 bg-[#18181b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] whitespace-pre-wrap break-words">
+                <label className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{tr("Reason")}</label>
+                <div className="mt-1 px-3 py-2 bg-(--g-18181b) border border-(--g-27272a) rounded-lg text-sm text-(--g-fafafa) whitespace-pre-wrap break-words">
                   {distReason}
                 </div>
               </div>
 
               <button onClick={() => distMutation.mutate(undefined)}
                 disabled={!distMemberId || distMutation.isPending}
-                className="w-full py-2.5 bg-[#fafafa] text-[#09090b] rounded-lg text-sm font-semibold hover:bg-[#e4e4e7] transition disabled:opacity-40 flex items-center justify-center gap-2">
+                className="w-full py-2.5 bg-(--g-fafafa) text-(--g-09090b) rounded-lg text-sm font-semibold hover:bg-(--g-e4e4e7) transition disabled:opacity-40 flex items-center justify-center gap-2">
                 {distMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Gift className="w-4 h-4" />}
                 {distMutation.isPending ? tr("Distributing...") : tr("Distribute")}
               </button>
@@ -1447,23 +1447,23 @@ function HistorySection({ memberId, serverId }: { memberId: string; serverId: st
   const display = cursor ? all : txns;
   const [selectedTxn, setSelectedTxn] = useState<DkpTransaction | null>(null);
   return (
-    <div className="bg-[#0d0d11] border border-[#1e1e2a] rounded-xl overflow-hidden">
+    <div className="bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl overflow-hidden">
       <button
         onClick={() => setCollapsed(c => !c)}
-        className="w-full px-4 py-3 border-b border-[#1e1e2a] flex items-center gap-2 hover:bg-[#18181b] transition cursor-pointer"
+        className="w-full px-4 py-3 border-b border-(--g-1e1e2a) flex items-center gap-2 hover:bg-(--g-18181b) transition cursor-pointer"
       >
-        <History className="w-4 h-4 text-[#52525b]" />
-        <span className="text-xs font-semibold text-[#71717a] uppercase tracking-wider">{tr("DKP History")}</span>
-        <span className="ml-auto text-[#52525b] text-xs">{collapsed ? tr("Show") : tr("Hide")}</span>
+        <History className="w-4 h-4 text-(--g-52525b)" />
+        <span className="text-xs font-semibold text-(--g-71717a) uppercase tracking-wider">{tr("DKP History")}</span>
+        <span className="ml-auto text-(--g-52525b) text-xs">{collapsed ? tr("Show") : tr("Hide")}</span>
       </button>
       {!collapsed && (
         <>
-          {isLoading && display.length === 0 ? <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 text-[#52525b] animate-spin" /></div>
-          : display.length === 0 ? <div className="px-4 py-6 text-center"><p className="text-xs text-[#71717a]">{tr("No transactions yet.")}</p></div>
-          : <div className="divide-y divide-[#1e1e2a]/50">{display.map(txn => (
-              <div key={txn.id} onClick={() => setSelectedTxn(txn)} className="flex items-center justify-between px-4 py-2.5 cursor-pointer hover:bg-[#18181b] transition"><div className="min-w-0"><p className="text-xs text-[#d4d4d8] truncate">{txn.reason || txnTypeLabel(txn.type)}{txn.bidder_name && <>{" "}{tr("by")}{" "}<span className="text-[#a1a1aa]">{txn.bidder_name}</span></>}{txn.item_name && <> — <span style={{ color: rc(txn.item_rarity ?? undefined) }}>{txn.item_name}</span>{txn.item_guild_name && <span className={`inline-flex items-center gap-0.5 text-[8px] px-1 py-0.5 rounded border ml-1 align-middle ${guildColor(txn.item_guild_name).bg} ${guildColor(txn.item_guild_name).text} ${guildColor(txn.item_guild_name).border}`}><Shield className="w-2 h-2" />{txn.item_guild_name}</span>}</>}{txn.boss_name && <> — {txn.boss_name}{txn.guild_name && <span className="text-[#a1a1aa]"> ({txn.guild_name})</span>}</>}</p>
-                <p className="text-[11px] text-[#52525b]">{new Date(txn.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p></div><span className={`text-sm font-bold tabular-nums shrink-0 ${txn.amount > 0 ? "text-emerald-400" : "text-red-400"}`}>{txn.amount > 0 ? "+" : ""}{txn.amount}</span></div>))}
-            {txns.length === 20 && <button onClick={() => setCursor(display[display.length - 1]?.created_at)} className="w-full px-4 py-2 text-xs text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition">{tr("Load more...")}</button>}</div>}
+          {isLoading && display.length === 0 ? <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 text-(--g-52525b) animate-spin" /></div>
+          : display.length === 0 ? <div className="px-4 py-6 text-center"><p className="text-xs text-(--g-71717a)">{tr("No transactions yet.")}</p></div>
+          : <div className="divide-y divide-(--g-1e1e2a)/50">{display.map(txn => (
+              <div key={txn.id} onClick={() => setSelectedTxn(txn)} className="flex items-center justify-between px-4 py-2.5 cursor-pointer hover:bg-(--g-18181b) transition"><div className="min-w-0"><p className="text-xs text-(--g-d4d4d8) truncate">{txn.reason || txnTypeLabel(txn.type)}{txn.bidder_name && <>{" "}{tr("by")}{" "}<span className="text-(--g-a1a1aa)">{txn.bidder_name}</span></>}{txn.item_name && <> — <span style={{ color: rc(txn.item_rarity ?? undefined) }}>{txn.item_name}</span>{txn.item_guild_name && <span className={`inline-flex items-center gap-0.5 text-[8px] px-1 py-0.5 rounded border ml-1 align-middle ${guildColor(txn.item_guild_name).bg} ${guildColor(txn.item_guild_name).text} ${guildColor(txn.item_guild_name).border}`}><Shield className="w-2 h-2" />{txn.item_guild_name}</span>}</>}{txn.boss_name && <> — {txn.boss_name}{txn.guild_name && <span className="text-(--g-a1a1aa)"> ({txn.guild_name})</span>}</>}</p>
+                <p className="text-[11px] text-(--g-52525b)">{new Date(txn.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p></div><span className={`text-sm font-bold tabular-nums shrink-0 ${txn.amount > 0 ? "text-emerald-400" : "text-red-400"}`}>{txn.amount > 0 ? "+" : ""}{txn.amount}</span></div>))}
+            {txns.length === 20 && <button onClick={() => setCursor(display[display.length - 1]?.created_at)} className="w-full px-4 py-2 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) hover:bg-(--g-18181b) transition">{tr("Load more...")}</button>}</div>}
         </>
       )}
       {selectedTxn && <TxnDetailModal txn={selectedTxn} onClose={() => setSelectedTxn(null)} />}
@@ -1480,19 +1480,19 @@ function TxnDetailModal({ txn, onClose }: { txn: DkpTransaction; onClose: () => 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60" onClick={onClose}>
-      <div className="bg-[#09090b] border border-[#27272a] rounded-xl p-5 w-80 shadow-xl" onClick={e => e.stopPropagation()}>
+      <div className="bg-(--g-09090b) border border-(--g-27272a) rounded-xl p-5 w-80 shadow-xl" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold text-[#fafafa]">{txn.reason || txnTypeLabel(txn.type)}</h3>
-          <button onClick={onClose} className="text-[#52525b] hover:text-[#a1a1aa] transition p-1 -mr-1"><X className="w-4 h-4" /></button>
+          <h3 className="text-sm font-semibold text-(--g-fafafa)">{txn.reason || txnTypeLabel(txn.type)}</h3>
+          <button onClick={onClose} className="text-(--g-52525b) hover:text-(--g-a1a1aa) transition p-1 -mr-1"><X className="w-4 h-4" /></button>
         </div>
         <div className="space-y-2 text-xs">
-          <div className="flex justify-between"><span className="text-[#71717a]">{tr("Amount")}</span><span className={`font-bold ${txn.amount > 0 ? "text-emerald-400" : "text-red-400"}`}>{trj("{v1}{amount} DKP", { v1: txn.amount > 0 ? "+" : "", amount: txn.amount })}</span></div>
-          <div className="flex justify-between"><span className="text-[#71717a]">{tr("Type")}</span><span className="text-[#d4d4d8]">{txnTypeLabel(txn.type)}</span></div>
-          {txn.item_name && <div className="flex justify-between"><span className="text-[#71717a]">{tr("Item")}</span><span style={{ color: rc(txn.item_rarity ?? undefined) }}>{txn.item_name}</span></div>}
-          {txn.bidder_name && <div className="flex justify-between"><span className="text-[#71717a]">{tr("Bidder")}</span><span className="text-[#d4d4d8]">{txn.bidder_name}</span></div>}
-          {txn.boss_name && <div className="flex justify-between"><span className="text-[#71717a]">{tr("Boss")}</span><span className="text-[#d4d4d8]">{txn.boss_name}</span></div>}
-          {txn.guild_name && <div className="flex justify-between"><span className="text-[#71717a]">{tr("Guild")}</span><span className="text-[#d4d4d8]">{txn.guild_name}</span></div>}
-          <div className="flex justify-between"><span className="text-[#71717a]">{tr("Date")}</span><span className="text-[#d4d4d8]">{new Date(txn.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span></div>
+          <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("Amount")}</span><span className={`font-bold ${txn.amount > 0 ? "text-emerald-400" : "text-red-400"}`}>{trj("{v1}{amount} DKP", { v1: txn.amount > 0 ? "+" : "", amount: txn.amount })}</span></div>
+          <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("Type")}</span><span className="text-(--g-d4d4d8)">{txnTypeLabel(txn.type)}</span></div>
+          {txn.item_name && <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("Item")}</span><span style={{ color: rc(txn.item_rarity ?? undefined) }}>{txn.item_name}</span></div>}
+          {txn.bidder_name && <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("Bidder")}</span><span className="text-(--g-d4d4d8)">{txn.bidder_name}</span></div>}
+          {txn.boss_name && <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("Boss")}</span><span className="text-(--g-d4d4d8)">{txn.boss_name}</span></div>}
+          {txn.guild_name && <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("Guild")}</span><span className="text-(--g-d4d4d8)">{txn.guild_name}</span></div>}
+          <div className="flex justify-between"><span className="text-(--g-71717a)">{tr("Date")}</span><span className="text-(--g-d4d4d8)">{new Date(txn.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit" })}</span></div>
         </div>
       </div>
     </div>

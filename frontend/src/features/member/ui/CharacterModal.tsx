@@ -15,7 +15,7 @@ export interface EditableCharacter {
   subclasses: Subclass[] | null;
 }
 
-const inputCls = "px-2.5 py-2 bg-[#09090b] border border-[#27272a] rounded-lg text-sm text-[#fafafa] focus:outline-none focus:border-[#52525b]";
+const inputCls = "px-2.5 py-2 bg-(--g-09090b) border border-(--g-27272a) rounded-lg text-sm text-(--g-fafafa) focus:outline-none focus:border-(--g-52525b)";
 
 /**
  * The profession: a button that opens the 2nd professions by race, each with its sign. A stored
@@ -29,19 +29,19 @@ function ClassPicker({ value, onChange, label, open, onToggle }: {
       <button type="button" aria-label={label} aria-expanded={open} onClick={onToggle}
         className={`${inputCls} w-full flex items-center gap-2 text-left`}>
         {value ? <ClassEmblem name={value} size="sm" /> : null}
-        <span className={`flex-1 truncate ${value ? "" : "text-[#71717a]"}`}>{value ? classLabel(value) : tr("— choose —")}</span>
-        <ChevronDown className={`w-4 h-4 text-[#71717a] transition ${open ? "rotate-180" : ""}`} />
+        <span className={`flex-1 truncate ${value ? "" : "text-(--g-71717a)"}`}>{value ? classLabel(value) : tr("— choose —")}</span>
+        <ChevronDown className={`w-4 h-4 text-(--g-71717a) transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div role="listbox" className="mt-1 p-2 bg-[#09090b] border border-[#27272a] rounded-lg max-h-72 overflow-y-auto space-y-2">
+        <div role="listbox" className="mt-1 p-2 bg-(--g-09090b) border border-(--g-27272a) rounded-lg max-h-72 overflow-y-auto space-y-2">
           {RACES.map(r => (
             <div key={r.id}>
-              <p className="text-[10px] text-[#52525b] uppercase tracking-wider px-1 mb-0.5">{raceLabel(r.id)}</p>
+              <p className="text-[10px] text-(--g-52525b) uppercase tracking-wider px-1 mb-0.5">{raceLabel(r.id)}</p>
               <div className="grid grid-cols-2 gap-0.5">
                 {PROFESSIONS.filter(c => c.race === r.id).map(c => (
                   <button key={c.name} type="button" role="option" aria-selected={c.name === value}
                     onClick={() => onChange(c.name)}
-                    className={`flex items-center gap-2 px-1.5 py-1 rounded-md text-left text-xs transition ${c.name === value ? "bg-[#27272a] text-[#fafafa]" : "text-[#d4d4d8] hover:bg-[#18181b]"}`}>
+                    className={`flex items-center gap-2 px-1.5 py-1 rounded-md text-left text-xs transition ${c.name === value ? "bg-(--g-27272a) text-(--g-fafafa)" : "text-(--g-d4d4d8) hover:bg-(--g-18181b)"}`}>
                     <ClassEmblem name={c.name} size="sm" />
                     <span className="truncate">{classLabel(c.name)}</span>
                   </button>
@@ -110,17 +110,17 @@ export function CharacterModal({ member, serverId, own, onClose, onSaved }: {
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={onClose}>
       <div role="dialog" aria-label={own ? tr("My character") : tr("Character: {name}", { name: member.name })}
-        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-[#0c0c0e] border border-[#27272a] rounded-xl p-5 space-y-4" onClick={e => e.stopPropagation()}>
+        className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-(--g-0c0c0e) border border-(--g-27272a) rounded-xl p-5 space-y-4" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-[#fafafa]">{own ? tr("My character") : tr("Character")}</h3>
-            <p className="text-xs text-[#71717a]">{member.name}</p>
+            <h3 className="text-sm font-semibold text-(--g-fafafa)">{own ? tr("My character") : tr("Character")}</h3>
+            <p className="text-xs text-(--g-71717a)">{member.name}</p>
           </div>
-          <button onClick={onClose} className="text-[#52525b] hover:text-[#fafafa]" aria-label={tr("Close")}><X className="w-4 h-4" /></button>
+          <button onClick={onClose} className="text-(--g-52525b) hover:text-(--g-fafafa)" aria-label={tr("Close")}><X className="w-4 h-4" /></button>
         </div>
 
         <div>
-          <p className="text-[11px] text-[#71717a] uppercase tracking-wider mb-1">{tr("Main class")}</p>
+          <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-1">{tr("Main class")}</p>
           <div className="flex items-start gap-2">
             <ClassPicker value={cls} label={tr("Main class")} open={picking === "main"} onToggle={() => toggle("main")}
               onChange={v => { setCls(v); setPicking(null); }} />
@@ -129,7 +129,7 @@ export function CharacterModal({ member, serverId, own, onClose, onSaved }: {
         </div>
 
         <div>
-          <p className="text-[11px] text-[#71717a] uppercase tracking-wider mb-1">{tr("Subclasses (if any)")}</p>
+          <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-1">{tr("Subclasses (if any)")}</p>
           <div className="space-y-2">
             {subs.map((s, i) => (
               <div key={i} className="flex items-start gap-2">
@@ -138,25 +138,25 @@ export function CharacterModal({ member, serverId, own, onClose, onSaved }: {
                 <LevelInput value={s.level} label={tr("Subclass {n} level", { n: i + 1 })}
                   onChange={v => setSubs(prev => prev.map((x, j) => j === i ? { ...x, level: v } : x))} />
                 <button onClick={() => { setSubs(prev => prev.filter((_, j) => j !== i)); setPicking(null); }} title={tr("Remove subclass")}
-                  className="p-2 text-[#52525b] hover:text-[#f87171] transition"><X className="w-4 h-4" /></button>
+                  className="p-2 text-(--g-52525b) hover:text-[#f87171] transition"><X className="w-4 h-4" /></button>
               </div>
             ))}
             {subs.length < MAX_SUBCLASSES && (
               <button onClick={() => { setSubs(prev => [...prev, { class: "", level: "" }]); setPicking(subs.length); }}
-                className="inline-flex items-center gap-1 text-xs text-[#a1a1aa] hover:text-[#fafafa] transition">
+                className="inline-flex items-center gap-1 text-xs text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">
                 <Plus className="w-3.5 h-3.5" />{tr("Add subclass")}
               </button>
             )}
           </div>
         </div>
 
-        <p className="text-[11px] text-[#52525b]">{tr("The clan leader and officers see this when they put together the constant parties.")}</p>
+        <p className="text-[11px] text-(--g-52525b)">{tr("The clan leader and officers see this when they put together the constant parties.")}</p>
         {error && <p className="text-xs text-red-400">{error}</p>}
 
         <div className="flex justify-end gap-2">
-          <button onClick={onClose} className="px-3 py-2 rounded-lg text-sm text-[#a1a1aa] hover:text-[#fafafa] transition">{tr("Cancel")}</button>
+          <button onClick={onClose} className="px-3 py-2 rounded-lg text-sm text-(--g-a1a1aa) hover:text-(--g-fafafa) transition">{tr("Cancel")}</button>
           <button onClick={save} disabled={saving}
-            className="px-4 py-2 rounded-lg text-sm font-medium bg-[#fafafa] text-[#09090b] hover:bg-[#e4e4e7] transition disabled:opacity-50">
+            className="px-4 py-2 rounded-lg text-sm font-medium bg-(--g-fafafa) text-(--g-09090b) hover:bg-(--g-e4e4e7) transition disabled:opacity-50">
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : tr("Save")}
           </button>
         </div>

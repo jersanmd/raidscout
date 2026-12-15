@@ -19,8 +19,8 @@ const isTorso = (s: { slot?: string | null; gear_type?: string | null }) =>
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline justify-between gap-4 py-0.5">
-      <span className="text-[11px] text-[#71717a]">{label}</span>
-      <span className="text-[12px] text-[#e4e4e7] font-mono tabular-nums">{value}</span>
+      <span className="text-[11px] text-(--g-71717a)">{label}</span>
+      <span className="text-[12px] text-(--g-e4e4e7) font-mono tabular-nums">{value}</span>
     </div>
   );
 }
@@ -29,10 +29,10 @@ function List({ title, items }: { title: string; items: string[] }) {
   if (!items.length) return null;
   return (
     <div className="mt-3">
-      <p className="text-[10px] text-[#52525b] uppercase tracking-wider mb-1">{title}</p>
+      <p className="text-[10px] text-(--g-52525b) uppercase tracking-wider mb-1">{title}</p>
       <ul className="space-y-0.5">
         {items.map((b, i) => (
-          <li key={i} className="text-[11px] text-[#a1a1aa] leading-snug">
+          <li key={i} className="text-[11px] text-(--g-a1a1aa) leading-snug">
             {b}
           </li>
         ))}
@@ -80,7 +80,7 @@ export function ItemStatsPopup({ itemId, className = "", children }: Props) {
         className={`inline-flex items-center gap-1.5 text-left ${className}`}
         title={tr("Show item properties")}
       >
-        {children ?? <Info className="w-4 h-4 text-[#52525b]" />}
+        {children ?? <Info className="w-4 h-4 text-(--g-52525b)" />}
       </button>
       {open &&
         createPortal(
@@ -89,33 +89,33 @@ export function ItemStatsPopup({ itemId, className = "", children }: Props) {
             onClick={() => setOpen(false)}
           >
             <div
-              className="bg-[#09090b] border border-[#27272a] rounded-2xl w-full max-w-md max-h-[85vh] overflow-y-auto p-5"
+              className="bg-(--g-09090b) border border-(--g-27272a) rounded-2xl w-full max-w-md max-h-[85vh] overflow-y-auto p-5"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#fafafa]">
+                  <p className="text-sm font-semibold text-(--g-fafafa)">
                     {s?.grade && <GradeBadge grade={s.grade} />}
                     {s?.is_rare && <span className="text-amber-500 mr-1">[RARE]</span>}
                     {s?.name ?? "…"}
                   </p>
-                  {s?.category && <p className="text-[11px] text-[#71717a] mt-0.5">{s.category}</p>}
+                  {s?.category && <p className="text-[11px] text-(--g-71717a) mt-0.5">{s.category}</p>}
                 </div>
                 <button
                   onClick={() => setOpen(false)}
                   aria-label={tr("Close")}
                   title={tr("Close")}
-                  className="text-[#52525b] hover:text-[#fafafa] shrink-0"
+                  className="text-(--g-52525b) hover:text-(--g-fafafa) shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               {!s ? (
-                <p className="text-[11px] text-[#52525b] mt-4">{isFetching ? "…" : tr("No stats for this item")}</p>
+                <p className="text-[11px] text-(--g-52525b) mt-4">{isFetching ? "…" : tr("No stats for this item")}</p>
               ) : (
                 <>
-                  <div className="mt-4 bg-[#0d0d11] border border-[#1e1e2a] rounded-xl px-3 py-2">
+                  <div className="mt-4 bg-(--g-0d0d11) border border-(--g-1e1e2a) rounded-xl px-3 py-2">
                     <Row label={tr("P.Def")} value={num(s.pdef)} />
                     <Row label={tr("M.Def")} value={num(s.mdef)} />
                     {s.patk != null && <Row label={tr("P.Atk")} value={num(s.patk)} />}
@@ -128,7 +128,7 @@ export function ItemStatsPopup({ itemId, className = "", children }: Props) {
                   {/* сет и его бонусы — только у тела: на остальных частях они повторяются */}
                   {isTorso(s) && s.set_name && (
                     <div className="mt-4">
-                      <p className="text-[11px] text-[#d4d4d8] font-medium">{s.set_name}</p>
+                      <p className="text-[11px] text-(--g-d4d4d8) font-medium">{s.set_name}</p>
                       <List title={tr("Set bonuses")} items={s.set_bonuses ?? []} />
                     </div>
                   )}
@@ -137,12 +137,12 @@ export function ItemStatsPopup({ itemId, className = "", children }: Props) {
 
                   {perSet.length > 0 && (
                     <div className="mt-4">
-                      <p className="text-[10px] text-[#52525b] uppercase tracking-wider mb-1">{tr("Depends on the set")}</p>
+                      <p className="text-[10px] text-(--g-52525b) uppercase tracking-wider mb-1">{tr("Depends on the set")}</p>
                       <div className="space-y-2">
                         {perSet.map((v, i) => (
                           <div key={i} className="text-[11px]">
-                            <span className="text-[#a1a1aa]">{v.setName}</span>
-                            <ul className="text-[#71717a] mt-0.5 space-y-0.5">
+                            <span className="text-(--g-a1a1aa)">{v.setName}</span>
+                            <ul className="text-(--g-71717a) mt-0.5 space-y-0.5">
                               {(v.rareBonuses ?? []).map((b, j) => (
                                 <li key={j}>{b}</li>
                               ))}

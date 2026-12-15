@@ -32,17 +32,17 @@ export function PublicMemberProfile() {
   }, [slug]);
 
   if (loading) return (
-    <div className="min-h-screen bg-[#09090b] flex items-center justify-center">
-      <Loader2 className="w-8 h-8 text-[#52525b] animate-spin" />
+    <div className="min-h-screen bg-(--g-09090b) flex items-center justify-center">
+      <Loader2 className="w-8 h-8 text-(--g-52525b) animate-spin" />
     </div>
   );
   
   if (error || !memberId) {
     return (
-      <div className="min-h-screen bg-[#09090b] flex items-center justify-center">
+      <div className="min-h-screen bg-(--g-09090b) flex items-center justify-center">
         <div className="text-center space-y-3">
-          <p className="text-[#fafafa] text-lg font-semibold">{tr("Profile not found")}</p>
-          <p className="text-[#52525b] text-sm">{tr("This member profile link is invalid or has been removed.")}</p>
+          <p className="text-(--g-fafafa) text-lg font-semibold">{tr("Profile not found")}</p>
+          <p className="text-(--g-52525b) text-sm">{tr("This member profile link is invalid or has been removed.")}</p>
         </div>
       </div>
     );

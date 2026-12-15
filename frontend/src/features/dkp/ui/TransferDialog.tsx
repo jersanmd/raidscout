@@ -79,25 +79,25 @@ export function TransferDialog({ open, onClose, serverId, myMemberId, recipients
     }
   };
 
-  const field = "w-full bg-[#0d0d11] border border-[#27272a] rounded px-2 py-1.5 text-xs text-[#d4d4d8] outline-none focus:border-[#52525b]";
+  const field = "w-full bg-(--g-0d0d11) border border-(--g-27272a) rounded px-2 py-1.5 text-xs text-(--g-d4d4d8) outline-none focus:border-(--g-52525b)";
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
       <div
-        className="bg-[#18181b] border border-[#27272a] rounded-xl p-5 w-full max-w-sm shadow-xl max-h-[90vh] overflow-y-auto"
+        className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-5 w-full max-w-sm shadow-xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between mb-1">
-          <h3 className="text-sm font-semibold text-[#fafafa]">{tr("Transfer DKP")}</h3>
-          <button onClick={onClose} className="text-[#52525b] hover:text-[#fafafa] transition" aria-label={tr("Close")}>
+          <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Transfer DKP")}</h3>
+          <button onClick={onClose} className="text-(--g-52525b) hover:text-(--g-fafafa) transition" aria-label={tr("Close")}>
             <X className="w-4 h-4" />
           </button>
         </div>
-        <p className="text-[11px] text-[#71717a] mb-4">{tr("Points move between players of your clan. Record what was paid and how.")}</p>
+        <p className="text-[11px] text-(--g-71717a) mb-4">{tr("Points move between players of your clan. Record what was paid and how.")}</p>
 
         <div className="space-y-3">
           <div>
-            <label className="block text-[11px] text-[#a1a1aa] mb-1">{tr("Recipient")}</label>
+            <label className="block text-[11px] text-(--g-a1a1aa) mb-1">{tr("Recipient")}</label>
             <select value={to} onChange={(e) => setTo(e.target.value)} className={field}>
               <option value="">{tr("Choose a player")}</option>
               {options.map((r) => (
@@ -109,7 +109,7 @@ export function TransferDialog({ open, onClose, serverId, myMemberId, recipients
           </div>
 
           <div>
-            <label className="block text-[11px] text-[#a1a1aa] mb-1">{tr("DKP")}</label>
+            <label className="block text-[11px] text-(--g-a1a1aa) mb-1">{tr("DKP")}</label>
             <input
               type="text"
               inputMode="numeric"
@@ -121,7 +121,7 @@ export function TransferDialog({ open, onClose, serverId, myMemberId, recipients
           </div>
 
           <div>
-            <label className="block text-[11px] text-[#a1a1aa] mb-1">{tr("How it was paid")}</label>
+            <label className="block text-[11px] text-(--g-a1a1aa) mb-1">{tr("How it was paid")}</label>
             <select value={kind} onChange={(e) => setKind(e.target.value as TransferKind)} className={field}>
               {kinds.map((k) => (
                 <option key={k} value={k}>
@@ -134,7 +134,7 @@ export function TransferDialog({ open, onClose, serverId, myMemberId, recipients
           {isSale && (
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="block text-[11px] text-[#a1a1aa] mb-1">{tr("Currency")}</label>
+                <label className="block text-[11px] text-(--g-a1a1aa) mb-1">{tr("Currency")}</label>
                 <input
                   type="text"
                   placeholder={kind === "real_money" ? "RUB" : tr("aden")
@@ -145,7 +145,7 @@ export function TransferDialog({ open, onClose, serverId, myMemberId, recipients
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-[#a1a1aa] mb-1">{tr("Amount")}</label>
+                <label className="block text-[11px] text-(--g-a1a1aa) mb-1">{tr("Amount")}</label>
                 <input
                   type="text"
                   inputMode="decimal"
@@ -159,7 +159,7 @@ export function TransferDialog({ open, onClose, serverId, myMemberId, recipients
           )}
 
           <div>
-            <label className="block text-[11px] text-[#a1a1aa] mb-1">{tr("What for")}</label>
+            <label className="block text-[11px] text-(--g-a1a1aa) mb-1">{tr("What for")}</label>
             <input
               type="text"
               placeholder={tr("e.g. raid help with the altar")}
@@ -171,7 +171,7 @@ export function TransferDialog({ open, onClose, serverId, myMemberId, recipients
 
           {isSale && (
             <div>
-              <label className="block text-[11px] text-[#a1a1aa] mb-1">
+              <label className="block text-[11px] text-(--g-a1a1aa) mb-1">
                 {tr("Payment proof")} {requireProof ? "" : `(${tr("optional")})`}
               </label>
               <input
@@ -187,7 +187,7 @@ export function TransferDialog({ open, onClose, serverId, myMemberId, recipients
           {error && <p className="text-[11px] text-red-400">{error}</p>}
 
           <div className="flex gap-2 pt-1">
-            <button onClick={onClose} className="flex-1 py-2 rounded text-sm bg-[#27272a] text-[#d4d4d8]">
+            <button onClick={onClose} className="flex-1 py-2 rounded text-sm bg-(--g-27272a) text-(--g-d4d4d8)">
               {tr("Cancel")}
             </button>
             <button
