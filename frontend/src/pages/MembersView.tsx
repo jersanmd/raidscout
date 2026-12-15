@@ -2490,12 +2490,14 @@ function MembersViewContent() {
                             {(() => [...members].sort((a, b) => (a.is_active === false ? 1 : 0) - (b.is_active === false ? 1 : 0)))().map((member, idx) => (
                       <div
                         key={member.id}
-                        className={`flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 rounded-lg border group transition ${
+                        className={`flex flex-col gap-1 px-3 sm:px-4 py-1.5 rounded-lg border group transition ${
                           member.is_active === false
                             ? 'bg-(--g-18181b)/50 border-(--g-27272a)/30 opacity-60'
                             : 'bg-(--g-18181b) border-(--g-27272a) hover:border-(--g-3f3f46)'
                         }`}
                       >
+                      {/* Line 1: number, emblem, name, actions — the name always keeps its room */}
+                      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                         <span className="text-[11px] font-mono text-(--g-52525b) w-5 shrink-0">{(idx + 1).toString().padStart(2, "\u00A0")}</span>
                         {SELF_HOSTED && findClass(member.class) ? <ClassEmblem name={member.class} size="md" /> : (
                         <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-(--g-18181b) text-(--g-a1a1aa) font-bold text-sm shrink-0">
@@ -2590,6 +2592,34 @@ function MembersViewContent() {
                           </>
                         )}
 
+                        {editingId !== member.id && canManageRaidMembers && (
+                          <button
+                            onClick={async () => {
+                              const newActive = !(member.is_active !== false);
+                              try {
+                                await supabase.from("members").update({ is_active: newActive }).eq("id", member.id);
+                                writeAuditEntry({ action: AuditAction.MEMBER_ACTIVE_TOGGLE, server_id: serverId!, target_id: member.id, details: { member_name: member.name, is_active: newActive } });
+                                invalidate();
+                              } catch (err: any) {
+                                setToast({ type: "error", message: err?.message || tr("Failed to update member") });
+                              }
+                            }}
+                            className="hidden sm:inline-flex shrink-0 sm:opacity-0 group-hover:opacity-100 transition-opacity"
+                            title={member.is_active === false ? tr("Enable member") : tr("Disable member")}
+                          >
+                            <div className={`w-8 h-4.5 rounded-full relative transition-colors ${member.is_active === false ? 'bg-(--g-27272a)' : 'bg-green-500/60'}`}>
+                              <div className={`absolute top-0.5 w-3.5 h-3.5 rounded-full bg-white shadow transition-all ${member.is_active === false ? 'left-0.5' : 'left-4'}`} />
+                            </div>
+                          </button>
+                        )}
+
+                        {editingId !== member.id && canManageRaidMembers && (
+                          <button onClick={() => { setDeleteId(member.id); setDeleteConfirmName(""); }} className="hidden sm:inline-flex p-1.5 text-(--g-71717a) hover:text-red-400 transition rounded shrink-0" title={tr("Delete")}><Trash2 className="w-3.5 h-3.5" /></button>
+                        )}
+                      </div>
+                      {/* Line 2: character, party, guild, multiplier (more of them for staff) */}
+                      {editingId !== member.id && (
+                      <div className="flex flex-wrap items-center gap-2 pl-[3.25rem] sm:pl-[3.5rem] empty:hidden">
                         {SELF_HOSTED && editingId !== member.id && (
                           <>
                             <CharacterLine cls={member.class} level={member.level} subclasses={member.subclasses} />
@@ -2637,30 +2667,8 @@ function MembersViewContent() {
                           );
                         })()}
 
-                        {editingId !== member.id && canManageRaidMembers && (
-                          <button
-                            onClick={async () => {
-                              const newActive = !(member.is_active !== false);
-                              try {
-                                await supabase.from("members").update({ is_active: newActive }).eq("id", member.id);
-                                writeAuditEntry({ action: AuditAction.MEMBER_ACTIVE_TOGGLE, server_id: serverId!, target_id: member.id, details: { member_name: member.name, is_active: newActive } });
-                                invalidate();
-                              } catch (err: any) {
-                                setToast({ type: "error", message: err?.message || tr("Failed to update member") });
-                              }
-                            }}
-                            className="hidden sm:inline-flex shrink-0 sm:opacity-0 group-hover:opacity-100 transition-opacity"
-                            title={member.is_active === false ? tr("Enable member") : tr("Disable member")}
-                          >
-                            <div className={`w-8 h-4.5 rounded-full relative transition-colors ${member.is_active === false ? 'bg-(--g-27272a)' : 'bg-green-500/60'}`}>
-                              <div className={`absolute top-0.5 w-3.5 h-3.5 rounded-full bg-white shadow transition-all ${member.is_active === false ? 'left-0.5' : 'left-4'}`} />
-                            </div>
-                          </button>
-                        )}
-
-                        {editingId !== member.id && canManageRaidMembers && (
-                          <button onClick={() => { setDeleteId(member.id); setDeleteConfirmName(""); }} className="hidden sm:inline-flex p-1.5 text-(--g-71717a) hover:text-red-400 transition rounded shrink-0" title={tr("Delete")}><Trash2 className="w-3.5 h-3.5" /></button>
-                        )}
+                      </div>
+                      )}
                       </div>
                             ))}
                           </div>
