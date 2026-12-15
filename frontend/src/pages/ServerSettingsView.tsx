@@ -1,3 +1,4 @@
+import { JoinByRequestSwitch } from "@/features/claim/ui/JoinByRequestSwitch";
 import { SELF_HOSTED } from "@/shared/config/selfHosted";
 import { useState, useEffect, useMemo, useRef, Fragment } from "react";
 import { useNavigate, useSearchParams, Link as RouterLink } from "react-router-dom";
@@ -1206,6 +1207,10 @@ export function ServerSettingsView() {
               )}
             </div>
           </section>
+
+          {(isStaff || userRole === "admin") && (
+            <JoinByRequestSwitch serverId={currentServer.id} canEdit={!isViewer} />
+          )}
 
           <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
             <h3 className="text-sm font-semibold text-(--g-fafafa)">{tr("Server Timezone")}</h3>

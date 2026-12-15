@@ -52,6 +52,7 @@ var allowedRPC = map[string]bool{
 	"cancel_dkp_transfer": true, "add_catalog_item_to_server": true, "search_game_catalog": true,
 	"get_item_stats": true, "add_to_waitlist": true, "close_waitlist": true,
 	"distribute_item": true, "undistribute_item": true, "kill_screenshots": true,
+	"request_to_join": true, "set_join_by_request": true,
 }
 
 func Allowed(fn string) bool { return allowedRPC[fn] }

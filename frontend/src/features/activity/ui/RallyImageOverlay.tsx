@@ -1,4 +1,5 @@
 import { Check, Sparkles, AlertCircle, UserCheck } from "lucide-react";
+import { ZoomableImage } from "@/shared/ui/ZoomableImage";
 
 import { tr, trj } from "@/shared/i18n";
 interface RallyImageOverlayProps {
@@ -38,12 +39,12 @@ export function RallyImageOverlay({
     alreadyAttended.length > 0;
 
   if (!hasAnyResults) {
-    return <img src={src} alt={alt} className={className} onClick={onClick} />;
+    return <div onClick={onClick}><ZoomableImage src={src} alt={alt} className={className} /></div>;
   }
 
   return (
     <div className="flex flex-col items-center" onClick={onClick}>
-      <img src={src} alt={alt} className={className} />
+      <ZoomableImage src={src} alt={alt} className={className} />
 
       {/* Name badge bar — below the image, never blocking content */}
       <div className="w-full p-3 bg-black/80 rounded-b-lg">

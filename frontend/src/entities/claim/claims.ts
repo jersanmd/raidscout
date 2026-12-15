@@ -6,6 +6,8 @@ export interface ClaimRequest {
   server_id: string;
   server_name: string;
   requested_name: string;
+  /** a join request (servers.join_by_request): the character is created on acceptance */
+  is_join_request?: boolean;
   status: "pending" | "accepted" | "declined";
   decline_reason: string | null;
   is_read: boolean;
@@ -18,6 +20,10 @@ export interface PendingClaim {
   user_id: string;
   user_email: string;
   requested_name: string;
+  /** a join request (servers.join_by_request): the character need not exist yet */
+  is_join_request?: boolean;
+  /** a character with this name is already on the Members page */
+  character_exists?: boolean;
   status: string;
   created_at: string;
 }
@@ -30,6 +36,21 @@ export async function submitClaimRequest(serverId: string, requestedName: string
   });
   if (error) throw error;
   return data as string;
+}
+
+/** Join request for clans with join_by_request on: the character does not have to be on the
+ *  Members page, it is created on acceptance. Sending again renames the pending request.
+ *  Migration 20261222000000_join_by_request.sql */
+export async function requestToJoin(serverId: string, name: string): Promise<string | null> {
+  const { data, error } = await supabase.rpc("request_to_join" as any, { p_server_id: serverId, p_name: name.trim() } as any);
+  if (error) throw error;
+  return (data as string | null) ?? null;
+}
+
+/** Leader, officers, site admin: new accounts join by request (on) or by naming their character (off) */
+export async function setJoinByRequest(serverId: string, on: boolean): Promise<void> {
+  const { error } = await supabase.rpc("set_join_by_request" as any, { p_server_id: serverId, p_on: on } as any);
+  if (error) throw error;
 }
 
 /** Get pending claims for a server (owner/mod only) */
@@ -52,13 +73,16 @@ export async function getMyClaims(): Promise<ClaimRequest[]> {
 export async function reviewClaimRequest(
   requestId: string,
   action: "accept" | "decline",
-  reason?: string
+  reason?: string,
+  /** join requests: a corrected character name (empty — the name from the request) */
+  memberName?: string | null,
 ): Promise<string | null> {
   const { data, error } = await supabase.rpc("review_claim_request", {
     p_request_id: requestId,
     p_action: action,
     p_reason: reason ?? null,
-  });
+    p_member_name: memberName?.trim() || null,
+  } as any);
   if (error) throw error;
   return data as string | null;
 }

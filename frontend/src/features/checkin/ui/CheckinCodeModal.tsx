@@ -1,3 +1,4 @@
+import { ZoomableImage } from "@/shared/ui/ZoomableImage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { X, KeyRound, Copy, Check, RefreshCw, Lock, UserCheck, Camera, Trash2, UserPlus } from "lucide-react";
@@ -274,7 +275,7 @@ export function CheckinCodeModal({ target, title, time, start, onClose }: Props)
             <button onClick={() => setZoom(null)} className="p-1 rounded-md text-(--g-a1a1aa) hover:text-(--g-fafafa)" aria-label={tr("Close")}><X className="w-5 h-5" /></button>
           </div>
           {urls[zoom.screenshot]
-            ? <img src={urls[zoom.screenshot]} alt={zoom.name} className="max-w-full max-h-[80vh] object-contain rounded-lg" />
+            ? <ZoomableImage src={urls[zoom.screenshot]} alt={zoom.name} className="max-w-full max-h-[80vh] rounded-lg" />
             : <div className="text-(--g-a1a1aa) text-sm">{tr("Loading…")}</div>}
         </div>
       )}

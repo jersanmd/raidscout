@@ -269,6 +269,8 @@ export type { AuditEntry } from "@/entities/audit/audit";
 // Member claims
 export {
   submitClaimRequest,
+  requestToJoin,
+  setJoinByRequest,
   getPendingClaims,
   getMyClaims,
   reviewClaimRequest,

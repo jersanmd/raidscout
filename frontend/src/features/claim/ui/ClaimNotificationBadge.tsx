@@ -14,7 +14,7 @@ import { tr, trj, LOCALE } from "@/shared/i18n";
  * Dropdown lets them accept/decline claims inline.
  */
 export function ClaimNotificationBadge() {
-  const { user, isViewer } = useAuth();
+  const { user, isViewer, userRole } = useAuth();
   const { currentServer } = useServer();
   const serverId = useServerId();
   const queryClient = useQueryClient();
@@ -23,6 +23,8 @@ export function ClaimNotificationBadge() {
   const [declineReason, setDeclineReason] = useState<string>("");
   const [decliningId, setDecliningId] = useState<string | null>(null);
   const [acting, setActing] = useState<string | null>(null); // request id being acted on
+  // Join requests: a corrected character name, per request
+  const [charNames, setCharNames] = useState<Record<string, string>>({});
   const PAGE_SIZE = 10;
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -77,10 +79,21 @@ export function ClaimNotificationBadge() {
     return () => document.removeEventListener("mousedown", handler);
   }, [open]);
 
-  const handleAccept = useCallback(async (requestId: string, requestedName: string, userEmail: string) => {
+  // Characters not linked to any account: suggestions when correcting a join request's name
+  const hasJoinRequests = pendingClaims.some(c => c.is_join_request);
+  const { data: freeCharacters = [] } = useQuery({
+    queryKey: ["free_characters", serverId],
+    enabled: open && hasJoinRequests && !!serverId,
+    queryFn: async () => {
+      const { data } = await supabase.from("members").select("name").eq("server_id", serverId!).is("user_id", null).order("name").limit(500);
+      return ((data ?? []) as { name: string }[]).map(m => m.name);
+    },
+  });
+
+  const handleAccept = useCallback(async (requestId: string, requestedName: string, userEmail: string, memberName?: string) => {
     setActing(requestId);
     try {
-      await reviewClaimRequest(requestId, "accept");
+      await reviewClaimRequest(requestId, "accept", undefined, memberName);
       queryClient.invalidateQueries({ queryKey: ["pending_claims", serverId] });
       // Accepting binds the requester's account to the member row, so Members
       // must refresh too — it otherwise kept showing the member as unclaimed,
@@ -93,12 +106,12 @@ export function ClaimNotificationBadge() {
         target_type: "claim",
         target_id: requestId,
         details: {
-          requested_name: requestedName,
+          requested_name: memberName?.trim() || requestedName,
           user_email: userEmail,
           server_name: currentServer?.name,
         },
       }).catch(() => {});
-      toast("success", tr("\"{requestedName}\" claim accepted. They can now access the server.", { requestedName }));
+      toast("success", tr("\"{requestedName}\" claim accepted. They can now access the server.", { requestedName: memberName?.trim() || requestedName }));
     } catch (err: any) {
       toast("error", err?.message || tr("Failed to accept claim"));
       console.error("Failed to accept claim:", err?.message || err);
@@ -150,7 +163,8 @@ export function ClaimNotificationBadge() {
   const unreadResolved = myClaims.filter(c => (c.status === "accepted" || c.status === "declined") && !c.is_read);
 
   // Hide if no server, no user, viewer, or not owner/moderator
-  const isStaff = currentServer?.role === "owner" || currentServer?.role === "moderator";
+  // Leader, officers, and site admins (they review requests too)
+  const isStaff = currentServer?.role === "owner" || currentServer?.role === "moderator" || userRole === "admin";
   if (!serverId || !user || isViewer || !isStaff) return null;
 
   const count = pendingClaims.length;
@@ -196,18 +210,32 @@ export function ClaimNotificationBadge() {
             </div>
           ) : (
             <div className="overflow-y-auto divide-y divide-(--g-1e1e2a)/50">
+              <datalist id="claim-free-characters">{freeCharacters.map(n => <option key={n} value={n} />)}</datalist>
               {pendingClaims.slice(0, visibleCount).map(claim => (
                 <div key={claim.id} className="px-4 py-3 hover:bg-(--g-18181b)/50 transition">
                   {/* Name + email */}
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="min-w-0">
                       <p className="text-[13px] text-(--g-fafafa) font-medium truncate">{claim.requested_name}</p>
+                      {claim.is_join_request && (
+                        <p className={`text-[10px] font-medium ${claim.character_exists ? "text-sky-400" : "text-emerald-400"}`}>
+                          {claim.character_exists ? tr("Join request · character exists, will be linked") : tr("Join request · new character, will be created")}
+                        </p>
+                      )}
                       <p className="text-[11px] text-(--g-52525b) truncate">{claim.user_email}</p>
                     </div>
                     <span className="text-[11px] text-(--g-52525b) shrink-0 mt-0.5">
                       {new Date(claim.created_at).toLocaleDateString(LOCALE, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                     </span>
                   </div>
+
+                  {/* Join request: the name may be corrected before accepting */}
+                  {claim.is_join_request && decliningId !== claim.id && (
+                    <input type="text" list="claim-free-characters" value={charNames[claim.id] ?? ""}
+                      onChange={e => setCharNames(prev => ({ ...prev, [claim.id]: e.target.value }))}
+                      placeholder={tr("Correct the name (optional)")}
+                      className="w-full mb-2 bg-(--g-18181b) border border-(--g-27272a) rounded-lg px-2.5 py-1.5 text-[11px] text-(--g-fafafa) outline-none focus:border-(--g-52525b) placeholder:text-(--g-52525b)" />
+                  )}
 
                   {/* Actions */}
                   {decliningId === claim.id ? (
@@ -226,7 +254,7 @@ export function ClaimNotificationBadge() {
                     </div>
                   ) : (
                     <div className="flex gap-1.5">
-                      <button onClick={() => handleAccept(claim.id, claim.requested_name, claim.user_email)} disabled={acting === claim.id}
+                      <button onClick={() => handleAccept(claim.id, claim.requested_name, claim.user_email, charNames[claim.id])} disabled={acting === claim.id}
                         className="flex-1 py-1.5 rounded-lg text-[11px] font-medium bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition disabled:opacity-40 flex items-center justify-center gap-1">
                         {acting === claim.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}{tr("Accept")}</button>
                       <button onClick={() => { setDecliningId(claim.id); setDeclineReason(""); }} disabled={acting === claim.id}

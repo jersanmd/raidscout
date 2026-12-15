@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase, createServer, fetchVisibleGames, submitClaimRequest, getMyClaims } from "@/entities";
+import { supabase, createServer, fetchVisibleGames, submitClaimRequest, getMyClaims, requestToJoin } from "@/entities";
 import { useServer } from "@/entities/server/ServerContext";
 import { useAuth } from "@/entities/session/AuthContext";
 import { useCanCreateServer } from "@/features/server/model/useCanCreateServer";
@@ -26,7 +26,7 @@ export function NoServerView() {
   const [gamesLoading, setGamesLoading] = useState(true);
 
   // Claim feature: the site's clans are listed right away (usually just one)
-  const [clans, setClans] = useState<{ id: string; name: string }[] | null>(null);
+  const [clans, setClans] = useState<{ id: string; name: string; join_by_request?: boolean }[] | null>(null);
   const [clanFilter, setClanFilter] = useState("");
   const [myClaims, setMyClaims] = useState<ClaimRequest[]>([]);
   const [claimsLoading, setClaimsLoading] = useState(true);
@@ -75,8 +75,8 @@ export function NoServerView() {
   useEffect(() => {
     (async () => {
       try {
-        const { data } = await supabase.from("servers").select("id, name").is("deleted_at", null).order("created_at").limit(200);
-        const list = data ?? [];
+        const { data } = await supabase.from("servers").select("id, name, join_by_request").is("deleted_at", null).order("created_at").limit(200);
+        const list = (data ?? []) as { id: string; name: string; join_by_request?: boolean }[];
         setClans(list);
         if (list.length === 1) setClaimServer(list[0]);
       } catch { setClans([]); }
@@ -84,6 +84,37 @@ export function NoServerView() {
   }, []);
   const filterText = clanFilter.trim().toLowerCase();
   const shownClans = (clans ?? []).filter(s => !filterText || s.name.toLowerCase().includes(filterText));
+
+  // ── Join by request (servers.join_by_request): the character need not be added beforehand ──
+  const joinMode = !!claimServer?.join_by_request;
+  const joinClaim = joinMode ? myClaims.find(c => c.server_id === claimServer.id && c.is_join_request) : undefined;
+  const [joinSending, setJoinSending] = useState(false);
+  const [joinName, setJoinName] = useState("");
+  const [joinEditing, setJoinEditing] = useState(false);
+  const sendJoinRequest = async () => {
+    if (!claimServer || joinName.trim().length < 2) return;
+    setJoinSending(true); setClaimError(null);
+    try {
+      await requestToJoin(claimServer.id, joinName);
+      setMyClaims(await getMyClaims());
+      setJoinEditing(false);
+    } catch (err: any) {
+      setClaimError(err?.message || tr("Failed to submit claim"));
+    } finally { setJoinSending(false); }
+  };
+  // While the request waits, look for the answer now and then; once accepted, the clan opens
+  useEffect(() => {
+    if (!joinMode || joinClaim?.status !== "pending") return;
+    const t = setInterval(async () => {
+      try {
+        const claims = await getMyClaims();
+        setMyClaims(claims);
+        if (claims.some(c => c.server_id === claimServer.id && c.status === "accepted")) refreshServers();
+      } catch { /* try again on the next tick */ }
+    }, 20_000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [joinMode, joinClaim?.status, claimServer?.id]);
 
   const handleSubmitClaim = async () => {
     if (!claimServer || !claimName.trim()) return;
@@ -225,12 +256,48 @@ export function NoServerView() {
                 <button onClick={() => { setClaimServer(null); setClaimError(null); }} aria-label={tr("Choose another clan")} className="ml-auto text-neutral-500 hover:text-neutral-300"><XCircle className="w-3.5 h-3.5" /></button>
               )}
             </div>
-            <input type="text" value={claimName} onChange={e => setClaimName(e.target.value)} onKeyDown={e => e.key === "Enter" && handleSubmitClaim()}
-              placeholder={tr("Your in-game name...")} className="w-full bg-(--g-0d0e11) border border-neutral-800 rounded-lg px-3 py-2 text-xs text-white placeholder-neutral-600 outline-none focus:border-neutral-700 transition" />
-            <button onClick={handleSubmitClaim} disabled={claimSubmitting || !claimName.trim()}
-              className="w-full py-2 rounded-lg text-xs font-bold bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition disabled:opacity-40">
-              {claimSubmitting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Submit Claim")}
-            </button>
+            {joinMode ? (
+              <div className="space-y-2">
+                {joinClaim?.status === "pending" && !joinEditing ? (
+                  <>
+                    <p className="text-xs text-amber-300 bg-amber-500/5 border border-amber-500/20 rounded-lg px-3 py-2 flex items-start gap-1.5">
+                      <Clock className="w-3.5 h-3.5 mt-px shrink-0" />
+                      <span>{trj("Your request to join as «{name}» has been sent. The clan leader or an officer will accept it soon — this page opens the clan by itself.", { name: joinClaim.requested_name })}</span>
+                    </p>
+                    <button onClick={() => { setJoinName(joinClaim.requested_name); setJoinEditing(true); }} className="w-full text-[11px] text-neutral-500 hover:text-neutral-300 transition">{tr("Change the name in the request")}</button>
+                  </>
+                ) : joinClaim?.status === "accepted" ? (
+                  <button onClick={() => refreshServers()} className="w-full py-2 rounded-lg text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition">
+                    {tr("Accepted — open the clan")}
+                  </button>
+                ) : (
+                  <>
+                    {joinClaim?.status === "declined" && (
+                      <p className="text-xs text-red-400 bg-red-500/5 border border-red-500/20 rounded-lg px-3 py-2">
+                        <XCircle className="w-3 h-3 inline mr-1" />{tr("Your request to join was declined.")}
+                        {joinClaim.decline_reason && <span className="block text-neutral-500 mt-0.5">{trj("Reason: {decline_reason}", { decline_reason: joinClaim.decline_reason })}</span>}
+                      </p>
+                    )}
+                    <p className="text-[11px] text-neutral-500">{tr("Type your character's name — the clan leader will accept the request, nothing has to be added beforehand.")}</p>
+                    <input type="text" value={joinName} maxLength={32} onChange={e => setJoinName(e.target.value)} onKeyDown={e => e.key === "Enter" && sendJoinRequest()}
+                      placeholder={tr("Your in-game name...")} className="w-full bg-(--g-0d0e11) border border-neutral-800 rounded-lg px-3 py-2 text-xs text-white placeholder-neutral-600 outline-none focus:border-neutral-700 transition" />
+                    <button onClick={sendJoinRequest} disabled={joinSending || joinName.trim().length < 2}
+                      className="w-full py-2 rounded-lg text-xs font-bold bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition disabled:opacity-40">
+                      {joinSending ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Send a request to join")}
+                    </button>
+                  </>
+                )}
+              </div>
+            ) : (
+              <>
+                <input type="text" value={claimName} onChange={e => setClaimName(e.target.value)} onKeyDown={e => e.key === "Enter" && handleSubmitClaim()}
+                  placeholder={tr("Your in-game name...")} className="w-full bg-(--g-0d0e11) border border-neutral-800 rounded-lg px-3 py-2 text-xs text-white placeholder-neutral-600 outline-none focus:border-neutral-700 transition" />
+                <button onClick={handleSubmitClaim} disabled={claimSubmitting || !claimName.trim()}
+                  className="w-full py-2 rounded-lg text-xs font-bold bg-amber-500/10 border border-amber-500/30 text-amber-400 hover:bg-amber-500/20 transition disabled:opacity-40">
+                  {claimSubmitting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : tr("Submit Claim")}
+                </button>
+              </>
+            )}
           </div>
         )}
 
