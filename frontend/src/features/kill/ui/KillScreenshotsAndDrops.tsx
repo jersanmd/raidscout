@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Camera, Gem, Loader2, Plus, Search, X } from "lucide-react";
+import { Gem, Loader2, Plus, Search, X } from "lucide-react";
 import { useAuth } from "@/entities/session/AuthContext";
 import { useServer } from "@/entities/server/ServerContext";
 import { getCheckinScreenshotUrls } from "@/entities/checkin/checkin";
@@ -9,24 +9,12 @@ import { resolveCatalogGame, searchGameCatalog, type CatalogItem } from "@/entit
 import { tr, trj } from "@/shared/i18n";
 
 /**
- * In the kill window of History: the check-in screenshots players sent (every clan member sees
- * them) and the drop from the boss (every clan member sees it; only the leader, officers and site
- * admins add or remove items). Activities have screenshots but no drop.
+ * Check-in screenshots players sent for a kill or activity, with short-lived links. Every clan member
+ * may see them; the kill window opens one player's screenshot from that player's name.
  */
-export function KillScreenshotsAndDrops({ deathRecordId, activityInstanceId, onOpenImage }: {
-  deathRecordId?: string | null;
-  activityInstanceId?: string | null;
-  /** Opens the modal's full-screen viewer on these images */
-  onOpenImage: (urls: string[], index: number) => void;
-}) {
-  const { user, isViewer, userRole } = useAuth();
-  const { currentServer } = useServer();
-  const qc = useQueryClient();
-  const canManage = currentServer?.role === "owner" || currentServer?.role === "moderator" || userRole === "admin";
-  const isKill = !!deathRecordId && !activityInstanceId;
-  const canAdd = isKill && !!user && !isViewer && canManage;
-
-  const shots = useQuery({
+export function useKillScreenshots(deathRecordId?: string | null, activityInstanceId?: string | null) {
+  const { user, isViewer } = useAuth();
+  return useQuery({
     queryKey: ["kill_screenshots", deathRecordId, activityInstanceId],
     enabled: !!user && !isViewer && (!!deathRecordId || !!activityInstanceId),
     queryFn: async () => {
@@ -36,6 +24,22 @@ export function KillScreenshotsAndDrops({ deathRecordId, activityInstanceId, onO
     },
     staleTime: 30 * 60_000,
   });
+}
+
+/**
+ * In the kill window of History: the drop from the boss (every clan member sees it; only the leader, officers and site
+ * admins add or remove items). Activities have screenshots but no drop.
+ */
+export function KillDrops({ deathRecordId, activityInstanceId }: {
+  deathRecordId?: string | null;
+  activityInstanceId?: string | null;
+}) {
+  const { user, isViewer, userRole } = useAuth();
+  const { currentServer } = useServer();
+  const qc = useQueryClient();
+  const canManage = currentServer?.role === "owner" || currentServer?.role === "moderator" || userRole === "admin";
+  const isKill = !!deathRecordId && !activityInstanceId;
+  const canAdd = isKill && !!user && !isViewer && canManage;
 
   const drops = useQuery({
     queryKey: ["kill_drops", deathRecordId],
@@ -89,35 +93,11 @@ export function KillScreenshotsAndDrops({ deathRecordId, activityInstanceId, onO
     qc.invalidateQueries({ queryKey: ["kill_drops", deathRecordId] });
   };
 
-  const shotList = shots.data ?? [];
   const dropList = drops.data ?? [];
   if (!user || isViewer) return null;
 
   return (
     <div className="space-y-3 mb-3">
-      {/* Check-in screenshots */}
-      {(shots.isLoading || shotList.length > 0) && (
-        <div>
-          <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider mb-1 flex items-center gap-1">
-            <Camera className="w-3 h-3" />{trj("Check-in screenshots ({count})", { count: shotList.length })}
-          </p>
-          {shots.isLoading ? (
-            <Loader2 className="w-4 h-4 animate-spin text-(--g-52525b)" />
-          ) : (
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {shotList.map((s, i) => (
-                <button key={s.path} type="button" onClick={() => onOpenImage(shotList.map(x => x.url), i)}
-                  className="shrink-0 text-left group" title={s.member_name}>
-                  <img src={s.url} alt={s.member_name} loading="lazy"
-                    className="h-20 w-32 rounded-lg object-cover border border-(--g-27272a) group-hover:border-(--g-52525b) transition" />
-                  <span className="block w-32 truncate text-[10px] text-(--g-71717a) mt-0.5">{s.member_name}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
       {/* Drop from the boss */}
       {isKill && (
         <div>

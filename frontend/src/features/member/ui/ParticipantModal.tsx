@@ -7,7 +7,7 @@ import {
   useRemoveAttendance,
 } from "@/features/checkin/model/useAttendance";
 import { RallyImageOverlay } from "@/features/activity/ui/RallyImageOverlay";
-import { KillScreenshotsAndDrops } from "@/features/kill/ui/KillScreenshotsAndDrops";
+import { KillDrops, useKillScreenshots } from "@/features/kill/ui/KillScreenshotsAndDrops";
 import { useMembers } from "@/features/member/model/useMembers";
 import { useEscapeKey } from "@/shared/hooks/useEscapeKey";
 import { useServerId } from "@/entities/server/ServerContext";
@@ -37,6 +37,7 @@ import {
   Shield,
   Pencil,
   Gem,
+  Camera,
 } from "lucide-react";
 import type { Guild, Member } from "@/shared/types";
 
@@ -265,6 +266,11 @@ export function ParticipantModal({
       .then(setGuilds)
       .catch(() => setGuilds([]));
   }, []);
+
+  // Check-in screenshots, by player: the name in the list opens that player's own screenshot
+  const { data: checkinShots = [] } = useKillScreenshots(deathRecordId || null, activityInstanceId || null);
+  const shotByName = useMemo(() => new Map(checkinShots.map(s => [s.member_name, s.url])), [checkinShots]);
+  const openShot = (url: string) => { setRallyPreviews([url]); setFullscreenPreviewIndex(0); };
 
   // Saved rally images from DB (boss death records or activity instances)
   const [savedRallyUrls, setSavedRallyUrls] = useState<string[]>([]);
@@ -922,12 +928,8 @@ export function ParticipantModal({
                 </div>
               )}
 
-              {/* Check-in screenshots (every clan member sees them) and the drop from the boss */}
-              <KillScreenshotsAndDrops
-                deathRecordId={deathRecordId || null}
-                activityInstanceId={activityInstanceId || null}
-                onOpenImage={(urls, i) => { setRallyPreviews(urls); setFullscreenPreviewIndex(i); }}
-              />
+              {/* The drop from the boss (check-in screenshots open from the players' names below) */}
+              <KillDrops deathRecordId={deathRecordId || null} activityInstanceId={activityInstanceId || null} />
 
               {/* Saved rally images from DB */}
               {savedRallyUrls.length > 0 && (
@@ -969,6 +971,11 @@ export function ParticipantModal({
               )}
 
               {/* All Members — check = attending, uncheck = not */}
+              {checkinShots.length > 0 && (
+                <p className="text-[11px] text-(--g-71717a) flex items-center gap-1 -mb-1">
+                  <Camera className="w-3 h-3" />{tr("Names with a camera open that player's check-in screenshot")}
+                </p>
+              )}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <p className="text-[11px] text-(--g-71717a) uppercase tracking-wider">{trj("Participants ({length})", { length: attendance.length })}</p>
@@ -1103,7 +1110,19 @@ export function ParticipantModal({
                                     className="w-4 h-4 rounded border-(--g-3f3f46) bg-(--g-27272a) text-emerald-500 focus:ring-(--g-27272a) cursor-pointer"
                                   />
                                 )}
-                                <span className="truncate">{m.name}</span>
+                                {shotByName.has(m.name) ? (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); openShot(shotByName.get(m.name)!); }}
+                                    title={tr("Open {name}'s check-in screenshot", { name: m.name })}
+                                    className="flex items-center gap-1 truncate underline decoration-dotted underline-offset-2 hover:text-(--g-fafafa) cursor-pointer"
+                                  >
+                                    <Camera className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                                    <span className="truncate">{m.name}</span>
+                                  </button>
+                                ) : (
+                                  <span className="truncate">{m.name}</span>
+                                )}
                               </label>
                             );
                           })}
