@@ -17,7 +17,11 @@
 	# routes are not reachable from outside.
 	@api path /rest/v1/* /auth/v1/* /storage/v1/* /realtime/v1/* /functions/v1/*
 	handle @api {
-		reverse_proxy api-gw:8000
+		reverse_proxy api-gw:8000 {
+			# The visitor's address for the sign-in rate limit (GOTRUE_RATE_LIMIT_HEADER). Caddy sets it
+			# itself, so a value sent by the client is replaced and cannot dodge the limit.
+			header_up X-Client-IP {remote_host}
+		}
 	}
 
 	# The site.
