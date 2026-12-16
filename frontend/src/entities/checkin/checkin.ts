@@ -204,11 +204,30 @@ export async function setMemberMultiplier(memberId: string, multiplier: number):
   if (error) throw error;
 }
 
-/** Multipliers offered on the Members page; 1 and 0.5 are the constant party and solo presets. */
+/** Multipliers offered on the Members page (plus the clan's solo and constant party values). */
 export const MULTIPLIER_CHOICES = [2, 1.5, 1, 0.75, 0.5, 0.25, 0];
 
-export function multiplierLabel(value: number): string {
-  if (value === 1) return tr("×1 party");
-  if (value === 0.5) return tr("×0.5 solo");
+/** The clan's multipliers for players without a party and in a constant party (servers.solo_multiplier,
+ *  servers.party_multiplier; Server Settings → DKP). Migration 20261224000000_party_solo_multipliers.sql */
+export interface PartyMultipliers { solo: number; party: number }
+export const DEFAULT_PARTY_MULTIPLIERS: PartyMultipliers = { solo: 0.5, party: 1 };
+
+export async function fetchPartyMultipliers(serverId: string): Promise<PartyMultipliers> {
+  const { data, error } = await supabase.from("servers").select("solo_multiplier, party_multiplier" as any).eq("id", serverId).maybeSingle();
+  if (error || !data) return DEFAULT_PARTY_MULTIPLIERS;
+  const d = data as any;
+  return { solo: Number(d.solo_multiplier ?? 0.5), party: Number(d.party_multiplier ?? 1) };
+}
+
+/** Sets both values and moves members that had the old ones; returns how many were moved. */
+export async function setPartyMultipliers(serverId: string, solo: number, party: number): Promise<number> {
+  const { data, error } = await supabase.rpc("set_party_multipliers" as any, { p_server_id: serverId, p_solo: solo, p_party: party } as any);
+  if (error) throw error;
+  return Number(data ?? 0);
+}
+
+export function multiplierLabel(value: number, presets: PartyMultipliers = DEFAULT_PARTY_MULTIPLIERS): string {
+  if (value === presets.party) return tr("×{value} party", { value });
+  if (value === presets.solo) return tr("×{value} solo", { value });
   return `×${value}`;
 }

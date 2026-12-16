@@ -6,6 +6,7 @@ import { tr, trj, LOCALE } from "@/shared/i18n";
 import { useServer } from "@/entities/server/ServerContext";
 import { useAuth } from "@/entities/session/AuthContext";
 import {
+  fetchPartyMultipliers, DEFAULT_PARTY_MULTIPLIERS,
   fetchRoster, fetchParties, createStaticParty, renameStaticParty, deleteStaticParty,
   putInParty, takeOutOfParty, setPartyLeader, type RosterMember, type PartyRow,
 } from "@/entities";
@@ -59,6 +60,12 @@ export default function PartiesView() {
   const me = roster.find(m => m.user_id === user?.id) ?? null;
   const unassigned = useMemo(() => roster.filter(m => !partyOf.has(m.id)).sort(compareStrength), [roster, partyOf]);
 
+  const { data: partyMult = DEFAULT_PARTY_MULTIPLIERS } = useQuery({
+    queryKey: ["party_multipliers", serverId],
+    queryFn: () => fetchPartyMultipliers(serverId!),
+    enabled: !!serverId,
+  });
+
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ["parties", serverId] });
     qc.invalidateQueries({ queryKey: ["roster", serverId] });
@@ -84,7 +91,7 @@ export default function PartiesView() {
         <div>
           <h1 className="text-lg font-semibold text-(--g-fafafa)">{tr("Constant Parties")}</h1>
           <p className="text-xs text-(--g-71717a)">{tr("Parties of up to 12, their leaders and the clan's strength")}</p>
-          {isStaff && <p className="text-[11px] text-(--g-52525b)">{tr("New members start at ×0.5 solo. Joining a party turns ×0.5 into ×1, leaving every party turns ×1 into ×0.5. Other multipliers stay as set.")}</p>}
+          {isStaff && <p className="text-[11px] text-(--g-52525b)">{trj("New members start at ×{solo} solo. Joining a party turns ×{solo} into ×{party}, leaving every party turns ×{party} into ×{solo}. Other multipliers stay as set. The values are set in Server Settings → DKP.", { solo: partyMult.solo, party: partyMult.party })}</p>}
         </div>
       </div>
 

@@ -370,6 +370,7 @@ export {
   removeManualOwnership,
 } from "@/entities/member/collections";
 export type { ItemCollection, ItemCollectionItem } from "@/entities/member/collections";
-export { openCheckin, closeCheckin, getCheckinStatus, openActivityCheckin, closeActivityCheckin, getActivityCheckinStatus, checkinWithCode, uploadCheckinScreenshot, deleteCheckinScreenshot, getCheckinScreenshotUrls, setMemberMultiplier, MULTIPLIER_CHOICES, multiplierLabel, getOpenCheckins } from "@/entities/checkin/checkin";
+export type { PartyMultipliers } from "@/entities/checkin/checkin";
+export { openCheckin, closeCheckin, getCheckinStatus, openActivityCheckin, closeActivityCheckin, getActivityCheckinStatus, checkinWithCode, uploadCheckinScreenshot, deleteCheckinScreenshot, getCheckinScreenshotUrls, setMemberMultiplier, MULTIPLIER_CHOICES, multiplierLabel, fetchPartyMultipliers, setPartyMultipliers, DEFAULT_PARTY_MULTIPLIERS, getOpenCheckins } from "@/entities/checkin/checkin";
 export { countClanEvents, fetchClanEvents } from "@/entities/activity/clanEvents";
 export type { CheckinSession, CheckinStatus, CheckinAttendee, CheckinResult, CheckinResultStatus, OpenCheckin, OpenCheckins } from "@/entities/checkin/checkin";

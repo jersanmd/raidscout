@@ -5,7 +5,7 @@ import { useMembers } from "@/features/member/model/useMembers";
 import { useAuth } from "@/entities/session/AuthContext";
 import { SELF_HOSTED } from "@/shared/config/selfHosted";
 import { useEscapeKey } from "@/shared/hooks/useEscapeKey";
-import { updateMemberName, deleteMember, upsertMember, isSupabaseConfigured, fetchGuilds, setMemberGuild, setMemberMultiplier, MULTIPLIER_CHOICES, multiplierLabel, bulkAddMembers, supabase, fetchStaticParties, createParty, deleteParty, addMemberToParty, removeMemberFromParty, type StaticParty, sendCpReminder, createProgressThread, addBackdatedCpUpdate, fetchMemberCpHistory, editCpUpdate, deleteCpUpdate, unlinkMember } from "@/entities";
+import { updateMemberName, deleteMember, upsertMember, isSupabaseConfigured, fetchGuilds, setMemberGuild, setMemberMultiplier, MULTIPLIER_CHOICES, multiplierLabel, fetchPartyMultipliers, DEFAULT_PARTY_MULTIPLIERS, bulkAddMembers, supabase, fetchStaticParties, createParty, deleteParty, addMemberToParty, removeMemberFromParty, type StaticParty, sendCpReminder, createProgressThread, addBackdatedCpUpdate, fetchMemberCpHistory, editCpUpdate, deleteCpUpdate, unlinkMember } from "@/entities";
 import { writeAuditEntry, AuditAction } from "@/entities/audit/audit";
 import { useServerId, useHasPermission, useServer, type Server } from "@/entities/server/ServerContext";
 import { useToast } from "@/shared/ui/ToastContext";
@@ -44,6 +44,12 @@ function MembersViewContent() {
   const showSummaryButton = staffServers.length >= 1 && !isViewer;
 
   const queryClient = useQueryClient();
+  // The clan's solo / constant party multipliers (Server Settings → DKP)
+  const { data: partyMult = DEFAULT_PARTY_MULTIPLIERS } = useQuery({
+    queryKey: ["party_multipliers", serverId],
+    queryFn: () => fetchPartyMultipliers(serverId!),
+    enabled: !!serverId,
+  });
   const configured = isSupabaseConfigured();
   const { data: members = [], isLoading } = useMembers({ includeInactive: true });
 
@@ -2647,9 +2653,9 @@ function MembersViewContent() {
                         )}
 
                         {editingId !== member.id && !isViewer && isStaff && (() => {
-                          // Share of each kill's points and DKP: constant party ×1, solo ×0.5, ...
+                          // Share of each kill's points and DKP: the clan's constant party and solo values, or any other
                           const current = Number(member.points_multiplier ?? 1);
-                          const choices = MULTIPLIER_CHOICES.includes(current) ? MULTIPLIER_CHOICES : [...MULTIPLIER_CHOICES, current].sort((a, b) => b - a);
+                          const choices = [...new Set([...MULTIPLIER_CHOICES, current, partyMult.solo, partyMult.party])].sort((a, b) => b - a);
                           return (
                             <select
                               value={String(current)}
@@ -2660,9 +2666,9 @@ function MembersViewContent() {
                                   setToast({ type: "error", message: err?.message || tr("Failed to update member") });
                                 }
                               }}
-                              className={`bg-(--g-18181b) border rounded px-1.5 py-1 text-[11px] sm:text-xs outline-none focus:border-(--g-52525b) transition max-w-[100px] shrink-0 ${current === 1 ? "border-(--g-27272a) text-(--g-a1a1aa)" : "border-amber-800/60 text-amber-300"}`}
+                              className={`bg-(--g-18181b) border rounded px-1.5 py-1 text-[11px] sm:text-xs outline-none focus:border-(--g-52525b) transition max-w-[100px] shrink-0 ${current === partyMult.party ? "border-(--g-27272a) text-(--g-a1a1aa)" : "border-amber-800/60 text-amber-300"}`}
                             >
-                              {choices.map(v => <option key={v} value={String(v)}>{multiplierLabel(v)}</option>)}
+                              {choices.map(v => <option key={v} value={String(v)}>{multiplierLabel(v, partyMult)}</option>)}
                             </select>
                           );
                         })()}
