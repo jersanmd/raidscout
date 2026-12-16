@@ -6,7 +6,7 @@ import { CountdownTimer } from "@/shared/ui/CountdownTimer";
 import { DeathRecordModal } from "@/features/death/ui/DeathRecordModal";
 import { CheckinCodeModal } from "@/features/checkin/ui/CheckinCodeModal";
 import type { CheckinSettings } from "@/features/checkin/ui/CheckinSettingsFields";
-import { PlayerCheckinButton } from "@/features/checkin/ui/PlayerCheckin";
+import { PlayerCheckinButton, useTimeLeft } from "@/features/checkin/ui/PlayerCheckin";
 import type { OpenCheckin } from "@/entities";
 import { BossImage } from "./BossImage";
 import ShareableBossCard from "./ShareableBossCard";
@@ -178,6 +178,10 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
 
   // Detect countdown expiry so badge auto-updates to ALIVE without page interaction
   const timer = useTimer(nextSpawn);
+  // An activity that has just ended keeps its card while the check-in code can be entered; the
+  // countdown to its next start begins once the code entry closes.
+  const codeEntry = useTimeLeft(isActivity ? playerCheckin?.expires_at : undefined, checkinSkew ?? 0);
+  const codeEntryOpen = codeEntry.ms > 0;
   const effectiveStatus = (timer.isPast && status === "countdown") ? "alive" as const : status;
   // One-time boss that has been killed: show "Completed"
   const isCompleted = boss.is_recurring === false && (spawn as any).deathRecord;
@@ -293,7 +297,20 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
             {/* Row 2: Activity schedule info / Boss countdown */}
             {isActivity ? (
               <div className="space-y-1">
-                {nextSpawn ? (
+                {codeEntryOpen ? (
+                  <div className="space-y-1">
+                    {!compact && (
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-emerald-400 font-mono font-medium tabular-nums text-base tracking-tight">{codeEntry.label}</span>
+                      </div>
+                    )}
+                    <div className="flex items-center gap-1.5 text-[11px]">
+                      <span className="text-emerald-400 font-mono uppercase tracking-wider">{tr("CODE ENTRY")}</span>
+                      {compact && <span className="text-emerald-400 font-mono tabular-nums">{codeEntry.label}</span>}
+                    </div>
+                    <div className="text-[11px] text-(--g-52525b)">{tr("The countdown to the next one starts when the code entry closes")}</div>
+                  </div>
+                ) : nextSpawn ? (
                   <div className="space-y-1">
                     {!compact && (
                       <div className="flex items-baseline gap-2">

@@ -6,14 +6,14 @@ import type { OpenCheckin } from "@/entities";
 
 import { tr } from "@/shared/i18n";
 
-/** Time left until expiresAt by the server's clock, as m:ss; ticks every second. */
-function useTimeLeft(expiresAt: string, skew: number) {
+/** Time left until expiresAt by the server's clock, as m:ss; ticks every second (0 without a time). */
+export function useTimeLeft(expiresAt: string | undefined, skew: number) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
-  const ms = Math.max(new Date(expiresAt).getTime() - (now + skew), 0);
+  const ms = expiresAt ? Math.max(new Date(expiresAt).getTime() - (now + skew), 0) : 0;
   const label = `${Math.floor(ms / 60000)}:${Math.floor((ms % 60000) / 1000).toString().padStart(2, "0")}`;
   return { ms, label };
 }

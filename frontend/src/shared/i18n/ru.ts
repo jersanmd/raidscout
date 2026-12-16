@@ -21,6 +21,8 @@ export const ru: Record<string, Entry> = {
   "STARTS": "СТАРТ",
   "In Progress": "Идёт",
   "ACTIVE": "ИДЁТ",
+  "CODE ENTRY": "ИДЁТ ВВОД КОДА",
+  "The countdown to the next one starts when the code entry closes": "Отсчёт до следующего начнётся, когда закончится ввод кода",
   "Started {toLocaleTimeString}": "Началась в {toLocaleTimeString}",
   "Completed": "Завершена",
   "Fixed Hours": "По интервалу",

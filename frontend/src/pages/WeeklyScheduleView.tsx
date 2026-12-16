@@ -21,7 +21,7 @@ import {
   supabase,
   recordActivityEnd,
 } from "@/entities";
-import { supabaseUrl, supabaseKey } from "@/shared/api/client";
+import { supabaseUrl, supabaseKey, functionToken } from "@/shared/api/client";
 import { Loader2, Users, X, Calendar, CheckCheck, Copy, CopyCheck, Check } from "lucide-react";
 import { SavingOverlay } from "@/shared/ui/SavingOverlay";
 import { useUserTimezone } from "@/shared/hooks/useUserTimezone";
@@ -112,7 +112,7 @@ export function WeeklyScheduleView() {
         try {
           const resp = await fetch(`${supabaseUrl}/functions/v1/get-attendance`, {
             method: "POST",
-            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${supabaseKey}`, "apikey": supabaseKey },
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${await functionToken()}`, "apikey": supabaseKey },
             body: JSON.stringify({ death_record_ids: batch, server_id: sid }),
           });
           if (!resp.ok) { console.warn("attendance batch edge fn error:", resp.status); continue; }
