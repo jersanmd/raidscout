@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import path from "path";
 import fs from "fs";
+import crypto from "crypto";
 
 // Date-based version: YYYY.MM.DD.HHMM (auto-generated on each build)
 const now = new Date();
@@ -49,6 +50,47 @@ function siteNameHtml(siteName: string): Plugin {
   };
 }
 
+// Self-hosted builds carry a Content-Security-Policy in index.html itself: the installed app serves
+// the page from its service worker, so a header set by the web server would not reach it. Scripts
+// run only from the site (and the inline scripts of index.html, by hash), so a script slipped into
+// a page (XSS) does not run and the page cannot send data anywhere but the site and its API.
+function selfHostedCsp(env: Record<string, string>): Plugin {
+  return {
+    name: "self-hosted-csp",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(html) {
+        if (env.VITE_SELF_HOSTED !== "true") return html;
+        const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+          (m) => `'sha256-${crypto.createHash("sha256").update(m[1]).digest("base64")}'`,
+        );
+        let api = "";
+        try {
+          const u = new URL(env.VITE_SUPABASE_URL || "");
+          api = ` ${u.origin} wss://${u.host}`;
+        } catch { /* no API address: the site's own origin only */ }
+        const csp = [
+          "default-src 'self'",
+          `script-src 'self' ${hashes.join(" ")}`.trim(),
+          "style-src 'self' 'unsafe-inline'",
+          `img-src 'self' data: blob:${api}`,
+          "font-src 'self' data:",
+          `connect-src 'self'${api}`,
+          `media-src 'self' data: blob:${api}`,
+          "worker-src 'self'",
+          "manifest-src 'self'",
+          "frame-src 'none'",
+          "object-src 'none'",
+          "base-uri 'self'",
+          "form-action 'self'",
+        ].join("; ");
+        return html.replace(/(<meta charset="UTF-8" \/>)/, `$1\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />`);
+      },
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
   root: path.resolve(__dirname, "frontend"),
   // .env/.env.local живут в корне репо (их пишет selfhost/windows/dkp.ps1). Без envDir
@@ -66,6 +108,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     tailwindcss(),
     siteNameHtml(siteNameFor(mode)),
+    selfHostedCsp(loadEnv(mode, process.cwd(), "VITE_")),
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["logo.png", "emblem.png", "emblem-favicon.png", "apple-touch-icon.png"],
