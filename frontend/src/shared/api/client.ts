@@ -23,6 +23,13 @@ export const supabase = isSupabaseConfigured()
 // Re-export URL and key for edge function calls
 export { supabaseUrl, supabaseKey };
 
+/** The token edge functions get: the player's own session, so a function can check that the player
+ *  belongs to the clan asked about. Without a session, the public key (the function then refuses). */
+export async function functionToken(): Promise<string> {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.access_token ?? supabaseKey;
+}
+
 // ── Server ID helper (set by ServerContext, used by inserts) ──
 let _currentServerId: string | null = null;
 export function setCurrentServerId(id: string | null) { _currentServerId = id; }

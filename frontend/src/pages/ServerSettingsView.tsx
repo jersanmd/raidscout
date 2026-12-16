@@ -1300,7 +1300,8 @@ export function ServerSettingsView() {
             </section>
           )}
 
-          {isOwnerOrModerator && (
+          {/* guest view links are off on a self-hosted site */}
+          {!SELF_HOSTED && isOwnerOrModerator && (
             <section className="bg-(--g-18181b) border border-(--g-27272a) rounded-xl p-4 space-y-3">
               <h3 className="text-sm font-semibold text-(--g-a1a1aa) uppercase tracking-wider flex items-center gap-1.5">
                 <Eye className="w-3 h-3" />{" "}{tr("Viewer Key")}</h3>

@@ -1,4 +1,4 @@
-import { supabase, getCurrentServerId } from "@/shared/api/client";
+import { supabase, getCurrentServerId, functionToken } from "@/shared/api/client";
 import { supabaseUrl, supabaseKey } from "@/shared/api/client";
 import { writeAuditEntry, AuditAction } from "@/entities/audit/audit";
 import type { LeaderboardEntry } from "@/shared/types";
@@ -51,7 +51,7 @@ export async function fetchLeaderboardByPeriod(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${supabaseKey}`,
+        "Authorization": `Bearer ${await functionToken()}`,
         "apikey": supabaseKey,
       },
       body: JSON.stringify({ server_id: sid, since }),
@@ -161,7 +161,7 @@ export async function fetchMemberKills(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${supabaseKey}`,
+        "Authorization": `Bearer ${await functionToken()}`,
         "apikey": supabaseKey,
       },
       body: JSON.stringify({ member_id: memberId, server_id: sid, since, timezone: serverTimezone }),
@@ -374,7 +374,7 @@ export async function fetchLeaderboardSnapshots(serverId?: string | null): Promi
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${supabaseKey}`,
+        "Authorization": `Bearer ${await functionToken()}`,
         "apikey": supabaseKey,
       },
       body: JSON.stringify({ server_id: sid }),
@@ -418,7 +418,7 @@ export async function fetchSnapshotById(id: string, serverId: string): Promise<{
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${supabaseKey}`,
+        "Authorization": `Bearer ${await functionToken()}`,
         "apikey": supabaseKey,
       },
       body: JSON.stringify({ server_id: serverId, snapshot_id: id }),

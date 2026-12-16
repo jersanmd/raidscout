@@ -2,6 +2,7 @@
 // Same point logic as history modal. Queries attendance by server_id.
 // @ts-nocheck
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { isClanMember, forbidden } from "../_shared/clanAccess.ts";
 
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
   "https://www.raidscout.com,https://raidscout-staging.vercel.app,http://localhost:5173,http://localhost:3000")
@@ -25,6 +26,8 @@ Deno.serve(async (req: Request) => {
     if (!server_id) return new Response(JSON.stringify([]), { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } });
 
     const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    if (!(await isClanMember(req, supabase, [server_id]))) return forbidden(corsHeaders);
 
     // Get server timezone
     const { data: srv } = await supabase.from("servers").select("timezone").eq("id", server_id).single();

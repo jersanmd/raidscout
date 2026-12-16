@@ -1,4 +1,4 @@
-import { supabase, supabaseUrl, supabaseKey, getCurrentServerId, getCurrentViewerKey } from "@/shared/api/client";
+import { supabase, supabaseUrl, supabaseKey, getCurrentServerId, getCurrentViewerKey, functionToken } from "@/shared/api/client";
 import { writeAuditEntry, AuditAction } from "@/entities/audit/audit";
 import type { AttendanceRecord } from "@/shared/types";
 
@@ -14,7 +14,7 @@ export async function fetchAttendanceForDeath(deathRecordId: string): Promise<At
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${supabaseKey}`,
+        "Authorization": `Bearer ${await functionToken()}`,
         "apikey": supabaseKey,
       },
       body: JSON.stringify({ death_record_ids: [deathRecordId], server_id: sid }),

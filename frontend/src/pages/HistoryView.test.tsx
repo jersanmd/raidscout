@@ -8,6 +8,7 @@ import { HistoryView } from "./HistoryView";
 
 vi.mock("@/entities", () => ({
   fetchHistoryFromSupabase: vi.fn().mockResolvedValue([]),
+  fetchLatestHistoryTimeBefore: vi.fn().mockResolvedValue(null),
   deleteDeathRecord: vi.fn().mockResolvedValue(undefined),
   editDeathTime: vi.fn().mockResolvedValue(undefined),
   fetchGuilds: vi.fn().mockResolvedValue([]),

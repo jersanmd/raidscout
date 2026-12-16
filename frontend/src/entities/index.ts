@@ -201,7 +201,7 @@ export { fetchAnalytics } from "@/entities/analytics/analytics";
 export type { AnalyticsData } from "@/entities/analytics/analytics";
 
 // History
-export { fetchHistoryFromSupabase } from "@/entities/analytics/history";
+export { fetchHistoryFromSupabase, fetchLatestHistoryTimeBefore } from "@/entities/analytics/history";
 
 // Discord
 export {

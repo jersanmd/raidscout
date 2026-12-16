@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { type HistoryEntry } from "@/shared/lib/history";
-import { fetchHistoryFromSupabase, deleteDeathRecord, isSupabaseConfigured, editDeathTime, fetchGuilds, setDeathDisplayGuild, fetchBosses, supabase } from "@/entities";
+import { fetchHistoryFromSupabase, fetchLatestHistoryTimeBefore, deleteDeathRecord, isSupabaseConfigured, editDeathTime, fetchGuilds, setDeathDisplayGuild, fetchBosses, supabase } from "@/entities";
 import { writeAuditEntry, AuditAction } from "@/entities/audit/audit";
 import { useAuth } from "@/entities/session/AuthContext";
 import { useServerId, useServer } from "@/entities/server/ServerContext";
@@ -95,25 +95,31 @@ function HistoryViewContent() {
     if (loadingMore || !hasMore || !serverId || history.length === 0) return;
     setLoadingMore(true);
     try {
-      // Day-based pagination: find the oldest day currently loaded,
-      // then fetch the entire day before it. No cursors, no gaps.
+      // Day-based pagination: fetch the whole day of the newest record older than the ones
+      // shown. Days without kills are skipped instead of ending the list.
       const oldest = history.reduce((min, e) => {
         const t = new Date(e.createdAt).getTime();
         return t < min ? t : min;
       }, Infinity);
-      const oldestDay = new Date(oldest);
-      oldestDay.setHours(0, 0, 0, 0);
-      const dayEnd = new Date(oldestDay);
-      const dayStart = new Date(oldestDay.getTime() - 24 * 60 * 60 * 1000);
+      // Records older than the oldest one shown (the rest of its day too, if the first page was cut
+      // by its limit).
+      const next = await fetchLatestHistoryTimeBefore(serverId, new Date(oldest).toISOString());
+      if (!next) {
+        setHasMore(false);
+        return;
+      }
+      const dayStart = new Date(next);
+      dayStart.setHours(0, 0, 0, 0);
       const result = await fetchHistoryFromSupabase(
         serverId,
         dayStart.toISOString(),
-        dayEnd.toISOString(),
+        new Date(oldest - 1).toISOString(),
         null,
         500,
       );
-      setHistory(prev => [...prev, ...result]);
-      setHasMore(result.length > 0);
+      const seen = new Set(history.map(e => e.id));
+      setHistory(prev => [...prev, ...result.filter(e => !seen.has(e.id))]);
+      setHasMore(true);
     } catch {
       // ignore
     } finally {

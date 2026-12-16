@@ -827,7 +827,8 @@ export function BossListView() {
           </div>
         </div>
 
-        {!isViewer && isStaff && (
+        {/* Guest view links are off on a self-hosted site: clan data is for clan members only */}
+        {!SELF_HOSTED && !isViewer && isStaff && (
           <>
             {viewerKey && (
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a)">

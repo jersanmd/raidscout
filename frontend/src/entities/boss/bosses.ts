@@ -1,4 +1,4 @@
-import { supabase, getCurrentServerId } from "@/shared/api/client";
+import { supabase, getCurrentServerId, functionToken } from "@/shared/api/client";
 import { writeAuditEntry, AuditAction } from "@/entities/audit/audit";
 import type { Boss, Activity } from "@/shared/types";
 import { supabaseUrl, supabaseKey } from "@/shared/api/client";
@@ -350,7 +350,7 @@ export async function fetchBossGuilds(serverId?: string | null): Promise<BossGui
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${supabaseKey}`,
+      "Authorization": `Bearer ${await functionToken()}`,
       "apikey": supabaseKey,
     },
     body: JSON.stringify({ server_id: sid }),

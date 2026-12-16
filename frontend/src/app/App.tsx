@@ -114,7 +114,7 @@ function AppContent() {
         <Route path="/change-password" element={<Suspense fallback={<PageLoader />}><ChangePasswordPage /></Suspense>} />
 
         {/* Viewer key auto-login route */}
-        <Route path="/view/:viewerKey" element={<ViewerRoute />} />
+        {!SELF_HOSTED && <Route path="/view/:viewerKey" element={<ViewerRoute />} />}
 
         {/* Public member profile — masked slug link (shared in Discord) */}
         <Route path="/m/:slug" element={<Suspense fallback={<PageLoader />}><PublicMemberProfile /></Suspense>} />

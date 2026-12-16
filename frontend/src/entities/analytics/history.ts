@@ -148,3 +148,28 @@ async function fetchActivityHistory(sid: string, since?: string, until?: string,
     };
   });
 }
+
+/** The time of the newest kill or finished activity before `before`, or null when there is none.
+ *  History loads older records a day at a time; days without kills are skipped by jumping to the
+ *  day of this record, so an empty day no longer ends the list. */
+export async function fetchLatestHistoryTimeBefore(serverId: string, before: string): Promise<string | null> {
+  const [deaths, activities] = await Promise.all([
+    supabase.from("death_records").select("death_time")
+      .eq("server_id", serverId)
+      .or("is_initial_spawn.is.null,is_initial_spawn.eq.false")
+      .lt("death_time", before)
+      .order("death_time", { ascending: false }).limit(1),
+    supabase.from("activity_instances").select("end_time, activities!inner(server_id)")
+      .eq("activities.server_id", serverId)
+      .not("end_time", "is", null)
+      .lt("end_time", before)
+      .order("end_time", { ascending: false }).limit(1),
+  ]);
+  if (deaths.error) throw deaths.error;
+  if (activities.error) throw activities.error;
+  const times = [
+    (deaths.data as any[])?.[0]?.death_time,
+    (activities.data as any[])?.[0]?.end_time,
+  ].filter(Boolean).map((t: string) => new Date(t).getTime());
+  return times.length ? new Date(Math.max(...times)).toISOString() : null;
+}

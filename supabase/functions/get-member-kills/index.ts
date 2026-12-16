@@ -4,6 +4,7 @@
 // Types: Keep in sync with shared/types.ts (MemberBossKill)
 // @ts-nocheck -- Deno edge function, not Node.js
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { isClanMember, forbidden } from "../_shared/clanAccess.ts";
 
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
   "https://www.raidscout.com,https://raidscout-staging.vercel.app,http://localhost:5173,http://localhost:3000")
@@ -37,6 +38,8 @@ Deno.serve(async (req: Request) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
+
+    if (!(await isClanMember(req, supabase, [server_id]))) return forbidden(corsHeaders);
 
     // Fetch attendance with death & boss info
     let query = supabase
