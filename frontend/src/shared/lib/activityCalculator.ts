@@ -144,7 +144,9 @@ export function calculateActivityInfo(
     const nextSlotAfterRecent = findNextScheduleSlot(schedule, new Date(recentSlot.getTime() + 60_000));
     const maxActiveWindow = Math.min(nextSlotAfterRecent.getTime() - recentSlot.getTime() - 3600_000, 24 * 3600_000);
     const activeUntil = new Date(recentSlot.getTime() + maxActiveWindow);
-    const wasFinished = lastInstance?.end_time && new Date(lastInstance.end_time) >= recentSlot;
+    // A finish recorded shortly before the slot's start (the event began early) counts for it too.
+    const wasFinished = !!lastInstance?.end_time &&
+      new Date(finishCountsFrom(schedule, new Date(lastInstance.end_time))) >= recentSlot;
     if (!wasFinished && now >= recentSlot && now < activeUntil) {
       return {
         activity,
@@ -155,13 +157,26 @@ export function calculateActivityInfo(
     }
   }
 
-  const nextSlot = findNextScheduleSlot(schedule, lastInstance?.end_time ? new Date(lastInstance.end_time) : now);
+  const nextSlot = findNextScheduleSlot(schedule, lastInstance?.end_time ? finishCountsFrom(schedule, new Date(lastInstance.end_time)) : now);
   return {
     activity,
     activityInstance: { id: "", activity_id: activity.id, start_time: nextSlot.toISOString(), created_at: "" },
     startTime: nextSlot,
     status: nextSlot > now ? "countdown" : "active",
   };
+}
+
+/**
+ * The moment a recorded finish stands for. An event is sometimes finished a little before its
+ * scheduled start (the siege began early): a finish within the early window of the next slot — half
+ * the gap to the slot after it, at most 12 hours — counts as that slot done, so the card moves on to
+ * the following one instead of showing the slot as running once its start time comes.
+ */
+function finishCountsFrom(schedule: ScheduleSlot[], end: Date): Date {
+  const upcoming = findNextScheduleSlot(schedule, end);
+  const following = findNextScheduleSlot(schedule, new Date(upcoming.getTime() + 60_000));
+  const earlyWindow = Math.min((following.getTime() - upcoming.getTime()) / 2, 12 * 3600_000);
+  return upcoming.getTime() - end.getTime() <= earlyWindow ? upcoming : end;
 }
 
 /** Find the most recent schedule slot before `now` (within the past 7 days). */

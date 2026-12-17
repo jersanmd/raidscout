@@ -510,8 +510,22 @@ export function BossListView() {
     [user, isViewer, currentServer?.isExpired, queryClient, spawns, ownerGuildName, recordDeath, setToast, debouncedInvalidateLeaderboard],
   );
 
+  // A scheduled activity (a siege) can be finished only once its scheduled start has come: a finish
+  // recorded before it would not count for that slot. Returns the message to show, or null.
+  const finishTooEarly = useCallback((activityId: string, at: Date): string | null => {
+    const a = activities.find(x => x.id === activityId);
+    if (!a || a.schedule_type !== "fixed_schedule") return null;
+    const last = activityInstances.find(ai => ai.activity_id === activityId) ?? null;
+    const start = calculateActivityInfo(a, last, new Date()).startTime;
+    if (!start || at.getTime() >= start.getTime()) return null;
+    const tz = currentServer?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const when = start.toLocaleString(undefined, { timeZone: tz, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    return tr("{name} can be finished only after it starts ({when})", { name: a.name, when });
+  }, [activities, activityInstances, currentServer?.timezone]);
+
   const handleFinishActivity = useCallback(
     async (activityId: string) => {
+      { const early = finishTooEarly(activityId, new Date()); if (early) { setToast({ type: "error", message: early }); return; } }
       try {
         await finishActivity(activityId);
         await queryClient.invalidateQueries({ queryKey: ["activities"] });
@@ -521,11 +535,12 @@ export function BossListView() {
         setToast({ type: "error", message: err?.message ?? tr("Failed to finish activity") });
       }
     },
-    [queryClient]
+    [queryClient, finishTooEarly]
   );
 
   const handleRecordActivityEnd = useCallback(
     async (activityId: string, endTime: Date, _rallyImages: File[], attendeeIds: string[], attendeeNames: string[] = []) => {
+      { const early = finishTooEarly(activityId, endTime); if (early) { setToast({ type: "error", message: early }); return; } }
       try {
         await recordActivityEnd(activityId, endTime, attendeeIds, attendeeNames);
         await queryClient.invalidateQueries({ queryKey: ["activities"] });
@@ -538,7 +553,7 @@ export function BossListView() {
         setToast({ type: "error", message: err?.message ?? tr("Failed to record activity end") });
       }
     },
-    [queryClient]
+    [queryClient, finishTooEarly]
   );
 
   // The check-in goes to the activity's latest run if it was held in the last 12 hours (or is
@@ -549,12 +564,13 @@ export function BossListView() {
     const last = activityInstances.find(ai => ai.activity_id === activityId) ?? null;
     const at = last ? new Date(last.end_time ?? last.start_time).getTime() : 0;
     const recent = !!last && (!last.end_time || Date.now() - at < 12 * 3600_000);
+    if (!recent) { const early = finishTooEarly(activityId, new Date()); if (early) { setToast({ type: "error", message: early }); return; } }
     setCheckin({
       target: { kind: "activity", activityId, activityInstanceId: recent ? last!.id : null },
       title: activity.name,
       time: recent ? (last!.end_time ?? last!.start_time) : undefined,
     });
-  }, [activities, activityInstances]);
+  }, [activities, activityInstances, finishTooEarly]);
 
   // «Mark Dead» by an officer: record the kill, then open its check-in with the chosen settings
   const handleKillCheckin = useCallback(async (bossId: string, deathTime: Date, settings: CheckinSettings) => {
@@ -568,6 +584,7 @@ export function BossListView() {
   const handleActivityEndCheckin = useCallback(async (activityId: string, endTime: Date, settings: CheckinSettings) => {
     const activity = activities.find(a => a.id === activityId);
     if (!activity) return;
+    { const early = finishTooEarly(activityId, endTime); if (early) { setToast({ type: "error", message: early }); return; } }
     try {
       const instanceId = await recordActivityEnd(activityId, endTime, [], []);
       setCheckin({
@@ -579,7 +596,7 @@ export function BossListView() {
     } catch (err: any) {
       setToast({ type: "error", message: err?.message ?? tr("Failed to record activity end") });
     }
-  }, [activities, queryClient, setToast]);
+  }, [activities, queryClient, setToast, finishTooEarly]);
 
   const handleEditActivityTime = useCallback(
     async (activityId: string, dateStr: string, timeStr: string) => {

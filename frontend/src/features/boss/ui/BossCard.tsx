@@ -183,6 +183,9 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
   const codeEntry = useTimeLeft(isActivity ? playerCheckin?.expires_at : undefined, checkinSkew ?? 0);
   const codeEntryOpen = codeEntry.ms > 0;
   const effectiveStatus = (timer.isPast && status === "countdown") ? "alive" as const : status;
+  // A scheduled activity (a siege) shows «Finish» and «Edit Time» only once its scheduled start has
+  // come; before it the card has «Party» and «Check-in», like a boss card.
+  const beforeScheduledStart = isActivity && activity!.schedule_type === "fixed_schedule" && effectiveStatus === "countdown";
   // One-time boss that has been killed: show "Completed"
   const isCompleted = boss.is_recurring === false && (spawn as any).deathRecord;
   const displayStatus = isCompleted ? "unknown" as const : effectiveStatus;
@@ -417,7 +420,7 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             )}
-            {onEditActivityTime && displayStatus !== "alive" && ((isViewer && viewerCanEdit) || (!isViewer && canSetSpawn)) && !currentServer?.isExpired && (
+            {onEditActivityTime && (activity?.schedule_type === "fixed_schedule" ? !beforeScheduledStart : displayStatus !== "alive") && ((isViewer && viewerCanEdit) || (!isViewer && canSetSpawn)) && !currentServer?.isExpired && (
               <button
                 onClick={() => {
                   // Default to the current next start time (in user's timezone)
@@ -453,7 +456,7 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
               {tr("Check-in")}
             </button>
             )}
-            {onFinishActivity && ((isViewer && viewerCanMarkDied) || (!isViewer && canRecordDeath)) && !currentServer?.isExpired && (
+            {onFinishActivity && !beforeScheduledStart && ((isViewer && viewerCanMarkDied) || (!isViewer && canRecordDeath)) && !currentServer?.isExpired && (
             <button
               onClick={() => setShowModal(true)}
               className="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a) text-(--g-fafafa) text-[11px] font-medium hover:bg-(--g-27272a) active:scale-95 transition-all duration-200 whitespace-nowrap"
