@@ -4,14 +4,10 @@
 //
 // Deploy: supabase functions deploy bot-proxy
 
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
-const ALLOWED_ORIGINS = [
-  "https://www.raidscout.com",
-  "https://raidscout-staging.vercel.app",
-  "http://localhost:5173",
-  "http://localhost:3000",
-];
+const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
+  "https://www.raidscout.com,https://raidscout-staging.vercel.app,http://localhost:5173,http://localhost:3000")
+  .split(",").map((o) => o.trim()).filter(Boolean);
 
 const BOT_URL = Deno.env.get("BOT_SERVER_URL") || "https://raidscout-bot.fly.dev";
 const BOT_API_SECRET = Deno.env.get("BOT_API_SECRET") || "";
@@ -26,7 +22,7 @@ function getCorsHeaders(req: Request): Record<string, string> {
   };
 }
 
-serve(async (req: Request) => {
+Deno.serve(async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
 
   if (req.method === "OPTIONS") {

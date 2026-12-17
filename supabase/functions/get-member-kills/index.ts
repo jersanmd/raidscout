@@ -3,15 +3,12 @@
 // Deploy: supabase functions deploy get-member-kills --no-verify-jwt
 // Types: Keep in sync with shared/types.ts (MemberBossKill)
 // @ts-nocheck -- Deno edge function, not Node.js
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { isClanMember, forbidden } from "../_shared/clanAccess.ts";
 
-const ALLOWED_ORIGINS = [
-  "https://www.raidscout.com",
-  "https://raidscout-staging.vercel.app",
-  "http://localhost:5173",
-  "http://localhost:3000",
-];
+const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
+  "https://www.raidscout.com,https://raidscout-staging.vercel.app,http://localhost:5173,http://localhost:3000")
+  .split(",").map((o) => o.trim()).filter(Boolean);
 
 function getCorsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get("origin");
@@ -23,7 +20,7 @@ function getCorsHeaders(req: Request): Record<string, string> {
   };
 }
 
-serve(async (req: Request) => {
+Deno.serve(async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders });
@@ -42,10 +39,12 @@ serve(async (req: Request) => {
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
+    if (!(await isClanMember(req, supabase, [server_id]))) return forbidden(corsHeaders);
+
     // Fetch attendance with death & boss info
     let query = supabase
       .from("attendance_records")
-      .select("death_record_id, death_records!inner(death_time, boss_id, owner_guild_id, bosses!inner(name, boss_points, image_url))")
+      .select("death_record_id, points_multiplier, death_records!inner(death_time, boss_id, owner_guild_id, bosses!inner(name, boss_points, image_url))")
       .eq("member_id", member_id)
       .eq("server_id", server_id)
       .order("created_at", { ascending: false });
@@ -147,7 +146,7 @@ serve(async (req: Request) => {
         death_record_id: r.death_record_id,
         boss_name: r.death_records?.bosses?.name ?? "Unknown",
         killed_at: r.death_records?.death_time,
-        points: basePts * mult,
+        points: basePts * mult * (r.points_multiplier ?? 1),
         image_url: r.death_records?.bosses?.image_url || null,
         guild_name: ownerGuildId ? guildNameMap.get(ownerGuildId) || null : null,
       };

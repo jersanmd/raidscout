@@ -2,15 +2,12 @@
 // Returns boss_guilds for a server. Works around PostgREST anon filtering bug.
 // Deploy: supabase functions deploy get-boss-guilds --no-verify-jwt
 // @ts-nocheck -- Deno edge function, not Node.js
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { isClanMember, forbidden } from "../_shared/clanAccess.ts";
 
-const ALLOWED_ORIGINS = [
-  "https://www.raidscout.com",
-  "https://raidscout-staging.vercel.app",
-  "http://localhost:5173",
-  "http://localhost:3000",
-];
+const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
+  "https://www.raidscout.com,https://raidscout-staging.vercel.app,http://localhost:5173,http://localhost:3000")
+  .split(",").map((o) => o.trim()).filter(Boolean);
 
 function getCorsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get("origin");
@@ -22,7 +19,7 @@ function getCorsHeaders(req: Request): Record<string, string> {
   };
 }
 
-serve(async (req: Request) => {
+Deno.serve(async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders });
@@ -40,6 +37,8 @@ serve(async (req: Request) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
+
+    if (!(await isClanMember(req, supabase, [server_id]))) return forbidden(corsHeaders);
 
     // Get boss IDs for this server
     const { data: bosses, error: bossErr } = await supabase

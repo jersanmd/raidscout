@@ -1,15 +1,12 @@
 // ── Leaderboard Edge Function v3 ──────────────────────────
 // Same point logic as history modal. Queries attendance by server_id.
 // @ts-nocheck
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { isClanMember, forbidden } from "../_shared/clanAccess.ts";
 
-const ALLOWED_ORIGINS = [
-  "https://www.raidscout.com",
-  "https://raidscout-staging.vercel.app",
-  "http://localhost:5173",
-  "http://localhost:3000",
-];
+const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
+  "https://www.raidscout.com,https://raidscout-staging.vercel.app,http://localhost:5173,http://localhost:3000")
+  .split(",").map((o) => o.trim()).filter(Boolean);
 
 function getCorsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get("origin");
@@ -21,7 +18,7 @@ function getCorsHeaders(req: Request): Record<string, string> {
   };
 }
 
-serve(async (req: Request) => {
+Deno.serve(async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   try {
@@ -29,6 +26,8 @@ serve(async (req: Request) => {
     if (!server_id) return new Response(JSON.stringify([]), { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } });
 
     const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    if (!(await isClanMember(req, supabase, [server_id]))) return forbidden(corsHeaders);
 
     // Get server timezone
     const { data: srv } = await supabase.from("servers").select("timezone").eq("id", server_id).single();
@@ -57,7 +56,7 @@ serve(async (req: Request) => {
     const pageSize = 1000;
     while (true) {
       const { data: page, error: attErr } = await supabase.from("attendance_records")
-        .select("id, member_id, death_record_id, created_at")
+        .select("id, member_id, death_record_id, created_at, points_multiplier")
         .eq("server_id", server_id)
         .order("created_at", { ascending: false })
         .range(offset, offset + pageSize - 1);
@@ -177,7 +176,8 @@ serve(async (req: Request) => {
             if (r.s <= r.e ? hour >= r.s && hour < r.e : hour >= r.s || hour < r.e) mult = Math.max(mult, r.m);
           }
         }
-        points += basePts * mult;
+        // the player's own multiplier when marked (constant party 1, solo 0.5, ...)
+        points += basePts * mult * (a.points_multiplier ?? 1);
       }
       // Adjustments, gated by the same window as kills above.
       const windowStartRaw = since || (hasReset ? guildResets.get(guildName)! : null);
@@ -195,7 +195,7 @@ serve(async (req: Request) => {
         adjPoints += a.points;
       }
 
-      scores.set(m.id, { name: m.name, points: points + adjPoints });
+      scores.set(m.id, { name: m.name, points: Math.round(points + adjPoints) });
     }
 
     const entries = [...scores.entries()].sort((a, b) => b[1].points - a[1].points).map(([id, s]) => ({ id, name: s.name, points: s.points }));

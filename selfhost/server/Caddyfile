@@ -1,0 +1,45 @@
+# The site and its API over HTTPS on one domain: the API answers under the site's own address
+# (https://SITE_DOMAIN/rest/v1/..., /auth/v1/... and so on), so no subdomain is needed. Caddy gets
+# and renews the Let's Encrypt certificates itself; the domain must already point at this server
+# (DNS A records for SITE_DOMAIN and www.SITE_DOMAIN).
+
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# The API: only the paths the site uses. The gateway's dashboard route (Studio) and its other
+	# routes are not reachable from outside.
+	@api path /rest/v1/* /auth/v1/* /storage/v1/* /realtime/v1/* /functions/v1/*
+	handle @api {
+		reverse_proxy api-gw:8000 {
+			# The visitor's address for the sign-in rate limit (GOTRUE_RATE_LIMIT_HEADER). Caddy sets it
+			# itself, so a value sent by the client is replaced and cannot dodge the limit.
+			header_up X-Client-IP {remote_host}
+		}
+	}
+
+	# The site.
+	handle {
+		root * /srv/site
+
+		# index.html is checked on every visit, so a new build reaches players at once; the hashed
+		# files under /assets never change.
+		@notassets not path /assets/*
+		header @notassets Cache-Control "no-cache"
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+
+		# The site is a single-page app: every path that is not a file gets index.html.
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}

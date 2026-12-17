@@ -18,7 +18,7 @@ describe("shared types integrity", () => {
   });
 
   it("frontend imports from shared types", () => {
-    const path = resolve(ROOT, "src/lib/api/leaderboard.ts");
+    const path = resolve(ROOT, "frontend/src/entities/leaderboard/leaderboard.ts");
     const content = readFileSync(path, "utf-8");
     expect(content).toContain("shared/types");
   });

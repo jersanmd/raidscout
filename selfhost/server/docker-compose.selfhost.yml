@@ -1,0 +1,64 @@
+# Layered over Supabase's official self-hosted docker-compose.yml (self-hosted/v0.8.6) for a
+# one-clan DKP site. Copy into the Supabase project directory and add it to COMPOSE_FILE in .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.selfhost.yml
+#
+# - Caddy serves the site and, under the same domain, the API (SITE_DOMAIN) over HTTPS with
+#   Let's Encrypt certificates; it is the only service with public ports (80, 443).
+# - The API gateway is no longer published on port 8000: Caddy reaches it on the compose network.
+# - Studio, imgproxy and Supavisor are off, as in the local setup (selfhost/windows/dkp.ps1).
+# - The Edge Functions answer the site's origin only (ALLOWED_ORIGINS).
+# - Auth: passwords of 8+ characters, sign-in attempts limited per visitor address.
+services:
+  api-gw:
+    ports: !reset []
+
+  studio:
+    profiles: ["off"]
+  imgproxy:
+    profiles: ["off"]
+  supavisor:
+    profiles: ["off"]
+
+  # Sign-in hardening: passwords of at least 8 characters (the site asks for 8 too) and a limit on
+  # sign-in attempts per visitor address (X-Client-IP, set by Caddy): 30 requests to /auth/v1/token
+  # (passwords and session refreshes) in 5 minutes, 30 sign-ups or verifications.
+  auth:
+    environment:
+      GOTRUE_PASSWORD_MIN_LENGTH: "8"
+      GOTRUE_RATE_LIMIT_HEADER: X-Client-IP
+      GOTRUE_RATE_LIMIT_TOKEN_REFRESH: "30"
+      GOTRUE_RATE_LIMIT_VERIFY: "30"
+
+  storage:
+    depends_on: !override
+      db:
+        condition: service_healthy
+    environment:
+      ENABLE_IMAGE_TRANSFORMATION: "false"
+
+  functions:
+    environment:
+      ALLOWED_ORIGINS: https://${SITE_DOMAIN}
+
+  caddy:
+    container_name: supabase-caddy
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    depends_on:
+      api-gw:
+        condition: service_healthy
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./selfhost/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./selfhost/site:/srv/site:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

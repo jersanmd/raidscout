@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The saved light theme is applied before the page draws, so it does not flash dark first -->
+    <script>try{if(localStorage.getItem("raidscout-theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+    <link rel="icon" type="image/png" href="/emblem-favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="RaidScout" />
+    <meta name="description" content="RaidScout - The complete guild operations platform for competitive MMO guilds. Track bosses for any game with custom server support. Real-time timers, multi-guild rotations, AI rally scanning, DKP auctions, loot &amp; inventory tracking, gear management, attendance, leaderboards, and Discord integration — all in one place." />
+
+    <!-- Open Graph defaults -->
+    <meta property="og:site_name" content="RaidScout" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.raidscout.com" />
+    <meta property="og:image" content="https://www.raidscout.com/og-banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RaidScout - Guild Operations Platform for Any MMO" />
+    <meta property="og:title" content="RaidScout - Guild Operations Platform for Any MMO" />
+    <meta property="og:description" content="Real-time boss timers, multi-guild rotations, AI rally scanning, DKP auctions, loot tracking, gear management, and live leaderboards. Supports custom servers and any game." />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter defaults -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@raidscout" />
+    <meta name="twitter:title" content="RaidScout - Guild Operations Platform for Any MMO" />
+    <meta name="twitter:description" content="Real-time boss timers, multi-guild rotations, AI rally scanning, DKP auctions, loot tracking, gear management, and live leaderboards. Supports custom servers and any game." />
+    <meta name="twitter:image" content="https://www.raidscout.com/og-banner.png" />
+    <meta name="twitter:image:alt" content="RaidScout — Guild Operations Platform for Any MMO" />
+
+    <!-- Robots -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+    <!-- Performance: preconnect hints are injected at build time -->
+
+    <!-- Performance: preload critical font if using custom fonts -->
+    <!-- <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin /> -->
+
+    <title>RaidScout — Guild Operations Platform</title>
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>

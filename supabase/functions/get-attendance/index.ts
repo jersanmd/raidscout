@@ -2,15 +2,12 @@
 // Returns attendance_records for given death IDs. Works around PostgREST anon filtering bug.
 // Deploy: supabase functions deploy get-attendance --no-verify-jwt
 // @ts-nocheck -- Deno edge function, not Node.js
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { isClanMember, forbidden } from "../_shared/clanAccess.ts";
 
-const ALLOWED_ORIGINS = [
-  "https://www.raidscout.com",
-  "https://raidscout-staging.vercel.app",
-  "http://localhost:5173",
-  "http://localhost:3000",
-];
+const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ??
+  "https://www.raidscout.com,https://raidscout-staging.vercel.app,http://localhost:5173,http://localhost:3000")
+  .split(",").map((o) => o.trim()).filter(Boolean);
 
 function getCorsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get("origin");
@@ -22,7 +19,7 @@ function getCorsHeaders(req: Request): Record<string, string> {
   };
 }
 
-serve(async (req: Request) => {
+Deno.serve(async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
 
   if (req.method === "OPTIONS") {
@@ -41,6 +38,12 @@ serve(async (req: Request) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
+
+    // the kills asked about decide the clans the caller must belong to
+    const { data: kills } = await supabase.from("death_records").select("server_id").in("id", death_record_ids);
+    if (!kills || kills.length === 0 || !(await isClanMember(req, supabase, kills.map((k: any) => k.server_id)))) {
+      return forbidden(corsHeaders);
+    }
 
     // Paginate — PostgREST defaults to 1,000 rows max
     const allData: any[] = [];

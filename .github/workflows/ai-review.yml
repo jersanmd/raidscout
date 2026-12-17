@@ -2,6 +2,8 @@ name: AI Code Review
 
 on:
   pull_request:
+    # upstream's review; it needs the OPENAI_API_KEY secret, which the l2-selfhost fork does not have
+    branches: [master]
     types: [opened, synchronize, reopened]
 
 permissions:

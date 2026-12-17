@@ -1,0 +1,5 @@
+selfhost/windows/*.cmd text eol=crlf
+
+# Go и shell-скрипты сервера: CRLF ломает и сборку, и shebang в контейнере
+*.go text eol=lf
+*.sh text eol=lf

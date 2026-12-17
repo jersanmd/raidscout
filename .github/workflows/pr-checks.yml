@@ -15,7 +15,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsc --noEmit
+      # корневой tsconfig — solution-файл (files: []), без -p он не проверяет ничего
+      - run: npx tsc --noEmit -p tsconfig.app.json
+      - run: npx tsc --noEmit -p tsconfig.bot.json
 
   test:
     name: Tests
@@ -28,6 +30,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Тесты бота
+        run: npx vitest run -c vitest.bot.config.ts
 
   build:
     name: Build

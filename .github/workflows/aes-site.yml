@@ -1,0 +1,138 @@
+name: AES site
+
+# The clan site https://l2aes.ru, built from the l2-selfhost branch.
+#
+# Every push to l2-selfhost and every pull request into it: TypeScript, tests and a build of the site.
+# After a push to l2-selfhost the build is published to the server, but only once the repository
+# owner approves it: the "production" environment has a required reviewer and holds the deploy key
+# (secret DEPLOY_SSH_KEY) and the server's SSH port (secret DEPLOY_SSH_PORT, kept out of this public
+# file). That key can do one thing on the server: replace the site's files
+# (selfhost/server/setup-deploy-user.sh). Database changes (supabase/migrations) are not applied
+# here; see selfhost/README.md.
+
+on:
+  push:
+    branches: [l2-selfhost]
+  pull_request:
+    branches: [l2-selfhost]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aes-site-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Public values: they end up in the site's own JavaScript, anyone can read them there
+  VITE_SELF_HOSTED: "true"
+  VITE_SITE_NAME: AES
+  VITE_SUPABASE_URL: https://l2aes.ru
+  VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_BNHHxkCPRhqE0yAGXYS6kU_eCfPYw1C
+
+jobs:
+  check:
+    name: Types, tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: TypeScript
+        run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Tests
+        run: npx vitest run
+      - name: Build the site
+        # outDir считается от корня сборки (frontend/), поэтому ../site = site/ в корне репо
+        run: npx vite build --outDir ../site
+      - name: Pack
+        run: tar -czf site.tgz -C site .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site.tgz
+          retention-days: 7
+
+  # Go-бэкенд self-hosted контура. Пока он не отдаёт прод, deploy этой проверки не ждёт:
+  # красный Go падает отметкой на PR, но не останавливает выкладку сайта.
+  backend:
+    name: Go backend
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: probe
+          POSTGRES_DB: probe
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d probe"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache-dependency-path: backend/go.sum
+      - name: Формат
+        run: test -z "$(gofmt -l .)"
+      - name: Статический анализ
+        run: go vet ./...
+      - name: Тесты
+        run: go test -race -count=1 ./...
+      # изоляцию кланов проверяет база: без RAIDSCOUT_TEST_DATABASE_URL эти тесты пропускаются
+      - name: Тесты против живой базы
+        env:
+          RAIDSCOUT_TEST_DATABASE_URL: postgres://postgres:probe@127.0.0.1:55432/probe?sslmode=disable
+        run: go test -count=1 ./...
+
+  deploy:
+    name: Publish to l2aes.ru
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/l2-selfhost'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://l2aes.ru
+    concurrency:
+      group: aes-site-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+      - name: Publish
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_SSH_PORT: ${{ secrets.DEPLOY_SSH_PORT }}
+        run: |
+          if [ -z "$DEPLOY_SSH_KEY" ]; then
+            echo "::error::Secret DEPLOY_SSH_KEY is missing in the production environment"
+            exit 1
+          fi
+          case "$DEPLOY_SSH_PORT" in
+            ''|*[!0-9]*) echo "::error::Secret DEPLOY_SSH_PORT (the server's SSH port) is missing or not a number"; exit 1 ;;
+          esac
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # The server's host key, so a different machine answering at l2aes.ru is refused
+          echo "[l2aes.ru]:$DEPLOY_SSH_PORT ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIlJJxa6BW27USCvkKoxTXTtXt3tijJWdtCeJSeN0Ure" > ~/.ssh/known_hosts
+          # The key's only command on the server reads the archive from stdin and publishes it
+          ssh -T -p "$DEPLOY_SSH_PORT" -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o ConnectTimeout=20 l2deploy@l2aes.ru < site.tgz
+          rm -f ~/.ssh/deploy_key
+      - name: Check the site
+        run: |
+          sleep 2
+          curl -fsS https://l2aes.ru/ | grep -q '<title>AES</title>'

@@ -236,7 +236,7 @@ row, so the IPN retry credits the same payment a second time.
     Only payments made to this account are credited.
 - [ ] Backfill older outage payments, which PayPal no longer retries: enable "Transaction search" on the
   LIVE REST app (developer dashboard → app → Features; can take hours to activate), then follow the
-  header of `scripts/reconcile-paypal-payments.mjs` — dry run with `--since 2026-06-21`, review
+  header of `scripts/ops/reconcile-paypal-payments.mjs` — dry run with `--since 2026-06-21`, review
   MISSING / COMPED / CHECK BY HAND, then `--apply`.
 - [ ] Verify `paypal-ipn` has these env vars set (Supabase Dashboard → Edge Functions):
   - `SUPABASE_URL` (auto-set)
