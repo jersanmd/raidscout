@@ -183,9 +183,11 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
   const codeEntry = useTimeLeft(isActivity ? playerCheckin?.expires_at : undefined, checkinSkew ?? 0);
   const codeEntryOpen = codeEntry.ms > 0;
   const effectiveStatus = (timer.isPast && status === "countdown") ? "alive" as const : status;
-  // A scheduled activity (a siege) shows «Finish» and «Edit Time» only once its scheduled start has
-  // come; before it the card has «Party» and «Check-in», like a boss card.
+  // Before a scheduled activity (a siege) starts, its card has no «Finish», «Edit Time» or
+  // «Check-in»; before a boss respawns, no «Mark Dead» or «Check-in». They appear once it has started
+  // or respawned.
   const beforeScheduledStart = isActivity && activity!.schedule_type === "fixed_schedule" && effectiveStatus === "countdown";
+  const beforeRespawn = !isActivity && effectiveStatus === "countdown";
   // One-time boss that has been killed: show "Completed"
   const isCompleted = boss.is_recurring === false && (spawn as any).deathRecord;
   const displayStatus = isCompleted ? "unknown" as const : effectiveStatus;
@@ -446,7 +448,7 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
                   <Users className="w-3 h-3" />
                 )}{tr("Party")}</button>
             )}
-            {onActivityCheckin && !isViewer && canRecordDeath && !currentServer?.isExpired && (
+            {onActivityCheckin && !beforeScheduledStart && !isViewer && canRecordDeath && !currentServer?.isExpired && (
             <button
               onClick={() => onActivityCheckin(activity!.id)}
               title={tr("Open a check-in code for this activity")}
@@ -494,7 +496,7 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
                   <Users className="w-3 h-3" />
                 )}{tr("Party")}</button>
             )}
-            {!isViewer && canMarkDied && spawn.deathRecord && (
+            {!isViewer && canMarkDied && spawn.deathRecord && !beforeRespawn && (
             <button
               onClick={() => setShowCheckin(true)}
               title={tr("Open a check-in code for the last kill")}
@@ -504,7 +506,7 @@ export function BossCard({ spawn, onRecordDeath, onSetSpawnDate, onUrgentSpawn, 
               {tr("Check-in")}
             </button>
             )}
-            {canMarkDied && (
+            {canMarkDied && !beforeRespawn && (
             <button
               onClick={() => setShowModal(true)}
               className="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-(--g-18181b) border border-(--g-27272a) text-(--g-fafafa) text-[11px] font-medium hover:bg-(--g-27272a) active:scale-95 transition-all duration-200 whitespace-nowrap"

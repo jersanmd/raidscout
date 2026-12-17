@@ -21,6 +21,7 @@ export const ru: Record<string, Entry> = {
   "STARTS": "СТАРТ",
   "In Progress": "Идёт",
   "ACTIVE": "ИДЁТ",
+  "{name} can be marked dead only after it respawns ({when})": "«{name}» можно отметить убитым только после респауна ({when})",
   "{name} can be finished only after it starts ({when})": "«{name}» можно завершить только после начала ({when})",
   "CODE ENTRY": "ИДЁТ ВВОД КОДА",
   "The countdown to the next one starts when the code entry closes": "Отсчёт до следующего начнётся, когда закончится ввод кода",

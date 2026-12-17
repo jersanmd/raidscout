@@ -465,10 +465,21 @@ export function BossListView() {
 
   const recordDeath = useRecordDeath(insertDeathRecord, addAttendance);
 
+  // A boss can be marked dead only once it has respawned: a kill recorded before its respawn time
+  // would be a mistake. Returns the message to show, or null.
+  const killTooEarly = useCallback((bossId: string, at: Date): string | null => {
+    const sp = spawns.find((s) => s.boss.id === bossId);
+    if (!sp || sp.status !== "countdown" || !sp.nextSpawn || at.getTime() >= sp.nextSpawn.getTime()) return null;
+    const tz = currentServer?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const when = sp.nextSpawn.toLocaleString(undefined, { timeZone: tz, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    return tr("{name} can be marked dead only after it respawns ({when})", { name: sp.boss.name, when });
+  }, [spawns, currentServer?.timezone]);
+
   const handleRecordDeath = useCallback(
     async (bossId: string, deathTime: Date, rallyImages: File[], attendeeIds: string[], attendeeNames: string[] = [], partyLeaders?: Record<string, string> | null, scanResults?: import("@/shared/types").ScanResults | null, onRecordCreated?: (deathRecordId: string) => void) => {
       const boss = spawns.find((s) => s.boss.id === bossId)?.boss;
       if (!boss) return;
+      { const early = killTooEarly(bossId, deathTime); if (early) { setToast({ type: "error", message: early }); return; } }
 
       if (currentServer?.isExpired) {
         setToast({ type: "error", message: tr("Access expired. Extend in Billing to record kills.") });
@@ -507,7 +518,7 @@ export function BossListView() {
         setToast({ type: "error", message: tr("Supabase not configured. Cannot record death.") });
       }
     },
-    [user, isViewer, currentServer?.isExpired, queryClient, spawns, ownerGuildName, recordDeath, setToast, debouncedInvalidateLeaderboard],
+    [user, isViewer, currentServer?.isExpired, queryClient, spawns, ownerGuildName, recordDeath, setToast, debouncedInvalidateLeaderboard, killTooEarly],
   );
 
   // A scheduled activity (a siege) can be finished only once its scheduled start has come: a finish
@@ -564,7 +575,7 @@ export function BossListView() {
     const last = activityInstances.find(ai => ai.activity_id === activityId) ?? null;
     const at = last ? new Date(last.end_time ?? last.start_time).getTime() : 0;
     const recent = !!last && (!last.end_time || Date.now() - at < 12 * 3600_000);
-    if (!recent) { const early = finishTooEarly(activityId, new Date()); if (early) { setToast({ type: "error", message: early }); return; } }
+    { const early = finishTooEarly(activityId, new Date()); if (early) { setToast({ type: "error", message: early }); return; } }
     setCheckin({
       target: { kind: "activity", activityId, activityInstanceId: recent ? last!.id : null },
       title: activity.name,
@@ -654,8 +665,13 @@ export function BossListView() {
 
   const handleBulkRecordDeath = useCallback(
     async (deathTime: Date, rallyImages: File[], attendeeIds: string[], attendeeNames: string[] = [], partyLeaders?: Record<string, string> | null) => {
+      // bosses that have not respawned yet are left out
+      const bossIds = [...selectedIds].filter((id) => !killTooEarly(id, deathTime));
+      if (bossIds.length === 0) {
+        setToast({ type: "error", message: killTooEarly([...selectedIds][0], deathTime) ?? tr("Failed to record") });
+        return;
+      }
       setSavingMessage(tr("Recording deaths..."));
-      const bossIds = [...selectedIds];
       let successCount = 0;
       for (const bossId of bossIds) {
         try {
@@ -673,7 +689,7 @@ export function BossListView() {
       setMultiMode(false);
       setSavingMessage(null);
     },
-    [selectedIds, handleRecordDeath, clearSelection]
+    [selectedIds, handleRecordDeath, clearSelection, killTooEarly]
   );
 
   // Announce 24h spawns to Discord
